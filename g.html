@@ -27411,6 +27411,32 @@ try{if(typeof TUS!=='undefined'&&TUS&&!TUS.some(function(s){return s.k==='chron2
   if(typeof tuShowTip==='function'){var _ts257=tuShowTip;tuShowTip=function(s,c,el,re){if(s&&s.k==='chron257'&&!re)re={btn:'Compris',text:s.text};return _ts257.call(this,s,c,el,re)}}
   document.addEventListener('click',function(ev){try{var s=tuStep();if(s&&s.k==='chron257'&&ev.target.closest&&ev.target.closest('.hsi39')){tuNext();tuHide()}}catch(e){}},true)}}catch(e){}
 }catch(e){try{console.error('e257',e)}catch(_){}}})();
+/* e258 (4 déc, soir) — (1) prologue « La bataille des dieux » : Jordan a vu des ultimes où le héros bouge sans jouer sa planche. Cause : depuis e244 les 5 dieux du
+   prologue sont en image fixe (leurs planches ne sont pas chargées) ; l'ultime n'y montre donc que le petit saut du moteur. Désormais, chez un nouveau joueur, leurs
+   planches se chargent en fond dès l'écran-titre, un dieu à la fois ; un dieu dont toutes les planches sont arrivées est animé dans le prologue (attaque, ultime…),
+   les autres restent en image fixe comme avant : aucune attente n'est ajoutée au lancement du combat.
+   (2) sur le site (github.io, netlify.app) : window.__SITE=1, pour que e128 affiche le bandeau « Serveur de comptes injoignable » quand le serveur ne répond pas.
+   Réglage : window.__c258 (on:0 revient au comportement de e244). */
+(function(){try{
+var C=window.__c258={on:1,ids:['zeus','achille','poseidon','hades','hera'],st:{},t0:0};
+try{if(/(^|\.)github\.io$|(^|\.)netlify\.app$/.test(location.hostname))window.__SITE=1}catch(e){}
+function meta(id){try{var P=window.__spr34&&window.__spr34.SPR;return P&&P[id]}catch(e){return null}}
+function rdy(id){try{var m=meta(id);if(!m||!m.a)return false;var n=0;for(var k in m.a){var o=m.a[k]._ng;if(!o||!o.ok||o.bad)return false;n++}return n>0}catch(e){return false}}
+C.rdy=rdy;
+var _st=window.__st244;
+if(typeof _st==='function')window.__st244=function(u){var r=_st.apply(this,arguments);try{if(r&&C.on&&u&&u.id&&rdy(u.id))return false}catch(e){}return r};
+function want(){try{return C.on&&!window.__NOSTART&&typeof S!=='undefined'&&S&&!S.pro171&&(S.stage||1)<=1&&!(S.tuto&&S.tuto.d)&&!window.__in244}catch(e){return false}}
+var i=0,tries=0;
+function next(){try{
+  if(i>=C.ids.length)return;
+  if(!want()){if(!window.__in244&&typeof S==='undefined'&&++tries<60)setTimeout(next,1000);return}
+  var N=window.__ng157,b=document.getElementById('battle');
+  if(!N||!N.preload||N.on||(b&&!b.hidden)||document.hidden){if(++tries<60)setTimeout(next,1000);return}
+  var id=C.ids[i++];C.st[id]=Date.now();N.preload([{id:id,side:'a'}]);
+  var w=0,t=setInterval(function(){if(rdy(id)||++w>60){clearInterval(t);C.st[id]=rdy(id)?'ok':'lent';next()}},250)}catch(e){}}
+function go(){C.t0=Date.now();setTimeout(next,1200)}
+if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});
+}catch(e){try{console.error('e258',e)}catch(_){}}})();
 
 
 
