@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Panthéon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+html,body{height:100%;margin:0;overflow:hidden;background:#0d0b1e;overscroll-behavior:none}
+body{background:radial-gradient(120% 80% at 50% 0%,#2a2470 0%,#141033 55%,#0a0818 100%)}
+#bx253{position:fixed;left:env(safe-area-inset-left,0px);right:env(safe-area-inset-right,0px);top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);overflow:hidden}
+#fr253{position:absolute;left:0;top:0;border:0;margin:0;padding:0;display:block;transform-origin:0 0;background:#141033}
+#ms253{position:absolute;left:0;right:0;top:44%;text-align:center;color:#ffe9a8;font:600 15px/1.4 system-ui,sans-serif;opacity:.85;pointer-events:none}
+</style>
+<div id="bx253"><div id="ms253">Chargement de Panthéon…</div><iframe id="fr253" title="Panthéon" allow="autoplay; fullscreen; screen-wake-lock"></iframe></div>
+<script>
+/* Lanceur (e253, 3 déc) : le jeu (fichier g.html) est affiché dans un cadre qui a toujours une taille de référence, puis ce cadre est agrandi ou réduit d'un bloc
+   pour remplir l'écran du joueur. Dans le cadre, le jeu voit un écran de 380 à 440 px de large et d'au moins 680 px de haut, quel que soit l'appareil.
+   - téléphone de 380 à 440 px de large, assez haut : rien n'est mis à l'échelle (comme avant) ;
+   - téléphone plus étroit ou plus large : le jeu est dessiné sur 400 px de large puis mis à l'échelle sur la largeur ;
+   - écran trop large pour sa hauteur (tablette, ordinateur, téléphone couché) : le jeu est dessiné en 400 × 680, mis à l'échelle sur la hauteur et centré.
+   Secours : si le cadre ne démarre pas, le jeu est chargé directement dans la page, sans mise à l'échelle, comme avant. Réglages : window.__fit253. */
+(function(){
+var F=window.__fit253={on:1,W0:400,H0:680,R:1.7,lo:380,hi:440,mode:'',z:1,w:0,h:0,ok:0,t0:Date.now()};
+var bx=document.getElementById('bx253'),fr=document.getElementById('fr253'),ms=document.getElementById('ms253');
+function fit(){try{var W=bx.clientWidth,H=bx.clientHeight;if(W<40||H<40)return;var w,h,z;
+ if(!F.on){w=W;h=H;z=1}
+ else if(H/W>=F.R&&W>=F.lo&&W<=F.hi&&H>=F.H0){w=W;h=H;z=1}
+ else if(H/W>=F.R){w=F.W0;z=W/w;h=H/z}
+ else{h=F.H0;z=H/h;w=F.W0}
+ F.z=z;F.w=w;F.h=h;fr.style.width=w+'px';fr.style.height=h+'px';
+ fr.style.transform=z===1?'none':'scale('+z+')';fr.style.left=Math.max(0,(W-w*z)/2)+'px';fr.style.top='0px'}catch(e){}}
+fit();window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,60);setTimeout(fit,400)});
+try{new ResizeObserver(fit).observe(bx)}catch(e){setInterval(fit,700)}
+/* le jeu prévient dès que son fichier commence à être lu */
+window.__pg253=function(){F.ok=1;try{ms.remove()}catch(e){}};
+var G='g.html?v=b9a76f20e6';
+function direct(){if(F.ok||F.mode==='direct')return;F.mode='direct';fetch(G).then(function(r){return r.text()}).then(function(t){if(F.ok)return;window.__direct253=1;document.open();document.write(t);document.close()}).catch(function(){try{ms.textContent='Le jeu ne se charge pas. Vérifie ta connexion puis recharge la page.'}catch(e){}})}
+function viaText(){if(F.ok||F.mode!=='src')return;F.mode='srcdoc';fetch(G).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(F.ok)return;fr.removeAttribute('src');fr.srcdoc=t;setTimeout(direct,9000)}).catch(direct)}
+F.mode='src';fr.src=G;
+/* le fichier fait 16 Mo : on ne juge pas sur sa fin, seulement sur son début (le signal part dès la première ligne) */
+setTimeout(viaText,12000);
+})();
+</script>
+
+</body></html>
