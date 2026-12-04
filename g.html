@@ -20843,17 +20843,27 @@ function apply(row){RELOAD=1;
   try{localStorage.setItem(KEY,JSON.stringify(row.data))}catch(e){RELOAD=0;try{toast('Impossible d’écrire la sauvegarde')}catch(_){}return}
   M.rev=row.rev;M.syncUid=M.uid;M.dirty=0;mput();ov('<div class="jz8cd"><div class="jz8t">Chargement de ta partie…</div><div class="jz8sp"></div></div>');
   setTimeout(function(){location.reload()},350)}
+var AK260=null;
+function fresh260(rev){RELOAD=1;try{var cur=localStorage.getItem(KEY);if(cur)localStorage.setItem(KEY+'-precloud',cur);localStorage.removeItem(KEY)}catch(e){RELOAD=0;return}
+  M.rev=rev;M.syncUid=M.uid;M.dirty=0;mput();ov('<div class="jz8cd"><div class="jz8t">Nouvelle partie</div><p class="jz8p">Ton compte démarre de zéro…</p><div class="jz8sp"></div></div>');setTimeout(function(){location.reload()},350)}
+function ask260(rev,L){ST='idle';CF={ask:1};AK260={rev:rev};
+  ov('<div class="jz8cd"><div class="jz8t">Une partie existe sur cet appareil</div><p class="jz8p">Elle n’est liée à aucun compte. Que veux-tu faire avec le compte <b>'+esc(M.pseudo||'')+'</b> ?</p>'+
+   '<div class="jz8ch"><b>Nouvelle partie</b><span>Le compte démarre de zéro. La partie de cet appareil est mise de côté.</span><button class="jz8go2" data-act="jz8new260">Commencer une nouvelle partie</button></div>'+
+   '<div class="jz8ch"><b>Partie de cet appareil</b><span>'+sm(L.o)+'</span><button class="jz8go2" data-act="jz8keep260">La mettre sur ce compte</button></div></div>')}
+document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[data-act="jz8new260"],[data-act="jz8keep260"]');if(!t||!AK260)return;ev.preventDefault();ev.stopPropagation();
+  var rev=AK260.rev;AK260=null;CF=null;if(t.getAttribute('data-act')==='jz8new260'){fresh260(rev);return}
+  M.syncUid=M.uid;M.rev=rev;mput();ovClose();push().then(function(){try{pushProf()}catch(e){}try{toast('Partie enregistrée sur ton compte')}catch(e){}})}catch(e){}},true);
 function pull(){if(!M.r)return Promise.resolve();ST='sync';
   return rest('/rest/v1/saves?select=data,rev,updated_at&user_id=eq.'+M.uid).then(function(r){
     if(r.s!==200||!Array.isArray(r.j))throw new Error('http '+r.s);
     var row=r.j[0],L=loc();
-    if(!row){M.syncUid=M.uid;M.rev=0;mput();if(L.has)return push();ST='ok';return}
+    var oth=!!(M.syncUid&&M.syncUid!==M.uid);if(!row){if(L.has&&oth)return fresh260(0);if(L.has&&!M.syncUid)return ask260(0,L);M.syncUid=M.uid;M.rev=0;mput();if(L.has)return push();ST='ok';return}
     var rh=sumr(row.data).n>0,same=M.syncUid===M.uid;
     if(same&&M.rev===row.rev){ST='ok';if(M.dirty)return push();return}
     if(same&&row.rev<M.rev){M.rev=row.rev;mput();return push()}
     if(same&&row.rev>M.rev&&!M.dirty)return apply(row);
-    if(!L.has)return apply(row);
-    if(!rh){M.syncUid=M.uid;M.rev=row.rev;mput();return push()}
+    if(!L.has||oth)return apply(row);
+    if(!rh){if(!M.syncUid)return ask260(row.rev,L);M.syncUid=M.uid;M.rev=row.rev;mput();return push()}
     ST='idle';return conflict(row,L)})}
 function push(){if(busy){again=1;return Promise.resolve()}
   var L=loc();if(!L.raw||!M.r||M.syncUid!==M.uid||RELOAD)return Promise.resolve();
@@ -27464,6 +27474,14 @@ C.credits=credits;
 if(typeof setHtml==='function'){var _sh=setHtml;setHtml=function(){var h=_sh.apply(this,arguments);try{var k='data-act="expo">Sauvegarde</button>';if(h.indexOf(k)>=0&&h.indexOf('data-act="cr259"')<0)h=h.replace(k,k+'<button class="btn small" data-act="cr259">Crédits</button>')}catch(e){}return h}}
 document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[data-act="cr259"]');if(!t)return;ev.preventDefault();modalSk(credits())}catch(e){}});
 }catch(e){try{console.error('e259',e)}catch(_){}}})();
+/* e260 (4 déc, nuit) — un compte n'hérite plus tout seul de la partie de l'appareil. Signalement de Jordan : il crée un NOUVEAU compte et retrouve la partie
+   déjà présente sur son téléphone (« Bon retour »). Cause : e128 envoyait d'office la partie locale sur tout compte sans sauvegarde.
+   Règles désormais (retouches de pull() dans e128 par mk260, fonctions fresh260 / ask260) :
+   - la partie locale est liée à un AUTRE compte (M.syncUid ≠ compte connecté) : le compte connecté reçoit sa propre partie (celle du serveur, sinon une partie neuve) ;
+     jamais la partie de l'autre, et plus de fenêtre « Deux parties trouvées » dans ce cas ;
+   - la partie locale n'est liée à AUCUN compte et le compte n'a pas de sauvegarde : le joueur choisit « nouvelle partie » ou « mettre la partie de cet appareil sur ce compte » ;
+   - la partie mise de côté reste dans le navigateur sous « pantheon-save-v1-precloud ». */
+(function(){try{window.__c260={v:1}}catch(e){}})();
 
 
 
