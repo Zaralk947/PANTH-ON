@@ -27482,6 +27482,75 @@ document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.cl
    - la partie locale n'est liée à AUCUN compte et le compte n'a pas de sauvegarde : le joueur choisit « nouvelle partie » ou « mettre la partie de cet appareil sur ce compte » ;
    - la partie mise de côté reste dans le navigateur sous « pantheon-save-v1-precloud ». */
 (function(){try{window.__c260={v:1}}catch(e){}})();
+/* e261 (4 déc, nuit) — nouveau menu débloqué (demande de Jordan). Quand la victoire d'un niveau d'Histoire débloque un menu de la Cité (liste de e192 :
+   Marché, Défi du jour, Agenda, Pass, Roue, Baptême du feu, VIP, Légion, Jeux d'Olympie, Abîme) ou un portail (e195 : Troie, Crète, Olympe, Enfers) :
+   1. une fenêtre s'affiche par-dessus l'écran de victoire : « Nouveau menu débloqué · <nom> », bouton « Découvrir » ;
+   2. « Découvrir » ferme le combat et ouvre la Cité ;
+   3. dans la Cité, le bouton du menu porte une étiquette « Nouveau » jusqu'à ce qu'on le touche.
+   Le petit message « Nouveau dans la Cité » de e192 n'est plus affiché dans ce cas. Pas de fenêtre pendant le tutoriel (l'étiquette suffit).
+   État : S.nw261={st:niveau déjà vu, n:{clé:1}}. Réglage : window.__c261 (on:0 coupe tout). Préfixe ul261 / nw261. */
+(function(){try{
+var C=window.__c261={on:1,pend:null};
+var NMP=['Portail de Troie','Portail de Crète','Portail des Enfers','Portail de l’Olympe'];
+function stage(){try{return Math.max(1,S.pp===4?(S.stage||1):((S.pt&&S.pt[4]&&S.pt[4].stage)||S.stage||1))}catch(e){return 1}}
+function list(){var L=[];try{(window.__ul192||[]).forEach(function(u){L.push({k:'m:'+u[2],sel:u[0],lv:u[1],nm:u[2],kind:'menu'})});
+  var P=window.__pu195;if(P&&P.on&&P.req)for(var i in P.req)L.push({k:'p:'+i,sel:'[data-act=room][data-id="'+i+'"]',lv:P.req[i]+1,nm:NMP[+i]||'Portail',kind:'portail'})}catch(e){}return L}
+C.list=list;
+function tutoOk(){try{var c=document.getElementById('coach');if(c&&!c.hidden)return false;return !!(S.tuto&&S.tuto.d)}catch(e){return true}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var st=document.createElement('style');st.textContent=
+'#ul261{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,8,24,.62);animation:ul261f .25s ease-out}'+
+'@keyframes ul261f{from{opacity:0}to{opacity:1}}@keyframes ul261p{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}'+
+'.ul261c{width:min(330px,100%);border-radius:20px;border:3px solid #e0b04a;background:linear-gradient(#fff6e2,#f3dca8);color:#4a3412;padding:18px 16px 14px;box-shadow:0 10px 40px rgba(0,0,0,.6);text-align:center;font:15px/1.35 var(--ui);animation:ul261p .3s cubic-bezier(.2,1.3,.4,1)}'+
+'.ul261k{font:700 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:#a35a00}'+
+'.ul261s{width:64px;height:64px;margin:12px auto 8px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 38%,#fff3c4,#f0c24b 58%,#c98a1c);border:3px solid #fff0b8;box-shadow:0 0 0 3px #b9811f,0 0 26px rgba(240,194,75,.75);font-size:30px;line-height:1}'+
+'.ul261n{display:block;font:400 25px/1.15 var(--game,var(--display));color:#8a3a00;margin:2px 0 4px;text-wrap:balance}'+
+'.ul261n+.ul261n{margin-top:0}'+
+'.ul261c p{margin:0 0 14px;color:#6b5230}'+
+'.ul261go{display:block;width:100%;min-height:46px;border-radius:14px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#f3cf72,#e0b04a 55%,#d7a53f);color:#2a1a08;font:700 17px var(--ui);box-shadow:0 3px 0 #a67423,0 8px 18px rgba(0,0,0,.18);cursor:pointer}'+
+'.ul261no{display:block;margin:10px auto 0;padding:6px 12px;border:0;background:none;color:#7a6038;font:600 13px var(--ui);text-decoration:underline;cursor:pointer}'+
+'.nw261b{position:absolute;left:50%;top:-7px;transform:translateX(var(--nwx,-50%));z-index:3;padding:2px 6px 2px;border-radius:8px;background:linear-gradient(#ff6a4d,#d8321a);border:1.5px solid #ffe2b0;color:#fff;font:700 9.5px/1.1 var(--ui);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.4);pointer-events:none;animation:nw261 1.6s ease-in-out infinite}'+
+'.pcard>.nw261b{top:30px;font-size:11px;padding:3px 8px}'+
+'@keyframes nw261{0%,100%{transform:translateX(var(--nwx,-50%)) scale(1)}50%{transform:translateX(var(--nwx,-50%)) scale(1.1)}}'+
+'@media (prefers-reduced-motion:reduce){#ul261,.ul261c,.nw261b{animation:none}}';
+document.head.appendChild(st);
+function state(){var o=S.nw261;if(!o||typeof o!=='object'||!o.n){o=S.nw261={st:stage(),n:{}}}return o}
+function closePop(){var e=document.getElementById('ul261');if(e)e.remove()}
+function pop(nw){closePop();var e=document.createElement('div');e.id='ul261';
+  var one=nw.length===1,por=nw.every(function(l){return l.kind==='portail'});
+  e.innerHTML='<div class="ul261c" role="dialog" aria-label="Nouveau menu débloqué"><div class="ul261k">'+(por?(one?'Nouveau portail ouvert':'Nouveaux portails ouverts'):(one?'Nouveau menu débloqué':'Nouveaux menus débloqués'))+'</div><div class="ul261s">🔓</div>'+
+    nw.map(function(l){return '<b class="ul261n">'+esc(l.nm)+'</b>'}).join('')+'<p>'+(one?'Il t’attend':'Ils t’attendent')+' dans la Cité.</p>'+
+    '<button type="button" class="ul261go">Découvrir</button><button type="button" class="ul261no">Plus tard</button></div>';
+  document.body.appendChild(e);
+  e.addEventListener('click',function(ev){var t=ev.target;if(!t||!t.closest)return;ev.stopPropagation();
+    if(t.closest('.ul261go')){closePop();try{if(typeof B!=='undefined'&&B)closeBattle()}catch(_){}try{closeModal()}catch(_){}try{S.view='home';render()}catch(_){}setTimeout(tick,60)}
+    else if(t.closest('.ul261no'))closePop()})}
+C.pop=pop;
+var shown=0;
+function tick(){try{
+  if(!C.on||typeof S==='undefined'||!S||!S.heroes)return;
+  var o=state(),stg=stage();
+  if(stg>o.st){var nw=list().filter(function(l){return l.lv>o.st&&l.lv<=stg});o.st=stg;
+    if(nw.length){nw.forEach(function(l){o.n[l.k]=1});if(S.ul192!=null&&S.ul192<stg)S.ul192=stg;C.pend=nw;shown=0}
+    try{save()}catch(e){}}
+  if(C.pend&&!shown){var bt=document.getElementById('battle'),vis=bt&&!bt.hidden;
+    if(!vis){var names=C.pend.map(function(l){return l.nm}).join(', ');C.pend=null;try{if(S.view!=='home')toast('Nouveau dans la Cité : '+names)}catch(e){}}
+    else if(bt.querySelector('.result.h36_16')){shown=1;var pd=C.pend;C.pend=null;if(tutoOk())setTimeout(function(){try{var b2=document.getElementById('battle');if(b2&&!b2.hidden&&b2.querySelector('.result'))pop(pd)}catch(e){}},900)}}
+  if(S.view==='home'){var ap=document.getElementById('app');if(ap){var L=list(),any=0,k;for(k in o.n){any=1;break}
+    if(any||ap.querySelector('.nw261b'))L.forEach(function(l){var E;try{E=ap.querySelectorAll(l.sel)}catch(e){return}
+      for(var i=0;i<E.length;i++){var b=E[i].querySelector(':scope>.nw261b'),R=E[i].getBoundingClientRect(),want=!!o.n[l.k]&&R.width>4&&R.height>=30;
+        if(want&&!b){b=document.createElement('i');b.className='nw261b';b.textContent='Nouveau';E[i].appendChild(b);
+          var q=b.getBoundingClientRect(),W=window.innerWidth;if(q.left<4){b.style.left='0';b.style.setProperty('--nwx','0%')}else if(q.right>W-4){b.style.left='auto';b.style.right='0';b.style.setProperty('--nwx','0%')}}
+        else if(!want&&b)b.remove()}})}}
+}catch(e){}}
+C.tick=tick;
+function seen(ev){try{if(!C.on||!S||!S.nw261||S.view!=='home')return;var t=ev.target;if(!t||!t.closest)return;var o=S.nw261,L=list(),ch=0;
+  L.forEach(function(l){if(!o.n[l.k])return;var e;try{e=t.closest(l.sel)}catch(_){e=null}if(e&&e.closest('#app')){delete o.n[l.k];ch=1;var b=e.querySelector(':scope>.nw261b');if(b)b.remove()}});
+  if(ch){try{save()}catch(e){}setTimeout(tick,0)}}catch(e){}}
+/* le jeu réagit dès l'appui (pas d'évènement « click ») : on écoute les deux */
+['pointerdown','click'].forEach(function(t){document.addEventListener(t,seen,true)});
+setInterval(tick,250);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
+}catch(e){try{console.error('e261',e)}catch(_){}}})();
 
 
 
