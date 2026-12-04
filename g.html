@@ -23593,9 +23593,11 @@ var TR=window.__mus181={cite:'a/mu_city.mp3',battle:null,boss:null},EL={},ok=fal
 var MUTE={battle:1,boss:1};
 window.__mus181f=function(w){return !!TR[w]||!!MUTE[w]};
 function vol(){try{var s=setOf(),v=s.mv;v=v==null?.5:v;var g=s.vol;g=g==null?.7:g;return Math.max(0,Math.min(1,Math.pow(v,1.4)*.9*Math.pow(g,1.2)))}catch(e){return .3}}
-function el(k){if(!EL[k]){var a=new Audio(TR[k]);a.loop=true;a.preload='auto';a.volume=0;EL[k]=a}return EL[k]}
+var AU259={};function mk259(u){var a=new Audio(u);a.__u=u;a.loop=true;a.preload='auto';a.volume=0;return a}
+window.__mus181p=function(u){try{if(u&&!AU259[u])AU259[u]=mk259(u)}catch(e){}};
+function el(k){var u=TR[k],a=EL[k];if(a&&a.__u!==u){try{a.pause()}catch(_){}a.__v=0;try{a.volume=0}catch(_){}delete EL[k];a=null}if(!a){a=AU259[u]||(AU259[u]=mk259(u));EL[k]=a}return a}
 function tick(){try{
-  var w='';if(ok&&!document.hidden&&window.__mus139w)w=window.__mus139w()||'';if(w&&!TR[w])w='';
+  var w='';if(ok&&!document.hidden&&window.__mus139w)w=window.__mus139w()||'';if(w==='boss'&&!TR.boss&&TR.battle)w='battle';if(w&&!TR[w])w='';
   for(var n in EL){var a=EL[n];if(n!==w){a.__v=Math.max(0,(a.__v==null?0:a.__v)-.08);try{a.volume=a.__v}catch(_){}if((a.__v<=.03||Math.abs(a.volume-a.__v)>.05)&&!a.paused){a.__v=0;try{a.volume=0}catch(_){}a.pause()}}}
   if(w){var e=el(w),tv=vol();if(e.paused){if(w!=='cite')try{e.currentTime=0}catch(_){}var p=e.play();if(p&&p.catch)p.catch(function(){})}
     var cv=e.__v==null?0:e.__v;if(Math.abs(cv-tv)>.01){cv=cv<tv?Math.min(tv,cv+.05):Math.max(tv,cv-.08);e.__v=cv;try{e.volume=cv}catch(_){}}}
@@ -27437,6 +27439,31 @@ function next(){try{
 function go(){C.t0=Date.now();setTimeout(next,1200)}
 if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});
 }catch(e){try{console.error('e258',e)}catch(_){}}})();
+/* e259 (4 déc, nuit) — musiques de combat. Jordan a fourni deux morceaux sous licence CC BY 4.0 : « Crusader » de Scott Buckley (a/mu_battle1.mp3)
+   et « Passage Of Arms » de Shane Ivers (a/mu_battle2.mp3) ; silences coupés, volumes égalisés (−14,5 LUFS), 128 kbit/s.
+   Demande : alterner les deux d'un combat à l'autre. Le morceau suivant est choisi à la fin de chaque combat (et préparé), pour que le combat d'après démarre dessus.
+   Tant qu'il n'y a pas de morceau de boss, les combats de boss jouent aussi ces deux morceaux (retouche de e181 par mk259).
+   Crédits (obligatoires avec cette licence) : bouton « Crédits » dans les Réglages. Réglage : window.__c259 (on:0 fige le morceau en cours). */
+(function(){try{
+var TR=window.__mus181;if(!TR)return;
+var C=window.__c259={on:1,list:['a/mu_battle1.mp3','a/mu_battle2.mp3'],i:0,n:0};
+try{C.i=Math.floor(Date.now()/864e5)%C.list.length}catch(e){}
+TR.battle=C.list[C.i];
+var last=null;
+setInterval(function(){try{
+  var b=(typeof B!=='undefined'&&B)?B:null;if(b===last)return;
+  if(last&&C.on){C.i=(C.i+1)%C.list.length;TR.battle=C.list[C.i];C.n++;if(window.__mus181p)window.__mus181p(TR.battle)}
+  last=b}catch(e){}},250);
+var st=document.createElement('style');st.textContent='.cr259{margin:10px 4px 14px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4}.cr259 b{display:block;font-size:15px}.cr259 small{display:block;opacity:.8;font-size:12.5px}';document.head.appendChild(st);
+function credits(){return pTitle('Crédits','Musiques de combat')+'<div class="cr259">'+
+  '<div class="li"><div style="flex:1"><b>«\u00a0Crusader\u00a0»</b>Scott Buckley<small>www.scottbuckley.com.au</small></div></div>'+
+  '<div class="li"><div style="flex:1"><b>«\u00a0Passage Of Arms\u00a0»</b>Shane Ivers<small>www.silvermansound.com</small></div></div>'+
+  '<p class="note" style="text-align:center">Licence Creative Commons Attribution 4.0 (CC\u00a0BY\u00a04.0). Extraits adaptés : début et fin raccourcis, volume ajusté.</p></div>'+
+  '<button class="close" data-act="sett">Retour</button>'}
+C.credits=credits;
+if(typeof setHtml==='function'){var _sh=setHtml;setHtml=function(){var h=_sh.apply(this,arguments);try{var k='data-act="expo">Sauvegarde</button>';if(h.indexOf(k)>=0&&h.indexOf('data-act="cr259"')<0)h=h.replace(k,k+'<button class="btn small" data-act="cr259">Crédits</button>')}catch(e){}return h}}
+document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[data-act="cr259"]');if(!t)return;ev.preventDefault();modalSk(credits())}catch(e){}});
+}catch(e){try{console.error('e259',e)}catch(_){}}})();
 
 
 
