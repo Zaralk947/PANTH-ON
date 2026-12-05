@@ -28674,6 +28674,19 @@ function tick(){try{if(!C.on)return;var m=document.querySelector('main#main[data
 setInterval(tick,300);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
 window.__c272.tick=tick;
 }catch(e){try{console.error('e272',e)}catch(_){}}})();
+/* e273 (5 déc 2026, 14 h 39, Jordan) : « Les noms, mets-les un peu plus bas … dans le menu héros. Et un peu plus haut sur les cartes. »
+   - Fiche d'un héros (ce que Jordan appelle « le menu héros ») : le nom descend sur la plaque de marbre (haut 44 % → 47,5 %, environ 4 px) : il était au-dessus du milieu du marbre.
+   - Cartes de héros (toutes) : le nom remonte de 1,3 % de la largeur de la carte (1,6 px sur une carte de 125 px).
+   Réglage : window.__c273 = {on, up, top} (up en cqw, top en %). Préfixe : 273. */
+(function(){try{
+var C=window.__c273={on:1,up:1.3,top:47.5};
+var st=document.createElement('style');
+function css(){var u=C.on?(+C.up||0):0,B={SS:2.2,SP:3.2,S:3.2,R:2.6},o='';
+  Object.keys(B).forEach(function(r){o+='html.c271 body .card.card.card.r-'+r+' .nm,html.c271 body #app .card.card.hc.r-'+r+' .nm{translate:0 '+(B[r]-u).toFixed(2)+'cqw}'});
+  if(C.on)o+='html body #modal#modal .sheet.fs .fplate.fh .fhn{top:'+C.top+'%!important}';
+  st.textContent=o}
+css();document.head.appendChild(st);C.set=function(up,top){if(up!=null)C.up=up;if(top!=null)C.top=top;css()};
+}catch(e){try{console.error('e273',e)}catch(_){}}})();
 
 
 
