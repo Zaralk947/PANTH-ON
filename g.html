@@ -28677,15 +28677,20 @@ window.__c272.tick=tick;
 /* e273 (5 déc 2026, 14 h 39, Jordan) : « Les noms, mets-les un peu plus bas … dans le menu héros. Et un peu plus haut sur les cartes. »
    - Fiche d'un héros (ce que Jordan appelle « le menu héros ») : le nom descend sur la plaque de marbre (haut 44 % → 47,5 %, environ 4 px) : il était au-dessus du milieu du marbre.
    - Cartes de héros (toutes) : le nom remonte de 1,3 % de la largeur de la carte (1,6 px sur une carte de 125 px).
-   Réglage : window.__c273 = {on, up, top} (up en cqw, top en %). Préfixe : 273. */
+   14 h 50 : « un peu plus bas au niveau du menu des héros ; au niveau des cartes un chouïa plus bas ; le level bien dans l'encoche du haut » :
+   plaque de la fiche 47,5 % → 50 % ; cartes : remontée ramenée de 1,3 à 0,9 ; « Lv. » un peu plus petit et recentré dans le cartouche du haut de chaque cadre
+   (il dépassait au-dessus sur les cadres S et R).
+   Réglage : window.__c273 = {on, up, top, lv, lvs} (up et lv en cqw, top en %). Préfixe : 273. */
 (function(){try{
-var C=window.__c273={on:1,up:1.3,top:47.5};
+var C=window.__c273={on:1,up:0.9,top:50,lv:{SS:0,SP:-0.3,S:2.5,R:2.3},lvs:7.6};
 var st=document.createElement('style');
 function css(){var u=C.on?(+C.up||0):0,B={SS:2.2,SP:3.2,S:3.2,R:2.6},o='';
-  Object.keys(B).forEach(function(r){o+='html.c271 body .card.card.card.r-'+r+' .nm,html.c271 body #app .card.card.hc.r-'+r+' .nm{translate:0 '+(B[r]-u).toFixed(2)+'cqw}'});
+  Object.keys(B).forEach(function(r){o+='html.c271 body .card.card.card.r-'+r+' .nm,html.c271 body #app .card.card.hc.r-'+r+' .nm{translate:0 '+(B[r]-u).toFixed(2)+'cqw}';
+    if(C.on)o+='html.c271 body .card.card.card.r-'+r+' .lv{translate:0 '+(+C.lv[r]||0).toFixed(2)+'cqw;font-size:'+C.lvs+'cqw!important}'});
   if(C.on)o+='html body #modal#modal .sheet.fs .fplate.fh .fhn{top:'+C.top+'%!important}';
+  if(C.on)o+='html body .card .rl272{top:20%}';
   st.textContent=o}
-css();document.head.appendChild(st);C.set=function(up,top){if(up!=null)C.up=up;if(top!=null)C.top=top;css()};
+css();document.head.appendChild(st);C.set=function(up,top){if(up!=null)C.up=up;if(top!=null)C.top=top;css()};C.css=css;
 }catch(e){try{console.error('e273',e)}catch(_){}}})();
 
 
