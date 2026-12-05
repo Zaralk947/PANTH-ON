@@ -17372,7 +17372,7 @@ IW.can=function(){return !IW.dead&&typeof Worker!=='undefined'};
   relBlock=function(hid){if(hid!=='pantheon')return _rb.apply(this,arguments);
     var t=pwT();
     return '<div class="eqel pwb"><button class="gc pwc'+(t>=0?' gq'+([2,3,4,5][t]):'')+'" data-act="pwep" aria-label="'+PW_N+'">'+ico(t,0)+(t>=0?'<b class="gl">'+PW_TN[t]+'</b>':'')+'</button>'
-      +'<p class="eqs eqrl"><b>'+PW_N+'</b> · arme signature'+(t>=0?' ('+PW_TN[t]+')<br>ATQ +'+pc(PW_ATQ[t])+' · PV +'+pc(PW_PV[t])+'<br>'+fx(t):'<br>Non fabriquée : touche pour voir ce qu’il faut.')+'</p></div>'};
+      +'<p class="eqs eqrl"><b>'+PW_N+'</b> · arme signature'+(t>=0?' ('+PW_TN[t]+')<br>ATQ +'+pc(PW_ATQ[t])+' · PV +'+pc(PW_PV[t])+'<br>'+fx(t):'<br>Non fabriquée · touche ici')+'</p></div>'};
   function sheet(fxn){var t=pwT(),have=ess(),nt=t+1,ok=nt<=3&&have>=PW_C[nt],cc=PW_COL[Math.max(0,t)];
     var lines=t>=0?'<li class="mn"><span>ATQ</span><b>+'+pc(PW_ATQ[t])+'</b>'+(t<3?'<u>→ +'+pc(PW_ATQ[t+1])+'</u>':'')+'</li><li><span>PV</span><b>+'+pc(PW_PV[t])+'</b>'+(t<3?'<u>→ +'+pc(PW_PV[t+1])+'</u>':'')+'</li>'
       :'<li class="mn"><span>ATQ</span><b>+'+pc(PW_ATQ[0])+'</b></li><li><span>PV</span><b>+'+pc(PW_PV[0])+'</b></li>';
@@ -28280,6 +28280,28 @@ window.__pw264=function(t,big){var i=Math.max(0,Math.min(3,t|0)),x=(i%2)*384,y=M
 var st=document.createElement('style');st.id='e264';st.textContent='.pw264{overflow:hidden!important}.pw264.off264{filter:grayscale(1) brightness(.82);opacity:.6}html body .gc.pwc svg.pw264.big{width:90%!important;height:90%!important;border-radius:0!important;background:none!important;animation:none!important;transform:none!important;box-shadow:none!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))!important}html body .gc.pwc svg.pw264.big.off264{filter:grayscale(1) brightness(.82)!important;opacity:.6}';document.head.appendChild(st);
 setTimeout(function(){try{var im=new Image();im.src='a/pw_epees.webp';window.__k264=im}catch(e){}},2500);
 }catch(e){try{console.error('e264',e)}catch(_){}}})();
+/* e265 (5 déc 2026, demande de Jordan à 10 h 40) — (1) NIVEAU DU JOUEUR : un nouveau compte commence au niveau 1 (il affichait 212). plv() prenait la plus haute
+   difficulté parmi les 5 routes, portails encore fermés compris : le niveau 1 du portail des Enfers vaut 212. Ici, un portail ne compte que s'il est ouvert
+   (Histoire au-delà de son seuil de e195) ou déjà joué. SEUL l'affichage du niveau du joueur change (portrait, profil) ; bestD(), qui règle les gains et la force
+   des modes annexes, a le même défaut et reste tel quel : à corriger avec une simulation (voir les notes du 5 décembre).
+   (2) ARME DE PANTHÉON : le cadenas en haut à droite du cadre veut dire « pas encore fabriquée ». Tout le cadre se touche maintenant (il ouvre la fenêtre de
+   fabrication), et la phrase tient sur une ligne (mk265).
+   (3) BANDEAU DU HAUT : plus de cadenas sur le « + » du Marché ni sur la pastille VIP ; ces deux boutons n'apparaissent qu'une fois débloqués. Préfixe : 265. */
+(function(){try{
+var C=window.__c265={on:1};
+function story(){try{return S.pp===4?(S.stage||1):((S.pt&&S.pt[4]&&S.pt[4].stage)||1)}catch(e){return 1}}
+function stOf(i){return i===S.pp?(S.stage||1):((S.pt&&S.pt[i]&&S.pt[i].stage)||1)}
+function open(i){if(i===4)return true;try{if(stOf(i)>1)return true;var q=S.pt&&S.pt[i];if(q&&q.cleared&&Object.keys(q.cleared).length)return true;
+  var rq=window.__pu195&&window.__pu195.req;return !!(rq&&rq[i]!=null&&story()>rq[i])}catch(e){return false}}
+var _plv=plv;
+plv=function(){try{if(!C.on)return _plv.apply(this,arguments);var m=1;for(var i=0;i<5;i++){if(open(i))m=Math.max(m,Dp(stOf(i),i))}return m+Math.floor((S.pulls||0)/10)}catch(e){return _plv.apply(this,arguments)}};
+C.plv=function(){return plv()};
+/* le cadre de l'arme se touche partout, cadenas compris */
+document.addEventListener('click',function(ev){try{var f=ev.target&&ev.target.closest&&ev.target.closest('.fhwp');if(!f||ev.target.closest('.pwc,[data-act]'))return;var b=f.querySelector('.pwc');if(b)b.click()}catch(e){}},false);
+var st=document.createElement('style');st.id='e265';st.textContent='.fhwp{cursor:pointer}'+
+ /* (3) bandeau du haut : le « + » du Marché et la pastille VIP portaient un petit cadenas tant qu'ils étaient fermés (niveaux 6 et 60) ; ils restent cachés jusque-là */
+ '#top .l192{display:none!important}';document.head.appendChild(st);
+}catch(e){try{console.error('e265',e)}catch(_){}}})();
 
 
 
