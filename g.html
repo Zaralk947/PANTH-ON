@@ -22134,7 +22134,7 @@ function slot(u){var f=u.row==='front'||u.pos<3,k=u.pos%3,x;if(NG.sw&&NG.sw[u.i]
   var n_=0;try{B.units.forEach(function(v){if(v.side===u.side&&((v.row==='front'||v.pos<3)===f))n_++})}catch(e){}
   /* 2 devant / 3 derrière : la ligne de trois s'écarte, la ligne de deux se resserre en quinconce */
   if(f)x=(n_===2&&k!==1?[.33,.5,.67]:[.2,.5,.8])[k];else x=(n_>=3?[.22,.5,.78]:[.32,.5,.68])[k];
-  var y=u.side==='e'?(f?.415:.272):(f?.615:.757);return {x:W*x,y:H*y}}
+  var y=u.side==='e'?(f?.415:.272):(f?.629:.771);return {x:W*x,y:H*y}}
 function mkUnit(u){var p=slot(u),U={u:u,x:p.x,y:p.y,hx:p.x,hy:p.y,hp:u.hp,dhp:u.hp,en:u.en||0,dead:u.hp<=0,ph:Math.random()*6,fl:0,kb:0,an:null,m:sprMeta(u),si:[],sk:''};
   var hU=H*.148*(u.boss?1.25:u.big?1.1:1);U.hU=hU;
   U.c=new PIXI.Container();U.c.position.set(p.x,p.y);
@@ -28302,6 +28302,94 @@ var st=document.createElement('style');st.id='e265';st.textContent='.fhwp{cursor
  /* (3) bandeau du haut : le « + » du Marché et la pastille VIP portaient un petit cadenas tant qu'ils étaient fermés (niveaux 6 et 60) ; ils restent cachés jusque-là */
  '#top .l192{display:none!important}';document.head.appendChild(st);
 }catch(e){try{console.error('e265',e)}catch(_){}}})();
+/* e266 (5 déc 2026, demandes de Jordan à 10 h 54 et 10 h 55) — trois réglages.
+   (1) CARTES DES HÉROS : le nom était posé 3 à 4 px trop haut dans son bandeau (mesuré sur les quatre cadres). Il descend au milieu, par rareté, en unités
+       de la carte (cqw) pour suivre toutes les tailles d'écran.
+   (2) FICHE D'UN HÉROS : les boutons du bas (« Niv. N → N+1 », « +10 niveaux », « Dépasser ») sont grisés quand on ne peut pas améliorer le héros (pas assez
+       d'EXP ou de pièces, plafond d'étoiles, héros du Campement). Ils restent touchables : le jeu dit alors ce qui manque.
+   (3) PREMIÈRE INVOCATION : avant le tout premier tirage, le joueur choisit son S+ en vedette (S.sumSP, le système de e-« S+ en vedette » existant). Les taux ne
+       changent pas. Un navigateur automatisé ne voit pas la fenêtre, sauf window.__pick266=1. État : S.sp266. Réglage : window.__c266.on=0. Préfixe : 266.
+   (4) FIN DE COMBAT (demande de 10 h 58) : quand le nouvel écran de combat (e157) se retire, l'ancien écran (barre du haut, bandeau VS, ronds d'ultime, anciens
+       personnages) réapparaissait pendant près d'une seconde, puis restait visible en transparence derrière l'écran de victoire. Dès que le nouvel écran se
+       retire ou que le résultat est là, tout l'ancien écran est caché : il ne reste que le résultat sur fond sombre (classe aft266 sur #battle).
+   (5) BOUTON « PASSER » des combats : il quitte la barre du haut et redevient une pastille dorée à droite, au milieu de l'écran, dans la bande libre entre les
+       ennemis et les alliés (mk266 descend les alliés de 1,4 % pour ouvrir cette bande) : il ne recouvre aucun combattant. */
+(function(){try{
+var C=window.__c266={on:1};
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var st=document.createElement('style');st.id='e266';st.textContent=
+ /* (1) */
+ 'html body .card.hc.r-SS .nm{translate:0 2.2cqw}html body .card.hc.r-SP .nm{translate:0 3.2cqw}html body .card.hc.r-S .nm{translate:0 3.2cqw}html body .card.hc.r-R .nm{translate:0 2.6cqw}'+
+ /* (2) */
+ '#modal .btn.no266{filter:grayscale(1) brightness(.9)!important;opacity:.6}'+
+ /* (3) */
+ '#sp266{position:fixed;inset:0;z-index:2147483000;background:rgba(10,6,26,.86);display:flex;align-items:center;justify-content:center;padding:calc(10px + var(--sat253,env(safe-area-inset-top,0px))) 12px calc(10px + var(--sab253,env(safe-area-inset-bottom,0px)))}'+
+ '.sp266c{width:100%;max-width:372px;max-height:100%;display:flex;flex-direction:column;gap:8px;padding:14px 12px 12px;border-radius:18px;border:2px solid #e7c06a;background:linear-gradient(180deg,#2b2466,#191646);color:#f4ecd6;box-shadow:0 12px 40px rgba(0,0,0,.6)}'+
+ '.sp266c h3{margin:0;text-align:center;font:800 19px/1.15 "Cinzel163",Georgia,serif;color:#ffe08a}.sp266c p{margin:0;text-align:center;font:500 12.5px/1.35 var(--ui,system-ui);color:#d9d2ee}'+
+ '.sp266g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 8px;overflow-y:auto;padding:6px 2px;min-height:0}'+
+ '.sp266g>div{position:relative;border-radius:10px;transition:transform .12s}.sp266g>div.on266{transform:scale(1.04);filter:drop-shadow(0 0 7px #ffe08a)}.sp266g>div.off266{opacity:.5}'+
+ '.sp266g .card{width:100%;display:block}'+
+ '#sp266 .card.hc .nm{font-family:Cinzel163,CinzelD163,Georgia,"Times New Roman",serif!important;font-weight:900!important;font-size:8.4px!important;line-height:1.7!important;letter-spacing:.02em!important;text-transform:uppercase!important}'+
+ '.sp266k{align-self:center;min-width:230px;min-height:46px;padding:8px 18px;border-radius:14px;border:2px solid #fff3c9;background:linear-gradient(180deg,#ffe08a,#e9a93a);color:#3a2206;font:800 15px/1.15 var(--ui,system-ui);cursor:pointer}.sp266k[disabled]{filter:grayscale(1);opacity:.55}';
+st.textContent+=
+ /* (4) */
+ '#battle.aft266{background:#0b0718!important}#battle.aft266>*:not(.bin):not(.ngk157){visibility:hidden!important}#battle.aft266 .bin>*:not(.arena){visibility:hidden!important}#battle.aft266 .arena>*:not(.result){visibility:hidden!important}'+
+ '#battle.aft266:not(.res266)::before{content:attr(data-r266);position:absolute;left:0;right:0;top:42%;z-index:3;padding:14px 0 12px;text-align:center;font:700 30px/1 Georgia,"Times New Roman",serif;letter-spacing:.04em;color:#ffd866;border-top:1px solid rgba(255,216,102,.55);border-bottom:1px solid rgba(255,216,102,.55);background:rgba(8,6,24,.6)}#battle.aft266[data-r266="Défaite"]:not(.res266)::before{color:#ff8a7a;border-color:rgba(255,138,122,.5)}'+
+ /* (5) */
+ '#battle.ng157 .ngu157 button[data-ng="skip"]{display:none!important}'+
+ '#battle .sk266{position:absolute;right:max(5px,var(--sar253,env(safe-area-inset-right,0px)));top:46.15%;translate:0 -50%;z-index:22;height:clamp(18px,3vh,22px);min-width:0;padding:0 9px 0 10px;border-radius:999px;border:1.5px solid #fff0b8;background:linear-gradient(180deg,#ffd95e,#f08a12);color:#3a1c00;font:800 11px/1 var(--ui,system-ui);letter-spacing:.06em;text-transform:uppercase;display:none;align-items:center;gap:4px;box-shadow:0 2px 0 #9a5200,0 0 10px rgba(255,190,70,.75);cursor:pointer;touch-action:manipulation}'+
+ '#battle.ng157 .sk266{display:inline-flex!important}#battle .sk266 i{font-style:normal;font-size:13px;line-height:1;margin-top:-1px}#battle .sk266:active{transform:scale(.95)}';
+document.head.appendChild(st);
+
+/* ---------- (4) plus d'ancien écran en fin de combat ---------- */
+function bt(){return document.getElementById('battle')}
+function aft(){try{var b=bt();if(!b)return;if(!C.on||b.hidden||typeof B==='undefined'||!B){if(b.classList.contains('aft266'))b.classList.remove('aft266');if(b.classList.contains('res266'))b.classList.remove('res266');b._ng266=0;return}
+  var ng=b.classList.contains('ng157');
+  if(ng){b._ng266=1;if(b.classList.contains('aft266'))b.classList.remove('aft266');
+    /* (5) la pastille « Passer » */
+    if(!b.querySelector(':scope>.sk266')){var k=document.createElement('button');k.type='button';k.className='ngk157 sk266';k.setAttribute('data-ng','skip');k.setAttribute('aria-label','Passer le combat');k.innerHTML='Passer<i>»</i>';b.appendChild(k)}
+    return}
+  var res=!!b.querySelector('.result');
+  if((b._ng266||res)&&!b.classList.contains('aft266')){var win=true;try{win=!B.units.some(function(u){return u.side==='e'&&u.hp>0})}catch(e){}b.setAttribute('data-r266',win?'Victoire':'Défaite');b.classList.add('aft266')}
+  if(b.classList.contains('res266')!==res)b.classList.toggle('res266',res)}catch(e){}}
+try{var b0=bt();if(b0)new MutationObserver(aft).observe(b0,{attributes:true,attributeFilter:['class','hidden'],childList:true})}catch(e){}
+setInterval(aft,80);
+
+/* ---------- (2) boutons grisés ---------- */
+function canLvl(o){try{if(!o||o.cp)return false;var G=window.__cap198;if(G&&G.gated&&G.gated(o))return false;
+  return o.lvl<capOf(o)&&S.gold>=lvCost(o.lvl)&&(S.exp||0)>=xpCost(o.lvl)}catch(e){return true}}
+function canBrk(o){try{if(!o||o.cp)return false;var G=window.__cap198;if(G&&G.gated&&G.gated(o))return false;
+  return o.lvl>=capOf(o)&&o.lvl<MAXLV&&(S.stone||0)>=brkStones(o)&&S.gold>=brkGold(o)}catch(e){return true}}
+function grey(){try{if(!C.on)return;var m=document.getElementById('modal');if(!m||m.hidden)return;
+  m.querySelectorAll('.btn[data-act="lvl"],.btn[data-act="brk"]').forEach(function(b){var o=S.heroes[b.getAttribute('data-id')],ok=b.getAttribute('data-act')==='lvl'?canLvl(o):canBrk(o);
+    if(b.classList.contains('no266')===ok)b.classList.toggle('no266',!ok)})}catch(e){}}
+setInterval(grey,300);try{(window.__now257=window.__now257||[]).push(grey)}catch(e){}
+
+/* ---------- (3) première invocation : choisir son S+ en vedette ---------- */
+function live(){try{return !(navigator.webdriver&&!window.__pick266)}catch(e){return true}}
+function pool(){try{return (POOL.SP||[]).filter(function(id){return H[id]})}catch(e){return []}}
+function need(n){try{if(!C.on||!live()||(S.pulls||0)!==0||S.sp266||(S.sumSP&&pool().indexOf(S.sumSP)>-1))return false;if(pool().length<2)return false;
+  var k=n===1?1:NSUM,cost=n===1?SUMC1:SUMCOST;return (S.ecl||0)>=k||S.gems>=cost}catch(e){return false}}
+var PEND=null,SEL='';
+function shut(){var o=document.getElementById('sp266');if(o)o.remove();PEND=null;SEL=''}
+function draw(){var o=document.getElementById('sp266');if(!o)return;var P=pool(),pc=Math.round((.35+.65/P.length)*100);
+  o.innerHTML='<div class="sp266c" role="dialog" aria-label="Choisis ton S+ en vedette"><h3>Choisis ton S+ en vedette</h3>'+
+   '<p>Chaque fois que tu obtiens un héros S+, il y a <b>'+pc+' %</b> de chances que ce soit lui. Tu pourras en changer quand tu veux, dans l’Invocation.</p>'+
+   '<div class="sp266g">'+P.map(function(id){return '<div class="'+(SEL===id?'on266':SEL?'off266':'')+'" data-sp266="'+id+'">'+card(id,{force:1,act:'sp266c'})+'</div>'}).join('')+'</div>'+
+   '<button type="button" class="sp266k" data-sp266k="1"'+(SEL?'':' disabled')+'>'+(SEL?'Choisir '+esc(H[SEL].n)+' et invoquer':'Touche un héros')+'</button></div>'}
+function ask(n,self,args){PEND={n:n,self:self,args:args};SEL='';var o=document.getElementById('sp266');if(!o){o=document.createElement('div');o.id='sp266';document.body.appendChild(o)}draw();try{sfx('tap')}catch(e){}}
+var _dp=doPull;
+doPull=function(n){try{if(need(n)){ask(n,this,arguments);return}}catch(e){}return _dp.apply(this,arguments)};
+/* la fenêtre gère ses propres touches, avant le guide du tutoriel et avant le jeu */
+function onEv(ev){var o=document.getElementById('sp266');if(!o)return;var t=ev.target;
+  if(!t||!o.contains(t)){ev.stopImmediatePropagation();if(ev.type==='click')ev.preventDefault();return}
+  ev.stopImmediatePropagation();if(ev.type!=='click')return;ev.preventDefault();
+  var k=t.closest('[data-sp266k]'),c=t.closest('[data-sp266]');
+  if(c){SEL=c.getAttribute('data-sp266');draw();try{sfx('tap')}catch(e){}return}
+  if(k&&SEL&&PEND){var p=PEND,id=SEL;try{S.sumSP=id;S.sp266=1;save()}catch(e){}shut();try{toast(H[id].n+' est en vedette')}catch(e){}try{_dp.apply(p.self,p.args)}catch(e){}}}
+['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click'].forEach(function(e){window.addEventListener(e,onEv,true)});
+C.need=need;C.ask=function(){ask(7,null,[7])};
+}catch(e){try{console.error('e266',e)}catch(_){}}})();
 
 
 
