@@ -14853,7 +14853,7 @@ window.__gl37.dbg={FX:FX,NUM:NUM,un:function(){return UN}};
     evoFx(f+1,function(){try{toast('✦ Panthéon évolue : forme '+FN[f+1]+' !')}catch(e){}try{showHero('pantheon')}catch(e){}})},true);
   /* animation d'évolution : flash de lumière + nouvelle forme (transform/opacity seulement, fluide) ; clip vidéo si l'évolution n'a pas encore été vue dans l'histoire */
   var EVC=['evs','evsp','evss'],EVS=['a125','a_l8','a_end'];
-  function evoFx(f1,done){
+  function evoFx(f1,done){if(window.__evo284)return window.__evo284(f1,done,FM,FN);
     var o=document.createElement('div');o.className='evo40';
     o.innerHTML='<i class="e4f"></i><i class="e4r"></i><img alt="" src="'+FM[f1].img+'"><b>Forme '+FN[f1]+'</b>';
     document.body.appendChild(o);var fin=0;
@@ -22139,7 +22139,7 @@ function mkUnit(u){var p=slot(u),U={u:u,x:p.x,y:p.y,hx:p.x,hy:p.y,hp:u.hp,dhp:u.
   var hU=H*.148*(u.boss?1.25:u.big?1.1:1);U.hU=hU;
   U.c=new PIXI.Container();U.c.position.set(p.x,p.y);
   U.sh=new PIXI.Sprite(shadowTex());U.sh.anchor.set(.5);U.sh.width=hU*.95;U.sh.height=hU*.3;U.sh.alpha=.85;U.c.addChild(U.sh);
-  U.ring=new PIXI.Sprite(glowTex());U.ring.anchor.set(.5);U.ring.width=hU*1.05;U.ring.height=hU*.36;U.ring.tint=EL[u.el]||0xffffff;U.ring.alpha=.28;U.ring.blendMode=PIXI.BLEND_MODES.ADD;U.c.addChild(U.ring);
+  U.ring=new PIXI.Sprite(glowTex());U.ring.anchor.set(.5);U.ring.width=hU*1.05;U.ring.height=hU*.36;U.ring.tint=EL[u.el]||0xffffff;U.ring.alpha=.28;if(u.id==='pantheon'&&u.side==='a'&&window.__c284&&window.__c284.on){U.ring.alpha=.8;U.ring.width=hU*1.5;U.ring.height=hU*.52}U.ring.blendMode=PIXI.BLEND_MODES.ADD;U.c.addChild(U.ring);
   U.b=new PIXI.Container();U.c.addChild(U.b);
   U.s=new PIXI.Sprite(PIXI.Texture.EMPTY);U.b.addChild(U.s);
   if(U.m){U.idl=loadAnim(U,'idl');loadAnim(U,'atk');loadAnim(U,'hit');loadAnim(U,'ult');loadAnim(U,'dft');loadAnim(U,'vic')}
@@ -28514,8 +28514,8 @@ document.head.appendChild(st);
 try{var im=new Image();im.onload=function(){if(C.on&&C.q)document.documentElement.classList.add('q268')};im.src='a/q268.webp'}catch(e){}
 
 /* ---------- (2) Cité : grille des raccourcis ---------- */
-var ZONE={cal42:'LT',shop:'LT',quests:'LB','Légion':'LB',rwshow:'RT',jzbf:'RT',g91open:'X','Abîme':'LB','Jeux':'LB',fr282:'RT'};
-var ORD=['cal42','shop','quests','Légion','rwshow','jzbf','fr282','g91open','Abîme','Jeux'];
+var ZONE={cal42:'LT',shop:'LT',quests:'LB','Légion':'LB',rwshow:'RT',jzbf:'RT',g91open:'X','Abîme':'LB','Jeux':'LB',fr282:'RT',pan284:'RT'};
+var ORD=['cal42','shop','quests','Légion','rwshow','jzbf','fr282','pan284','g91open','Abîme','Jeux'];
 function keyOf(b){var a=b.getAttribute('data-act')||'',i=b.getAttribute('data-id')||'';if(ZONE[a])return a;if(ZONE[i])return i;var t=(b.textContent||'').trim();for(var k in ZONE)if(t.indexOf(k)===0)return k;return ''}
 function setp(e,k,v){if(e.style.getPropertyValue(k)!==v||e.style.getPropertyPriority(k)!=='important')e.style.setProperty(k,v,'important')}
 function lay(){try{
@@ -29214,6 +29214,236 @@ setInterval(fill,300);try{(window.__now257=window.__now257||[]).push(fill)}catch
 document.addEventListener('click',function(){setTimeout(fill,30);setTimeout(fill,200)},true);
 C.set=function(v){C.on=v?1:0;H.classList.toggle('f283',!!v)};
 }catch(e){try{console.error('e283',e)}catch(_){}}})();
+/* e284 (5 déc 2026, 19 h 20, Jordan) : Panthéon plus mis en avant.
+   (1) Page « Panthéon » rien qu'à lui (tuile dans la Cité, en haut à droite) : sa forme actuelle en grand, ses 4 formes (R → S → S+ → SS),
+       l'évolution, ses étoiles rouges, son aura de chef et son arme ; onglet « Pass Panthéon ».
+   (2) Pass Panthéon (saison d'un mois, 30 niveaux) : piste gratuite, piste Premium achetée en gemmes, piste Double en argent réel
+       (« bientôt » sur le site, gratuite dans Test, comme le Pass de l'Olympe). On avance avec des missions de Panthéon (jour et semaine).
+       Récompenses : Braises de Panthéon (objet rouge), Essences de Lumière (son arme), pierres de dépassement, éclairs.
+   (3) Braises de Panthéon (S.br284) : étoiles rouges de Panthéon (+5 % de stats chacune, 5 au plus), Étincelle divine plus tôt
+       (dès la moitié du palier de l'Histoire : 100 / 250 / 400), et son arme via les Essences de Lumière du pass.
+   (4) Évolution spectaculaire : scène plein écran (la lumière converge, éclair blanc, nouvelle forme révélée, gains de stats).
+   (5) Chef de l'équipe : quand Panthéon combat, aura de Lumière sur toute l'équipe (+4 / 6 / 8 / 10 % d'ATQ et de PV selon la forme,
+       +1 % par étoile rouge) ; pastille « Chef » sur l'écran avant combat ; halo doré plus fort sous lui en combat.
+   (6) Campement : un héros qui suit le niveau du Campement a 10 % de stats en moins qu'un héros monté à la main au même niveau.
+   Données : S.br284, S.pp284 (pass), S.heroes.pantheon.rs. Réglages : window.__c284. Préfixe : 284 / pa284. */
+(function(){try{
+var C=window.__c284={on:1,PSL:30,PSX:150,PREMG:800,PRD:'14,99 €',AUR:[.04,.06,.08,.10],RS:[40,60,80,100,120],SPK:[100,200,300],CAMP:.9};
+var FN=['R','S','S+','SS'],FK=['r','s','sp','ss'],THR=[200,500,800],GQ=['#9fb6ff','#c58cff','#ffb24a','#ff5a6a'];
+function P4(){return window.__PAN40}
+function pst(){if(!S.pan)S.pan={form:0,got:[0,0,0],used:[0,0,0]};if(!S.pan.got)S.pan.got=[0,0,0];if(!S.pan.used)S.pan.used=[0,0,0];return S.pan}
+function form(){try{return P4().form()}catch(e){return pst().form|0}}
+function advLv(){try{return P4().advLv()}catch(e){return S.stage||1}}
+function po(){return (S.heroes&&S.heroes.pantheon)||null}
+function rs(){var o=po();return o?Math.min(5,o.rs|0):0}
+function br(){return S.br284|0}
+function aura(){return C.AUR[Math.max(0,Math.min(3,form()))]+.01*rs()}
+function pct(v){return Math.round(v*100)+' %'}
+function nf(n){try{return (+n||0).toLocaleString('fr-FR')}catch(e){return String(n)}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var BRI='<svg class="cur br284i" viewBox="0 0 64 64" aria-label="Braise de Panthéon"><defs><linearGradient id="br284g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#ff4a3a"/><stop offset="1" stop-color="#8a0f1c"/></linearGradient></defs><path d="M32 4C37 16 51 22 51 39a19 19 0 0 1-38 0c0-9 5-15 10-19 1 6 4 9 7 10-2-10 0-18 2-26z" fill="url(#br284g)" stroke="#4a0610" stroke-width="3" stroke-linejoin="round"/><path d="M32 30c3 5 8 8 8 14a8 8 0 0 1-16 0c0-4 3-7 5-9 0 3 2 4 3 4-1-3 0-6 0-9z" fill="#ffe7a0" opacity=".92"/></svg>';
+window.BRI284=BRI;
+function LUM(){try{return essI('lumiere')}catch(e){return '✦'}}
+function ic(k){try{return k==='br'?BRI:k==='lum'?LUM():k==='stone'?STNI:k==='ecl'?ECLI:k==='gems'?GEM:k==='gold'?COIN:''}catch(e){return ''}}
+function chips(r){return Object.keys(r).map(function(k){return '<span class="pa284k">'+ic(k)+'<b>'+nf(r[k])+'</b></span>'}).join('')}
+function giveR(r){if(r.br)S.br284=(S.br284|0)+r.br;if(r.lum){if(!S.ess)S.ess={};S.ess.lumiere=(S.ess.lumiere|0)+r.lum}if(r.stone)S.stone=(S.stone||0)+r.stone;if(r.ecl)S.ecl=(S.ecl||0)+r.ecl;if(r.gems)S.gems=(S.gems||0)+r.gems;if(r.gold)S.gold=(S.gold||0)+r.gold}
+
+/* ---------- pass : saison d'un mois ---------- */
+function month(){return new Date().toISOString().slice(0,7)}
+function dayK(){return new Date().toISOString().slice(0,10)}
+function weekK(){return Math.floor((Date.now()/864e5+3)/7)}
+function ps(){var p=S.pp284,m=month();if(!p||p.s!==m)p=S.pp284={s:m,xp:0,cf:[],cp:[],cd:[],pr:0,db:0,m:{}};if(!p.m)p.m={};
+  var d=dayK(),w=weekK();if(!p.m.d||p.m.d.k!==d)p.m.d={k:d,c:{},got:{}};if(!p.m.w||p.m.w.k!==w)p.m.w={k:w,c:{},got:{},l0:(po()&&po().lvl)||1};return p}
+function lvl(){return Math.min(C.PSL,Math.floor(ps().xp/C.PSX))}
+function rwF(l){return l%5===0?{br:10,stone:1}:{br:4}}
+function rwP(l){return l%5===0?{br:20,stone:2,ecl:1}:{br:8,lum:2}}
+function rwD(l){return l===C.PSL?{br:60,stone:5,lum:12,ecl:3}:l%5===0?{br:30,stone:3,lum:6,ecl:2}:{br:12,lum:2}}
+var MD=[['d1','Gagner 8 combats avec Panthéon dans l’équipe','pwin',8,40],['d2','Lancer 4 fois l’ultime de Panthéon','pult',4,30],['d3','Franchir 3 nouveaux niveaux de l’Histoire','sfirst',3,30],['d4','Faire 2 Raids (balayages)','raid',2,20],['d5','Récupérer le butin AFK','afk',1,20]];
+var MW=[['w1','Gagner 60 combats avec Panthéon dans l’équipe','pwin',60,150],['w2','Lancer 25 fois l’ultime de Panthéon','pult',25,120],['w3','Monter Panthéon de 3 niveaux','plv',3,100],['w4','Réussir 3 fois l’Épreuve du jour','trial',3,100]];
+function mcur(g,m){var p=ps(),b=p.m[g];if(m[2]==='plv'){var o=po();return Math.max(0,((o&&o.lvl)||1)-(b.l0||1))}return b.c[m[2]]|0}
+function cnt(k,n){try{if(!S||!S.heroes)return;var p=ps();['d','w'].forEach(function(g){p.m[g].c[k]=(p.m[g].c[k]|0)+(n||1)})}catch(e){}}
+function mReady(){var p=ps(),n=0;MD.forEach(function(m){if(!p.m.d.got[m[0]]&&mcur('d',m)>=m[3])n++});MW.forEach(function(m){if(!p.m.w.got[m[0]]&&mcur('w',m)>=m[3])n++});return n}
+function tReady(){var p=ps(),L=lvl(),n=0,l;for(l=1;l<=L;l++){if(p.cf.indexOf(l)<0)n++;if(p.pr&&p.cp.indexOf(l)<0)n++;if(p.db&&p.cd.indexOf(l)<0)n++}return n}
+function evoReady(){var P=pst(),f=form();return f<3&&P.got[f]&&!P.used[f]?1:0}
+function todo(){try{return mReady()+tReady()+evoReady()}catch(e){return 0}}
+C.ps=ps;C.lvl=lvl;C.cnt=cnt;C.todo=todo;
+
+/* ---------- compteurs des missions ---------- */
+function inTeam(){try{return S.team.indexOf('pantheon')>=0}catch(e){return false}}
+try{var _qe=qEv;qEv=function(e,n,x){var r=_qe.apply(this,arguments);try{if(C.on){if(e==='win'&&inTeam())cnt('pwin',n||1);if(e==='first'&&x&&x.pp===4)cnt('sfirst',n||1);if(e==='trial')cnt('trial',n||1)}}catch(_){}return r}}catch(e){}
+try{var _ul=ult;ult=function(u){try{if(C.on&&u&&u.side==='a'&&u.id==='pantheon')cnt('pult',1)}catch(_){}return _ul.apply(this,arguments)}}catch(e){}
+try{var _sw=sweepRes;sweepRes=function(n,k){var r=_sw.apply(this,arguments);try{if(C.on)cnt('raid',k||1)}catch(_){}return r}}catch(e){}
+try{var _ak=afkCollect;afkCollect=function(){var r=_ak.apply(this,arguments);try{if(C.on&&r)cnt('afk',1)}catch(_){}return r}}catch(e){}
+
+/* ---------- (5) chef de l'équipe : aura de Lumière ---------- */
+try{var _ik=initKit;initKit=function(u){var r=_ik.apply(this,arguments);
+  try{if(C.on&&u&&u.side==='a'&&!u.a284&&typeof B_units!=='undefined'&&B_units&&B_units.some(function(x){return x.side==='a'&&x.id==='pantheon'})){var a=aura();u.a284=1;u.atk=Math.round(u.atk*(1+a));u.max=Math.round(u.max*(1+a));u.hp=u.max}}catch(e){}return r}}catch(e){}
+/* ---------- (3) étoiles rouges : déjà prises en compte par le calcul des stats (S.heroes.pantheon.rs) ---------- */
+/* ---------- (6) Campement ---------- */
+try{var _st=stats;stats=function(id){var r=_st.apply(this,arguments);try{var o=S.heroes&&S.heroes[id];if(C.on&&o&&o.cp&&r){r=Object.assign({},r);r.hp=Math.round(r.hp*C.CAMP);r.atk=Math.round(r.atk*C.CAMP);r.def=Math.round(r.def*C.CAMP)}}catch(e){}return r}}catch(e){}
+function campNote(){try{var g=document.querySelector('#modal .cp199g');if(!g||g.parentNode.querySelector('.cp284'))return;var p=document.createElement('p');p.className='cp284';p.textContent='Les héros du Campement suivent son niveau, avec 10 % de stats en moins qu’un héros monté à la main au même niveau.';g.parentNode.insertBefore(p,g.nextSibling)}catch(e){}}
+
+/* ---------- (4) évolution spectaculaire ---------- */
+window.__evo284=function(f1,done,FM,FNx){
+  try{if(!C.on)throw 0;var f0=Math.max(0,f1-1),o=document.createElement('div');o.className='evo284';o.style.setProperty('--gq',GQ[f1]);
+    var dots='';for(var i=0;i<28;i++)dots+='<i class="pt284" style="--a:'+(i*360/28+Math.random()*9).toFixed(1)+'deg;--d:'+(Math.random()*.7).toFixed(2)+'s;--r:'+(38+Math.random()*16).toFixed(0)+'vmin"></i>';
+    function gain(k,lab){var a=FM[f0][k],b=FM[f1][k];return '<li><span>'+lab+'</span><b>'+nf(a)+'</b><u>→</u><em>'+nf(b)+'</em></li>'}
+    o.innerHTML='<div class="e8bg"></div><div class="e8rays"></div><div class="e8glow"></div>'+dots+
+      '<img class="e8old" alt="" src="'+FM[f0].img+'"><img class="e8new" alt="" src="'+FM[f1].img+'"><div class="e8ring"></div><div class="e8flash"></div>'+
+      '<div class="e8tx"><small>Évolution</small><b>Panthéon</b><span>Forme '+FNx[f1]+'</span></div>'+
+      '<ul class="e8st">'+gain('hp','PV')+gain('atk','ATQ')+gain('def','DÉF')+(f1===2?'<li class="e8u"><span>Nouvel ultime</span><em>Halo divin sur tous les ennemis</em></li>':'')+'</ul><p class="e8go">Touche pour continuer</p>';
+    document.body.appendChild(o);try{if(navigator.vibrate)navigator.vibrate([20,60,40,200,90])}catch(e){}
+    var t0=Date.now(),fin=0;function end(){if(fin||Date.now()-t0<2600)return;fin=1;o.classList.add('eo284');setTimeout(function(){try{o.remove()}catch(e){}
+      if(window.__pa284from){window.__pa284from=0;try{toast('✦ Panthéon évolue : forme '+FNx[f1]+' !')}catch(e){}try{open('pan')}catch(e){}}else{try{done()}catch(e){}}},350)}
+    o.addEventListener('click',end);setTimeout(function(){fin||o.classList.add('et284')},3200)}
+  catch(e){try{done()}catch(_){}}};
+
+/* ---------- page ---------- */
+var TAB='pan',W=0;
+function heroImg(f){return 'a/h_pantheon_'+FK[f]+'.webp'}
+function headSrc(){try{var k='pantheon_'+FK[form()];if(window.__HDD&&window.__HDD[k])return 'data:image/webp;base64,'+window.__HDD[k]}catch(e){}return 'a/h_pantheon_'+FK[form()]+'.webp'}
+function pw(){try{return power('pantheon')}catch(e){return 0}}
+function stars(){var n=rs(),h='';for(var i=0;i<5;i++)h+='<i class="'+(i<n?'st284on':'')+'">★</i>';return h}
+function pTab(){var f=form(),P=pst(),o=po()||{lvl:1},lv=advLv(),h='';
+  h+='<div class="pa284hero" style="--gq:'+GQ[f]+'"><div class="pa284ray"></div><img alt="Panthéon" src="'+heroImg(f)+'"><div class="pa284id"><small>Héros de Lumière · forme '+FN[f]+'</small><b>Panthéon</b><span>Niveau '+(o.lvl||1)+' · Puissance '+nf(pw())+'</span><span class="pa284st">'+stars()+'</span></div></div>';
+  h+='<div class="pa284forms">'+FN.map(function(n,i){var cls=i<f?'fgot284':i===f?'fcur284':'flk284';return '<div class="pa284f '+cls+'" style="--gq:'+GQ[i]+'"><img alt="" src="'+heroImg(i)+'"><b>'+n+'</b><small>'+(i<f?'Obtenue':i===f?'Actuelle':(i===f+1?(P.got[f]?'Prête':'Histoire '+THR[i-1]):'Histoire '+THR[i-1]))+'</small></div>'+(i<3?'<u class="pa284ar">›</u>':'')}).join('')+'</div>';
+  /* évolution */
+  if(f>=3)h+='<div class="pa284card"><b class="pa284t">Évolution</b><p>Forme ultime atteinte : Panthéon est SS.</p></div>';
+  else{var t=THR[f],half=Math.round(t/2),got=!!P.got[f]&&!P.used[f];
+    h+='<div class="pa284card"><b class="pa284t">Évolution · '+FN[f]+' → '+FN[f+1]+'</b>';
+    if(got)h+='<p>L’Étincelle divine est prête.</p><button type="button" class="pa284btn ko284" data-act="panevo" data-pa284go="1">Évoluer en '+FN[f+1]+'</button>';
+    else{h+='<div class="pa284bar"><i style="width:'+Math.min(100,lv/t*100).toFixed(1)+'%"></i><em>Histoire '+nf(lv)+' / '+nf(t)+'</em></div><p>L’Étincelle divine arrive au niveau '+t+' de l’Histoire.</p>';
+      h+=lv>=half?'<button type="button" class="pa284btn '+(br()>=C.SPK[f]?'kg284':'kd284')+'" data-pa284="spark">Obtenir l’Étincelle maintenant · '+BRI+C.SPK[f]+'</button>':'<p class="pa284n">Dès le niveau '+half+' de l’Histoire, tu pourras l’obtenir plus tôt avec '+C.SPK[f]+' Braises.</p>'}
+    h+='</div>'}
+  /* étoiles rouges */
+  var n=rs();h+='<div class="pa284card"><b class="pa284t">Étoiles rouges · '+n+' / 5</b><p>Chaque étoile rouge donne +5 % de PV, d’ATQ et de DÉF à Panthéon, et +1 % à son aura de chef.</p>'+
+    (n>=5?'<p class="pa284n">Toutes les étoiles rouges sont obtenues.</p>':'<button type="button" class="pa284btn '+(br()>=C.RS[n]?'kg284':'kd284')+'" data-pa284="rs">Étoile rouge '+(n+1)+' · '+BRI+C.RS[n]+'</button>')+'</div>';
+  /* chef */
+  h+='<div class="pa284card"><b class="pa284t">Chef de l’équipe</b><p>Quand Panthéon combat, toute l’équipe gagne <b>+'+pct(aura())+' d’ATQ et de PV</b> (aura de Lumière). Elle grandit à chaque forme et à chaque étoile rouge.</p></div>';
+  /* arme */
+  var tw=-1;try{tw=window.__pwt73()}catch(e){}var es=(S.ess&&S.ess.lumiere)|0;
+  h+='<div class="pa284card"><b class="pa284t">Arme signature</b><p>'+(tw<0?'Pas encore fabriquée.':'Rareté '+['Violet','Or','Rouge','Blanc'][tw]+'.')+' Essences de Lumière : '+LUM()+'<b>'+nf(es)+'</b> (le Pass Panthéon en donne).</p><button type="button" class="pa284btn kb284" data-act="pwep">Voir l’arme</button></div>';
+  return h}
+function left(){var d=new Date(),e=new Date(d.getFullYear(),d.getMonth()+1,1),j=Math.ceil((e-d)/864e5);return j>1?j+' jours':'moins d’un jour'}
+var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function passTab(){var p=ps(),L=lvl(),xp=p.xp-L*C.PSX,AGT=!!window.__AGT,h='';
+  h+='<div class="pa284card pa284ps"><div class="pa284lv"><small>Niveau</small><b>'+L+'</b></div><div class="pa284pm"><small>Saison de '+MOIS[new Date().getMonth()]+' · encore '+left()+'</small><div class="pa284bar"><i style="width:'+(L>=C.PSL?100:xp/C.PSX*100).toFixed(1)+'%"></i><em>'+(L>=C.PSL?'Pass terminé':nf(xp)+' / '+C.PSX+' points')+'</em></div></div></div>';
+  h+='<div class="pa284buy"><div class="pa284bc'+(p.pr?' bcon284':'')+'"><b>Premium</b><small>Braises ×2, Essences de Lumière, pierres, éclairs</small>'+(p.pr?'<span class="pa284ok">✓ Actif</span>':'<button type="button" class="pa284btn ko284" data-pa284="buyp">'+GEM+nf(C.PREMG)+'</button>')+'</div>'+
+     '<div class="pa284bc bcd284'+(p.db?' bcon284':'')+'"><b>Double</b><small>Premium inclus + piste Double</small>'+(p.db?'<span class="pa284ok">✓ Actif</span>':'<button type="button" class="pa284btn kr284" data-pa284="buyd">'+C.PRD+(AGT?' · test gratuit':'')+'</button>')+'</div></div>';
+  /* missions */
+  function mrow(g,m){var c=Math.min(m[3],mcur(g,m)),got=!!ps().m[g].got[m[0]],ok=c>=m[3];
+    return '<div class="pa284m'+(got?' mgot284':ok?' mok284':'')+'"><div class="pa284mt"><b>'+esc(m[1])+'</b><div class="pa284bar bs284"><i style="width:'+(c/m[3]*100).toFixed(0)+'%"></i><em>'+c+' / '+m[3]+'</em></div></div>'+
+      (got?'<span class="pa284ck">✓</span>':'<button type="button" class="pa284btn '+(ok?'kg284':'kd284')+' ks284" data-pa284="mis" data-g="'+g+'" data-id="'+m[0]+'"'+(ok?'':' disabled')+'>+'+m[4]+'</button>')+'</div>'}
+  h+='<div class="pa284sec"><b>Missions du jour</b><small>Nouvelles demain</small></div>'+MD.map(function(m){return mrow('d',m)}).join('');
+  h+='<div class="pa284sec"><b>Missions de la semaine</b><small>Nouvelles lundi</small></div>'+MW.map(function(m){return mrow('w',m)}).join('');
+  /* récompenses */
+  var tr=tReady();h+='<div class="pa284sec"><b>Récompenses</b>'+(tr?'<button type="button" class="pa284btn kg284 ks284" data-pa284="all">Tout récupérer ('+tr+')</button>':'')+'</div>';
+  h+='<div class="pa284tr trh284"><span>Niv.</span><span>Gratuit</span><span>Premium</span><span>Double</span></div>';
+  for(var l=1;l<=C.PSL;l++){
+    function cell(t,arr,own,rw){var got=arr.indexOf(l)>=0,can=l<=L&&own&&!got;
+      return '<button type="button" class="pa284cl'+(got?' cg284':can?' cc284':l>L?' ck284':' cn284')+'" data-pa284="cl" data-t="'+t+'" data-l="'+l+'"'+(can?'':' disabled')+'>'+chips(rw)+(got?'<i>✓</i>':(!own?'<i class="lk284">🔒</i>':''))+'</button>'}
+    h+='<div class="pa284tr'+(l%5===0?' trb284':'')+(l<=L?' tron284':'')+'"><span class="pa284ln">'+l+'</span>'+cell('f',p.cf,1,rwF(l))+cell('p',p.cp,p.pr,rwP(l))+cell('d',p.cd,p.db,rwD(l))+'</div>'}
+  return h}
+function html(){var n=mReady()+tReady();
+  return '<div class="pa284"><div class="pa284h"><button type="button" class="pa284x" data-pa284="close" aria-label="Retour">‹</button><h2>Panthéon</h2><span class="pa284cn" aria-label="Braises de Panthéon">'+BRI+'<b>'+nf(br())+'</b></span></div>'+
+    '<div class="pa284tabs"><button type="button" data-pa284="tab" data-id="pan" class="'+(TAB==='pan'?'tab284on':'')+'">Panthéon'+(evoReady()?'<i class="dot"></i>':'')+'</button><button type="button" data-pa284="tab" data-id="pass" class="'+(TAB==='pass'?'tab284on':'')+'">Pass Panthéon'+(n?'<i class="dot"></i>':'')+'</button></div>'+
+    '<div class="pa284b">'+(TAB==='pass'?passTab():pTab())+'</div></div>'}
+function isOpen(){return !!document.querySelector('#modal .pa284')}
+function paint(){try{var sh=document.querySelector('#modal .sheet'),o=sh&&sh.querySelector('.pa284');if(!o)return;var b=o.querySelector('.pa284b'),y=b?b.scrollTop:0;sh.innerHTML=html();var b2=sh.querySelector('.pa284b');if(b2)b2.scrollTop=y}catch(e){}}
+function open(t){try{if(t)TAB=t;ps();openModal(html());var sh=document.querySelector('#modal .sheet');if(sh)sh.dataset.p180='pa284'}catch(e){try{console.error('pa284',e)}catch(_){}}}
+C.open=open;
+function claimCell(t,l){var p=ps(),L=lvl();if(l>L)return 0;var arr=t==='f'?p.cf:t==='p'?p.cp:p.cd,own=t==='f'?1:t==='p'?p.pr:p.db;if(!own||arr.indexOf(l)>=0)return 0;arr.push(l);giveR(t==='f'?rwF(l):t==='p'?rwP(l):rwD(l));return 1}
+function tap(ev){try{if(!C.on)return;var t=ev.target;if(!t||!t.closest)return;
+  var tl=t.closest('[data-act="pan284"]');if(tl){ev.stopPropagation();ev.preventDefault();if(ev.type==='click')open();return}
+  var go=t.closest('[data-pa284go]');if(go&&isOpen()){window.__pa284from=1;return}
+  var a=t.closest('[data-pa284]');if(!a||!isOpen())return;ev.stopPropagation();ev.preventDefault();if(ev.type!=='click')return;
+  var k=a.getAttribute('data-pa284'),p=ps();
+  if(k==='close'){try{closeModal()}catch(e){}return}
+  if(k==='tab'){TAB=a.getAttribute('data-id');paint();var b=document.querySelector('#modal .pa284b');if(b)b.scrollTop=0;return}
+  if(k==='spark'){var f=form(),P=pst();if(f>=3||P.got[f])return;if(advLv()<Math.round(THR[f]/2))return;if(br()<C.SPK[f]){toast('Pas assez de Braises de Panthéon');return}
+    S.br284-=C.SPK[f];P.got[f]=1;save();toast('✦ Étincelle divine obtenue ! Panthéon peut évoluer en '+FN[f+1]);paint();return}
+  if(k==='rs'){var o=po(),n=rs();if(!o||n>=5)return;if(br()<C.RS[n]){toast('Pas assez de Braises de Panthéon');return}S.br284-=C.RS[n];o.rs=n+1;save();try{render()}catch(e){}toast('Étoile rouge '+(n+1)+' : Panthéon +5 % de stats');paint();return}
+  if(k==='buyp'){if(p.pr)return;if((S.gems||0)<C.PREMG){toast('Il faut '+nf(C.PREMG)+' gemmes');return}S.gems-=C.PREMG;p.pr=1;save();try{render()}catch(e){}toast('Pass Panthéon Premium débloqué !');paint();return}
+  if(k==='buyd'){if(p.db)return;if(!window.__AGT){toast('Achat en argent réel : bientôt disponible');return}p.db=1;p.pr=1;save();toast('Pass Panthéon Double débloqué !');paint();return}
+  if(k==='mis'){var g=a.getAttribute('data-g'),id=a.getAttribute('data-id'),L=g==='d'?MD:MW,m=L.filter(function(x){return x[0]===id})[0];if(!m||p.m[g].got[id]||mcur(g,m)<m[3])return;p.m[g].got[id]=1;p.xp+=m[4];save();toast('+'+m[4]+' points de Pass Panthéon');paint();return}
+  if(k==='cl'){if(claimCell(a.getAttribute('data-t'),+a.getAttribute('data-l'))){save();try{render()}catch(e){}paint()}return}
+  if(k==='all'){var n2=0,l;for(l=1;l<=lvl();l++){n2+=claimCell('f',l)+claimCell('p',l)+claimCell('d',l)}if(n2){save();try{render()}catch(e){}toast(n2+' récompense'+(n2>1?'s':'')+' récupérée'+(n2>1?'s':''))}paint();return}
+}catch(e){}}
+window.addEventListener('click',tap,true);window.addEventListener('pointerdown',function(ev){try{var t=ev.target;if(t&&t.closest&&(t.closest('[data-act="pan284"]')||(t.closest('[data-pa284]')&&isOpen())))ev.stopPropagation()}catch(e){}},true);
+/* l'arme s'ouvre par-dessus la page : on la referme proprement ensuite */
+/* ---------- tuile de la Cité ---------- */
+function tile(){try{if(!C.on)return;campNote();var m=document.querySelector('main#main[data-v="home"]');if(!m)return;var R=m.querySelector('.rail.jz9r');if(!R)return;
+  var b=R.querySelector('.sb[data-act="pan284"]');if(!b){b=document.createElement('button');b.className='sb';b.setAttribute('data-act','pan284');b.setAttribute('aria-label','Panthéon');
+    b.innerHTML='<span class="si mn29 pa284si"><img alt="" src="'+headSrc()+'"></span><em>Panthéon</em>';R.appendChild(b);try{window.__c268&&window.__c268.lay&&window.__c268.lay()}catch(e){}}
+  var im=b.querySelector('img'),hs=headSrc();if(im&&im.getAttribute('src')!==hs)im.setAttribute('src',hs);
+  var n=todo(),d=b.querySelector('.dot');if(n&&!d){d=document.createElement('i');d.className='dot';b.appendChild(d)}else if(!n&&d)d.remove()}catch(e){}}
+setInterval(tile,500);try{(window.__now257=window.__now257||[]).push(function(){tile();setTimeout(tile,40)})}catch(e){}
+/* ---------- pastille « Chef » avant combat ---------- */
+try{var _rp=renderPrep;renderPrep=function(){var r=_rp.apply(this,arguments);try{if(C.on){var i=S.team.indexOf('pantheon');if(i>=0){var u=document.querySelector('#prep .pfield .u.a.slot2[data-id="'+i+'"]');if(u&&!u.querySelector('.ch284')){var x=document.createElement('i');x.className='ch284';x.textContent='Chef +'+pct(aura());u.appendChild(x)}}}}catch(e){}return r}}catch(e){}
+var css=document.createElement('style');css.id='e284';css.textContent=
+ 'html body #modal#modal#modal#modal#modal .sheet:has(.pa284){width:100%!important;max-width:480px!important;height:100%!important;max-height:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;border-image:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;background:radial-gradient(120% 55% at 50% 0,#6a4a1a 0,#2a1d4e 48%,#120d2e 100%)!important;color:#f8efd8!important;box-shadow:none!important}'+
+ 'html body #modal#modal#modal#modal#modal .sheet:has(.pa284)>:not(.pa284){display:none!important}'+
+ '.pa284{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;font:500 13px/1.3 var(--ui,system-ui);padding-top:var(--sat253,env(safe-area-inset-top,0px))}'+
+ '.pa284h{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px 6px}.pa284h h2{flex:1;margin:0;font:400 28px/1 var(--game,Georgia,serif);color:#ffe9a8;text-shadow:0 2px 0 #8a4a08,0 0 12px rgba(255,200,90,.55);letter-spacing:.03em}'+
+ '.pa284x{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #f4d27a;background:radial-gradient(circle at 50% 35%,#5a3f9e,#1d1550);box-shadow:0 2px 0 #7a4f10;color:#ffe9a8;font:700 22px/1 var(--ui,system-ui);padding:0 2px 3px 0;cursor:pointer}'+
+ '.pa284cn{flex:none;display:flex;align-items:center;gap:5px;padding:4px 10px 4px 5px;border-radius:99px;background:rgba(20,8,20,.6);border:1.5px solid rgba(255,140,110,.8)}.pa284cn b{font:800 15px/1 var(--ui,system-ui);color:#ffe0c8}'+
+ '.pa284 .br284i{width:20px!important;height:20px!important;margin:0!important;vertical-align:middle;filter:drop-shadow(0 0 3px rgba(255,90,60,.6))}'+
+ '.pa284tabs{flex:none;display:flex;gap:6px;padding:4px 12px 8px}.pa284tabs button{flex:1;position:relative;height:36px;border-radius:12px;border:1.5px solid rgba(255,233,168,.45);background:rgba(20,12,50,.55);color:#e6dcff;font:400 15px/1 var(--game,Georgia,serif);cursor:pointer}.pa284tabs button.tab284on{background:linear-gradient(180deg,#ffe08a,#e9a93a);border-color:#fff3c9;color:#3a2206}.pa284tabs .dot{position:absolute;top:-4px;right:-3px}'+
+ '.pa284b{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:2px 12px calc(18px + var(--sab253,env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;gap:9px}'+
+ '.pa284hero{position:relative;flex:none;height:min(46vh,330px);border-radius:18px;overflow:hidden;border:2px solid #f4d27a;background:radial-gradient(70% 60% at 50% 45%,color-mix(in srgb,var(--gq) 55%,#fff3c0) 0,#4a2a6a 55%,#170f33 100%);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 30px rgba(255,220,140,.25)}'+
+ '.pa284ray{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg,rgba(255,240,190,.22) 0 7deg,transparent 7deg 18deg);animation:pa284spin 30s linear infinite}@keyframes pa284spin{to{transform:rotate(360deg)}}'+
+ '.pa284hero img{position:absolute;left:50%;bottom:44px;height:86%;transform:translateX(-50%);filter:drop-shadow(0 0 18px rgba(255,220,140,.75)) drop-shadow(0 6px 6px rgba(0,0,0,.5));animation:pa284f 4s ease-in-out infinite alternate}@keyframes pa284f{to{transform:translateX(-50%) translateY(-6px)}}'+
+ '.pa284id{position:absolute;left:0;right:0;bottom:0;padding:8px 12px 9px;background:linear-gradient(0deg,rgba(15,8,35,.92),rgba(15,8,35,.55) 70%,transparent);display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center}'+
+ '.pa284id small{font:700 10.5px var(--ui,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#ffd978}.pa284id b{font:400 30px/1 var(--game,Georgia,serif);color:#fff;text-shadow:0 2px 0 #8a4a08,0 0 10px var(--gq)}.pa284id span{font-size:12px;color:#f0e4ff}'+
+ '.pa284st i{font-style:normal;font-size:16px;color:rgba(255,255,255,.25);margin:0 1px}.pa284st i.st284on{color:#ff4a4a;text-shadow:0 0 6px #ff6a4a}'+
+ '.pa284forms{flex:none;display:flex;align-items:center;justify-content:space-between;gap:2px}.pa284ar{font:700 18px var(--ui,system-ui);color:#f4d27a;text-decoration:none}'+
+ '.pa284f{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 4px;border-radius:12px;background:rgba(20,12,50,.55);border:1.5px solid rgba(255,255,255,.15)}.pa284f img{height:58px;max-width:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}.pa284f b{font:400 15px/1 var(--game,Georgia,serif);color:var(--gq)}.pa284f small{font-size:10px;color:#d9d0f5;white-space:nowrap}'+
+ '.pa284f.fcur284{border-color:#f4d27a;background:linear-gradient(180deg,rgba(255,220,130,.25),rgba(20,12,50,.6));box-shadow:0 0 10px rgba(255,210,100,.4)}.pa284f.flk284 img{filter:grayscale(1) brightness(.45)}.pa284f.flk284 b{color:#9a93b8}'+
+ '.pa284card{display:flex;flex-direction:column;gap:7px;padding:11px 12px;border-radius:14px;background:rgba(16,10,40,.62);border:1.5px solid rgba(244,210,122,.55)}.pa284card p{margin:0;color:#ece6ff;font-size:13px;line-height:1.35}.pa284card p b{color:#ffe9a8}.pa284t{font:400 17px/1.1 var(--game,Georgia,serif);color:#ffe9a8}.pa284n{color:#c9c1ea!important;font-size:12px!important}'+
+ '.pa284bar{position:relative;height:16px;border-radius:99px;background:#0d0a2a;border:1.5px solid #c9a24f;overflow:hidden}.pa284bar i{display:block;height:100%;background:linear-gradient(180deg,#fff0a6,#f5b525 55%,#d58a10)}.pa284bar em{position:absolute;inset:0;display:grid;place-items:center;font:800 10.5px/1 var(--ui,system-ui);font-style:normal;color:#fff;text-shadow:0 1px 2px #000}.pa284bar.bs284{height:13px}'+
+ '.pa284btn{align-self:stretch;min-height:36px;padding:0 4px;border-radius:0;border-style:solid;border-color:transparent;border-width:0 15px;border-image:var(--bs271) 0 59 fill/0 15px/0 stretch;background:none;color:#fff;font:800 14px/1 var(--ui,system-ui);text-shadow:0 1px 1px rgba(0,0,0,.7);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap}'+
+ '.pa284btn.kg284{border-image-source:var(--bg271);border-image-slice:0 62 fill;text-shadow:0 1px 0 #0a5a1a}.pa284btn.ko284{border-width:0 23px;border-image:var(--bo271) 0 96 fill/0 23px/0 stretch;color:#4a2a00;text-shadow:0 1px 0 rgba(255,245,200,.8)}'+
+ '.pa284btn.kr284{border-image:none;border:2px solid #ffd0b8;border-radius:12px;background:linear-gradient(180deg,#ff7a5a,#c8202c);text-shadow:0 1px 0 #6a0a10;padding:0 10px}.pa284btn.kd284,.pa284btn[disabled]{opacity:.55}.pa284btn.ks284{min-height:30px;font-size:12.5px;align-self:center;flex:none}'+
+ '.pa284btn .cur{width:18px!important;height:18px!important;margin:0!important}'+
+ '.pa284ps{flex-direction:row;align-items:center;gap:10px}.pa284lv{flex:none;width:58px;height:58px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#ffe08a,#c8741a);border:2.5px solid #fff3c9;color:#3a2206}.pa284lv small{font:800 9px var(--ui,system-ui);text-transform:uppercase}.pa284lv b{font:400 24px/1 var(--game,Georgia,serif)}.pa284pm{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}.pa284pm small{color:#ffd978;font-weight:700}'+
+ '.pa284buy{display:flex;gap:8px}.pa284bc{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;padding:9px;border-radius:14px;background:linear-gradient(180deg,rgba(255,220,130,.22),rgba(20,12,50,.65));border:1.5px solid #f4d27a}.pa284bc.bcd284{background:linear-gradient(180deg,rgba(255,90,90,.25),rgba(20,12,50,.65));border-color:#ff9a8a}.pa284bc b{font:400 17px/1 var(--game,Georgia,serif);color:#ffe9a8}.pa284bc small{font-size:11px;color:#e6dcff;line-height:1.25}.pa284ok{font:800 13px var(--ui,system-ui);color:#7dffa0}'+
+ '.pa284sec{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}.pa284sec>b{font:400 17px/1.1 var(--game,Georgia,serif);color:#ffe9a8}.pa284sec small{color:#c9c1ea;font-size:11.5px}'+
+ '.pa284m{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:linear-gradient(180deg,#f8faff,#dbe4ff);color:#22264f;border:1.5px solid #cfd8ff}.pa284m.mok284{background:linear-gradient(180deg,#fffbe6,#ffe9a8);border-color:#ffd24a}.pa284m.mgot284{background:linear-gradient(180deg,#8f97c9,#7a82b6);color:#eef;border-color:#7078aa}'+
+ '.pa284mt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}.pa284mt b{font:700 12.5px/1.2 var(--ui,system-ui)}.pa284m .pa284bar{background:#4a5386;border:0}.pa284m .pa284bar i{background:linear-gradient(180deg,#8cf08e,#3fc04a)}.pa284ck{flex:none;width:58px;text-align:center;font:800 20px var(--ui,system-ui);color:#7dffa0}'+
+ '.pa284tr{display:grid;grid-template-columns:30px repeat(3,minmax(0,1fr));gap:4px;align-items:stretch}.pa284tr.trh284 span{font:700 10.5px var(--ui,system-ui);text-transform:uppercase;letter-spacing:.06em;color:#ffd978;text-align:center}'+
+ '.pa284ln{display:grid;place-items:center;border-radius:50%;width:28px;height:28px;align-self:center;background:#2a2058;border:1.5px solid #8a7ac8;color:#d9d0f5;font:800 12px var(--ui,system-ui)}.pa284tr.tron284 .pa284ln{background:radial-gradient(circle at 50% 35%,#ffe08a,#c8741a);border-color:#fff3c9;color:#3a2206}.pa284tr.trb284 .pa284ln{width:30px;height:30px;box-shadow:0 0 8px rgba(255,200,90,.6)}'+
+ '.pa284cl{position:relative;min-height:40px;padding:3px 2px;border-radius:10px;border:1.5px solid rgba(255,255,255,.18);background:rgba(20,12,50,.55);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px 5px;cursor:default}'+
+ '.pa284cl.cc284{border-color:#ffd24a;background:linear-gradient(180deg,#fff4c6,#ffd56b);color:#3a2206;cursor:pointer;box-shadow:0 0 8px rgba(255,214,90,.55)}.pa284cl.cg284{opacity:.5}.pa284cl.ck284{opacity:.75}.pa284cl.cn284{opacity:.6}'+
+ '.pa284cl i{position:absolute;top:-6px;right:-4px;font-style:normal;font-size:13px}.pa284cl i.lk284{font-size:11px}'+
+ '.pa284k{display:inline-flex;align-items:center;gap:1px;font:800 11px var(--ui,system-ui)}.pa284k .cur{width:15px!important;height:15px!important;margin:0!important}'+
+ 'html body main#main[data-v="home"] .sb[data-act="pan284"] .si img{border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px #ffd04a,0 0 10px rgba(255,200,80,.8);background:radial-gradient(circle at 50% 40%,#fff3c0,#e0a030)}'+
+ '#prep .ch284{position:absolute;left:50%;top:-6px;transform:translateX(-50%);z-index:6;padding:1px 7px;border-radius:99px;background:linear-gradient(180deg,#fff3a8,#f0a41c);border:1.5px solid #fff;color:#4a2a00;font:800 10px/1.3 var(--ui,system-ui);font-style:normal;white-space:nowrap;box-shadow:0 0 8px rgba(255,200,60,.8)}'+
+ '.cp284{margin:8px 2px 0;font-size:12px;color:#ffe9a8;text-align:center}'+
+ /* évolution */
+ '.evo284{position:fixed;inset:0;z-index:10000;overflow:hidden;display:grid;place-items:center;font-family:var(--ui,system-ui);animation:e8in .4s both;cursor:pointer}.evo284.eo284{animation:e8out .35s both}'+
+ '.e8bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#2a1a50 0,#08040f 75%)}'+
+ '.e8glow{position:absolute;left:50%;top:40%;margin:-40vmin 0 0 -40vmin;width:80vmin;height:80vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,240,190,.95) 0,rgba(255,200,90,.5) 25%,transparent 62%);animation:e8glow 1.6s .2s ease-in both}'+
+ '.evo284 .pt284{position:absolute;left:50%;top:40%;width:7px;height:7px;margin:-3px;border-radius:50%;background:#fff3b8;box-shadow:0 0 10px 3px var(--gq);opacity:0;animation:e8pt 1.25s var(--d) ease-in both}'+
+ '.e8old,.e8new{position:absolute;left:50%;top:40%;height:min(50vh,440px);transform:translate(-50%,-50%)}'+
+ '.e8old{animation:e8old 1.75s both;filter:brightness(.8)}.e8new{opacity:0;animation:e8new 1s 1.7s cubic-bezier(.2,1.4,.4,1) both;filter:drop-shadow(0 0 26px var(--gq)) drop-shadow(0 0 10px #fff3c0)}'+
+ '.e8rays{position:absolute;inset:-50%;opacity:0;background:repeating-conic-gradient(from 0deg,rgba(255,240,190,.28) 0 6deg,transparent 6deg 15deg);animation:e8rays 1s 1.7s both,pa284spin 22s 1.7s linear infinite}'+
+ '.e8ring{position:absolute;left:50%;top:40%;width:30vmin;height:30vmin;margin:-15vmin;border-radius:50%;border:4px solid #fff3c0;box-shadow:0 0 30px var(--gq),inset 0 0 20px var(--gq);opacity:0;animation:e8ring 1s 1.7s ease-out both}'+
+ '.e8flash{position:absolute;inset:0;background:#fff;opacity:0;animation:e8fl .7s 1.45s ease-out both}'+
+ '.e8tx{position:absolute;left:0;right:0;bottom:22%;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:0;animation:e8tx .6s 2.3s both}.e8tx small{font:800 12px var(--ui,system-ui);letter-spacing:.3em;text-transform:uppercase;color:#ffd978}.e8tx b{font:400 46px/1 var(--game,Georgia,serif);color:#fff;text-shadow:0 3px 0 #8a4a08,0 0 18px var(--gq)}.e8tx span{font:400 26px/1.1 var(--game,Georgia,serif);color:var(--gq);text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 10px var(--gq)}'+
+ '.e8st{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:3px;min-width:230px}.e8st li{display:flex;align-items:center;gap:8px;padding:3px 10px;border-radius:99px;background:rgba(10,6,30,.72);border:1px solid rgba(255,220,140,.45);opacity:0;animation:e8tx .45s both}'+
+ '.e8st li:nth-child(1){animation-delay:2.6s}.e8st li:nth-child(2){animation-delay:2.75s}.e8st li:nth-child(3){animation-delay:2.9s}.e8st li:nth-child(4){animation-delay:3.05s}'+
+ '.e8st span{width:56px;font:800 12px var(--ui,system-ui);color:#ffd978}.e8st b{color:#c9c1ea;font-weight:700}.e8st u{color:#ffd978;text-decoration:none}.e8st em{font-style:normal;font-weight:800;color:#7dffa0}.e8st .e8u span{width:auto}.e8st .e8u em{color:#ffe9a8}'+
+ '.e8go{position:absolute;bottom:2%;left:0;right:0;margin:0;text-align:center;font:700 13px var(--ui,system-ui);color:#fff;opacity:0}.evo284.et284 .e8go{animation:e8pulse 1.2s ease-in-out infinite alternate}'+
+ '@keyframes e8in{from{opacity:0}}@keyframes e8out{to{opacity:0}}@keyframes e8glow{0%{opacity:0;transform:scale(.3)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.6)}}'+
+ '@keyframes e8pt{0%{opacity:0;transform:rotate(var(--a)) translateX(var(--r)) scale(1.4)}20%{opacity:1}100%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(.2)}}'+
+ '@keyframes e8old{0%{opacity:0;transform:translate(-50%,-50%) scale(.92)}20%{opacity:1}70%{opacity:1;filter:brightness(2.2) saturate(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.08);filter:brightness(5)}}'+
+ '@keyframes e8new{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.06)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}'+
+ '@keyframes e8rays{from{opacity:0}to{opacity:1}}@keyframes e8ring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(3.2)}}@keyframes e8fl{0%{opacity:0}25%{opacity:1}100%{opacity:0}}'+
+ '@keyframes e8tx{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}@keyframes e8pulse{from{opacity:.35}to{opacity:1}}'+
+ '@media(prefers-reduced-motion:reduce){.evo284 *{animation-duration:.01s!important;animation-delay:0s!important}}';
+document.head.appendChild(css);
+C.set=function(v){C.on=v?1:0};
+}catch(e){try{console.error('e284',e)}catch(_){}}})();
 
 
 
