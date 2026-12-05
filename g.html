@@ -10447,7 +10447,7 @@ var ST16=(function(){
   function cleared(pp){try{var c=pInfo(pp).cleared||{};return !!c[pp===4?ADVMAX:PORTMAX]}catch(e){return false}}
   function unlocked(k,pp){var s=SC[k];if(s.end)return cleared(pp);return reach(pp)>=s.st||seen(k)}
   function keyFor(pp,n){var ks=ctxKeys(pp).filter(function(k){return !SC[k].end&&!seen(k)&&SC[k].st<=n&&n-SC[k].st<=(pp===4?60:40)});return ks.length?ks[ks.length-1]:null}
-  function autoOn(){try{return !(navigator.webdriver&&!window.__story16on)}catch(e){return true}}
+  function autoOn(){return !!window.__auto16}
 
   /* ---------- lecteur de scène ---------- */
   var cur=null;
@@ -15797,7 +15797,7 @@ window.__gl37.dbg={FX:FX,NUM:NUM,un:function(){return UN}};
   var _eb39=endBattle;endBattle=function(win){
     var n=B&&B.n,pp=S.pp,was=false;try{was=!!(win&&B&&!B.skip&&!B.trial&&!B.tower&&!S.cleared[n])}catch(e){}
     var r=_eb39.apply(this,arguments);
-    try{if(was&&pp===4&&S.cleared[n]&&END39[n]&&!(navigator.webdriver&&!window.__story16on)){var k=END39[n];
+    try{if(window.__auto16&&was&&pp===4&&S.cleared[n]&&END39[n]&&!(navigator.webdriver&&!window.__story16on)){var k=END39[n];
       if(!ST16.seen(k))setTimeout(function(){if(!ST16.cur()&&!document.getElementById('story16'))ST16.play(k)},1650)}}catch(e){}
     return r};
   var cs=document.createElement('style');cs.textContent=
@@ -15836,7 +15836,7 @@ window.__gl37.dbg={FX:FX,NUM:NUM,un:function(){return UN}};
     return _en.apply(this,arguments)};
   var _pg39=pGo;pGo=function(){
     try{var o=prep&&prep.opt,self=this,a=arguments,s0=sv();
-      if(prep&&S.pp===4&&!(navigator.webdriver&&!window.__story16on)&&!(o&&(o.trial||o.tower||o.wb))&&!s0.pro&&S.team.some(Boolean)){
+      if(window.__auto16&&prep&&S.pp===4&&!(navigator.webdriver&&!window.__story16on)&&!(o&&(o.trial||o.tower||o.wb))&&!s0.pro&&S.team.some(Boolean)){
         s0.pro=1;try{save()}catch(e){}
         if(!s0.seen[GR[0][1][0]]){chainAbort=false;chain(GR[0][1],0,function(){try{_pg39.apply(self,a)}catch(e){}});return}}}catch(e){}
     return _pg39.apply(this,arguments)};
@@ -20813,7 +20813,7 @@ function ensure(){if(!M.r)return Promise.resolve(false);if(M.a&&Date.now()<M.exp
   if(refP)return refP;
   refP=api('/auth/v1/token?grant_type=refresh_token',{m:'POST',noauth:1,b:JSON.stringify({refresh_token:M.r})}).then(function(r){refP=null;
     if(r.s===200&&r.j&&r.j.access_token){setSess(r.j);return true}
-    if(r.s>=400&&r.s<500){M.a=M.r=null;mput();ST='err';return false}
+    if(r.s===400||r.s===401||r.s===403){M.last=M.pseudo||M.last;M.a=M.r=null;M.lost=1;if(M.syncUid&&M.syncUid===M.uid)M.dirty=1;mput();ST='err';try{lost262()}catch(e){}return false}
     throw new Error('http '+r.s)},function(e){refP=null;throw e});
   return refP}
 function rest(path,o){o=o||{};return ensure().then(function(ok){if(!ok)throw new Error('auth');return api(path,o)}).then(function(r){
@@ -20999,14 +20999,34 @@ var st=document.createElement('style');st.textContent=[
 '.jz8k{font:400 16px var(--game);width:26px;text-align:center;color:#8a3a00}.jz8nm{flex:1;min-width:0;display:flex;flex-direction:column}.jz8nm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jz8nm small{color:#7a5a24;font-size:12px}.jz8r em{font:400 13px var(--game);color:#1f7a37;font-style:normal}'
 ].join('');document.head.appendChild(st);
 /* ---------- démarrage ---------- */
+function site262(){try{return !!window.__SITE||/(^|\.)github\.io$|(^|\.)netlify\.app$/.test(location.hostname)}catch(e){return false}}
+var LOST262=0;
+function first262(msg){TAB=M.last?'in':'up';showLogin(msg||'');try{var u=document.getElementById('jz8u');if(u&&M.last&&!u.value)u.value=M.last}catch(e){}}
+function tryLost262(){if(!LOST262)return;if(M.r){LOST262=0;return}var fight=false;try{fight=!!(typeof B!=='undefined'&&B&&!B.over)}catch(e){}
+  if(fight){setTimeout(tryLost262,1500);return}
+  LOST262=0;TAB='in';showLogin('Ta session a expiré. Reconnecte-toi pour retrouver ta partie.');try{var u=document.getElementById('jz8u');if(u&&M.last&&!u.value)u.value=M.last}catch(e){}}
+function lost262(){if(!site262())return;LOST262=1;setTimeout(tryLost262,0)}
+function hello262(){try{if(M.r&&M.pseudo){M.lost=0;mput()}}catch(e){}}
 function start(){
-  if(M.r)ov('<div class="jz8cd"><div class="jz8t">Panthéon</div><p class="jz8p">Connexion à ton compte…</p><div class="jz8sp"></div><button class="jz8lk" id="jz8off" style="visibility:hidden" data-act="jz8skipsync">Continuer hors ligne</button></div>');
-  var off=setTimeout(function(){var x=document.getElementById('jz8off');if(x)x.style.visibility='visible'},5000);
-  var tm=setTimeout(function(){if(!RELOAD&&!CF&&M.r){ovClose()}},9000);
+  var site=site262();
+  if(M.r){
+    ov('<div class="jz8cd"><div class="jz8t">Panthéon</div><p class="jz8p">Connexion à ton compte'+(M.pseudo?' <b>'+esc(M.pseudo)+'</b>':'')+'…</p><div class="jz8sp"></div><button class="jz8lk" id="jz8off" style="visibility:hidden" data-act="jz8skipsync">Continuer hors ligne</button></div>');
+    var off=setTimeout(function(){var x=document.getElementById('jz8off');if(x)x.style.visibility='visible'},5000);
+    var tm=setTimeout(function(){if(!RELOAD&&!CF&&M.r&&!LOST262){ovClose()}},9000);
+    OK=true;
+    pull().then(function(){clearTimeout(tm);clearTimeout(off);if(!RELOAD&&!CF){ovClose();pushProf();hello262()}},
+      function(e){clearTimeout(tm);clearTimeout(off);if(!M.r){if(!site)ovClose();return}
+        ST='off';OK=false;PS=String(e&&e.message||e).slice(0,80);ovClose();if(site)banner('Serveur injoignable pour l’instant : tu joues hors ligne, ta partie sera envoyée dès que possible.')});
+    return}
+  if(site){
+    /* pas de compte connecté : on le propose tout de suite, à chaque lancement, sans attendre le serveur */
+    first262(M.lost?'Reconnecte-toi pour retrouver ta partie.':'');
+    api('/auth/v1/health',{noauth:1,to:12000}).then(function(r){OK=true;PS=r.s},function(e){OK=false;ST='off';PS=String(e&&e.message||e).slice(0,80);
+      try{var m=document.getElementById('jz8m');if(m&&!m.textContent)m.textContent='Serveur de comptes injoignable pour l’instant. Vérifie ta connexion, ou joue sans compte.'}catch(x){}});
+    return}
   api('/auth/v1/health',{noauth:1,to:7000}).then(function(r){OK=true;PS=r.s},function(e){OK=false;PS=String(e&&e.message||e).slice(0,80)}).then(function(){
-    if(!OK){ST='off';clearTimeout(tm);clearTimeout(off);if(M.r)ovClose();if(window.__SITE)banner('Serveur de comptes injoignable ('+PS+') : le jeu fonctionne hors ligne.');return}
-    if(M.r)return pull().then(function(){clearTimeout(tm);clearTimeout(off);if(!RELOAD&&!CF){ovClose();pushProf()}},function(){ST='off';clearTimeout(tm);clearTimeout(off);ovClose()});
-    clearTimeout(tm);clearTimeout(off);if(!M.skip)showLogin('')})}
+    if(!OK){ST='off';return}
+    if(!M.skip)showLogin('')})}
 start();
 window.__jz8={rest:rest,loc:loc,sumr:sumr,M:M,pull:pull,push:push,flush:flush,st:function(){return{ST:ST,OK:OK,busy:busy,RELOAD:RELOAD}}};
 }catch(err){try{console.warn('e128',err)}catch(_){}}})();
@@ -24901,7 +24921,7 @@ function zone(c){try{return chapName((c-1)*50+1)}catch(e){return ''}}
 function init(){if(S.ci203&&S.co203)return;var c=chOf(story());S.ci203=S.ci203||{};S.co203=S.co203||{};for(var k=1;k<c;k++){S.ci203[k]=1;S.co203[k]=1}
   /* joueur au milieu d'un chapitre : son début est derrière lui aussi */
   if(((story()-1)%50)>0)S.ci203[c]=1}
-function scene(){try{if(typeof S==='undefined'||!S||S.view!=='battle'||S.pp!==4||busy())return;init();var n=S.stage||1,c=chOf(n);
+function scene(){try{if(typeof S==='undefined'||!S||S.view!=='battle'||S.pp!==4||busy())return;var _l262=document.getElementById('launcher');if((_l262&&!_l262.hidden)||document.getElementById('jz8ov'))return;init();var n=S.stage||1,c=chOf(n);
   /* 1) fin du chapitre précédent (ou du dernier, une fois le niveau 1000 gagné) */
   var e=(n===1000&&S.cleared&&S.cleared[1000])?20:(c>1?c-1:0);
   if(e&&!S.co203[e]&&S.cleared&&S.cleared[e*50]){S.co203[e]=1;try{save()}catch(x){}var d=CH[e-1];
@@ -27551,6 +27571,73 @@ function seen(ev){try{if(!C.on||!S||!S.nw261||S.view!=='home')return;var t=ev.ta
 ['pointerdown','click'].forEach(function(t){document.addEventListener(t,seen,true)});
 setInterval(tick,250);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
 }catch(e){try{console.error('e261',e)}catch(_){}}})();
+/* e262 (5 déc 2026, demandes de Jordan à 9 h 02) — quatre réglages.
+   (1) COMPTE. Sur le site, tant qu'aucun compte n'est connecté, l'écran de connexion s'affiche à CHAQUE lancement, tout de suite (sans attendre la réponse du serveur,
+       même si « Jouer sans compte » avait été choisi une autre fois). Un compte déjà connecté se reconnecte seul ; si le serveur refuse la session, l'écran de connexion
+       revient avec le pseudo déjà rempli (avant : le jeu se déconnectait en silence et ne redemandait jamais rien). La logique est dans e128 (retouchée par mk262) ;
+       ici : la ligne « Compte : … » de l'écran-titre. Préfixe : 262.
+   (2) BANDE DE LA PAGE HISTOIRE (AFK, Raid, niveau, Combattre) un peu moins haute : boutons AFK / Raid 38 px au lieu de 44, carte du niveau resserrée, nom de la zone
+       sur une ligne avec la pastille du chapitre (elle passait sous les portraits ennemis), l'astuce du niveau sur une ligne en bas de la carte. La route gagne la place.
+   (3) ÉTOILES des niveaux gagnés : centrées juste au-dessus du rond (elles partaient à droite : leur boîte était plus étroite que les trois étoiles).
+   (4) HISTOIRE : voir mk262 (plus aucune ancienne scène dialoguée ne se lance toute seule ; restent le prologue par « Commencer l'histoire » et les cartes de début et
+       de fin des 20 chapitres, jamais par-dessus l'écran-titre). Réglage : window.__c262.on=0 (bande et étoiles). */
+(function(){try{
+var C=window.__c262={on:1,v:1};
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var P='html body main#main[data-v=battle] ',css=
+ /* (3) étoiles au-dessus des ronds */
+ '.rzn .rst{width:max-content!important;max-width:none!important;transform:translate(-50%,-3px)!important}.rn .rst{width:max-content!important;max-width:none!important}.rzn .rst .sti,.rn .rst .sti{max-width:none!important;flex:none!important}'+
+ /* (2) bande de la page Histoire */
+ P+'.rdi .afkb,'+P+'.rdi .rdraid{height:38px!important;bottom:calc(100% + 7px)!important}'+
+ P+'.rdi .afkb .afi{width:29px!important;height:29px!important}'+P+'.rdi .afkb .afi img{width:22px!important;height:22px!important}'+
+ P+'.rdi .rdraid .rri{width:28px!important;height:28px!important}'+P+'.rdi .rdraid .rri img{width:21px!important;height:21px!important}'+
+ P+'.road{clip-path:inset(0 0 47px 0)!important;-webkit-clip-path:inset(0 0 47px 0)!important}'+
+ P+'.pg183.c183{height:28px!important;margin-bottom:5px!important}'+
+ P+'.rdi .adv2.x49{padding:5px 8px 5px 11px!important;flex-wrap:wrap!important;row-gap:3px!important;position:relative}'+
+ P+'.rdi .adv2.x49 .xt{gap:3px!important;min-width:0}'+
+ P+'.rdi .adv2.x49 .xt>small{white-space:nowrap!important;width:max-content!important;max-width:206px;display:flex!important;align-items:center;gap:6px;position:relative;z-index:1}'+
+ P+'.rdi .adv2.x49 .xt>small .ch203t{margin-left:0!important;flex:none;letter-spacing:0;font-size:10px!important;line-height:1.3!important;padding:0 6px!important}'+
+ P+'.rdi .adv2.x49 .xt>b>.ch203t{display:none!important}'+
+ P+'.rdi .adv2.x49 .xp{align-self:flex-end!important;padding-top:0!important;margin-bottom:2px!important;gap:3px!important}'+
+ P+'.rdi .adv2.x49 .xp .mp:not(.mb){width:25px!important;height:25px!important}'+P+'.rdi .adv2.x49 .xp .mp.mb{width:30px!important;height:30px!important}'+
+ P+'.rdi .adv2.x49 .xt>b{font-size:19px!important;line-height:1.1!important;white-space:nowrap!important;text-align:left!important}'+
+ P+'.rdi .adv2.x49>.btn{padding-left:9px!important;padding-right:9px!important}'+
+ P+'.rdi .adv2.x49>.edb59{flex:0 0 100%!important;margin:0!important;text-align:left!important;line-height:1.2!important}'+
+ P+'.rdi .sb160{min-height:29px!important;margin-top:5px!important}'+P+'.rdi .y57r{margin-top:5px!important}'+
+ P+'.rdi .y57r .rpl,'+P+'.rdi .y57r .rnext{min-height:29px!important;height:29px!important}'+
+ /* (1) ligne du compte sur l'écran-titre */
+ '#acc262{position:absolute;left:50%;transform:translateX(-50%);z-index:3;width:max-content;max-width:86%;padding:5px 13px;border-radius:999px;background:rgba(12,8,30,.62);border:1px solid rgba(255,226,150,.45);color:#fbeecb;font:600 12px/1.25 var(--ui,system-ui);text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.6)}'+
+ '#acc262 b{color:#ffe08a}#acc262.no262{cursor:pointer}#acc262 u{color:#ffe08a;text-underline-offset:2px}';
+var st=document.createElement('style');st.id='e262';st.textContent=css;document.head.appendChild(st);
+/* (2) la pastille du chapitre rejoint le nom de la zone ; l'astuce du niveau passe en bas de la carte, sur toute la largeur */
+function band(){try{if(!C.on){if(st.parentNode)st.remove();return}if(!st.parentNode)document.head.appendChild(st);
+  var c=document.querySelector('main#main[data-v=battle] .rdi .adv2.x49');if(!c)return;
+  var xt=c.querySelector('.xt');if(!xt)return;var sm=xt.querySelector(':scope>small'),b=xt.querySelector(':scope>b'),tip=xt.querySelector('.edb59'),ch=0;
+  /* la pastille d'origine (posée par e203 dans le titre) est masquée par le style ; sa copie suit le nom de la zone */
+  if(sm&&b&&window.__ch203){var m=/^Niveau (\d+)/.exec((b.firstChild&&b.firstChild.nodeType===3?b.firstChild.textContent:b.textContent).trim());
+    if(m){var lb=window.__ch203.label(+m[1]),t=sm.querySelector(':scope>.ch203t');if(!t){t=document.createElement('i');t.className='ch203t';t.style.fontStyle='normal';sm.appendChild(t);ch=1}if(t.textContent!==lb)t.textContent=lb}}
+  if(tip){c.appendChild(tip);ch=1}
+  if(ch){try{if(typeof rdScroll==='function')rdScroll()}catch(e){}}
+  /* le sélecteur de dizaine suit la route (5 px au-dessus de la carte), même quand la carte vient de changer de hauteur */
+  var rd=document.getElementById('road'),pg=document.querySelector('main#main[data-v=battle] .pg183');
+  if(rd&&pg){var rdi=c.closest('.rdi'),want=rdi?(rdi.offsetHeight+(parseFloat(getComputedStyle(rdi).bottom)||0)):0;
+    if(want&&Math.abs((parseFloat(rd.style.bottom)||0)-want)>0.5){rd.style.bottom=want+'px';try{rd.style.setProperty('--rh152',rd.clientHeight+'px')}catch(e){}}
+    var pb=((parseFloat(rd.style.bottom)||0)+5)+'px';if(pg.style.bottom!==pb)pg.style.bottom=pb}}catch(e){}}
+/* (1) écran-titre : on voit tout de suite si un compte est connecté */
+function site(){try{return !!window.__SITE||/(^|\.)github\.io$|(^|\.)netlify\.app$/.test(location.hostname)}catch(e){return false}}
+function accLine(){try{var L=document.getElementById('launcher'),e=document.getElementById('acc262');if(!L||L.hidden){if(e)e.remove();return}
+  var go=document.getElementById('lgo'),J=window.__jz8;if(!go||go.hidden||!J){if(e)e.remove();return}
+  var M=J.M,on=!!(M.r&&M.pseudo);if(!on&&!site()){if(e)e.remove();return}
+  var h=on?'Compte : <b>'+esc(M.pseudo)+'</b> · connecté':'Aucun compte connecté · <u>Se connecter</u>',k=(on?'1':'0')+h;
+  if(!e){e=document.createElement('div');e.id='acc262';(go.parentNode||L).appendChild(e)}
+  if(e._k!==k){e._k=k;e.innerHTML=h;e.className=on?'ok262':'no262'}
+  e.style.top=(go.offsetTop+go.offsetHeight+5)+'px'}catch(x){}}
+function tapAcc(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('#acc262.no262');if(!t)return;ev.preventDefault();ev.stopPropagation();
+  var b=document.createElement('button');b.setAttribute('data-act','jz8login');b.style.display='none';document.body.appendChild(b);b.click();b.remove()}catch(e){}}
+document.addEventListener('click',tapAcc,true);
+function tick(){band();accLine()}
+setInterval(tick,300);try{(window.__now257=window.__now257||[]).push(band)}catch(e){}tick();
+}catch(e){try{console.error('e262',e)}catch(_){}}})();
 
 
 
