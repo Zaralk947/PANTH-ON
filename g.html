@@ -28390,6 +28390,88 @@ function onEv(ev){var o=document.getElementById('sp266');if(!o)return;var t=ev.t
 ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','click'].forEach(function(e){window.addEventListener(e,onEv,true)});
 C.need=need;C.ask=function(){ask(7,null,[7])};
 }catch(e){try{console.error('e266',e)}catch(_){}}})();
+/* e267 (5 déc 2026, demandes de Jordan) :
+   (1) « un petit bandeau … qui indique l'XP qu'on a et le nombre d'objets qu'on a pour augmenter les persos … dans tous les trucs d'amélioration …
+       comme celui des éclairs » : une rangée de petites pastilles (même dessin que le compteur d'éclairs de l'Invocation) qui montrent ce que le joueur
+       possède de chaque ressource utile à l'écran ouvert : fiche d'un héros (EXP, pièces, pierres de dépassement, + poussière d'étoile à ★5),
+       forge d'une pièce d'équipement (éclats de forge, pièces, + orichalque au niveau maximum), arme de Panthéon (Essences de Lumière),
+       set élémentaire (essence de l'élément). Le nombre passe en rouge quand il ne suffit pas pour la prochaine amélioration. Toucher une pastille dit à quoi elle sert.
+   (2) « le héros, quand on clique dessus, il prenne un peu plus de place en termes de hauteur » : le haut de la fiche passe de 44 % à 50 % de l'écran.
+   (3) l'icône des Essences de Lumière manquait (image cassée dans la fiche de l'arme) : a/ess_lumiere.webp ajoutée (teinte dorée de l'icône d'Éther).
+   (4) Odyssée (photo de Jordan, 11 h 28 : « ça affiche mal ») : carte en pleine page, texte des étiquettes dans leur pastille.
+   Réglage : window.__c267 = {on, stage}. Préfixe : 267. */
+(function(){try{
+var C=window.__c267={on:1,stage:50};
+var st=document.createElement('style');st.textContent=
+ '.rb267{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:6px;margin:0 0 5px;padding:0;min-width:0}'+
+ '.rp267{flex:0 1 auto;min-width:0;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px 0 3px;border-radius:999px;border:1.5px solid #ffe9a8;background:linear-gradient(180deg,#3550c8,#4359e0);color:#fff;box-shadow:0 1.5px 0 #1b33c8,0 2px 5px rgba(0,0,0,.28);font:800 12px/1 var(--ui,system-ui);letter-spacing:.01em;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}'+
+ '.rp267 img,.rp267 svg,.rp267 .cur{width:17px!important;height:17px!important;flex:0 0 auto;margin:0!important;filter:none!important;object-fit:contain}'+
+ '.rp267 b{font:inherit;color:inherit;overflow:hidden;text-overflow:ellipsis}.rp267 i:not(.or240){font:800 13px/1 var(--ui,system-ui);font-style:normal;color:#ffd24a;width:17px;text-align:center}.rp267 i.or240{flex:0 0 auto;margin:0 1px 0 3px}'+
+ '.rp267.lo267 b{color:#ffb3a6}.rp267.lo267{border-color:#ff9c8c}'+
+ /* fiche d'un héros : le bandeau au-dessus des boutons du bas ; le haut de la fiche plus grand */
+ 'html body #modal .sheet.fs .fbar{padding-top:5px!important}'+
+ 'html body #modal .sheet.fs .fstage{flex:0 0 var(--st267,50%)!important}'+
+ /* forge, arme, set : bandeau dans la feuille */
+ '#gm .rb267,.rb267.in267{margin:8px 0 8px}'+
+ /* (4) Odyssée : la carte remplit la page (elle gardait un rapport 2/3 : bandes bleues sur un écran haut, et la classe « st » lui donnait par collision un cadre blanc) ;
+    les étiquettes prennent la largeur de leur texte (l'icône, à cause de max-width:100 %, n'était pas comptée : le texte sortait de la pastille) */
+ 'html body #main .odmap .st{width:100%!important;height:100%!important;aspect-ratio:auto!important;border:0!important;border-radius:0!important;padding:0!important;display:block!important;box-shadow:none!important;min-width:0!important}'+
+ 'html body #app main#main[data-v="odys"] .odmap{padding-bottom:22px!important;background:#065372!important}'+
+ 'html body #main .odmap .bn{width:max-content!important;max-width:none!important;letter-spacing:.02em!important}html body #main .odmap .bn .ic201o{max-width:none!important;flex:0 0 auto}html body #main .odmap .bn small{letter-spacing:.04em!important}';
+document.head.appendChild(st);
+try{document.documentElement.style.setProperty('--st267',(C.stage||50)+'%')}catch(e){}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function nf(n){n=Math.max(0,Math.floor(+n||0));if(n>=1e7)return (Math.round(n/1e5)/10).toLocaleString('fr-FR')+' M';return n.toLocaleString('fr-FR')}
+function ic(x){try{return String(x||'').replace(/ class="[^"]*"/,' class="cur"')}catch(e){return ''}}
+function pill(k,icon,n,need,name,use){var lo=need!=null&&(+n||0)<need;
+  return '<button type="button" class="rp267'+(lo?' lo267':'')+'" data-rp267="'+k+'" aria-label="'+esc(name)+' : '+nf(n)+'" data-t="'+esc(name+' : tu en as '+nf(n)+(need!=null?(lo?' (il en faut '+nf(need)+')':''):'')+'. '+use)+'">'+icon+'<b>'+nf(n)+'</b></button>'}
+function put(host,where,html,cls){   /* pose ou met à jour le bandeau ; ne touche au DOM que si le contenu change */
+  if(!host)return;var sig=html,old=null,L=host.querySelectorAll('.rb267'),i;
+  for(i=0;i<L.length;i++){if(L[i].parentNode===host||where.ref&&L[i].parentNode===where.ref.parentNode){old=L[i];break}}
+  if(!html){if(old)old.remove();return}
+  if(old&&old._s267===sig)return;
+  var d=old||document.createElement('div');d.className='rb267'+(cls?' '+cls:'');d.innerHTML=html;d._s267=sig;
+  if(!old){if(where.ref&&where.ref.parentNode)where.ref.parentNode.insertBefore(d,where.after?where.ref.nextSibling:where.ref);else host.insertBefore(d,host.firstChild)}}
+var I={};
+function icons(){try{I.exp=ic(EXPI)}catch(e){}try{I.gold=ic(COIN)}catch(e){}try{I.stone=ic(STNI)}catch(e){}try{I.trn=ic(TRNI)}catch(e){}
+  try{I.lum=ic(essI('lumiere'))}catch(e){}}
+function hero(){var sh=document.querySelector('#modal .sheet.fs'),fb=sh&&sh.querySelector('.fbar');if(!fb)return;
+  var id='';try{var a=sh.querySelector('.lorebtn[data-lore]');id=a?a.getAttribute('data-lore'):'';if(!S.heroes[id]){a=fb.querySelector('[data-id]');id=a?a.getAttribute('data-id'):''}}catch(e){}
+  var o=S.heroes&&S.heroes[id];if(!o){put(fb,{},'');return}
+  var cap=capOf(o),atcap=o.lvl>=cap,max=o.lvl>=MAXLV,cp=!!o.cp,h='';
+  h+=pill('exp',I.exp||'<i>✦</i>',S.exp||0,(!cp&&!atcap)?xpCost(o.lvl):null,'EXP','Elle sert à monter le niveau des héros.');
+  h+=pill('gold',I.gold||'<i>●</i>',S.gold||0,cp||max?null:(atcap?brkGold(o):lvCost(o.lvl)),'Pièces d’or','Chaque amélioration en coûte.');
+  h+=pill('stone',I.stone||'<i>◆</i>',S.stone||0,(!cp&&atcap&&!max)?brkStones(o):null,'Pierres de dépassement','Elles débloquent le plafond de niveau d’un héros.');
+  try{if((o.stars||0)>=4&&window.__st225&&window.__st225.on&&(o.rs||0)<window.__st225.max)h+=pill('sd','<i>★</i>',S.sd||0,null,'Poussière d’étoile','Elle sert aux étoiles rouges, après ★5.')}catch(e){}
+  put(fb,{},h)}
+function gear(){var sh=document.querySelector('#gm .gsheet');if(!sh)return;
+  var b=[].filter.call(sh.querySelectorAll('button'),function(x){return /^Améliorer\s*\+/.test((x.textContent||'').trim())})[0];
+  var idEl=b||sh.querySelector('[data-act="gunequip"],[data-act="gchg"],[data-act="gequip"]'),g=null;try{g=idEl?gById(+idEl.getAttribute('data-id')):null}catch(e){}
+  try{if(!g&&sh.querySelector('.gh'))g=gById(S._gg)}catch(e){}
+  if(!g)return;var max=g.lv>=GMAXLV,h='';
+  h+=pill('trn',I.trn||'<i>◆</i>',S.trn||0,max?null:gSt(g),'Éclats de forge','Ils servent à améliorer l’équipement.');
+  h+=pill('gold',I.gold||'<i>●</i>',S.gold||0,max?null:gGold(g),'Pièces d’or','Chaque amélioration en coûte.');
+  var box=sh.querySelector('.tp240'),tp=box&&box.querySelector('[data-ep240="tp"]');
+  if(max&&!box)return;                       /* niveau maximum sans trempe : rien à dépenser ici */
+  if(max){var nd=null;try{var m=/·\s*(\d+)\s*·/.exec(tp?tp.textContent:'');if(m)nd=+m[1]}catch(e){}
+    h=pill('ori','<i class="or240"></i>',S.ori||0,tp?nd:null,'Orichalque','Il sert à tremper une pièce au niveau maximum. Il se gagne dans le Pass d’événement.')+pill('gold',I.gold||'<i>●</i>',S.gold||0,null,'Pièces d’or','Chaque amélioration en coûte.')}
+  var ref=max?box:(b||sh.querySelector('.gnote'));
+  if(ref)put(sh,{ref:ref},h,'in267');else{var gl=sh.querySelector('.gln');put(sh,gl?{ref:gl,after:1}:{},h,'in267')}}
+function weapon(){var b=document.querySelector('[data-act="pwup"]');if(!b)return;var sh=b.closest('.sheet,.gsheet,[class*=sheet]')||b.parentNode;if(!sh)return;
+  var need=null;try{var m=/(\d[\d\s  ]*)\s*$/.exec((b.textContent||'').trim());if(m)need=+m[1].replace(/[^\d]/g,'')}catch(e){}
+  var h=pill('lum',I.lum||'<i>✦</i>',(S.ess&&S.ess.lumiere)||0,need,'Essences de Lumière','Elles fabriquent et améliorent l’arme de Panthéon.');
+  var ref=sh.querySelector('h3,h2');put(sh,ref?{ref:ref,after:1}:{},h,'in267')}
+function relic(){var b=document.querySelector('#gm [data-act="grup"]');if(!b)return;var sh=b.closest('.gsheet')||b.parentNode,e=b.getAttribute('data-id');if(!sh||!e)return;
+  var need=null;try{var m=/(\d[\d\s\u202f\u00a0]*)\s*$/.exec((b.textContent||'').trim());if(m)need=+m[1].replace(/[^\d]/g,'')}catch(x){}
+  var nm='Essences';try{nm='Essences '+(/^[EÉAIOU]/i.test(EL[e])?'d’':'de ')+EL[e]}catch(x){}
+  var h=pill('ess',ic(essI(e)),relEss(e),need,nm,'Elles montent la rareté du set élémentaire. On en trouve dans les coffres et les boutiques de portail.');
+  var ref=sh.querySelector('h3,h2');put(sh,ref?{ref:ref,after:1}:{},h,'in267')}
+function tick(){try{if(!C.on)return;if(!I.exp)icons()}catch(e){}try{hero()}catch(e){}try{gear()}catch(e){}try{weapon()}catch(e){}try{relic()}catch(e){}}
+setInterval(tick,300);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
+function tap(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[data-rp267]');if(!t)return;ev.stopPropagation();ev.preventDefault();if(ev.type==='click'){try{toast(t.getAttribute('data-t'))}catch(e){}}}catch(e){}}
+window.addEventListener('pointerdown',tap,true);window.addEventListener('click',tap,true);
+window.__c267.tick=tick;
+}catch(e){try{console.error('e267',e)}catch(_){}}})();
 
 
 
