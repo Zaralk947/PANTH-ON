@@ -28472,6 +28472,74 @@ function tap(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[dat
 window.addEventListener('pointerdown',tap,true);window.addEventListener('click',tap,true);
 window.__c267.tick=tick;
 }catch(e){try{console.error('e267',e)}catch(_){}}})();
+/* e268 (5 déc 2026, 11 h 54, Jordan) :
+   (1) Menu des quêtes : ses 3 nouvelles images (coffres bleu / pourpre / blanc-or fermés et ouverts, barre en bronze doré à têtes de lion, médaillons de palier,
+       sceau « quête terminée », sablier) rangées dans a/q268.webp (cut268.py). Les coffres sont plus gros et ne sont plus délavés avant leur palier ;
+       le remplissage doré tombe dans la rainure de la barre. Tout passe par html.q268, posé quand l'image est chargée (sinon l'ancien dessin reste).
+   (2) Cité : « il faut qu'ils soient bien alignés … l'objectif, par exemple, il est mal aligné ». Les raccourcis des deux côtés sont rangés sur une grille,
+       identique à gauche et à droite, dans les 4 coins laissés libres par les portails : en haut Agenda, Marché | Roue, Baptême ; en bas Quêtes, Légion | Objectif, Abîme, Jeux.
+       Deux colonnes par coin (celle du bord d'abord), mêmes lignes des deux côtés.
+   Réglages : window.__c268 = {on, q, cite}. Préfixe : 268. */
+(function(){try{
+var C=window.__c268={on:1,q:1,cite:1};
+var P='html.q268 body #modal#modal#modal#modal#modal#modal#modal#modal .sheet.qs ',A='url(a/q268.webp)';
+var st=document.createElement('style');st.textContent=
+ 'html body main#main[data-v="home"] .rail.jz9c>.sb em{text-shadow:-1px -1px 0 #1b2a8a,1px -1px 0 #1b2a8a,-1px 1px 0 #1b2a8a,1px 1px 0 #1b2a8a,0 2px 3px rgba(0,0,40,.75)!important}'+
+ /* Cité : restes des anciens dessins (carreau blanc, carreau brun) sous les nouvelles icônes ; l'étiquette passe toujours devant l'icône */
+ 'html body main#main[data-v="home"] .rail .sb .si:has(img[data-k201])::before,html body main#main[data-v="home"] .rail .sb .si:has(img[data-k201])::after{content:none!important;display:none!important}'+
+ 'html body main#main[data-v="home"] .rail.jz9c .sb .si{background:none!important;border:0!important;box-shadow:none!important}'+
+ 'html body main#main[data-v="home"] .rail .sb em,html body main#main[data-v="home"] .rail .sb small{position:relative;z-index:2}'+
+ /* barre */
+ P+'.qgw{filter:none!important}'+
+ P+'.qrail{background:none!important;overflow:visible!important}'+
+ P+'.qrail::before{content:"";position:absolute;left:-2.12%;width:104.05%;top:50%;translate:0 -50%;aspect-ratio:1645/225;background:'+A+' 0 93.44%/100% auto no-repeat;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(40,18,0,.45))}'+
+ P+'.qrail .qf{position:absolute!important;left:11.1%!important;right:auto!important;width:77.6%!important;top:50%!important;bottom:auto!important;translate:0 -50%!important;height:auto!important;aspect-ratio:16.14!important;margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;background:none!important;box-shadow:none!important;overflow:hidden!important}'+
+ P+'.qrail .qf>i{display:block!important;height:100%!important;min-width:0;border-radius:999px!important;background:linear-gradient(180deg,#fff6b8 0,#ffd54a 38%,#f59a16 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(150,70,0,.35),0 0 8px rgba(255,200,70,.9)!important;border:0!important}'+
+ /* coffres */
+ P+'.qrail .qm .qc{width:78px!important;height:78px!important;bottom:79%!important;top:auto!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;filter:none!important;opacity:1!important}'+
+ P+'.qrail:has(.qm:nth-child(6)) .qm .qc{width:64px!important;height:64px!important}'+
+ P+'.qrail .qm .qc .qci{display:block!important;width:100%!important;height:100%!important;background:'+A+' 33.333% 0/400% 400% no-repeat!important;filter:drop-shadow(0 2px 2px rgba(40,18,0,.5))!important;opacity:1!important}'+
+ P+'.qrail .qm:nth-child(2) .qc .qci{background-position:0 0!important}'+
+ P+'.qrail .qm:last-child .qc .qci{background-position:66.667% 0!important}'+
+ P+'.qrail .qm .qc.got .qci{background-position-y:33.333%!important}'+
+ P+'.qrail .qm .qc.rdy .qci{filter:drop-shadow(0 0 5px #ffe07a) drop-shadow(0 0 10px #ffb52e)!important}'+
+ /* médaillons de palier */
+ P+'.qrail .qm .qn{top:88%!important;width:36px!important;min-width:0!important;height:36px!important;padding:0!important;border:0!important;border-radius:50%!important;box-shadow:none!important;background:'+A+' 0 66.667%/400% 400% no-repeat!important;color:#fff!important;font:800 16px/36px var(--ui,system-ui)!important;text-align:center!important;text-shadow:0 1px 1px rgba(0,0,0,.6)!important}'+
+ P+'.qrail .qm .qn.rdy,'+P+'.qrail .qm .qn.got{width:44px!important;height:38px!important;line-height:38px!important;background-position:33.333% 66.667%!important;color:#5a3300!important;text-shadow:0 1px 0 rgba(255,255,255,.5)!important}'+
+ /* sceau des quêtes récupérées, sablier */
+ P+'.qr.cl .qbt{background:'+A+' 66.667% 66.667%/400% 400% no-repeat!important;width:46px!important;height:46px!important;flex:0 0 46px!important;transform:rotate(-6deg)!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 2px 2px rgba(40,18,0,.45))!important;opacity:1!important;font-size:0!important;color:transparent!important;-webkit-text-stroke:0!important;text-shadow:none!important;margin-top:-6px!important}'+
+ P+'.qr.cl .qbt::before,'+P+'.qr.cl .qbt::after{content:none!important;display:none!important}'+
+ P+'.qtm::before{content:"";display:inline-block;width:18px;height:22px;margin-right:5px;vertical-align:-5px;background:'+A+' 100% 66.667%/400% 400% no-repeat}';
+document.head.appendChild(st);
+try{var im=new Image();im.onload=function(){if(C.on&&C.q)document.documentElement.classList.add('q268')};im.src='a/q268.webp'}catch(e){}
+
+/* ---------- (2) Cité : grille des raccourcis ---------- */
+var ZONE={cal42:'LT',shop:'LT',quests:'LB','Légion':'LB',rwshow:'RT',jzbf:'RT',g91open:'RB','Abîme':'RB','Jeux':'RB'};
+var ORD=['cal42','shop','quests','Légion','rwshow','jzbf','g91open','Abîme','Jeux'];
+function keyOf(b){var a=b.getAttribute('data-act')||'',i=b.getAttribute('data-id')||'';if(ZONE[a])return a;if(ZONE[i])return i;var t=(b.textContent||'').trim();for(var k in ZONE)if(t.indexOf(k)===0)return k;return ''}
+function setp(e,k,v){if(e.style.getPropertyValue(k)!==v||e.style.getPropertyPriority(k)!=='important')e.style.setProperty(k,v,'important')}
+function lay(){try{
+  if(!C.on||!C.cite)return;var m=document.querySelector('main#main[data-v="home"]');if(!m)return;
+  var L=m.querySelector('.rail.jz9l'),R=m.querySelector('.rail.jz9r'),t0=m.querySelector('.pcard.w0'),t1=m.querySelector('.pcard.w1');if(!L||!R||!t0||!t1)return;
+  var top=m.querySelector('.rail.c.t'),hr=(L.offsetParent||m).getBoundingClientRect(),W=hr.width;
+  var all=[].filter.call(m.querySelectorAll('.rail.jz9l>.sb,.rail.jz9r>.sb'),function(b){return getComputedStyle(b).display!=='none'});
+  var z={LT:[],LB:[],RT:[],RB:[]};
+  all.forEach(function(b){var k=keyOf(b),zz=ZONE[k]||(b.parentNode===L?'LB':'RB');b._k268=k;b._o268=k?ORD.indexOf(k):99;z[zz].push(b)});
+  var yT=(top?top.getBoundingClientRect().bottom:hr.top+90)+4,yB=Math.max(t0.getBoundingClientRect().bottom,t1.getBoundingClientRect().bottom)+6,cw=51,gap=5,m0=3;
+  /* mêmes lignes à gauche et à droite : la hauteur d'une ligne est celle du plus haut raccourci des deux côtés */
+  function rows(a,b){var n=Math.max(Math.ceil(a.length/2),Math.ceil(b.length/2)),h=[],i;for(i=0;i<n;i++){var mx=0;[a[2*i],a[2*i+1],b[2*i],b[2*i+1]].forEach(function(e){if(e)mx=Math.max(mx,e.offsetHeight)});h.push(mx)}return h}
+  function place(list,side,y0,h,lim){list.sort(function(a,b){return a._o268-b._o268});list.forEach(function(b,i){var col=i%2,row=(i-col)/2,y=y0,j;for(j=0;j<row;j++)y+=h[j]+gap;
+    if(lim&&row>0&&y+b.offsetHeight>lim)y=Math.max(y0+18,lim-b.offsetHeight);   /* petit écran : la 2e ligne remonte pour ne pas passer sur la carte du bas */
+    var x=side==='L'?(m0+col*(cw+gap)):(W-m0-cw-col*(cw+gap)),pr=b.parentNode.getBoundingClientRect();
+    setp(b,'position','absolute');setp(b,'left',Math.round(hr.left+x-pr.left)+'px');setp(b,'top',Math.round(y-pr.top)+'px');setp(b,'right','auto');setp(b,'bottom','auto');setp(b,'margin','0')})}
+  z.LT.sort(function(a,b){return a._o268-b._o268});z.RT.sort(function(a,b){return a._o268-b._o268});z.LB.sort(function(a,b){return a._o268-b._o268});z.RB.sort(function(a,b){return a._o268-b._o268});
+  var hT=rows(z.LT,z.RT),hB=rows(z.LB,z.RB);
+  var ad=m.querySelector('.adv2'),lim=ad?ad.getBoundingClientRect().top-3:0,limT=Math.min(t0.getBoundingClientRect().top,t1.getBoundingClientRect().top)-2;
+  place(z.LT,'L',yT,hT,limT);place(z.RT,'R',yT,hT,limT);place(z.LB,'L',yB,hB,lim);place(z.RB,'R',yB,hB,lim)}catch(e){}}
+setInterval(lay,400);try{(window.__now257=window.__now257||[]).push(function(){lay();setTimeout(lay,60)})}catch(e){}
+window.addEventListener('resize',function(){setTimeout(lay,50)});
+window.__c268.lay=lay;
+}catch(e){try{console.error('e268',e)}catch(_){}}})();
 
 
 
