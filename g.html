@@ -28692,6 +28692,50 @@ function css(){var u=C.on?(+C.up||0):0,B={SS:2.2,SP:3.2,S:3.2,R:2.6},o='';
   st.textContent=o}
 css();document.head.appendChild(st);C.set=function(up,top){if(up!=null)C.up=up;if(top!=null)C.top=top;css()};C.css=css;
 }catch(e){try{console.error('e273',e)}catch(_){}}})();
+/* e274 (5 déc 2026, 15 h 09, Jordan) : « toutes les unités … une fois que tu passes les 10 000, tu passes en K » (or, gemmes, objets, EXP, puissance, prix,
+   récompenses…). À partir de 10 000 un nombre s'écrit 10K, 12,5K, 160K, 1,2M, 3,4Md. Arrondi vers le bas (on n'affiche jamais plus que ce qu'on a) ;
+   une décimale en dessous de 100 (12,5K ; 1,2M), aucune au-dessus (160K). Les 125 affichages du jeu passent par la même fonction (toLocaleString('fr-FR')),
+   c'est elle qui est habillée : rien d'autre ne change, les calculs gardent les vrais nombres.
+   Réglage : window.__c274 = {on, from}. window.__n274(n) donne l'écriture courte ; window.__full274(n) l'écriture entière. */
+(function(){try{
+var C=window.__c274={on:1,from:1e4};
+var _tl=Number.prototype.toLocaleString;
+function ab(n){var s=n<0?'-':'',a=Math.abs(n);function f(v,u){var d=v<100?Math.floor(v*10+1e-9)/10:Math.floor(v+1e-9);return s+String(d).replace('.',',')+u}
+  if(a>=1e9)return f(a/1e9,'Md');if(a>=1e6)return f(a/1e6,'M');return f(a/1e3,'K')}
+Number.prototype.toLocaleString=function(l,o){var n=+this;
+  if(C.on&&o===undefined&&(l==='fr-FR'||l===undefined)&&isFinite(n)&&Math.abs(n)>=C.from)return ab(n);
+  return _tl.apply(this,arguments)};
+window.__n274=function(n){n=+n||0;return Math.abs(n)>=C.from?ab(n):_tl.call(n,'fr-FR')};
+window.__full274=function(n){return _tl.call(+n||0,'fr-FR')};
+try{fmt=function(n){return (+n||0).toLocaleString('fr-FR')}}catch(e){}
+}catch(e){try{console.error('e274',e)}catch(_){}}})();
+/* e275 (5 déc 2026, 15 h 11, Jordan) : page Histoire, « la grosse barre violette … vers le bas où il y a le raid … essaye de la réduire un petit peu de taille encore ».
+   Deuxième réduction (la première : e262). Boutons AFK / Raid 38 → 33 px, carte du niveau 81 → environ 68 px (titre 19 → 17 px, bouton Combattre 43 → 37 px,
+   portraits 25 → 22 px), ligne du bas 29 → 25 px, marges resserrées : environ 15 % de hauteur en moins, rendue à la route. Rien n'est retiré.
+   Réglage : window.__c275 = {on}. Classe html.c275. Préfixe : 275. */
+(function(){try{
+var C=window.__c275={on:1};
+var P='html.c275 body #app main#main[data-v=battle] ';
+var st=document.createElement('style');st.textContent=
+ P+'.rdi .afkb,'+P+'.rdi .rdraid{height:33px!important;bottom:calc(100% + 5px)!important;padding-top:2px!important;padding-bottom:2px!important}'+
+ P+'.rdi .afkb .afi{width:25px!important;height:25px!important}'+P+'.rdi .afkb .afi img{width:19px!important;height:19px!important}'+
+ P+'.rdi .rdraid .rri{width:24px!important;height:24px!important}'+P+'.rdi .rdraid .rri img{width:18px!important;height:18px!important}'+
+ P+'.rdi .afkb b,'+P+'.rdi .rdraid b{font-size:12.5px!important;line-height:1.05!important}'+P+'.rdi .afkb small,'+P+'.rdi .rdraid small{font-size:9.5px!important;line-height:1.1!important}'+
+ P+'.road{clip-path:inset(0 0 40px 0)!important;-webkit-clip-path:inset(0 0 40px 0)!important}'+
+ P+'.pg183.c183{height:25px!important;margin-bottom:4px!important}'+
+ P+'.rdi .adv2.x49{padding:3px 7px 3px 10px!important;row-gap:1px!important}'+
+ P+'.rdi .adv2.x49 .xt{gap:1px!important}'+
+ P+'.rdi .adv2.x49 .xt>b{font-size:17px!important;line-height:1.05!important}'+
+ P+'.rdi .adv2.x49 .xt>small{font-size:9.5px!important;line-height:1.2!important}'+
+ P+'.rdi .adv2.x49 .xp .mp:not(.mb){width:22px!important;height:22px!important}'+P+'.rdi .adv2.x49 .xp .mp.mb{width:26px!important;height:26px!important}'+
+ P+'.rdi .adv2.x49 .xp{margin-bottom:1px!important}'+
+ P+'.rdi .adv2.x49>.btn{min-height:0!important;height:37px!important;padding-top:4px!important;padding-bottom:6px!important;font-size:15px!important}'+
+ P+'.rdi .adv2.x49>.edb59{font-size:10px!important;line-height:1.15!important}'+
+ P+'.rdi .sb160{min-height:25px!important;height:25px!important;margin-top:3px!important}'+P+'.rdi .y57r{margin-top:3px!important}'+
+ P+'.rdi .y57r .rpl,'+P+'.rdi .y57r .rnext{min-height:25px!important;height:25px!important}';
+document.head.appendChild(st);
+try{document.documentElement.classList.toggle('c275',!!C.on)}catch(e){}
+}catch(e){try{console.error('e275',e)}catch(_){}}})();
 
 
 
