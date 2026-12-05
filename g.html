@@ -28540,6 +28540,24 @@ setInterval(lay,400);try{(window.__now257=window.__now257||[]).push(function(){l
 window.addEventListener('resize',function(){setTimeout(lay,50)});
 window.__c268.lay=lay;
 }catch(e){try{console.error('e268',e)}catch(_){}}})();
+/* e269 (5 déc 2026, 12 h 19, Jordan) : menu Fusion, « le bandeau en haut est gros … réduis-le un tout petit peu, genre de 10 %, et tu mets un peu plus haut
+   pour qu'on voit plus l'écran en dessous défiler ». Le bandeau FUSION passe de 340 à 306 px de large (−10 %) et remonte à la hauteur du bouton « ‹ Héros »
+   (qui reste posé sur son coin gauche) ; la phrase « 2 exemplaires = 1 étoile » ne passe plus sur le bouton « Tout fusionner ».
+   Réglage : window.__c269 = {on}. Préfixe : 269. */
+(function(){try{
+var C=window.__c269={on:1};
+var F='html.c269 body main#main[data-v="fusion"]';
+var st=document.createElement('style');st.textContent=
+ F+'>.bt191i.bt191a{max-width:306px!important;margin:-38px auto 2px!important}'+
+ F+'>.hd{margin:0 0 2px!important;min-height:0!important}'+
+ F+'>.jz5fa{margin:15px 0 4px!important}';
+document.head.appendChild(st);
+function sync(){try{document.documentElement.classList.toggle('c269',!!C.on)}catch(e){}}
+sync();window.__c269.sync=sync;
+/* le bouton « ‹ Héros » passe devant le coin du bandeau (e241 pose z-index 41 en ligne sur les deux) */
+function front(){try{if(!C.on)return;var b=document.querySelector('main#main[data-v="fusion"]>.back');if(b&&(b.style.getPropertyValue('z-index')!=='43'))b.style.setProperty('z-index','43','important')}catch(e){}}
+setInterval(front,300);try{(window.__now257=window.__now257||[]).push(function(){front();setTimeout(front,80)})}catch(e){}
+}catch(e){try{console.error('e269',e)}catch(_){}}})();
 
 
 
