@@ -29307,7 +29307,7 @@ function stars(){var n=rs(),h='';for(var i=0;i<5;i++)h+='<i class="'+(i<n?'st284
 function pTab(){var f=form(),P=pst(),o=po()||{lvl:1},lv=advLv(),h='';
   h+='<div class="pa284hero" style="--gq:'+GQ[f]+'"><div class="pa284ray"></div><img alt="Panthéon" src="'+heroImg(f)+'"><div class="pa284id"><small>Héros de Lumière · forme '+FN[f]+'</small><b>Panthéon</b><span>Niveau '+(o.lvl||1)+' · Puissance '+nf(pw())+'</span><span class="pa284st">'+stars()+'</span></div></div>';
   h+='<div class="pa284forms">'+FN.map(function(n,i){var cls=i<f?'fgot284':i===f?'fcur284':'flk284';return '<div class="pa284f '+cls+'" style="--gq:'+GQ[i]+'"><img alt="" src="'+heroImg(i)+'"><b>'+n+'</b><small>'+(i<f?'Obtenue':i===f?'Actuelle':(i===f+1?(P.got[f]?'Prête':'Histoire '+THR[i-1]):'Histoire '+THR[i-1]))+'</small></div>'+(i<3?'<u class="pa284ar">›</u>':'')}).join('')+'</div>';
-  /* évolution */
+  if(window.__c286&&window.__c286.on)h+=window.__c286.card();/* évolution */
   if(f>=3)h+='<div class="pa284card"><b class="pa284t">Évolution</b><p>Forme ultime atteinte : Panthéon est SS.</p></div>';
   else{var t=THR[f],half=Math.round(t/2),got=!!P.got[f]&&!P.used[f];
     h+='<div class="pa284card"><b class="pa284t">Évolution · '+FN[f]+' → '+FN[f+1]+'</b>';
@@ -29351,7 +29351,7 @@ function html(){var n=mReady()+tReady();
 function isOpen(){return !!document.querySelector('#modal .pa284')}
 function paint(){try{var sh=document.querySelector('#modal .sheet'),o=sh&&sh.querySelector('.pa284');if(!o)return;var b=o.querySelector('.pa284b'),y=b?b.scrollTop:0;sh.innerHTML=html();var b2=sh.querySelector('.pa284b');if(b2)b2.scrollTop=y}catch(e){}}
 function open(t){try{if(t)TAB=t;ps();openModal(html());var sh=document.querySelector('#modal .sheet');if(sh)sh.dataset.p180='pa284'}catch(e){try{console.error('pa284',e)}catch(_){}}}
-C.open=open;
+C.open=open;C.paint=paint;
 function claimCell(t,l){var p=ps(),L=lvl();if(l>L)return 0;var arr=t==='f'?p.cf:t==='p'?p.cp:p.cd,own=t==='f'?1:t==='p'?p.pr:p.db;if(!own||arr.indexOf(l)>=0)return 0;arr.push(l);giveR(t==='f'?rwF(l):t==='p'?rwP(l):rwD(l));return 1}
 function tap(ev){try{if(!C.on)return;var t=ev.target;if(!t||!t.closest)return;
   var tl=t.closest('[data-act="pan284"]');if(tl){ev.stopPropagation();ev.preventDefault();if(ev.type==='click')open();return}
@@ -29453,6 +29453,51 @@ var css=document.createElement('style');css.id='e285';css.textContent=
  '.pa284ps .pa284pi{flex:none;width:66px;height:66px;object-fit:contain;margin:-8px -4px -10px 0;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}';
 document.head.appendChild(css);
 }catch(e){try{console.error('e285',e)}catch(_){}}})();
+/* e286 (5 déc 2026, 22 h 10, Jordan : « Le fond d'écran sera payant dans le menu Panthéon ») :
+   le fond d'écran de Panthéon (prompt 1 de « Panthéon en grand », Panthéon en plein combat au sommet de l'Olympe) s'achète dans sa page.
+   - Carte « Fond d'écran Panthéon » sous ses 4 formes : aperçu, prix en gemmes ou en argent réel (« bientôt » sur le site, gratuit dans Test).
+   - Une fois acheté (S.wp286) : il remplace l'image de l'écran de lancement du jeu, et « Voir en grand » l'ouvre en plein écran
+     (appui long pour l'enregistrer comme fond d'écran du téléphone).
+   - Tant que l'image de Jordan n'est pas arrivée (window.__c286.img vide) : aperçu flouté de Panthéon SS et « Bientôt disponible ». */
+(function(){try{
+var C=window.__c286={on:1,GEM:1200,EUR:'2,99 €',img:null};
+function nf(n){try{return (+n||0).toLocaleString('fr-FR')}catch(e){return String(n)}}
+function own(){try{return !!S.wp286}catch(e){return false}}
+function gem(){try{return GEM}catch(e){return '◆'}}
+C.card=function(){if(!C.on)return '';var I=C.img,o=own(),h='<div class="pa284card wp286"><b class="pa284t">Fond d’écran Panthéon</b><div class="wp286r">';
+  h+='<button type="button" class="wp286p'+(I?'':' wp286soon')+'" data-wp286="'+(I&&o?'view':'none')+'" aria-label="Aperçu du fond d’écran">'+(I?'<img alt="" src="'+I+'">':'<img alt="" src="a/h_pantheon_ss.webp"><i>Bientôt</i>')+'</button><div class="wp286t">';
+  h+='<p>Panthéon en plein combat au sommet de l’Olympe. Il remplace l’écran de lancement du jeu, et tu peux l’enregistrer comme fond d’écran de ton téléphone.</p>';
+  if(!I)h+='<button type="button" class="pa284btn kd284" disabled>Bientôt disponible</button>';
+  else if(o)h+='<span class="pa284ok">✓ Il est à toi</span><button type="button" class="pa284btn kb284" data-wp286="view">Voir en grand</button>';
+  else h+='<button type="button" class="pa284btn '+((S.gems||0)>=C.GEM?'ko284':'kd284')+'" data-wp286="gem">'+gem()+nf(C.GEM)+'</button><button type="button" class="pa284btn kr284" data-wp286="eur">'+C.EUR+(window.__AGT?' · test gratuit':'')+'</button>';
+  return h+'</div></div></div>'};
+function launcher(){try{if(!C.img)return;var ok=0;try{ok=own()}catch(e){}if(!ok){var sv=JSON.parse(localStorage.getItem('pantheon-save-v1')||'{}');ok=!!(sv&&sv.wp286)}
+  if(!ok)return;var l=document.querySelector('#launcher .lart');if(l&&l.getAttribute('src')!==C.img)l.setAttribute('src',C.img)}catch(e){}}
+C.launcher=launcher;launcher();
+function view(){if(!C.img)return;var o=document.createElement('div');o.className='wv286';
+  o.innerHTML='<img alt="Fond d’écran Panthéon" src="'+C.img+'"><p>Appuie longtemps sur l’image pour l’enregistrer, puis mets-la en fond d’écran de ton téléphone.</p><button type="button" class="wv286x" aria-label="Fermer">×</button>';
+  o.addEventListener('click',function(ev){if(ev.target.tagName!=='IMG')o.remove()});document.body.appendChild(o)}
+C.view=view;
+function paint(){try{window.__c284.paint()}catch(e){}}
+function tap(ev){try{var t=ev.target,a=t&&t.closest&&t.closest('[data-wp286]');if(!a||!document.querySelector('#modal .pa284'))return;ev.stopPropagation();ev.preventDefault();if(ev.type!=='click')return;
+  var k=a.getAttribute('data-wp286');
+  if(k==='view'){view();return}
+  if(k==='gem'){if(own()||!C.img)return;if((S.gems||0)<C.GEM){toast('Il faut '+nf(C.GEM)+' gemmes');return}S.gems-=C.GEM;S.wp286=1;save();try{render()}catch(e){}launcher();toast('Fond d’écran Panthéon débloqué !');paint();return}
+  if(k==='eur'){if(own()||!C.img)return;if(!window.__AGT){toast('Achat en argent réel : bientôt disponible');return}S.wp286=1;save();launcher();toast('Fond d’écran Panthéon débloqué !');paint();return}
+}catch(e){}}
+window.addEventListener('click',tap,true);window.addEventListener('pointerdown',function(ev){try{var t=ev.target;if(t&&t.closest&&t.closest('[data-wp286]')&&document.querySelector('#modal .pa284'))ev.stopPropagation()}catch(e){}},true);
+var css=document.createElement('style');css.id='e286';css.textContent=
+ '.wp286r{display:flex;gap:11px;align-items:stretch}.wp286t{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px;justify-content:center}.wp286t .pa284btn{min-height:34px}'+
+ '.wp286p{position:relative;flex:none;width:84px;aspect-ratio:9/16;padding:0;border-radius:10px;overflow:hidden;border:2px solid #f4d27a;background:radial-gradient(70% 55% at 50% 42%,#fff0b8 0,#e0902a 35%,#5a1a3a 75%,#1a0f30 100%);box-shadow:0 3px 10px rgba(0,0,0,.45);cursor:pointer}'+
+ '.wp286p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}'+
+ '.wp286p.wp286soon{cursor:default}.wp286p.wp286soon img{object-fit:contain;top:8%;height:84%;filter:blur(2px) brightness(.75)}'+
+ '.wp286p i{position:absolute;left:0;right:0;bottom:8px;margin:0 auto;width:max-content;padding:2px 8px;border-radius:99px;background:rgba(15,8,35,.85);border:1px solid #f4d27a;color:#ffe9a8;font:800 10.5px/1.3 var(--ui,system-ui);font-style:normal;letter-spacing:.04em;text-transform:uppercase}'+
+ '.wv286{position:fixed;inset:0;z-index:10002;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:calc(10px + var(--sat253,env(safe-area-inset-top,0px))) 0 calc(10px + var(--sab253,env(safe-area-inset-bottom,0px)));animation:e8in .3s both}'+
+ '.wv286 img{flex:1 1 auto;min-height:0;max-width:100%;object-fit:contain;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}'+
+ '.wv286 p{flex:none;margin:0 16px;text-align:center;color:#ffe9a8;font:600 12.5px/1.35 var(--ui,system-ui)}'+
+ '.wv286x{position:absolute;top:calc(10px + var(--sat253,env(safe-area-inset-top,0px)));right:12px;width:40px;height:40px;border-radius:50%;border:2px solid #f4d27a;background:rgba(20,12,50,.8);color:#ffe9a8;font:700 24px/1 var(--ui,system-ui);cursor:pointer}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e286',e)}catch(_){}}})();
 
 
 
