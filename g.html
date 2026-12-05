@@ -28653,6 +28653,27 @@ var st=document.createElement('style');st.textContent=
 document.head.appendChild(st);
 try{document.documentElement.classList.toggle('c271',!!C.on)}catch(e){}
 }catch(e){try{console.error('e271',e)}catch(_){}}})();
+/* e272 (5 déc 2026, 14 h 17 puis 14 h 22, Jordan) : « sur chaque perso, un petit endroit où ce soit indiqué si c'est un support, un DPS, un tank ou un assassin …
+   par un petit logo … dans le menu héros il y a écrit le truc plus le logo à côté … sur la carte, juste le petit logo ».
+   - Carte d'un héros (liste des héros) : le logo du rôle seul, rond, en haut à gauche du portrait (sous la rareté).
+   - Bandeau « Héros vedette » en haut du menu : logo + nom du rôle, à côté de l'élément. La fiche d'un héros l'affichait déjà (logo + nom, en haut à droite).
+   Les 6 rôles du jeu et leurs logos existants : Tank, Mêlée, Distance, Soutien, Contrôle, Assassin. Réglage : window.__c272 = {on}. Préfixe : 272. */
+(function(){try{
+var C=window.__c272={on:1};
+var st=document.createElement('style');st.textContent=
+ '.card .rl272{position:absolute;left:11%;top:16.5%;z-index:7;width:19cqw;height:19cqw;border-radius:50%;pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}'+
+ '.card .rl272 img{display:block;width:100%!important;height:100%!important;margin:0!important;object-fit:contain;filter:none!important}'+
+ '.rv272{display:inline-flex;align-items:center;gap:4px;margin-left:2px}.rv272 img{width:20px!important;height:20px!important;margin:0!important;vertical-align:middle;object-fit:contain}';
+document.head.appendChild(st);
+function tick(){try{if(!C.on)return;var m=document.querySelector('main#main[data-v="heroes"]');if(!m)return;var L=m.querySelectorAll('.card.hc'),i;
+  for(i=0;i<L.length;i++){var c=L[i];if(c._r272)continue;c._r272=1;var id=c.getAttribute('data-id'),h=H[id];if(!h||!h.role||c.querySelector('.rl272'))continue;
+    var ic='';try{ic=ROLI(h.role)}catch(e){}if(!ic)continue;var s=document.createElement('span');s.className='rl272';s.setAttribute('role','img');s.setAttribute('aria-label','Rôle : '+h.role);s.innerHTML=ic;c.appendChild(s)}
+  /* bandeau « Héros vedette » */
+  var em=m.querySelector('.vmain .tx>em');if(em&&!em.querySelector('.rv272')){var nm=(m.querySelector('.vmain .tx>b')||{}).textContent,k,hh=null;for(k in H)if(H[k].n===nm){hh=H[k];break}
+    if(hh&&hh.role){var v=document.createElement('span');v.className='rv272';var i2='';try{i2=ROLI(hh.role)}catch(e){}v.innerHTML=' · '+i2+' '+hh.role;em.appendChild(v)}}}catch(e){}}
+setInterval(tick,300);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
+window.__c272.tick=tick;
+}catch(e){try{console.error('e272',e)}catch(_){}}})();
 
 
 
