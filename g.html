@@ -15688,6 +15688,7 @@ window.__gl37.dbg={FX:FX,NUM:NUM,un:function(){return UN}};
   function unl(k){var h=k.slice(4);return !!(sv().openAll||(S.heroes&&S.heroes[h]))}
   function closeHub(){var r=document.getElementById('jr16');if(r)r.remove();if(!ST16.cur())document.body.classList.remove('st16on')}
   function openHub(){
+    try{if(window.__gr263)GR=window.__gr263()}catch(e){}
     closeHub();document.body.classList.add('st16on');
     var r=document.createElement('div');r.id='jr16';r.className='hs39';
     var h='<div class="jh"><b>Histoire de Panthéon</b><small>'+hubCount()+' scènes vues · toutes rejouables</small><button class="jx" data-act="hs39x" aria-label="Fermer">×</button></div><div class="jb"><div class="hs39b"><button class="btn gold" data-act="hs39a">▶ Tout lire depuis le début</button><button class="btn small" data-act="hs39p0">▶ Prologue seul</button><button class="btn small" data-act="hs39x">Aller au jeu</button></div><div class="hs39b"><button class="btn small'+(isAuto()?' gold':'')+'" data-act="hs39auto">Auto</button><button class="btn small" data-act="hs39spd">'+spdLabel()+'</button></div>';
@@ -17349,7 +17350,7 @@ IW.can=function(){return !IW.dead&&typeof Worker!=='undefined'};
   function pwT(){return (S.pwt===undefined||S.pwt===null||S.pwt<0)?-1:Math.min(3,S.pwt|0)}
   window.__pwt73=pwT;
   function pc(v){return Math.round(v*100)+' %'}
-  function ico(t,big){var c=PW_COL[Math.max(0,t)],g=t<0,id='pwg'+(big?'b':'s'),gl=g?'#6a7390':'#ff3a2a';
+  function ico(t,big){if(window.__pw264)return window.__pw264(t,big);var c=PW_COL[Math.max(0,t)],g=t<0,id='pwg'+(big?'b':'s'),gl=g?'#6a7390':'#ff3a2a';
     return '<svg class="pwi'+(big?' big':'')+'" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="'+id+'" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="'+gl+'" stop-opacity=".5"/><stop offset="1" stop-color="'+gl+'" stop-opacity="0"/></radialGradient></defs>'
      +'<circle cx="32" cy="32" r="30" fill="url(#'+id+')"/>'
      +'<path d="M12 52L46 14" stroke="'+(g?'#6d77a1':'#83471c')+'" stroke-width="9" stroke-linecap="round"/>'
@@ -27638,6 +27639,647 @@ document.addEventListener('click',tapAcc,true);
 function tick(){band();accLine()}
 setInterval(tick,300);try{(window.__now257=window.__now257||[]).push(band)}catch(e){}tick();
 }catch(e){try{console.error('e262',e)}catch(_){}}})();
+/* e263 (5 déc 2026, demande de Jordan à 9 h 59) — SCÈNES ET FLASHBACKS DES 20 CHAPITRES. Remplace l'ancienne histoire dialoguée de e39 (« Chapitre I à V », écrite
+   pour 500 niveaux, qui contredisait les 20 chapitres de e203). Les textes de début et de fin de chapitre de e203 font foi : tout est écrit pour s'y raccorder.
+   - 4 scènes par chapitre, aux niveaux de boss +10, +20, +30 et +40 (80 scènes). Celle du +30 est toujours un FLASHBACK : la jeunesse de Panthéon, puis, après la
+     révélation du chapitre 14, ce que les autres ont vu (Zeus, les soldats de la citerne, Thésée).
+   - Une scène se joue une seule fois, juste avant le premier combat du niveau concerné, en mode Histoire seulement. Aucun rattrapage : un joueur déjà plus loin
+     les lit dans les Chroniques. « Passer » reste en haut à droite.
+   - Chroniques : après le prologue, un groupe par chapitre atteint, avec ses scènes débloquées (les flashbacks portent l'étiquette « Flashback »).
+   - Flashback : image sépia, vignette, bandeau « FLASHBACK ». Voix : L’enfant (7 ans), Le garçon (15 ans), Sa mère (jamais montrée).
+   Format d'une scène : [niveau, type ('' ou 'F'), titre, décor, distribution, [ 'qui|texte', … ]]. qui : N = récit, S = Panthéon, sinon un héros ou un figurant.
+   État : S.story.seen (celui de e16h). Réglage : window.__c263.on=0 (plus de lancement automatique). Préfixe : 263. */
+(function(){try{
+var C=window.__c263={on:1,v:1},SC=ST16.SC,ME='S';
+var D=[
+/* ---------- Chapitre 1 · Le serment de l'orphelin (Triton, Actéon, Jason) ---------- */
+[10,'','La mer n’est pas une sortie','troie','triton,thesee',[
+ 'N|La côte, enfin. Une barque suffirait pour disparaître. Mais la mer se soulève, et quelqu’un en sort.',
+ 'triton|Les marchands paient mon père pour que leurs galères passent. Leurs esclaves font partie de la cargaison. Retournez d’où vous venez.',
+ 'thesee|Fils de Poséidon, et garde-chiourme. Ton père doit être fier.',
+ 'triton|Mon père ne regarde pas ce que je fais. C’est bien pour ça que je le fais.',
+ 'S|Alors on ne passera pas par la mer. On passera par toi.']],
+[20,'','Le chasseur','troie','acteon,thesee',[
+ 'N|Trois jours que vous effacez vos traces. Trois jours qu’un homme les retrouve, sans chien, sans torche.',
+ 'acteon|Tu boites de la jambe gauche, celle de la chaîne. Ton ami marche devant pour te cacher. C’est touchant, et ça se lit comme un livre.',
+ 'thesee|On te paie combien, pour ramener deux hommes ?',
+ 'acteon|Assez. Mais je l’aurais fait pour rien : on ne laisse pas filer une proie qui a brisé ses fers à mains nues.',
+ 'S|Je ne suis la proie de personne.',
+ 'acteon|C’est ce qu’elles disent toutes, juste avant.']],
+[30,'F','La mèche blanche','agora','L’enfant',[
+ 'N|Bien avant les chaînes. Un village sans nom sur une colline, et une femme qui coiffe son fils.',
+ 'L’enfant|Les autres disent que j’ai une mèche de vieux.',
+ 'Sa mère|Les autres n’ont pas reçu de cadeau du ciel. Celle-là, on ne la coupe jamais. Tu me le promets ?',
+ 'L’enfant|Promis. Et mon nom ? Les autres ont un nom, eux.',
+ 'Sa mère|Tu en as un. Je te le dirai quand tu seras assez grand pour le porter. En attendant, tu es mon petit, et ça suffit.',
+ 'N|Elle a souri en disant cela. Tu as compris bien plus tard que ce n’était pas un sourire.']],
+[40,'','Ce qu’on fera après','troie','thesee,S',[
+ 'N|Dernière nuit avant la plage. En contrebas, les feux des mercenaires de Jason barrent le passage.',
+ 'thesee|Quand on sera passés, tu feras quoi ? Moi, j’ai un nom à reprendre. Un trône, peut-être.',
+ 'S|Je n’ai jamais pensé plus loin que le mur de la carrière.',
+ 'thesee|Alors penses-y. Un homme qui fait reculer des gardes sans lever la main, ça ne finit pas berger.',
+ 'S|Chaque guerre qui passait laissait des enfants dans la cendre. Je voudrais que ça s’arrête. C’est idiot ?',
+ 'thesee|C’est immense. Commence par Jason, on verra pour le reste.']],
+/* ---------- Chapitre 2 · Le piège d'Ithaque (Jason, Atalante, Ulysse) ---------- */
+[60,'','Le prix a monté','troie','jason,thesee,S',[
+ 'jason|Te revoilà. J’avais rendu l’argent des marchands, tu sais. Ils me l’ont redonné, avec un supplément.',
+ 'thesee|Tu disais qu’on ne te payait pas assez pour mourir.',
+ 'jason|On me paie mieux. Et cette fois je ne commande pas : je travaille pour un homme qui a déjà tout prévu, cette conversation comprise.',
+ 'S|Qui ?',
+ 'jason|Le roi d’Ithaque. Un conseil gratuit, le seul que je donnerai jamais : quand tu croiras avoir trouvé la sortie, c’est qu’il l’aura laissée ouverte.']],
+[70,'','Plus vite que toi','troie','atalante,S',[
+ 'N|Une silhouette court sur la crête, à votre hauteur, sans effort. Elle vous suit depuis l’aube. Elle aurait pu vous dépasser cent fois.',
+ 'atalante|Vous courez comme des gens qui fuient. Ça fatigue plus vite que de courir vers quelque chose.',
+ 'S|Et toi, tu cours vers quoi ?',
+ 'atalante|Vers rien. C’est pour ça que personne ne me rattrape. Ulysse veut savoir où vous dormez ; moi, je veux savoir si tu vaux le détour.',
+ 'S|Viens voir de plus près.',
+ 'atalante|J’allais le proposer.']],
+[80,'F','La nuit du feu','troie','L’enfant',[
+ 'N|La nuit où le village a brûlé. Tu avais six ans, peut-être sept. Tu te souviens surtout du bruit.',
+ 'Sa mère|Dans la citerne, vite. Tu ne sors pas tant que tu entends quelque chose. Même si c’est ma voix.',
+ 'L’enfant|Pourquoi même si c’est ta voix ?',
+ 'Sa mère|Parce que je t’appellerai peut-être. Et que ce ne sera pas moi qui l’aurai voulu.',
+ 'N|Les hommes ne portaient aucune bannière. Ils n’ont rien pillé. Ils ont fouillé les maisons une à une, comme on cherche quelque chose.',
+ 'N|Quand le silence est revenu, il n’y avait plus de village. Tu es sorti. Personne ne t’a appelé.']],
+[90,'','Trop facile','troie','thesee,S',[
+ 'thesee|Le gué n’était pas gardé. Le col non plus. Depuis deux jours, on ne croise que des portes ouvertes.',
+ 'S|Jason nous a prévenus : c’est Ulysse qui les laisse ouvertes.',
+ 'thesee|Alors on est déjà dans le piège. On fait quoi ? On recule ?',
+ 'S|Il a prévu qu’on fuie, et il a prévu qu’on se cache. Je parie qu’il n’a pas prévu qu’on vienne frapper à sa tente.',
+ 'thesee|C’est le pire plan que j’aie jamais entendu.',
+ 'S|C’est pour ça qu’il n’y a pas pensé.',
+ 'N|Au matin, vous marchez droit sur le camp d’Ithaque. Sur la crête, Atalante sourit, et se met à courir.']],
+/* ---------- Chapitre 3 · Les murs de Dédale (Polyphème, Icare, Dédale) ---------- */
+[110,'','Le contrat de Minos','crete','thesee,polypheme',[
+ 'N|Cnossos. Le roi Minos reçoit les mercenaires sans se lever. Il paie d’avance, ce qui n’est jamais bon signe.',
+ 'Minos|Quelque chose vit dans mon labyrinthe et me coûte un soldat par nuit. Ramenez-le-moi. Mort, de préférence.',
+ 'thesee|Minos. J’ai déjà entendu ce nom, il y a longtemps, dans la bouche de mon père.',
+ 'S|On en reparlera en bas.',
+ 'N|En bas, justement, les murs tremblent. Quelque chose de très grand vient de sentir de la viande fraîche.',
+ 'polypheme|Petits hommes dans mes couloirs. Polyphème aime pas les petits hommes. Sauf cuits.']],
+[120,'','L’enfant du plafond','crete','icare,S',[
+ 'N|Un rire, quelque part sous les voûtes. Puis une ombre ailée passe au-dessus de vos torches.',
+ 'icare|Demi-tour ! C’est le meilleur conseil de tout le labyrinthe, et je le donne gratuitement.',
+ 'S|C’est toi que Minos veut qu’on lui ramène ?',
+ 'icare|Moi ? Non. Moi, il m’a déjà. Je vole très bien, mais seulement sous son plafond.',
+ 'thesee|Un prisonnier qui garde sa propre prison. C’est nouveau.',
+ 'icare|Je ne la garde pas. Je garde quelqu’un qui est dedans. Et vous n’irez pas le déranger.']],
+[130,'F','Le tribut d’Athènes','enfers','Le garçon,thesee',[
+ 'N|La carrière, des années plus tôt. On amène un nouveau : quinze ans, et les mains de quelqu’un qui n’a jamais porté de pierre.',
+ 'thesee|Je suis Thésée, fils d’Égée, roi d’Athènes. Il y a erreur. Je devais partir pour la Crète, avec le tribut dû au roi Minos.',
+ 'Le garçon|Ici, tout le monde devait aller ailleurs. Prends ce panier, fils de roi. Le contremaître compte.',
+ 'thesee|Mon père a mis mon nom dans l’urne lui-même. Pour l’exemple. Des pirates ont pris le navire avant la Crète.',
+ 'Le garçon|Alors ton père t’a perdu deux fois. Moi, c’est la guerre qui m’a vendu. On portera le panier à deux.',
+ 'N|Vous l’avez porté à deux pendant dix ans.']],
+[140,'','Là où je devais mourir','crete','thesee,S',[
+ 'N|Au cœur du labyrinthe, une salle ronde. Au sol, quatorze anneaux de fer scellés dans la pierre.',
+ 'thesee|Le tribut. Sept garçons, sept filles. C’est ici qu’on les attachait. C’est ici que je devais finir.',
+ 'S|Tu n’y es pas. Tu es debout, avec une épée, et c’est toi qui descends.',
+ 'thesee|Grâce à des pirates. Tu te rends compte ? Je dois la vie à des marchands d’esclaves.',
+ 'S|Tu ne leur dois rien. Ni à eux, ni à ton père, ni à Minos.',
+ 'N|Les murs se mettent à glisser. Quelqu’un, plus bas, vient de refermer le chemin derrière vous. Ce labyrinthe a encore son architecte.']],
+/* ---------- Chapitre 4 · Le meilleur des mortels (Atalante, Hippolyte, Achille) ---------- */
+[160,'','La rumeur','crete','atalante,thesee,S',[
+ 'atalante|Tu te souviens de moi. Tant mieux, ça évite les présentations.',
+ 'S|Tu travailles pour qui, cette fois ?',
+ 'atalante|Pour personne. Je porte un message parce qu’il m’amuse : Achille a entendu ton nom. Il dit qu’il s’ennuie.',
+ 'thesee|Achille. Le vrai.',
+ 'atalante|Le seul. Il ne se dérangera pas pour un esclave qui a eu de la chance. Alors je vérifie d’abord, une deuxième fois. Cours.']],
+[170,'','Le jugement des Amazones','crete','hippolyte,S',[
+ 'N|Un camp de femmes en armes barre la route. Leur reine ne se lève pas : elle te regarde venir comme on regarde un cheval au marché.',
+ 'hippolyte|Tous les mois, un homme vient réclamer un duel avec Achille. Je les essaie d’abord. Il en reste rarement assez pour lui.',
+ 'S|Je ne réclame rien. C’est lui qui m’appelle.',
+ 'hippolyte|Voilà qui est nouveau. Et tu te bats pour quoi ? La gloire ? Une femme ? Un roi ?',
+ 'S|Pour que ça s’arrête.',
+ 'hippolyte|La guerre ? Quelle drôle d’idée. Montre-moi comment on se bat pour ça.']],
+[180,'F','La guerre des autres','troie','Contremaître,thesee,Le garçon',[
+ 'N|La carrière louait ses esclaves aux armées. On portait les pierres des catapultes jusqu’au pied des murs, sous les flèches des deux camps.',
+ 'Contremaître|Baissez la tête et portez. Ce n’est pas votre guerre, vous n’avez pas à la regarder.',
+ 'N|Tu l’as regardée quand même. Chaque parade, chaque coup. Le jour où un soldat s’est jeté sur Thésée, tu as ramassé l’épée d’un mort.',
+ 'thesee|Tu l’as arrêté. Tu as arrêté un soldat ! Où as-tu appris ça ?',
+ 'Le garçon|Nulle part. J’ai regardé.',
+ 'Contremaître|Un esclave ne touche pas une arme ! Lâche ça. Tu auras le fouet pour deux.',
+ 'N|Tu as lâché l’épée. Ta main, elle, s’en est souvenue.']],
+[190,'','La veille du duel','crete','thesee,S',[
+ 'N|Hippolyte a levé son camp sans un mot. Chez les Amazones, c’est un verdict.',
+ 'thesee|Demain, Achille. On raconte que rien ne l’entame. Que sa mère l’a trempé dans le Styx.',
+ 'S|Tout le monde a un endroit où ça fait mal.',
+ 'thesee|Et toi, c’est où ?',
+ 'S|Une colline, avec un village dessus. Dors, Thésée.',
+ 'N|Sur la crête, un cavalier en cape bleue observe vos feux. Il ne s’approche pas. Il prend des notes.']],
+/* ---------- Chapitre 5 · La bannière d'azur (Antigone, Narcisse, Charon) ---------- */
+[210,'','Celle qui enterre','enfers','antigone,thesee,S',[
+ 'N|À l’entrée des Enfers, une jeune femme recouvre de terre des soldats que personne n’a réclamés. Elle ne lève pas les yeux.',
+ 'antigone|Vous portez du bleu. La Légion. C’est elle qui me donne le plus de travail.',
+ 'S|On ne fait que passer. On nous envoie chercher quelque chose, plus bas.',
+ 'antigone|Les vivants qui descendent là prennent toujours ce qui n’est pas à eux. Les morts ont droit à la paix, même ceux de ton général.',
+ 'thesee|Écarte-toi. On a des ordres.',
+ 'antigone|Moi, j’ai des lois. Elles sont plus vieilles que vos ordres.']],
+[220,'','Le miroir noir','enfers','narcisse,thesee,S',[
+ 'N|Une eau immobile, noire comme un miroir. Un jeune homme s’y contemple. Il parle sans se retourner.',
+ 'narcisse|Penchez-vous. L’eau des morts montre ce qu’on désire le plus. Moi, elle me montre moi : je suis comblé.',
+ 'thesee|Je vois… une salle. Un trône. Des gens qui disent mon nom.',
+ 'narcisse|Classique. Et toi, le silencieux ?',
+ 'S|Rien. Elle est noire.',
+ 'narcisse|Alors soit tu ne veux rien, soit ce que tu veux n’existe pas encore. Dans les deux cas, tu gâches mon miroir.']],
+[230,'F','Le vieil esclave','enfers','L’enfant,Vieil esclave',[
+ 'N|Premier hiver à la carrière. Tu avais sept ans et des mains trop petites pour le maillet. Un vieil homme t’a mis derrière lui.',
+ 'Vieil esclave|Règle un : tu ne pleures pas devant eux. Règle deux : tu manges tout de suite ce qu’on te donne. Règle trois : tu ne t’attaches à personne.',
+ 'L’enfant|Pourquoi tu m’aides, alors ?',
+ 'Vieil esclave|Parce que je suis vieux. Les règles, c’est pour ceux qui ont encore quelque chose à perdre.',
+ 'L’enfant|Moi, j’ai plus rien.',
+ 'Vieil esclave|Si. Tu as une colère. Ne la donne pas aux gardes, ils ne la méritent pas. Garde-la pour plus haut.']],
+[240,'','Le galon','enfers','Légionnaire,thesee,S',[
+ 'N|Un légionnaire vous rattrape au bord du fleuve, la cape trempée. Il apporte deux choses : un ordre, et deux galons.',
+ 'Légionnaire|Du général Arion. « Plus vite. » Et ceci, pour vous deux : vous êtes centurions. Il n’a jamais nommé personne aussi tôt.',
+ 'thesee|Centurion. Tu entends ça ? Il y a un an, je portais des pierres.',
+ 'S|Il nous donne des grades pour aller voler les morts. Ça ne te dérange pas ?',
+ 'thesee|Ce qui me dérangeait, c’était de n’être rien. Arion est le premier à nous regarder autrement.',
+ 'S|C’est bien ce qui m’inquiète. Je ne sais pas ce qu’il regarde.']],
+/* ---------- Chapitre 6 · Ce que garde le Styx (Charon, Orphée, Méduse) ---------- */
+[260,'','Personne ne remonte','enfers','charon,thesee,S',[
+ 'charon|Je vous ai laissés passer une fois. C’était de la curiosité. Deux fois, ce serait une habitude.',
+ 'S|Tu as dit que mon chef savait ce qu’il m’envoyait chercher. Dis-moi ce que c’est.',
+ 'charon|Une lance. Celle d’un dieu que les autres dieux ont préféré oublier. On ne l’a pas rangée si bas pour faire joli.',
+ 'thesee|Un dieu mort ? Les dieux ne meurent pas.',
+ 'charon|C’est ce qu’ils racontent aux vivants. Moi, je tiens les comptes. Demi-tour : personne ne remonte avec ça.']],
+[270,'','Le musicien','enfers','orphee,S',[
+ 'N|Une lyre, au milieu des ombres. Les morts s’arrêtent pour écouter. L’homme qui joue, lui, cherche un seul visage.',
+ 'orphee|Encore des vivants. La dernière fois qu’un vivant est descendu jusqu’ici, c’était pour me la reprendre.',
+ 'S|Je ne sais pas de qui tu parles.',
+ 'orphee|Eurydice. Ils envoient toujours quelqu’un quand je suis près de la retrouver. Tu as le regard de ceux qu’on envoie.',
+ 'S|On m’envoie, c’est vrai. Pas pour elle.',
+ 'orphee|Je ne peux pas courir ce risque. Pardonne-moi : c’est la seule chanson que je sache encore.']],
+[280,'F','Le pain','enfers','thesee,Le garçon',[
+ 'N|L’été des fièvres. À la carrière, celui qui ne remplit pas son panier ne mange pas. Thésée ne tenait plus debout.',
+ 'thesee|Laisse-moi là. Ils te fouetteront si tu portes pour deux.',
+ 'Le garçon|Ils me fouettent déjà. Autant que ce soit pour quelque chose. Mange.',
+ 'thesee|C’est ta part.',
+ 'Le garçon|C’était. Maintenant, c’est la tienne.',
+ 'thesee|Je te revaudrai ça. Sur mon nom de fils de roi, je te le jure.',
+ 'Le garçon|Garde ton nom pour plus tard. Ici, il ne se mange pas.',
+ 'N|Il a guéri. Il n’a jamais oublié ce serment. Toi, tu n’y as plus pensé.']],
+[290,'','La preuve','enfers','orphee,thesee,S',[
+ 'orphee|Tu aurais pu me briser les mains. Tu as visé la lyre, et tu l’as manquée exprès.',
+ 'S|Je te l’ai dit : je ne viens pas pour elle.',
+ 'orphee|Ce que tu cherches est derrière la dernière porte, et Méduse la garde. Ne la regarde pas. Ne la plains pas non plus : elle déteste ça.',
+ 'thesee|Une lance de dieu. Tu imagines ce qu’Arion fera pour nous quand on la lui rapportera ?',
+ 'S|J’imagine surtout ce qu’il en fera, lui.',
+ 'orphee|Je voudrais te croire. Les ombres, elles, exigent une preuve. Encore une fois, vivant, et sans retenir tes coups.']],
+/* ---------- Chapitre 7 · Le regard de l'Olympe (Pan, Iris, Persée) ---------- */
+[310,'','L’espion','olympe','pan,thesee,S',[
+ 'N|Depuis trois nuits, les sentinelles entendent une flûte autour du camp. Ce matin, tu as trouvé le flûtiste dans un arbre.',
+ 'pan|Je ne faisais que passer ! Bon. Je passais lentement. En comptant vos tentes.',
+ 'thesee|Pour qui ?',
+ 'pan|Pour là-haut. Une armée qui ne perd jamais, ça finit par se voir depuis l’Olympe. Ils veulent savoir qui la mène vraiment.',
+ 'S|Arion.',
+ 'pan|C’est ce que tu crois. Oh. Je n’aurais pas dû dire ça. Tu oublies, et tu me laisses filer ?']],
+[320,'','L’ultimatum','olympe','iris,Arion,S',[
+ 'N|Un arc-en-ciel se pose au milieu du camp. La messagère des dieux ne salue personne.',
+ 'iris|De la part d’Héra, reine de l’Olympe. La Légion d’Azur se disperse avant la nouvelle lune. Et elle livre l’un de ses soldats.',
+ 'Arion|Lequel ? J’en ai dix mille.',
+ 'iris|Celui qui porte une mèche blanche. La reine a été très précise.',
+ 'S|Qu’est-ce qu’une reine des dieux peut vouloir à un ancien esclave ?',
+ 'iris|Je porte les messages, je ne les explique pas. Mais je n’avais jamais vu sa main trembler en en dictant un.',
+ 'Arion|Réponse du général : qu’elle vienne le chercher.']],
+[330,'F','La réponse du ciel','agora','Le garçon,Vieil esclave',[
+ 'N|Une année de disette. Les prêtres sont montés à la carrière prendre le grain des esclaves : il fallait une offrande pour Zeus.',
+ 'Le garçon|Il mange, lui ? Une statue, ça mange ?',
+ 'Vieil esclave|Tais-toi. Ils fouettent pour moins que ça.',
+ 'Le garçon|S’il existe, il nous voit. S’il nous voit et qu’il prend notre pain, je préfère qu’il n’existe pas.',
+ 'N|Ce soir-là, tu es monté sur le plus haut bloc et tu as crié vers le ciel tout ce que tu savais d’insultes. L’orage est passé au large, sans un éclair.',
+ 'Vieil esclave|Tu vois. Il ne t’a pas répondu.',
+ 'Le garçon|Si. Il n’a rien fait. C’est sa réponse.']],
+[340,'','Le champion','olympe','thesee,S',[
+ 'N|Un homme descend seul de la montagne, sans armée. Les éclaireurs reviennent en courant : il porte les sandales d’Hermès et l’épée des dieux.',
+ 'thesee|Persée. Le fils de Zeus en personne. On ne nous envoie plus des espions, on nous envoie des légendes.',
+ 'S|Pan a dit qu’ils voulaient savoir qui mène vraiment cette armée. Et Héra réclame ma tête, pas celle d’Arion.',
+ 'thesee|Tu te donnes de l’importance.',
+ 'S|Non. J’essaie de comprendre pourquoi tout l’Olympe connaît ma mèche, alors que moi, je ne connais même pas mon nom.',
+ 'thesee|Demande-le à Persée, alors. Juste après l’avoir battu.']],
+/* ---------- Chapitre 8 · Le masque d'Arion (Jason, Léonidas, Arès) ---------- */
+[360,'','Le casque dans la cendre','olympe','thesee,S',[
+ 'N|Le troisième village brûle encore. Il n’y avait pas un soldat ennemi dedans. Tu as posé ton casque bleu dans la cendre.',
+ 'thesee|Remets ça. Ce sont les ordres. On ne discute pas les ordres d’un général qui nous a tout donné.',
+ 'S|J’ai six ans, Thésée. Je suis dans une citerne, et dehors on brûle mon village sur l’ordre de quelqu’un. Je ne serai pas celui qui tient la torche.',
+ 'thesee|Si tu désertes, il lâchera Jason sur toi. Il le paie pour ça.',
+ 'S|Alors Jason gagnera encore de l’argent sur mon dos. Tu viens, ou tu obéis ?',
+ 'N|Thésée a regardé le casque dans la cendre. Très longtemps. Puis il a posé le sien à côté.']],
+[370,'','Tenir','olympe','leonidas,S',[
+ 'leonidas|Halte. Au-delà de cette ligne, c’est la tente du général. Je la garde.',
+ 'S|Tu as vu les villages, Léonidas. Tu sais ce qu’il nous fait faire.',
+ 'leonidas|Je sais. Je n’ai pas dormi depuis le premier. Mais j’ai prêté serment, et un Spartiate ne reprend pas sa parole parce qu’elle devient lourde.',
+ 'S|Et si celui à qui tu l’as donnée t’avait menti sur ce qu’il est ?',
+ 'leonidas|Alors prouve-le. En attendant, je tiens. C’est tout ce que je sais faire, et je le fais bien.']],
+[380,'F','La nuit de la foudre','agora','thesee,Vieil esclave',[
+ 'N|La nuit de l’évasion, telle que Thésée s’en souvient. Tu venais de recevoir le fouet pour un autre. Tu as levé les yeux, et tu as dit un seul mot : « Assez. »',
+ 'N|La foudre est tombée dans la cour. Violette. Elle n’a brûlé personne : elle a couru sur tes mains, et toutes les chaînes de la carrière se sont ouvertes en même temps.',
+ 'thesee|Les gardes reculent. Ils reculent devant toi ! Qu’est-ce que tu as fait ?',
+ 'Vieil esclave|Il n’a rien fait, fils de roi. On lui a répondu. Emmène-le avant qu’ils se reprennent.',
+ 'thesee|Viens avec nous, vieil homme.',
+ 'Vieil esclave|Mes jambes ont l’âge de mes chaînes. Courez pour moi. Et toi, petit : la prochaine fois que le ciel te répond, demande-lui pourquoi il a attendu.']],
+[390,'','Le deuxième conseil','olympe','jason,thesee,S',[
+ 'jason|Ne frappe pas, je ne suis pas en service. Je viens rendre un acompte, et je ne rends jamais les acomptes.',
+ 'thesee|Arion ne te paie plus assez pour mourir ?',
+ 'jason|Arion me paie très bien. C’est le problème. J’ai vu d’où vient son or : il ne sort d’aucun coffre. Et un soir, je l’ai vu sans son casque.',
+ 'S|Et ?',
+ 'jason|Et je pars pour la côte dès ce soir. Deuxième conseil de ma vie : ce qu’il y a sous ce casque n’a pas besoin d’armée. L’armée, c’est pour s’amuser.',
+ 'N|Devant la tente, Léonidas attend, bouclier levé. Lui n’a rien vu, et il tiendra jusqu’au bout.']],
+/* ---------- Chapitre 9 · La colère de la mer (Cassandre, Triton, Polyphème) ---------- */
+[410,'','La prophétesse','troie','cassandre,thesee,S',[
+ 'N|Sur les remparts de Troie, une femme crie à la foule que le tueur de dieux tombera avant la moisson. Personne ne l’écoute. Toi, si.',
+ 'cassandre|Te voilà. Je t’ai vu mourir de onze façons cette semaine. La noyade revient souvent.',
+ 'S|Et dans combien de tes visions est-ce que je gagne ?',
+ 'cassandre|Aucune. Mais on ne m’a jamais crue, alors j’ai pris l’habitude de vérifier moi-même.',
+ 'thesee|Elle vient se battre pour avoir raison. J’ai connu de pires raisons.',
+ 'cassandre|La foudre rouge dans tes veines n’est pas à toi. Elle le sait. Elle attend que tu faiblisses.']],
+[420,'','L’héritier de la mer','troie','triton,S',[
+ 'triton|L’esclave de la plage. Tu es passé, ce jour-là, et depuis un dieu est mort. On me le reproche à chaque marée.',
+ 'S|Tu gardais les galères des marchands. Tu as trouvé mieux ?',
+ 'triton|J’ai une flotte, et la mer monte sur mon ordre. Mon père me regarde enfin. Tu comprends ce que ça veut dire, toi qui n’en as pas ?',
+ 'S|Je comprends que tu noies une plaine entière pour qu’un père tourne la tête.',
+ 'triton|Il la tourne. C’est tout ce que j’ai jamais demandé.']],
+[430,'F','Sept pièces','troie','Soldat,Marchand,L’enfant',[
+ 'N|Ici même, il y a vingt ans. La plaine de Troie servait de marché : on y vendait le butin des guerres, les bêtes d’abord, les enfants ensuite.',
+ 'Soldat|Trouvé dans une citerne, sur une colline brûlée. Pas un cri, pas une larme. Il vaut bien dix pièces.',
+ 'Marchand|Sept. Regarde cette mèche blanche : c’est une tare, ça fait baisser le prix. Comment il s’appelle ?',
+ 'L’enfant|Elle ne me l’a pas encore dit.',
+ 'Marchand|Alors il n’en a pas, et il n’en aura pas besoin. À la carrière, on les compte.',
+ 'N|Sept pièces. Tu as retenu le chiffre. C’est la première chose que tu as possédée.']],
+[440,'','Celui qui regarde','troie','thesee,S',[
+ 'N|La mer monte depuis dix jours. Au large, une silhouette immense se tient debout sur l’eau et ne fait rien d’autre que regarder.',
+ 'thesee|Poséidon. Ma mère jurait que c’était lui, mon père. Pas Égée. Lui.',
+ 'S|Va le lui demander.',
+ 'thesee|Pour qu’il me réponde « un fils parmi d’autres » ? Regarde-le. Il ne me cherche pas des yeux. C’est toi qu’il regarde.',
+ 'S|Depuis qu’Arès est tombé, ils me regardent tous. J’aimais mieux quand ils ne regardaient personne.',
+ 'thesee|Moi, j’aurais donné dix ans de carrière pour un seul de ces regards.']],
+/* ---------- Chapitre 10 · Le fils préféré (Machaon, Hippolyte, Héraclès) ---------- */
+[460,'','Le médecin','troie','machaon,S',[
+ 'machaon|Pose ton arme une minute. Je soigne ton éclaireur, là, et je ne travaille pas avec une lame sous le nez.',
+ 'S|Tu es du camp d’Héraclès.',
+ 'machaon|Je suis du camp des gens qui saignent. Héraclès saigne beaucoup, je passe donc beaucoup de temps avec lui. Montre ta main.',
+ 'S|Elle n’a rien.',
+ 'machaon|Elle tremble, et il en sort des étincelles rouges quand tu serres le poing. J’ai recousu des dieux, mon garçon. Ce que tu portes n’est pas une force. C’est une plaie qui ne t’appartient pas.']],
+[470,'','La dette d’Hippolyte','troie','hippolyte,S',[
+ 'hippolyte|Nous nous retrouvons. La dernière fois, je te jugeais pour un autre. Aujourd’hui, je paie une dette.',
+ 'S|À Héraclès.',
+ 'hippolyte|Il m’a pris ma ceinture, autrefois. Puis il me l’a rendue, alors que rien ne l’y obligeait. Chez nous, ça vaut une guerre.',
+ 'S|Tu sais pourquoi je me bats. Tu me l’as demandé en Crète.',
+ 'hippolyte|« Pour que ça s’arrête. » Je n’ai pas oublié. Depuis, tu as tué un dieu, et ça ne s’est pas arrêté. Dis-moi que tu y crois encore.',
+ 'S|Chaque jour un peu moins fort. Mais oui.']],
+[480,'F','Le jeu des pères','enfers','thesee,Le garçon',[
+ 'N|À la carrière, les soirs sans corvée, Thésée jouait à un jeu : raconter le jour où son père viendrait le chercher.',
+ 'thesee|Trente navires. Des voiles noires, pour qu’on les voie de loin. Il descendra lui-même sur le quai et il dira : « Lequel d’entre vous a osé enchaîner mon fils ? »',
+ 'Le garçon|Et après ?',
+ 'thesee|Après, je te fais libérer aussi, évidemment. À toi. Le tien, il arrive comment ?',
+ 'Le garçon|Il n’arrive pas. S’il existait, il serait déjà venu.',
+ 'thesee|Tout le monde a un père.',
+ 'Le garçon|Alors le mien sait où je suis, et ça lui convient. Je préfère ne pas en avoir.']],
+[490,'','Les spectateurs','troie','ulysse,achille,S',[
+ 'N|Deux hommes se sont assis sur la colline pour regarder la bataille, comme au théâtre. Tu les connais tous les deux.',
+ 'ulysse|Ne te dérange pas pour nous. On est venus voir tomber le tueur de dieux. Achille a parié que tu tiendrais jusqu’à midi.',
+ 'achille|J’ai dit jusqu’au soir. Ne me fais pas mentir : j’ai mis un genou à terre devant toi, j’ai une réputation à sauver.',
+ 'S|Vous pourriez descendre m’aider.',
+ 'ulysse|Contre Héraclès ? Je suis rusé, pas suicidaire. Mais je te dois une dette depuis Ithaque, alors voici : il ne te hait pas. Il obéit. Fais-le douter, et sa massue pèsera double.',
+ 'achille|Et garde ta gauche. Je la connais, elle traîne.']],
+/* ---------- Chapitre 11 · La chasse aux dieux (Actéon, Orion, Pan) ---------- */
+[510,'','Le chasseur chassé','crete','acteon,thesee,S',[
+ 'acteon|La dernière fois, c’est moi qui suivais tes traces. Tu boitais. Tu ne boites plus.',
+ 'S|Écarte-toi, Actéon. Je ne viens pas pour toi.',
+ 'acteon|Tu viens pour Pan. Un flûtiste qui a peur de son ombre. Voilà donc ce que chasse l’homme qui ne voulait être la proie de personne.',
+ 'thesee|Il nous a espionnés pour l’Olympe.',
+ 'acteon|Et pour ça, il mérite de finir comme Arès ? Artémis m’envoie le protéger. Je crois que c’est toi qu’il faudrait protéger, et de toi-même.']],
+[520,'','Le géant d’Artémis','crete','orion,S',[
+ 'N|Un chasseur grand comme un pin te regarde te battre depuis la falaise. Il ne tire pas. Il compte tes pas.',
+ 'orion|Trois temps. Tu pares, tu avances, tu frappes. Toujours. Quelqu’un t’a appris ça ?',
+ 'S|Personne. J’ai regardé.',
+ 'orion|Ça se voit. C’est la façon de se battre de quelqu’un qui n’a jamais eu droit à l’erreur. C’est beau. C’est aussi très facile à lire.',
+ 'S|Alors descends me lire de plus près.',
+ 'orion|Je descends. Aujourd’hui, j’apprends. La nuit où ma maîtresse viendra elle-même, je saurai.']],
+[530,'F','La première peur','enfers','thesee,Le garçon',[
+ 'N|Il y a longtemps, à la carrière. Le contremaître venait de frapper le vieil esclave, une fois de trop.',
+ 'N|Tu avais une pierre dans la main. Tu ne te souviens pas de l’avoir ramassée. Thésée, lui, se souvient de tes yeux.',
+ 'thesee|Lâche ça. Regarde-moi. Lâche ça !',
+ 'Le garçon|Il l’a frappé. Il le frappe tous les jours. Si je ne le fais pas, qui le fera ?',
+ 'thesee|Pas comme ça. Pas avec ce regard-là. Ce n’est pas toi, ça.',
+ 'Le garçon|Et si c’était moi, justement ?',
+ 'N|Tu as lâché la pierre. Thésée n’a rien ajouté. Mais cette nuit-là, pour la première fois, il a dormi un peu plus loin.']],
+[540,'','La foudre rouge','crete','thesee,S',[
+ 'N|Un petit dieu des sources s’est rendu ce matin, à genoux. La foudre rouge l’a traversé quand même. Tu n’avais pas levé la main.',
+ 'thesee|Il s’était rendu.',
+ 'S|Je sais. Ce n’est pas moi qui ai frappé.',
+ 'thesee|C’est sorti de ta main. Depuis Arès, tu dors mal, tu parles moins, et les dieux tombent de plus en plus vite. Tu voulais que les guerres s’arrêtent.',
+ 'S|Elles s’arrêteront quand il n’y aura plus personne là-haut pour les allumer.',
+ 'thesee|Ça, ce n’est pas toi qui parles. C’est lui. Et je ne sais plus lequel des deux me répond.']],
+/* ---------- Chapitre 12 · La nuit des jumeaux (Orion, Apollon, Artémis) ---------- */
+[560,'','La pleine lune','crete','orion,thesee,S',[
+ 'orion|La lune est pleine. Je t’avais dit que je saurais.',
+ 'S|Trois temps. Je pare, j’avance, je frappe ?',
+ 'orion|Tu plaisantes encore. Bien. Ma maîtresse a quitté l’Olympe ce soir, l’arc à la main : elle n’avait pas fait ça depuis mille ans. Je passe le premier pour qu’elle n’ait pas à se salir.',
+ 'thesee|Hier encore, c’était nous, les chasseurs.',
+ 'orion|Hier. Cette nuit, toute la forêt est à elle, et vous êtes dedans.']],
+[570,'','Le chant du soleil','crete','apollon,S',[
+ 'apollon|Baisse ta lame, tueur de dieux. Je suis aussi médecin : je vois ta fièvre d’ici.',
+ 'S|Machaon m’a déjà dit que c’était une plaie.',
+ 'apollon|Machaon est mon meilleur élève. La force d’Arès te ronge. Rends-la, et je te laisse repartir : ma sœur aura sa chasse une autre nuit.',
+ 'S|La rendre à qui ? À l’Olympe ? Pour que vous en refassiez un dieu de la guerre ?',
+ 'apollon|Pour que tu restes un homme. Tu ne l’entends pas, toi, mais elle chante déjà à ta place.',
+ 'S|Alors j’apprendrai à chanter plus fort qu’elle.']],
+[580,'F','Trente coups','enfers','thesee,Le garçon,Contremaître',[
+ 'N|Première évasion, à seize ans. Vous aviez tenu une nuit entière dans les collines, avec les chiens derrière vous.',
+ 'thesee|Ils se rapprochent. On se sépare : toi vers la rivière, moi vers le col.',
+ 'Le garçon|Non. Séparés, ils en rattrapent un et ils le pendent pour l’exemple. Ensemble, ils nous ramènent, c’est tout.',
+ 'Contremaître|Les voilà ! Lequel des deux a eu l’idée ?',
+ 'Le garçon|Moi. Lui, il m’a suivi parce que je l’ai obligé.',
+ 'N|Trente coups de fouet, et dix ans avant la prochaine occasion. Sous le fouet, tu as décidé une chose : la prochaine fois, tu ne courrais pas. Tu sortirais en marchant.']],
+[590,'','La flèche d’argent','crete','artemis,S',[
+ 'N|Une flèche d’argent se plante à tes pieds. Elle n’a pas manqué sa cible : elle prévient. La voix vient de partout à la fois.',
+ 'artemis|Pan était un lâche. Il jouait pour mes biches, pourtant, et tu l’as fait courir jusqu’à la mer.',
+ 'S|Il espionnait pour vous.',
+ 'artemis|Il obéissait, comme mon chasseur, comme mon frère. Toi seul n’obéis à personne, et regarde ce que tu es devenu : une bête que la forêt entière veut voir tomber.',
+ 'S|Montre-toi.',
+ 'artemis|À l’aube. D’ici là, traverse mon frère encore une fois. Je veux une proie fatiguée : je ne suis pas cruelle, je suis précise.']],
+/* ---------- Chapitre 13 · La guerre de l'Olympe (Iris, Persée, Athéna) ---------- */
+[610,'','Quarante ordres par heure','olympe','iris,S',[
+ 'iris|Encore toi. La dernière fois, je portais un ultimatum. Aujourd’hui, je porte quarante ordres par heure, et ils te concernent tous.',
+ 'S|Tu m’avais dit que la main d’Héra tremblait.',
+ 'iris|Elle tremble toujours. Athéna, elle, ne tremble pas : elle avait écrit cette bataille avant ta naissance. Je ne fais que la distribuer.',
+ 'S|Tu pourrais lâcher les messages.',
+ 'iris|Et devenir quoi ? Je suis ce que je porte. Toi aussi, d’ailleurs. On ne te l’a pas encore dit ?']],
+[620,'','La question de Persée','olympe','persee,S',[
+ 'persee|Au pied de la montagne, je t’ai regardé trop longtemps. Tu l’as remarqué.',
+ 'S|Tu as rompu le combat. Un champion des dieux ne fait pas ça.',
+ 'persee|J’ai grandi en regardant un visage. Sur les monnaies, sur les statues, au-dessus de moi les jours d’audience. Ce jour-là, je l’ai revu. Sur un ancien esclave.',
+ 'S|Dis ce que tu as à dire.',
+ 'persee|Je ne peux pas. Si je le dis, il faudra que je pose la question à mon père. Et tant que je ne l’ai pas posée, je peux encore me battre contre toi.']],
+[630,'F','Elle parlait à l’orage','agora','L’enfant',[
+ 'N|Une nuit d’orage, au village. Tu ne dormais pas. Ta mère était dehors, debout sous la pluie, et elle parlait au ciel comme on parle à quelqu’un.',
+ 'Sa mère|Tu avais dit que tu veillerais sur lui. Tu ne viens pas : soit. Je ne te demande plus rien pour moi.',
+ 'Sa mère|Mais elle sait. Je le sens depuis la dernière lune. Alors fais une seule chose, toi qui peux tout : empêche-la de le trouver.',
+ 'N|Un éclair, très loin, sans tonnerre. Elle est rentrée trempée, et elle t’a trouvé assis sur ta paillasse.',
+ 'L’enfant|Tu parlais à qui ?',
+ 'Sa mère|À l’orage. Il n’écoute pas, mais ça soulage. Dors, mon petit.']],
+[640,'','Un fils parmi d’autres','olympe','poseidon,thesee,S',[
+ 'poseidon|Demain, tu entres dans les jardins. Qu’Athéna te laisse passer ou non, plus rien ne sera comme avant. Je t’ai dit que je savais qui tu es.',
+ 'S|Alors dis-le.',
+ 'poseidon|Ce n’est pas à moi. Celui qui te le doit est assis tout en haut, et il a eu vingt ans pour descendre. Je veux qu’il te le dise en face.',
+ 'thesee|Et moi ? Ma mère a juré toute sa vie que j’étais de toi. Dis-moi au moins ça.',
+ 'poseidon|Peut-être. J’ai beaucoup aimé, et peu compté. Tu es un bon soldat, Thésée.',
+ 'N|Thésée a salué, très droit. Il n’a plus dit un mot de la soirée.']],
+/* ---------- Chapitre 14 · Le trône de foudre (Apollon, Héra, Zeus) ---------- */
+[660,'','Le fils revenu','olympe','apollon,S',[
+ 'apollon|Tu as refusé ma main en Crète. Je reviens avec un arc.',
+ 'S|Tu défends un père qui regarde brûler le monde depuis mille ans.',
+ 'apollon|Je défends le mien. Chacun fait ce qu’il peut avec le père qu’il a. Le tien, tu en as fait quoi ?',
+ 'S|Je n’en ai pas.',
+ 'apollon|… Personne ne te l’a dit. Par ma lyre, personne n’a osé. Alors ce ne sera pas moi non plus. En garde.']],
+[670,'','Le vrai nom','olympe','hera,S',[
+ 'N|Dans la grande salle, une reine t’attend, debout devant le trône de son époux. Elle prononce un mot. Un nom. Toutes les torches vacillent.',
+ 'S|Qu’est-ce que tu viens de dire ?',
+ 'hera|Ton nom. Le vrai, celui qu’elle t’a donné et qu’elle n’a pas eu le temps de t’apprendre. Je suis la seule ici à l’avoir retenu.',
+ 'S|Tu connaissais ma mère.',
+ 'hera|Je connais toutes celles qu’il a regardées. Tu ne comprends pas ? C’est délicieux. Vingt ans que tu maudis le ciel sans savoir ce qu’il te doit.',
+ 'S|Dis-le.',
+ 'hera|Non. Je veux voir ton visage quand c’est lui qui te le dira. Viens d’abord mourir un peu devant moi.']],
+[680,'F','Le voyageur','agora','Contremaître,L’enfant',[
+ 'N|Un souvenir que tu croyais sans importance. Tu avais dix ans. Un voyageur s’est arrêté à la grille de la carrière : un vieil homme très grand, le capuchon baissé malgré la chaleur.',
+ 'Contremaître|On ne vend pas au détail, grand-père. Passe ton chemin.',
+ 'N|Il n’a pas répondu. Il te regardait porter ton panier. Il a regardé longtemps, comme on vérifie quelque chose. Puis il a tendu une pièce d’or au contremaître.',
+ 'Contremaître|C’est pour quoi faire ?',
+ 'N|« Pour que celui-là ne soit pas fouetté aujourd’hui. » Aujourd’hui seulement. Il est reparti sans se retourner. Ce soir-là, il a plu sur la carrière sans un seul nuage.',
+ 'L’enfant|Il avait de l’or. Il aurait pu m’acheter. Pourquoi il ne m’a pas acheté ?']],
+[690,'','Vingt marches','olympe','thesee,S',[
+ 'N|Il reste vingt marches. En haut, la foudre attend sans tomber, comme une main posée sur une table.',
+ 'thesee|Tu te rends compte d’où on est ? Deux porteurs de pierres dans l’escalier des dieux.',
+ 'S|Tu n’es pas obligé de monter. Ce qui est là-haut n’en veut qu’à moi, tout le monde me le répète.',
+ 'thesee|J’ai porté ce panier avec toi pendant dix ans. Je ne vais pas te laisser finir seul pour vingt marches.',
+ 'S|Quoi qu’il dise, Thésée. Quoi que tu entendes. On redescend ensemble.',
+ 'thesee|Ensemble. Promis.',
+ 'N|Il le pensait. C’est ce qui rend la suite si difficile à raconter.']],
+/* ---------- Chapitre 15 · Le monde sans roi (Antigone, Hippolyte, Léonidas) ---------- */
+[710,'','On ne tue pas son père','troie','antigone,S',[
+ 'antigone|Je t’ai connu aux portes des Enfers. Tu venais voler les morts sur ordre. Aujourd’hui tu n’as plus d’ordres, et tu as fait pire.',
+ 'S|Il regardait brûler le monde. Il m’a laissé vingt ans dans les chaînes.',
+ 'antigone|C’était ton père. J’ai enterré mon frère contre la loi d’un roi : je sais ce que coûte une loi plus vieille que les rois. Celle-là est la plus vieille de toutes.',
+ 'S|Il n’y a pas de tombe pour lui. Tu n’as personne à enterrer.',
+ 'antigone|Si. Toi. Tu marches encore, mais j’ai l’œil : je reconnais ceux qui sont morts un peu.']],
+[720,'','Tenir quelque chose','troie','hippolyte,S',[
+ 'hippolyte|Troisième fois. La première, je te jugeais. La deuxième, je payais une dette. Celle-ci est pour moi.',
+ 'S|Tu m’avais demandé si j’y croyais encore.',
+ 'hippolyte|Et depuis, tu as renversé le ciel. Regarde le résultat : chaque roitelet aiguise ses lances. Un monde sans roi des dieux ne fête rien, il s’arme.',
+ 'S|Je sais. Je l’entends chaque nuit.',
+ 'hippolyte|Alors tu comprends pourquoi je tiens ce col avec Léonidas. Ce n’est pas pour Héra. C’est pour que quelqu’un, quelque part, tienne encore quelque chose.']],
+[730,'F','Les derniers mots','olympe','zeus,S',[
+ 'N|Tu y reviens chaque nuit. La salle du trône, la foudre éteinte, et lui, à genoux, qui te regarde enfin d’en bas.',
+ 'zeus|Tu as sa colère. Celle de ta mère. Je l’ai reconnue le soir où tu criais vers moi, du haut de ton bloc de pierre.',
+ 'S|Tu m’entendais.',
+ 'zeus|Chaque mot. Je suis venu, une fois. Je t’ai vu porter ton panier. Si je t’avais pris ce jour-là, tu aurais grandi ici, sur ces marches, et tu serais devenu ce que je suis.',
+ 'S|Alors tu m’as laissé là-bas.',
+ 'zeus|Je t’ai laissé devenir meilleur que moi. C’est la seule chose de père que j’aie jamais faite. Elle t’a coûté vingt ans, et je ne te demande pas de me la pardonner.',
+ 'N|Derrière toi, Thésée avait tout entendu. Il n’a pas bougé. Il ne t’a pas demandé si ça allait.']],
+[740,'','Trois pas derrière','troie','thesee,S',[
+ 'N|Depuis l’Olympe, Thésée marche trois pas derrière toi. Avant, c’était à côté.',
+ 'S|Tu ne dis plus rien.',
+ 'thesee|Qu’est-ce que tu veux que je dise ? Pendant dix ans, j’étais le fils de roi, et toi l’enfant de personne. Je te racontais mon père qui viendrait avec trente navires.',
+ 'S|Ça ne change rien entre nous.',
+ 'thesee|Ça change que le tien est venu. Il s’est déplacé, lui. Le roi des dieux est descendu regarder un esclave porter des pierres. J’étais à côté de toi, et il ne m’a même pas vu.',
+ 'S|Thésée.',
+ 'thesee|Laisse. Léonidas tient le col, on a un travail à finir. On parlera après.',
+ 'N|Vous n’avez pas parlé après.']],
+/* ---------- Chapitre 16 · La reine sans trône (Artémis, Iris, Héra) ---------- */
+[760,'','La chasse reprend','troie','artemis,S',[
+ 'artemis|Tu as brisé ma flèche en Crète. J’en ai taillé une autre, dans le bois du trône que tu as vidé.',
+ 'S|Tu chasses pour Héra, maintenant.',
+ 'artemis|Je chasse pour moi. C’était mon père aussi, tu y as pensé ? Non. Personne ne pense que les dieux ont des orphelins.',
+ 'S|Je sais ce que c’est. Mieux que toi.',
+ 'artemis|Alors tu sais que ça ne se discute pas. Ça se règle. Je ne suis plus précise, ce soir : je suis en colère. Profites-en, ça me rend moins bonne.']],
+[770,'','Le dernier message','troie','iris,S',[
+ 'iris|Dernier message. Après celui-là, je ne sais pas ce que je deviens : il n’y a plus personne là-haut pour m’en confier.',
+ 'S|De la part d’Héra.',
+ 'iris|« Viens jusqu’à moi, et je te dirai ce que tu veux savoir depuis la citerne. » Elle a dit que tu comprendrais.',
+ 'S|… Comment sait-elle, pour la citerne ?',
+ 'iris|Je porte les messages, je ne… Non. Pas cette fois. Sa main ne tremblait plus. Elle souriait. Je crois que je préférais quand elle tremblait.']],
+[780,'F','Ce qu’ils disaient là-haut','troie','Soldat,L’enfant',[
+ 'N|La citerne, encore. Mais cette fois, le souvenir va plus loin qu’il n’est jamais allé. Tu entends ce que disaient les hommes, au-dessus de toi.',
+ 'Soldat|Rien dans cette maison non plus. Une femme, c’est tout. Elle n’a rien dit.',
+ 'N|Une autre voix a répondu, plus calme. Une voix d’officier. « Elle veut l’enfant à la mèche blanche. Si on ne le trouve pas, on brûle la colline entière : ce qui ne sort pas du feu n’aura jamais existé. »',
+ 'L’enfant|Elle. Ils ont dit « elle ».',
+ 'N|Tu avais oublié ce mot pendant vingt ans. Ce n’était pas une guerre de rois. Quelqu’un avait donné un ordre, et ce quelqu’un était une femme.']],
+[790,'','Des mots simples','troie','ulysse,achille,S',[
+ 'ulysse|Un mot, pendant qu’Iris s’envole. Ton centurion ne mange plus avec nous. Il aiguise son épée à l’écart, et elle coupe déjà très bien.',
+ 'S|Thésée a toujours été comme ça avant une bataille.',
+ 'achille|Non. Avant une bataille, on aiguise en regardant l’ennemi. Lui, il regarde ton dos.',
+ 'S|Vous ne le connaissez pas. Il a porté mon panier pendant dix ans.',
+ 'ulysse|Je connais les hommes qui ont longtemps été le second de quelqu’un. J’en ai mené, j’en ai trompé, j’en ai été un. Parle-lui avant Héra. Après, il sera trop tard pour les mots simples.',
+ 'S|Après Héra. Je lui parlerai après.']],
+/* ---------- Chapitre 17 · La descente (Narcisse, Charon, Méduse) ---------- */
+[810,'','Ce que montre l’eau','enfers','orphee,narcisse,thesee,S',[
+ 'orphee|Je t’avais promis le chemin. Le voici. Ne bois pas l’eau, ne réponds pas aux ombres, et ne t’arrête pas devant le miroir.',
+ 'narcisse|Trop tard, il s’arrête. Bonsoir, le silencieux. La dernière fois, mon eau ne te montrait rien. Penche-toi donc.',
+ 'S|… Un vieil homme, à la grille d’une carrière. Qui se retourne.',
+ 'narcisse|Ah. Tu veux quelque chose, à présent. Ça te rend beaucoup plus intéressant, et beaucoup plus facile à noyer.',
+ 'thesee|Moi, je vois toujours la même salle et le même trône. Seulement, maintenant, je sais qui est assis dessus. Avance, Panthéon. Ne regarde pas ça.']],
+[820,'','Le compte de Charon','enfers','charon,S',[
+ 'charon|Toi. Je t’avais dit que personne ne remontait avec cette lance. Tu es remonté, et depuis mes comptes sont faux.',
+ 'S|Faux comment ?',
+ 'charon|Un dieu de la guerre, que j’ai passé. Une douzaine de petits dieux, passés aussi. Et un roi des dieux, mort depuis des mois, qui n’a jamais embarqué. Hadès l’a pris lui-même au débarcadère, par la porte de derrière.',
+ 'S|Mon père est ici.',
+ 'charon|Ce qu’il en reste, et ce qu’on lui a ajouté. Je ne te ferai pas traverser. Pas par devoir, cette fois : par égard. Il y a des choses qu’un fils ne devrait pas voir.']],
+[830,'F','Ce que la lance a dit','enfers','thesee,hades,S',[
+ 'N|Tu ne connais pas ce souvenir : il est à Thésée. Le jour où vous avez remonté la lance du dieu mort, c’est lui qui l’a portée le premier.',
+ 'N|Elle était froide. Et dans ce froid, une voix, très polie, très patiente, qui ne s’adressait qu’à lui.',
+ 'hades|Fils d’Égée. Ou de Poséidon. Personne n’a jamais pris la peine de trancher, n’est-ce pas ?',
+ 'thesee|Qui parle ?',
+ 'hades|Quelqu’un qui compte tout le monde, même les seconds. Tu portes cette lance pour un général qui la donnera à un autre. Ce sera toujours ainsi, là-haut. Chez moi, chacun a sa place, et elle est à lui.',
+ 'S|Thésée ? Tu es tout pâle. Donne, je la prends.',
+ 'thesee|Ce n’est rien. Le froid. Prends-la, oui. C’est toujours toi qui finis par la prendre.']],
+[840,'','La prisonnière','enfers','orphee,thesee,S',[
+ 'orphee|Les portes sont derrière ce fleuve. Méduse les garde de nouveau : Hadès l’a relevée, et il ne lui a pas demandé son avis.',
+ 'S|Je l’ai déjà vaincue une fois.',
+ 'orphee|Tu as vaincu une gardienne. Celle-ci est une prisonnière. C’est plus dangereux : elle n’a plus rien à défendre. Si tu le peux, sois rapide. C’est tout ce qu’on peut lui offrir.',
+ 'thesee|Tu parles des morts avec beaucoup de douceur, musicien.',
+ 'orphee|J’en aime une. Ça apprend la politesse envers toutes les autres.']],
+/* ---------- Chapitre 18 · Le père et l'ombre (Persée, Héraclès, Zeus corrompu) ---------- */
+[860,'','Plus rien dans les yeux','enfers','persee,S',[
+ 'N|Persée te barre la route. Même épée, mêmes sandales. Mais cette fois, il ne te regarde pas trop longtemps : il ne te regarde pas du tout.',
+ 'S|Persée. Tu m’as laissé passer dans les jardins. Tu avais posé ta question.',
+ 'persee|Question. Père. Oui. La réponse est en bas, et elle m’a rappelé.',
+ 'S|Ce n’est pas toi qui parles. Écoute-moi : on a le même sang, tu l’as su avant moi.',
+ 'persee|Le même sang. C’est pour ça qu’il nous veut tous les deux. Viens, frère. Il fait moins froid quand on ne résiste pas.']],
+[870,'','Plus lourd que le ciel','enfers','heracles,S',[
+ 'S|Héraclès. Devant Troie, tu as baissé ta massue. Tu m’as dit que je frappais comme lui.',
+ 'heracles|Je l’ai dit. Je m’en souviens. C’est tout ce qu’on m’a laissé : les souvenirs, et l’ordre de ne pas m’en servir.',
+ 'S|Alors sers-t’en. Résiste.',
+ 'heracles|J’ai porté le ciel sur mes épaules, petit frère. Ça, c’est plus lourd. Frappe fort : si tu me fais assez mal, peut-être que je me réveille.']],
+[880,'F','La porte','agora','thesee,S',[
+ 'N|La nuit de l’évasion, sur la route. Tu venais de te choisir un nom, et Thésée le répétait pour s’y habituer.',
+ 'thesee|Panthéon. C’est un temple, ça. La maison de tous les dieux. Tu te prends pour une maison ?',
+ 'S|Ils viendront tous chez moi, un jour, rendre des comptes. Il faut bien que je sois assez grand pour les recevoir.',
+ 'thesee|Et moi ? J’y ai une place, dans ta maison, ou c’est réservé aux dieux ?',
+ 'S|Toi, tu es la porte. Personne n’entre sans passer par toi.',
+ 'thesee|La porte. Tu sais ce qu’on fait d’une porte, une fois que tout le monde est entré ?',
+ 'N|Tu as ri. Tu croyais qu’il plaisantait. Il a ri aussi, un peu après toi.']],
+[890,'','Une place','enfers','thesee,S',[
+ 'N|La salle d’Hadès est au bout du couloir. On entend la foudre, mais elle a changé de voix : elle gronde vers le bas.',
+ 'thesee|Si c’était ton père, vraiment lui, et qu’il te tendait la main. Tu la prendrais ?',
+ 'S|Ce n’est plus lui. Hadès a gardé la colère et jeté le reste.',
+ 'thesee|Ce n’est pas ce que je demande. Je demande : si quelqu’un de très grand te proposait enfin une place, tu dirais non ?',
+ 'S|J’en ai une. Elle est ici, devant, avec toi derrière moi.',
+ 'thesee|Oui. Derrière toi. C’est bien ce que je disais.']],
+/* ---------- Chapitre 19 · Le frère d'armes (Charon, Jason, Thésée) ---------- */
+[910,'','Assis à l’avant','enfers','charon,S',[
+ 'charon|Ne me regarde pas comme ça. Il a payé. Une obole par homme, pour toute une armée d’ombres, comptée devant moi.',
+ 'S|Thésée. Tu l’as fait traverser.',
+ 'charon|C’est mon métier. J’ai cherché sur lui la marque de ceux qu’Hadès tient de force. Il n’y en a pas. Il est monté dans ma barque tout seul, et il s’est assis à l’avant.',
+ 'S|Laisse-moi passer. Je vais le chercher.',
+ 'charon|Tu vas le trouver, ce n’est pas pareil. Je te barre le fleuve une dernière fois, tueur de dieux. Pas pour Hadès. Pour te laisser le temps de changer d’avis.']],
+[920,'','Le troisième contrat','enfers','jason,S',[
+ 'jason|Troisième contrat sur ta tête. Tu es ma meilleure affaire, je devrais te verser une part.',
+ 'S|Tu commandes ses hommes. Tu l’as vu. Dis-moi comment il va.',
+ 'jason|Tu demandes des nouvelles de celui qui veut ta peau. Vous êtes épuisants, tous les deux : lui aussi m’a demandé des tiennes avant de me donner l’ordre.',
+ 'S|Qu’est-ce qu’il a dit ?',
+ 'jason|« Ne l’abîme pas trop. Il est à moi. » J’ai connu des haines plus simples. Troisième conseil, et le dernier : celui qui a signé ce contrat n’a aucune envie de le voir honoré.']],
+[930,'F','La place de derrière','enfers','thesee',[
+ 'N|Ce souvenir-là, c’est Thésée qui le raconte, la nuit, aux ombres qu’il commande. Elles ne répondent pas. C’est ce qu’il apprécie chez elles.',
+ 'thesee|À la carrière, c’est lui qui prenait le fouet à ma place. Sur la route, c’est devant lui que les gardes ont reculé. J’étais là. J’étais juste derrière.',
+ 'thesee|Arion nous a donné des galons à tous les deux. C’est lui qu’il regardait. Poséidon m’a appelé « bon soldat ». Zeus est descendu jusqu’à nous, une fois, et il a payé pour qu’on épargne un seul dos.',
+ 'thesee|Je ne lui en veux pas d’être ce qu’il est. Je lui en veux de ne m’avoir jamais laissé être autre chose que celui qui le suit.',
+ 'N|Il se tait un moment. Puis il ajoute, plus bas, pour personne :',
+ 'thesee|Il m’a donné son pain, un été. J’ai juré de le lui rendre. C’est peut-être ça que je ne lui pardonne pas : je n’ai jamais pu.']],
+[940,'','Seul','enfers','achille,ulysse,poseidon,S',[
+ 'achille|Laisse-le-moi. Je n’ai aucun souvenir avec lui, ce sera propre.',
+ 'S|Non.',
+ 'ulysse|Alors laisse-moi lui parler. Je l’avais vu venir, je te l’ai dit devant Héra : tu lui devais des mots simples.',
+ 'S|Je sais ce que je lui devais. C’est pour ça que j’y vais seul.',
+ 'poseidon|Il est peut-être de mon sang. Si quelqu’un doit répondre de lui, c’est moi, qui ne l’ai jamais regardé.',
+ 'S|Vous l’avez tous regardé trop tard. Moi aussi. Je vous préviens : je ne lèverai pas ma lame pour finir. Ne venez pas le faire à ma place.']],
+/* ---------- Chapitre 20 · La dernière guerre (Thésée, Zeus, Hadès) ---------- */
+[960,'','Tu finis toujours','enfers','thesee,S',[
+ 'thesee|Tu m’as laissé à genoux. Tu n’as même pas fini. Tu sais ce que ça fait, d’être épargné par toi ?',
+ 'S|Je n’ai jamais voulu finir.',
+ 'thesee|Hadès m’a relevé. Il ne m’a rien pris : je porte ses couleurs les yeux ouverts. Il m’a donné une armée, et pour la première fois personne ne marche devant moi.',
+ 'S|Regarde-la, ton armée. Pas un seul de tes soldats ne sait ton nom.',
+ 'thesee|… Bats-toi. S’il te plaît. C’est plus facile quand tu te bats.']],
+[970,'','Père','enfers','zeus,S',[
+ 'N|La foudre noire s’écarte un instant. Dessous, une seconde, il y a un regard que tu connais : celui du voyageur à la grille.',
+ 'zeus|Mon fils. Vite, pendant que j’ai ma voix. Hadès ne veut pas mon trône : il veut qu’il n’y ait plus de ciel du tout. Plus de vivants pour maudire les dieux, plus de dieux pour les décevoir.',
+ 'S|Dis-moi comment te libérer.',
+ 'zeus|Comme la première fois. Frappe. Mais cette fois, sache pourquoi : pas pour la citerne, pas pour les chaînes. Pour que je puisse enfin m’arrêter.',
+ 'S|Je ne suis pas venu te tuer deux fois.',
+ 'zeus|Alors viens me coucher. C’est ce que font les fils, à la fin. La voix s’en va. Pardonne ce qui va te parler maintenant.']],
+[980,'F','La cruche','agora','L’enfant',[
+ 'N|Le dernier souvenir, et le plus ancien. Un soir d’été sur la colline, avant tout le reste. Tu avais cinq ans, et tu venais de casser une cruche. Exprès. Par colère.',
+ 'Sa mère|Viens là. Je ne suis pas fâchée. Tu as de la foudre dans les mains, mon petit, je l’ai toujours su. Ça ne s’enlève pas.',
+ 'L’enfant|C’est mal ?',
+ 'Sa mère|C’est fort. Fort, ce n’est ni bien ni mal : ça dépend de ce qu’on casse. Promets-moi une chose. Quand tu seras grand et que tu pourras tout briser, tu ne briseras que ce qui fait pleurer les gens.',
+ 'L’enfant|Et après ? Quand j’aurai tout cassé ?',
+ 'Sa mère|Après, tu poses tes mains, et tu aides à reconstruire. C’est la partie que les puissants oublient toujours. Toi, tu ne l’oublieras pas.',
+ 'N|Tu avais oublié. Tu t’en souviens maintenant, devant la dernière porte. C’est exactement le bon moment.']],
+[990,'','Tous ceux qui restent','enfers','ulysse,achille,poseidon,S',[
+ 'N|Devant la dernière porte, ils sont tous là. Poséidon, Achille, Ulysse, Dédale et son fils, Orphée, et derrière eux tous ceux que tu as battus un jour et qui sont restés.',
+ 'ulysse|Pour un homme qui voulait arrêter les guerres, tu as levé la plus grande armée que j’aie vue. Je le dis avec affection.',
+ 'S|C’est la dernière. Après Hadès, je range ma lame. Vous êtes témoins.',
+ 'achille|Et Thésée ? Il est toujours en face, aux couleurs des morts.',
+ 'S|S’il lève son épée, laissez-le-moi. S’il la baisse, que personne ne le touche. Il lui reste une main à me tendre : je veux lui laisser le temps de s’en apercevoir.',
+ 'poseidon|Ton père aurait foudroyé le traître. Tu vaux mieux que lui, mon neveu, et il le savait. Allons finir ça.']]
+];
+/* ---------- ménage : l'ancienne campagne dialoguée s'en va (prologue et souvenirs de héros restent) ---------- */
+Object.keys(SC).forEach(function(k){if(k.charAt(0)==='a'&&!/^a_pr\d/.test(k)&&k.indexOf('a_s_')!==0)delete SC[k]});
+/* deux souvenirs parlaient encore de l'ancienne histoire */
+try{SC.a_s_charon.l[2][1]='Mais depuis que les guerres ne s’arrêtent plus, les âmes arrivent par milliers. Je compte, et je ne sais plus ce que je compte.'}catch(e){}
+try{SC.a_s_orphee.l[2][1]='Depuis, je joue pour que les morts se souviennent de leur nom. Hadès fait semblant de ne pas écouter.'}catch(e){}
+/* ---------- mise en place des 80 scènes ---------- */
+var CH=(window.__ch203&&window.__ch203.CH)||[],AT={},BYC={};
+function chOf(n){return Math.floor((n-1)/50)+1}
+D.forEach(function(d){var n=d[0],c=chOf(n),k='ah'+(n<100?'0':'')+(n<10?'0':'')+n,fb=d[1]==='F';
+  SC[k]={t:(fb?'Flashback':'Chapitre '+c)+' · '+d[2],bg:d[3],c:d[4].split(','),st:n,fb:fb?1:0,ch:c,
+    l:d[5].map(function(x){var i=x.indexOf('|');return [x.slice(0,i),x.slice(i+1)]})};
+  AT[n]=k;(BYC[c]=BYC[c]||[]).push(k)});
+C.at=AT;C.n=D.length;
+/* ---------- figurants des flashbacks, et forme de Panthéon selon le niveau de la scène (S après 200, S+ après 500, SS après 800) ---------- */
+try{var F=window.__FIG39=window.__FIG39||{};
+  F['L’enfant']={u:'a/st_enfant.webp',s:.66};F['Le garçon']={u:'a/st_ado.webp',s:.88};
+  F.S=function(){var c=ST16.cur(),sc=c&&c.sc,st=sc?(sc.st||0):0;if(sc&&sc.fb&&sc.st===880)st=1;if(sc&&sc.fb&&sc.st===830)st=300;
+    return st>800?{u:'a/st_pan_ss.webp',s:1}:st>500?{u:'a/st_pan_sp.webp',s:1}:st>200?{u:'a/st_pan_s.webp',s:1}:{u:'a/st_pan_r.webp',s:1}}}catch(e){}
+/* ---------- habillage d'un flashback ---------- */
+var css=document.createElement('style');css.id='e263';css.textContent=
+ '#story16.fb263 .sbg{filter:sepia(.85) saturate(.55) brightness(.72) contrast(1.05)}'+
+ '#story16.fb263 .sstage img,#story16.fb263 .sstage .stch{filter:sepia(.5) saturate(.7)}'+
+ '#story16.fb263::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(20,10,0,.62) 100%)}'+
+ '#story16.fb263::after{content:"FLASHBACK";position:absolute;left:max(14px,var(--sal253,env(safe-area-inset-left,0px)));top:calc(60px + var(--sat253,env(safe-area-inset-top,0px)));z-index:5;pointer-events:none;padding:4px 16px 3px;border:1px solid rgba(255,236,190,.75);border-radius:3px;background:rgba(30,18,6,.55);color:#ffeec4;font:700 12px/1.2 "Cinzel163",Georgia,serif;letter-spacing:.42em;text-indent:.42em;white-space:nowrap}'+
+ '#story16.fb263 .ssti small{letter-spacing:.3em;color:#ffe3a0}'+
+ '#jr16 .fb263t{display:inline-block;margin-right:6px;padding:1px 6px;border-radius:3px;border:1px solid rgba(255,226,160,.7);color:#ffe3a0;font:700 9px/1.4 var(--ui,system-ui);letter-spacing:.14em;text-transform:uppercase;vertical-align:1px;font-style:normal}';
+document.head.appendChild(css);
+function dress(n){try{var c=ST16.cur();n.classList.toggle('fb263',!!(c&&c.sc&&c.sc.fb))}catch(e){}}
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.id==='story16')dress(n);else if(n.id==='jr16')setTimeout(tagHub,0)})})}).observe(document.body,{childList:true});
+function tagHub(){try{document.querySelectorAll('#jr16 .jr[data-id]').forEach(function(b){var s=SC[b.getAttribute('data-id')];if(!s||!s.fb)return;var t=b.querySelector('span>b');
+  if(t&&!t.querySelector('.fb263t')){var i=document.createElement('i');i.className='fb263t';i.textContent='Flashback';t.insertBefore(i,t.firstChild)}})}catch(e){}}
+/* ---------- Chroniques : prologue, puis un groupe par chapitre atteint ---------- */
+function reach(){try{return S.pp===4?(S.stage||1):((S.pt&&S.pt[4]&&S.pt[4].stage)||1)}catch(e){return 1}}
+function seen(k){try{return !!(S.story&&S.story.seen&&S.story.seen[k])}catch(e){return false}}
+window.__gr263=function(){var r=reach(),all=!!(S.story&&S.story.openAll),G=[['Prologue',Object.keys(SC).filter(function(k){return /^a_pr\d/.test(k)}).sort(function(a,b){return a<b?-1:1})]];
+  for(var c=1;c<=20;c++){var ks=(BYC[c]||[]).filter(function(k){return all||r>=SC[k].st||seen(k)});
+    if(ks.length)G.push(['Chapitre '+c+(CH[c-1]?' · '+CH[c-1].t:''),ks])}
+  return G};
+/* ---------- déclenchement : une fois, avant le premier combat du niveau, en Histoire ---------- */
+function live(){try{return !(navigator.webdriver&&!window.__story16on)}catch(e){return true}}
+var _pg=pGo;pGo=function(){
+  try{var o=prep&&prep.opt;
+    if(C.on&&prep&&S.pp===4&&live()&&!(o&&(o.trial||o.tower||o.wb||o.kol||o.lab||o.ev))&&S.team.some(Boolean)){
+      var n=prep.n,k=AT[n];
+      if(k&&SC[k]&&!seen(k)&&!(S.cleared&&S.cleared[n])&&!ST16.cur()&&!(S.tuto&&!S.tuto.d)){
+        var f=_pg,self=this,a=arguments;ST16.play(k,function(){try{f.apply(self,a)}catch(e){}});return}}}catch(e){}
+  return _pg.apply(this,arguments)};
+}catch(e){try{console.error('e263',e)}catch(_){}}})();
+/* e264 (5 déc 2026) — arme signature de Panthéon : les 4 épées envoyées par Jordan à 10 h 26 remplacent le trait provisoire de e73. Une planche 2×2,
+   a/pw_epees.webp (384 px par épée), dans l'ordre d'envoi : Violet (lame simple), Or (lauriers), Rouge (éclairs), Blanc (éclairs, garde ornée).
+   Arme pas encore fabriquée : la première épée, grisée. mk264 fait appeler window.__pw264 par ico() de e73. Préfixe : 264. */
+(function(){try{
+window.__pw264=function(t,big){var i=Math.max(0,Math.min(3,t|0)),x=(i%2)*384,y=Math.floor(i/2)*384;
+  return '<svg class="pwi pw264'+(big?' big':'')+(t<0?' off264':'')+'" viewBox="'+x+' '+y+' 384 384" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><image href="a/pw_epees.webp" x="0" y="0" width="768" height="768"/></svg>'};
+var st=document.createElement('style');st.id='e264';st.textContent='.pw264{overflow:hidden!important}.pw264.off264{filter:grayscale(1) brightness(.82);opacity:.6}html body .gc.pwc svg.pw264.big{width:90%!important;height:90%!important;border-radius:0!important;background:none!important;animation:none!important;transform:none!important;box-shadow:none!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))!important}html body .gc.pwc svg.pw264.big.off264{filter:grayscale(1) brightness(.82)!important;opacity:.6}';document.head.appendChild(st);
+setTimeout(function(){try{var im=new Image();im.src='a/pw_epees.webp';window.__k264=im}catch(e){}},2500);
+}catch(e){try{console.error('e264',e)}catch(_){}}})();
 
 
 
