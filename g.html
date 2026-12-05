@@ -28736,6 +28736,227 @@ var st=document.createElement('style');st.textContent=
 document.head.appendChild(st);
 try{document.documentElement.classList.toggle('c275',!!C.on)}catch(e){}
 }catch(e){try{console.error('e275',e)}catch(_){}}})();
+/* e276 (5 déc 2026, 15 h 27, Jordan) : écran de choix de l'équipe avant un combat, « il y a écrit 1, 3, 4, 5, 6 ou 1, 2, 4, 5, 6 … on fait bien en sorte que ce soit
+   1, 2, 3, 4, 5 … pas de 6 ». Le numéro affiché était celui de la case (6 cases, dont une inutilisée selon la formation). C'est maintenant le rang du héros
+   dans l'équipe : 1 à 5, dans l'ordre des cases. Une case vide n'a plus de numéro. Même chose sur les vignettes du bas. Réglage : window.__c276 = {on}. */
+(function(){try{
+var C=window.__c276={on:1};
+function fix(){try{if(!C.on)return;var p=document.getElementById('prep');if(!p||p.hidden)return;var t=S.team||[],rk={},n=0,k;
+  for(k=0;k<t.length;k++)if(t[k]){n++;rk[k]=n}
+  var U=p.querySelectorAll('.u.a.slot2[data-id]'),i;
+  for(i=0;i<U.length;i++){var b=U[i].querySelector('.pn');if(!b)continue;var v=rk[+U[i].getAttribute('data-id')]||'';if(b.textContent!==String(v))b.textContent=v}
+  var M=p.querySelectorAll('.mt[data-id]');
+  for(i=0;i<M.length;i++){var at=t.indexOf(M[i].getAttribute('data-id')),w=at>-1?String(rk[at]||''):'';if(M[i].getAttribute('data-n')!==w)M[i].setAttribute('data-n',w)}}catch(e){}}
+try{var _rp=renderPrep;renderPrep=function(){var r=_rp.apply(this,arguments);fix();return r}}catch(e){}
+setInterval(fix,250);try{(window.__now257=window.__now257||[]).push(fix)}catch(e){}
+window.__c276.fix=fix;
+}catch(e){try{console.error('e276',e)}catch(_){}}})();
+/* e277 (5 déc 2026, 15 h 09 puis 15 h 24, Jordan) : le « Chemin du héros » devient une suite de 20 défis (un par chapitre de l'Histoire), chacun fait de
+   15 objectifs mélangés (Histoire, héros, invocation, équipement, Épreuve du jour, Donjons, Kolizeum, Périple, quêtes, portails, Abîme, Boss mondial, fusion).
+   Chaque objectif a sa récompense ; quand les 15 sont récupérés, le défi donne une grosse récompense :
+     défis impairs : une invocation ×7 (7 éclairs ; 14 à partir du défi 11) ; défis 2, 6, 10, 14, 18 : 50 fragments du héros S+ en vedette (de quoi créer une copie) ;
+     défis 4, 8, 12, 16, 20 : 1 éclat divin et 5 marteaux d'Héphaïstos.
+   Les objectifs sont des totaux depuis le début de la partie (comme « terminer le chapitre 3 », « réussir 6 Épreuves du jour ») : ce qui est déjà fait compte.
+   On ne récupère que dans le défi en cours ou les précédents ; les suivants se regardent. S'ouvre depuis la pastille en haut à gauche de l'Histoire et la tuile
+   en bas à droite de la Cité (renommée « Chemin du héros »). L'ancienne chaîne de paliers (e91) n'est plus affichée.
+   Données : S.ch277 = {c:{objectifs récupérés}, w:{défis récupérés}, ev:{compteurs}}. Réglages : window.__c277 = {on}. Préfixe : ch277. */
+(function(){try{
+var C=window.__c277={on:1,NW:20,NT:15};
+function st(){var o=S.ch277;if(!o)o=S.ch277={c:{},w:{},ev:{}};if(!o.c)o.c={};if(!o.w)o.w={};if(!o.ev)o.ev={};
+  if(!o.seed){o.seed=1;try{var c=S.sv&&S.sv.c;if(c)Object.keys(c).forEach(function(k){o.ev[k]=Math.max(o.ev[k]||0,+c[k]||0)})}catch(e){}}return o}
+function evn(k){return st().ev[k]||0}
+/* compteurs : chaque action déjà suivie par les quêtes est aussi comptée ici, sans limite de durée */
+try{var _qe=qEv;qEv=function(e,n){try{var v=(n==null?1:n);if(v>0&&typeof e==='string'){var o=st();o.ev[e]=(o.ev[e]||0)+v}}catch(x){}return _qe.apply(this,arguments)}}catch(e){}
+try{if(typeof endBattle==='function'){var _eb=endBattle;endBattle=function(win){try{if(typeof B!=='undefined'&&B&&B.wb&&!B.__w277){B.__w277=1;var o=st();o.ev.wb=(o.ev.wb||0)+1}}catch(x){}return _eb.apply(this,arguments)}}}catch(e){}
+function own(){try{return owned()}catch(e){return Object.keys(S.heroes||{})}}
+function story(){try{return bestN()}catch(e){return S.stage||1}}
+function chapDone(w){var n=story();return Math.max(0,Math.min(50,n-1-50*(w-1)))+((w===20&&S.h1000&&n>=1000)?1:0)}
+function maxLv(){return own().reduce(function(a,id){return Math.max(a,S.heroes[id].lvl||1)},0)}
+function nthLv(k){var L=own().map(function(id){return S.heroes[id].lvl||1}).sort(function(a,b){return b-a});return L[k-1]||0}
+function starOf(id){var o=S.heroes[id],m=0,k;for(k=0;k<5;k++)if(o&&o.st&&o.st[k]>0)m=k;return m+1}
+function nStar(s){return own().filter(function(id){return starOf(id)>=s}).length}
+function gl(){try{return gearList()||[]}catch(e){return []}}
+function gMax(){return gl().reduce(function(a,g){return Math.max(a,g.lv||0)},0)}
+function gCnt(x){return gl().filter(function(g){return (g.lv||0)>=x}).length}
+function gWorn(x){return gl().filter(function(g){return g.on&&(g.lv||0)>=x}).length}
+function tower(){var m=0;try{['feu','eau','nature','ether'].forEach(function(e){m=Math.max(m,TS(e).best||0)})}catch(e){}return m}
+function voy(){try{var v=S.vy;if(!v)return 0;var n=(v.runs||[]).length;Object.keys(v.done||{}).forEach(function(k){n+=v.done[k]});return n}catch(e){return 0}}
+function portal(){var m=0;try{for(var i=0;i<4;i++){var s=i===S.pp?S.stage:((S.pt[i]&&S.pt[i].stage)||1);m=Math.max(m,s)}}catch(e){}return m}
+function abyss(){try{return (S.tar&&S.tar.best)||0}catch(e){return 0}}
+function r100(v){return Math.max(100,Math.round(v/100)*100)}
+function gd(w){try{return r100(goldDrop(50*w-25)*3)}catch(e){return 1000*w}}
+function xd(w){try{return r100(xpDrop(50*w-25)*3)}catch(e){return 500*w}}
+var NH=33;try{NH=Object.keys(H).length}catch(e){}
+function chName(w){try{return window.__ch203.CH[w-1].t}catch(e){return ''}}
+/* [id, titre, menu, destination, valeur actuelle, valeur demandée, récompense] */
+function tasks(w){var L=[],lv=Math.min(250,15*w+10),lv5=Math.min(240,12*w+5),hn=Math.min(NH,[6,8,10,12,14,16,18,20,22,24,25,26,27,28,29,30,31,32,33,33][w-1]||NH),
+    gm=Math.min(20,2+2*w),gw=Math.min(20,4*w),gx=Math.min(15,w),g20=(w-8)*2;
+  L.push(['ch','Terminer le chapitre '+w+' de l’Histoire','Histoire','battle',chapDone(w),50,{ecl:1+Math.floor(w/7)}]);
+  L.push(['w3','Remporter '+(40*w)+' combats en 3 étoiles','Combats','battle',evn('win3'),40*w,{gold:gd(w)}]);
+  L.push(['bo','Vaincre '+(8*w)+' gardiens ou mini-boss','Histoire','battle',evn('boss'),8*w,{gems:20+5*w}]);
+  L.push(['hl','Monter un héros au niveau '+lv,'Héros','heroes',maxLv(),lv,{exp:xd(w)}]);
+  L.push(['h5','Avoir 5 héros au niveau '+lv5+' ou plus','Héros','heroes',Math.min(lv5,nthLv(5)),lv5,{gems:20+5*w}]);
+  L.push(['ho','Posséder '+hn+' héros','Invocation','summon',own().length,hn,{gems:20+5*w}]);
+  L.push(['pu','Faire '+(20*w)+' invocations','Invocation','summon',S.pulls||0,20*w,{gold:gd(w)}]);
+  if(g20>=2)L.push(['g2','Avoir '+g20+' pièces d’équipement à +20','Équipement','heroes',gCnt(20),g20,{trn:20+10*w}]);
+  else L.push(['gm','Améliorer une pièce d’équipement à +'+gm,'Équipement','heroes',gMax(),gm,{trn:20+10*w}]);
+  L.push(['gw','Porter '+gw+' pièces d’équipement à +'+gx+' ou plus','Équipement','heroes',gWorn(gx),gw,{trn:20+10*w}]);
+  L.push(['tr','Réussir '+(2*w)+' fois l’Épreuve du jour','Épreuve du jour','odys',evn('trial'),2*w,{gems:20+5*w}]);
+  L.push(['to','Atteindre l’étage '+(5*w)+' d’un donjon élémentaire','Donjons','odys',tower(),5*w,{stone:1+Math.floor(w/4)}]);
+  L.push(['ko','Gagner '+(3*w)+' combats au Kolizeum','Kolizeum','odys',evn('kol'),3*w,{gems:20+5*w}]);
+  L.push(['vo','Envoyer '+(3*w)+' Périples','Périple','odys',voy(),3*w,{exp:xd(w)}]);
+  L.push(['dq','Accomplir '+(6*w)+' quêtes du jour','Quêtes','quests',evn('dq'),6*w,{gems:20+5*w}]);
+  if(w===1)L.push(['lu','Monter des héros de 60 niveaux en tout','Héros','heroes',evn('lvl'),60,{exp:xd(w)}]);
+  else{var c=(w-2)%4;
+    if(c===0){var pl=10+(w-2)*10;L.push(['po','Atteindre le niveau '+pl+' d’un portail','Portails','home',portal(),pl,{gold:gd(w)}])}
+    else if(c===1){var s=Math.min(5,2+Math.floor((w-3)/4)),sn=w>=19?2:1;L.push(['st',sn>1?'Avoir '+sn+' héros à ★'+s:'Faire passer un héros à ★'+s,'Fusion','heroes',nStar(s),sn,{gems:30+5*w}])}
+    else if(c===2){var af=5*(w-3);L.push(['ab','Atteindre l’étage '+af+' de l’Abîme','Abîme','home',abyss(),af,{gems:30+5*w}])}
+    else{var wn=2*(w-2);L.push(['wb','Attaquer '+wn+' fois le Boss mondial','Boss','odys',evn('wb'),wn,{gold:gd(w)}])}}
+  return L.map(function(a){return {k:'w'+w+a[0],t:a[1],tag:a[2],go:a[3],cur:Math.max(0,Math.min(a[5],Math.floor(a[4]||0))),max:a[5],rw:a[6]}})}
+function big(w){if(w%2===1)return {k:'ecl',n:w>=11?14:7};if(w%4===2)return {k:'frag',n:50};return {k:'divin',n:1,ham:5}}
+function vedette(){try{return (S.sumSP&&H[S.sumSP])?S.sumSP:bnId()}catch(e){try{return POOL.SP[0]}catch(x){return ''}}}
+function cur(){var o=st(),w;for(w=1;w<=C.NW;w++)if(!o.w[w])return w;return C.NW+1}
+function done(t){return t.cur>=t.max}
+function claimable(){try{var o=st(),cw=Math.min(C.NW,cur()),w,n=0;for(w=1;w<=cw;w++){if(o.w[w])continue;var T=tasks(w),all=1;T.forEach(function(t){if(!o.c[t.k]){all=0;if(done(t))n++}});if(all)n++}return n}catch(e){return 0}}
+C.cur=cur;C.tasks=tasks;C.claimable=claimable;C.st=st;
+try{window.__goalReady=function(){return C.on&&claimable()>0}}catch(e){}
+
+/* ---------- icônes et récompenses ---------- */
+function ic(x){try{return String(x||'').replace(/ class="[^"]*"/,' class="cur"')}catch(e){return ''}}
+var DIV='<svg class="cur" viewBox="0 0 64 64" aria-label="Éclat divin"><path d="M32 4l9 17 19 4-13 14 3 20-18-9-18 9 3-20L4 25l19-4z" fill="#ffe58a" stroke="#b87410" stroke-width="3" stroke-linejoin="round"/><path d="M32 16l5 10 10 2-7 8 2 11-10-5-10 5 2-11-7-8 10-2z" fill="#fff8d2"/></svg>';
+function rwOne(r){var k=Object.keys(r)[0],v=r[k],I={ecl:function(){return ECLI},gems:function(){return GEM},gold:function(){return COIN},exp:function(){return EXPI},stone:function(){return STNI},trn:function(){return TRNI}};
+  var i='';try{i=ic(I[k]())}catch(e){}return {i:i,n:(+v).toLocaleString('fr-FR'),k:k}}
+var NM={ecl:'éclair',gems:'gemme',gold:'pièce',exp:'EXP',stone:'pierre de dépassement',trn:'éclat de forge'};
+function giveT(r){try{give(r)}catch(e){}if(r.trn)S.trn=(S.trn||0)+r.trn}
+function bigName(b){if(b.k==='ecl')return 'Invocation ×'+b.n+' offerte';if(b.k==='frag'){var id=vedette();return b.n+' fragments de '+((H[id]&&H[id].n)||'ton S+ en vedette')}return 'Éclat divin + '+b.ham+' marteaux'}
+function bigSub(b){if(b.k==='ecl')return b.n+' éclairs d’invocation';if(b.k==='frag')return 'De quoi créer une copie de ton héros S+ en vedette';return 'L’éclat divin remplace une copie ★5 (étoiles rouges)'}
+function bigArt(b){try{if(b.k==='ecl')return '<span class="ch277ai e">'+ic(ECLI)+'<b>×'+b.n+'</b></span>';
+  if(b.k==='frag'){var id=vedette();return '<span class="ch277ai h"><svg viewBox="0 0 560 750" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><use href="#a-'+id+'"/></svg><b>×'+b.n+'</b></span>'}
+  return '<span class="ch277ai d">'+DIV+'<b>+ '+ic(window.HAMI||'')+'×'+b.ham+'</b></span>'}catch(e){return ''}}
+function giveBig(b){if(b.k==='ecl'){S.ecl=(S.ecl||0)+b.n;return b.n+' éclairs'}
+  if(b.k==='frag'){var id=vedette();try{addFrag(id,b.n)}catch(e){if(!S.frag)S.frag={};S.frag[id]=(S.frag[id]||0)+b.n}return b.n+' fragments de '+((H[id]&&H[id].n)||'S+')}
+  S.ud=(S.ud||0)+b.n;S.ham=(S.ham||0)+b.ham;return '1 éclat divin et '+b.ham+' marteaux'}
+
+/* ---------- page ---------- */
+var css=document.createElement('style');css.textContent=
+ '#modal .sheet:has(.ch277){width:100%!important;max-width:480px!important;height:100%!important;max-height:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;border-image:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;background:linear-gradient(180deg,#2c2a8a 0,#3b3fc0 38%,#2a2d96 100%)!important;color:#f4efdc!important;box-shadow:none!important}'+
+ '#modal .sheet:has(.ch277)>:not(.ch277){display:none!important}'+
+ '.ch277{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;font:500 13px/1.3 var(--ui,system-ui);padding-top:var(--sat253,env(safe-area-inset-top,0px))}'+
+ '.ch277h{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px 6px}'+
+ '.ch277x{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid #e7c873;background:rgba(10,8,40,.55);color:#ffe9a8;font:700 22px/1 var(--ui,system-ui);padding:0 2px 3px 0;cursor:pointer}'+
+ '.ch277h small{display:block;font:700 10.5px/1.2 var(--ui,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#ffd978;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+ '.ch277h h2{margin:1px 0 0;font:400 23px/1.05 var(--game,Georgia,serif);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}.ch277h>div{min-width:0}'+
+ '.ch277top{flex:none;display:flex;gap:10px;align-items:stretch;margin:2px 12px 8px;padding:9px;border-radius:16px;border:2px solid #e7c873;background:radial-gradient(120% 140% at 0 0,#6a58e0 0,#3a2fae 55%,#241c7c 100%);box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.12)}'+
+ '.ch277ai{flex:none;position:relative;width:86px;height:98px;border-radius:12px;border:2px solid #ffe08a;background:radial-gradient(circle at 50% 35%,#fff3c0,#f0b93a 55%,#b06a10);display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}'+
+ '.ch277ai .cur{width:52px!important;height:52px!important;margin:0 0 12px!important;filter:drop-shadow(0 2px 2px rgba(60,30,0,.5))!important}.ch277ai.h svg{position:absolute;inset:0;width:100%;height:100%}'+
+ '.ch277ai>b{position:absolute;left:0;right:0;bottom:0;padding:2px 0 3px;background:rgba(20,10,50,.82);color:#fff;font:800 14px/1.1 var(--ui,system-ui);text-align:center;display:flex;align-items:center;justify-content:center;gap:3px}.ch277ai>b .cur{width:16px!important;height:16px!important;margin:0!important}'+
+ '.ch277big{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px}'+
+ '.ch277big small{font:700 10px/1.2 var(--ui,system-ui);letter-spacing:.1em;text-transform:uppercase;color:#ffd978}'+
+ '.ch277big b.n{display:block;font:400 17px/1.1 var(--game,Georgia,serif);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.45)}.ch277big p{margin:0;font-size:11.5px;line-height:1.25;color:#cfd4ff}'+
+ '.ch277bar{position:relative;height:16px;border-radius:99px;background:#15124e;border:1.5px solid #c9a24f;overflow:hidden}.ch277bar i{display:block;height:100%;background:linear-gradient(180deg,#ffe38a,#f2a21a);border-radius:99px}'+
+ '.ch277bar em{position:absolute;inset:0;display:grid;place-items:center;font:800 11px/1 var(--ui,system-ui);font-style:normal;color:#fff;text-shadow:0 1px 2px #000}'+
+ '.ch277b{min-height:34px;padding:0 12px;border-radius:12px;border:2px solid #fff3c9;background:linear-gradient(180deg,#ffe08a,#e9a93a);color:#3a2206;font:800 14px/1 var(--ui,system-ui);cursor:pointer;white-space:nowrap}'+
+ '.ch277b[disabled]{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#cfd4ff;font-weight:700;font-size:12px}'+
+ '.ch277b.rdy{animation:ch277p 1.2s ease-in-out infinite alternate}@keyframes ch277p{to{box-shadow:0 0 0 3px rgba(255,220,120,.35),0 0 14px rgba(255,200,80,.7)}}'+
+ '.ch277tabs{flex:none;display:flex;gap:5px;overflow-x:auto;padding:0 12px 7px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ch277tabs::-webkit-scrollbar{display:none}'+
+ '.ch277tabs button{flex:none;position:relative;min-width:74px;height:34px;padding:0 10px;border-radius:10px 10px 4px 4px;border:1.5px solid rgba(255,233,168,.45);background:rgba(12,10,50,.5);color:#c9cdf5;font:700 13px/1 var(--ui,system-ui);cursor:pointer;white-space:nowrap}'+
+ '.ch277tabs button.on{background:linear-gradient(180deg,#ffe08a,#e9a93a);border-color:#fff3c9;color:#3a2206}.ch277tabs button.ok{color:#9ff0a8}.ch277tabs button.on.ok{color:#1d5a2a}'+
+ '.ch277tabs button.lk{opacity:.6}.ch277tabs button .dot{position:absolute;top:-4px;right:-3px;left:auto}'+
+ '.ch277list{flex:1 1 auto;min-height:0;overflow-y:auto;padding:2px 12px calc(14px + var(--sab253,env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;gap:6px;-webkit-overflow-scrolling:touch}'+
+ '.ch277r{flex:none;display:flex;align-items:center;gap:9px;padding:7px 8px;border-radius:13px;border:1.5px solid #cfd8ff;background:linear-gradient(180deg,#f8faff,#dbe4ff);color:#22264f;box-shadow:0 2px 0 rgba(10,8,50,.45)}'+
+ '.ch277r.ok{border-color:#ffd24a;background:linear-gradient(180deg,#fffbe6,#ffe9a8);box-shadow:0 2px 0 rgba(120,70,0,.45),0 0 10px rgba(255,210,90,.45)}'+
+ '.ch277r.cl{background:linear-gradient(180deg,#8f97c9,#7a82b6);border-color:#7078aa;color:#e9ecff;box-shadow:none}'+
+ '.ch277rw{flex:none;width:52px;height:52px;border-radius:11px;border:2px solid #7f90e0;background:linear-gradient(180deg,#3b4bd0,#2a2f9c);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;font:800 11.5px/1 var(--ui,system-ui)}'+
+ '.ch277rw .cur{width:26px!important;height:26px!important;margin:0!important;filter:none!important}.ch277r.cl .ch277rw{opacity:.55}'+
+ '.ch277m{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}'+
+ '.ch277t{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.ch277t b{font:700 13px/1.2 var(--ui,system-ui);min-width:0}'+
+ '.ch277t i{flex:none;font:700 9.5px/1 var(--ui,system-ui);font-style:normal;padding:3px 6px;border-radius:99px;background:#c5cdf0;color:#3a4186;white-space:nowrap}.ch277r.cl .ch277t i{background:rgba(255,255,255,.2);color:#eef}'+
+ '.ch277p{position:relative;height:15px;border-radius:99px;background:#4a5386;overflow:hidden}.ch277p i{display:block;height:100%;border-radius:99px;background:linear-gradient(180deg,#8cf08e,#3fc04a)}'+
+ '.ch277p em{position:absolute;inset:0;display:grid;place-items:center;font:800 10.5px/1 var(--ui,system-ui);font-style:normal;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.8)}'+
+ '.ch277go{flex:none;min-width:76px;height:38px;padding:0 8px;border-radius:11px;border:2px solid #1f8a34;background:linear-gradient(180deg,#7be36f,#2faa3c);color:#fff;font:800 14px/1 var(--ui,system-ui);text-shadow:0 1px 0 rgba(0,70,10,.7);cursor:pointer}'+
+ '.ch277go.rec{border-color:#fff3c9;background:linear-gradient(180deg,#ffe08a,#e9a93a);color:#3a2206;text-shadow:none;animation:ch277p 1.2s ease-in-out infinite alternate}'+
+ '.ch277go.lk{border-color:#8c93c2;background:#9aa1cf;color:#eef;text-shadow:none;font-size:11px;font-weight:700}'+
+ '.ch277ck{flex:none;min-width:76px;text-align:center;font:800 24px/1 var(--ui,system-ui);color:#7dffa0}'+
+ '.ch277note{flex:none;margin:0 12px 6px;font-size:11.5px;color:#cfd4ff;text-align:center}';
+document.head.appendChild(css);
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+var TAB=0;
+function html(){var o=st(),cw=cur(),w=TAB||Math.min(C.NW,cw);TAB=w;var T=tasks(w),b=big(w),got=!!o.w[w],lock=w>cw,nC=0;
+  T.forEach(function(t){if(o.c[t.k])nC++});var all=nC>=T.length;
+  var h='<div class="ch277"><div class="ch277h"><button type="button" class="ch277x" data-ch277="close" aria-label="Retour">‹</button><div><small>Défi '+w+' sur '+C.NW+(chName(w)?' · '+esc(chName(w)):'')+'</small><h2>Chemin du héros</h2></div></div>';
+  h+='<div class="ch277top">'+bigArt(b)+'<div class="ch277big"><small>Récompense du défi '+w+'</small><b class="n">'+esc(bigName(b))+'</b><p>'+esc(bigSub(b))+'</p>'+
+     '<div class="ch277bar"><i style="width:'+Math.round(nC/T.length*100)+'%"></i><em>'+nC+' / '+T.length+' objectifs</em></div>'+
+     '<button type="button" class="ch277b'+(all&&!got&&!lock?' rdy':'')+'" data-ch277="big" data-w="'+w+'"'+(all&&!got&&!lock?'':' disabled')+'>'+(got?'Récompense reçue ✓':lock?'Termine d’abord le défi '+cw:all?'Récupérer la récompense':'Récupère les '+T.length+' objectifs')+'</button></div></div>';
+  h+='<div class="ch277tabs">';
+  for(var i=1;i<=C.NW;i++){var dn=!!o.w[i],rd=0;if(!dn&&i<=cw){var Ti=i===w?T:tasks(i),a2=1;Ti.forEach(function(t){if(!o.c[t.k]){a2=0;if(done(t))rd=1}});if(a2)rd=1}
+    h+='<button type="button" data-ch277="tab" data-w="'+i+'" class="'+(i===w?'on ':'')+(dn?'ok ':'')+(i>cw?'lk':'')+'">'+(dn?'✓ ':i>cw?'🔒 ':'')+'Défi '+i+(rd?'<i class="dot"></i>':'')+'</button>'}
+  h+='</div>';
+  if(lock)h+='<p class="ch277note">Ce défi s’ouvre quand le défi '+cw+' est terminé. Ce que tu fais compte déjà.</p>';
+  var S3=T.map(function(t,ix){var cl=!!o.c[t.k],ok=!cl&&done(t);return {t:t,ix:ix,cl:cl,ok:ok,s:cl?2:ok?0:1}});S3.sort(function(a,b){return a.s-b.s||a.ix-b.ix});
+  h+='<div class="ch277list">'+S3.map(function(x){var t=x.t,r=rwOne(t.rw),pc=Math.round(Math.min(1,t.cur/t.max)*100);
+    return '<div class="ch277r'+(x.cl?' cl':x.ok?' ok':'')+'"><span class="ch277rw" aria-label="Récompense : '+r.n+' '+(NM[r.k]||'')+'">'+r.i+'<span>'+r.n+'</span></span><div class="ch277m"><div class="ch277t"><b>'+esc(t.t)+'</b><i>'+esc(t.tag)+'</i></div>'+
+      '<div class="ch277p"><i style="width:'+pc+'%"></i><em>'+t.cur.toLocaleString('fr-FR')+' / '+t.max.toLocaleString('fr-FR')+'</em></div></div>'+
+      (x.cl?'<span class="ch277ck" aria-label="Reçu">✓</span>':x.ok?(lock?'<button type="button" class="ch277go lk" disabled>Défi '+cw+' d’abord</button>':'<button type="button" class="ch277go rec" data-ch277="claim" data-k="'+t.k+'" data-w="'+w+'">Récupérer</button>'):'<button type="button" class="ch277go" data-ch277="go" data-id="'+t.go+'">Aller</button>')+'</div>'}).join('')+'</div></div>';
+  return h}
+function isOpen(){return !!document.querySelector('#modal .ch277')}
+function paint(keep){var sh=document.querySelector('#modal .sheet'),old=sh&&sh.querySelector('.ch277');if(!old)return;var l=old.querySelector('.ch277list'),tb=old.querySelector('.ch277tabs'),sy=keep&&l?l.scrollTop:0,sx=tb?tb.scrollLeft:0;
+  sh.innerHTML=html();var l2=sh.querySelector('.ch277list'),t2=sh.querySelector('.ch277tabs');if(l2)l2.scrollTop=sy;if(t2){t2.scrollLeft=sx;if(!keep){var on=t2.querySelector('.on');if(on)t2.scrollLeft=Math.max(0,on.offsetLeft-120)}}}
+function open(){try{TAB=0;openModal(html());var t2=document.querySelector('#modal .ch277tabs'),on=t2&&t2.querySelector('.on');if(on)t2.scrollLeft=Math.max(0,on.offsetLeft-120)}catch(e){try{console.error('ch277',e)}catch(_){}}}
+C.open=open;
+function goTo(v){try{closeModal()}catch(e){}try{if(v==='quests')showMenu('quests');else setView(v)}catch(e){}}
+function claim(k,w){var o=st();if(o.c[k]||w>cur())return;var T=tasks(w),t=T.filter(function(x){return x.k===k})[0];if(!t||!done(t))return;o.c[k]=1;giveT(t.rw);try{save()}catch(e){}
+  var r=rwOne(t.rw);try{toast('Objectif accompli : + '+r.n+' '+(NM[r.k]||'')+(NM[r.k]&&NM[r.k]!=='EXP'&&(+t.rw[r.k])>1?'s':''))}catch(e){}paint(1);try{render()}catch(e){}}
+function claimBig(w){var o=st();if(o.w[w]||w!==cur())return;var T=tasks(w);if(T.some(function(t){return !o.c[t.k]}))return;o.w[w]=1;var tx=giveBig(big(w));try{save()}catch(e){}
+  try{toast('Défi '+w+' terminé ! Tu reçois '+tx+'.')}catch(e){}TAB=Math.min(C.NW,cur());paint(0);try{render()}catch(e){}}
+function tap(ev){try{if(!C.on)return;var t=ev.target;if(!t||!t.closest)return;
+  var a=t.closest('[data-ch277]');
+  if(a&&isOpen()){ev.stopPropagation();ev.preventDefault();if(ev.type!=='click')return;var k=a.getAttribute('data-ch277'),w=+a.getAttribute('data-w');
+    if(k==='close'){try{closeModal()}catch(e){}}else if(k==='tab'){TAB=w;paint(0)}else if(k==='go')goTo(a.getAttribute('data-id'));else if(k==='claim')claim(a.getAttribute('data-k'),w);else if(k==='big')claimBig(w);return}
+  var op=t.closest('[data-ob153],[data-act="g91open"]');
+  if(!op){var sb=t.closest('.sb');if(sb){var em=sb.querySelector('em');if(em&&/^(Objectif|Chemin du héros)$/.test((em.textContent||'').trim()))op=sb}}
+  if(op){ev.stopPropagation();ev.preventDefault();if(ev.type==='click')open()}}catch(e){}}
+window.addEventListener('click',tap,true);window.addEventListener('pointerdown',tap,true);
+
+/* ---------- pastille de l'Histoire, tuile de la Cité ---------- */
+function chip(){var n=claimable(),cw=Math.min(C.NW,cur()),o=st();
+  if(n)return {rdy:1,t:'Chemin du héros',s:n+' récompense'+(n>1?'s':'')+' à récupérer'};
+  if(cur()>C.NW)return {rdy:0,t:'Chemin du héros',s:'Les 20 défis sont terminés'};
+  var T=tasks(cw),d=0;T.forEach(function(x){if(o.c[x.k])d++});return {rdy:0,t:'Chemin du héros',s:'Défi '+cw+' · '+d+' / '+T.length+' objectifs'}}
+try{var _vb=vBattle;vBattle=function(){var h=_vb.apply(this,arguments);try{if(C.on&&typeof h==='string'&&S.pp===4){
+  h=h.replace(/<button class="ob153[^"]*"[^>]*>[\s\S]*?<\/button>/,'');var c=chip();
+  h=h.replace('<div class="rdtop">','<button class="ob153'+(c.rdy?' rdy':'')+'" data-ob153="1" aria-label="Chemin du héros"><i></i><span>'+esc(c.t)+'<small>'+esc(c.s)+'</small></span></button><div class="rdtop">')}}catch(e){}return h}}catch(e){}
+function tile(){try{if(!C.on)return;var b=document.querySelector('main#main[data-v="home"] .sb[data-act="g91open"]');if(!b)return;var em=b.querySelector('em');if(em&&em.textContent!=='Chemin du héros')em.textContent='Chemin du héros';
+  var n=claimable(),cw=Math.min(C.NW,cur()),o=st(),sm=b.querySelector('small'),tx;
+  if(n)tx='À récupérer';else{var T=tasks(cw),d=0;T.forEach(function(t){if(o.c[t.k])d++});tx='Défi '+cw+' · '+d+'/'+T.length}
+  if(!sm){sm=document.createElement('small');b.appendChild(sm)}if(sm.textContent!==tx)sm.textContent=tx;
+  var dt=b.querySelector('.dot');if(n&&!dt){dt=document.createElement('i');dt.className='dot';b.appendChild(dt)}else if(!n&&dt)dt.remove()}catch(e){}}
+setInterval(tile,500);try{(window.__now257=window.__now257||[]).push(tile)}catch(e){}
+try{st()}catch(e){}
+}catch(e){try{console.error('e277',e)}catch(_){}}})();
+/* e278 (5 déc 2026, 15 h 32, Jordan) : « on monte trop vite en level … au bout de 15 minutes j'ai atteint presque le niveau 50 … on durcit un peu tout ça ».
+   (1) CAUSE PRINCIPALE, connue depuis ce matin (e265) : bestD(), la mesure d'avancement qui règle les gains (quêtes, coffres, repos, Temple, balayage) et la force
+       des modes annexes, comptait les portails encore fermés. Le niveau 1 du portail des Enfers « vaut » 212 : un compte tout neuf touchait donc des gains de
+       joueur du niveau 212 (119 000 EXP de quêtes le premier jour, pour 2 200 gagnés en combat). Ici, un portail ne compte que s'il est ouvert ou déjà joué.
+   (2) PIERRES DE DÉPASSEMENT : voir brk ci-dessous (coût par palier relevé).
+   Réglages : window.__c278 = {on, brk:[coût en pierres des paliers 25, 50, 75 … 225]}. */
+(function(){try{
+var C=window.__c278={on:1,brk:[20,40,60,100,125,150,180,200,225]};
+function story(){try{return S.pp===4?(S.stage||1):((S.pt&&S.pt[4]&&S.pt[4].stage)||1)}catch(e){return 1}}
+function stOf(i){return i===S.pp?(S.stage||1):((S.pt&&S.pt[i]&&S.pt[i].stage)||1)}
+function open(i){if(i===4)return true;try{if(stOf(i)>1)return true;var q=S.pt&&S.pt[i];if(q&&q.cleared&&Object.keys(q.cleared).length)return true;
+  var rq=window.__pu195&&window.__pu195.req;return !!(rq&&rq[i]!=null&&story()>rq[i])}catch(e){return false}}
+var _bd=bestD;
+bestD=function(){try{if(!C.on)return _bd.apply(this,arguments);var m=1;for(var i=0;i<5;i++){if(open(i))m=Math.max(m,Dp(stOf(i),i))}return m}catch(e){return _bd.apply(this,arguments)}};
+var _bs=brkStones;
+brkStones=function(o){try{if(C.on&&C.brk){var k=Math.max(0,(o&&o.brk)|0);return C.brk[Math.min(k,C.brk.length-1)]}}catch(e){}return _bs.apply(this,arguments)};
+/* les quêtes d'un compte tout neuf étaient créées pendant le chargement du jeu, avant que les règles soient en place : leurs gains étaient ceux d'un joueur
+   du niveau 120 (1 120 EXP par quête du jour, 16 800 par quête du mois, pour 15 EXP le premier niveau d'un héros). Elles sont recréées une fois, proprement. */
+function fresh(){try{if(!C.on||!S||S.q278)return;S.q278=1;if((S.wins||0)>0||(S.pulls||0)>0)return;var q=S.qs,dirty=0;
+  if(q)['d','w','m'].forEach(function(p){var o=q[p];if(!o)return;if(o.c&&o.c.length)dirty=1;(o.q||[]).forEach(function(x){if(x.c||(x.g>0&&x.e!=='login'))dirty=1})});
+  if(dirty)return;S.qs=null;ensureQ();try{S.qs.d.q.forEach(function(x){if(x.e==='login')x.g=1})}catch(e){}}catch(e){}}
+fresh();try{var _en=enter;enter=function(){var r=_en.apply(this,arguments);fresh();return r}}catch(e){}
+C.fresh=fresh;
+}catch(e){try{console.error('e278',e)}catch(_){}}})();
 
 
 
