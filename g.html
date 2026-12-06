@@ -13452,7 +13452,7 @@ try{
   /* ---------- cadeau à chaque nouvelle rareté ---------- */
   function egGiftHtml(r){
     return '<h2 class="mt">Nouvelle rareté d’équipement</h2><div class="eg26g"><div class="eg26h gq'+r+'" style="--rc:'+GRC[r]+'"><b>'+GRN[r]+'</b></div>'+
-      '<p>Tu as franchi le niveau <b>'+(2*EGU[r])+'</b> de l’Histoire'+(egCleared()<EGU[r]?' (avec ton bonus VIP)':'')+' : les pièces <b style="color:'+GRC[r]+'">'+GRN[r]+'</b> peuvent maintenant tomber dans les portails et s’acheter à la boutique d’équipement.</p>'+
+      '<p>Tu as franchi le niveau <b>'+(2*EGU[r])+'</b> de l’Histoire'+(egCleared()<EGU[r]?' (avec ton bonus VIP)':'')+' : les pièces <b style="color:'+GRC[r]+'">'+GRN[r]+'</b> peuvent maintenant tomber dans les portails et sortir de l’invocation d’équipement.</p>'+
       '<p class="eg26c">Choisis ta pièce offerte :</p><div class="eg26pick">'+[0,1,2,3].map(function(sl){return '<button class="eg26p gq'+r+'" style="--rc:'+GRC[r]+'" data-x26="gift:'+sl+':'+r+'">'+gIcon(sl,r)+'<b>'+GSL[sl]+'</b><small>'+GSTL[GMAIN[sl]][0]+' principal</small></button>'}).join('')+'</div></div>'}
   function egIdle(){
     var m=document.getElementById('modal'),p=document.getElementById('prep'),g=document.getElementById('gm'),l=document.getElementById('launcher'),gm=document.getElementById('game');
@@ -13480,7 +13480,7 @@ try{
     var need=EGU[top+1]-egEff();
     return 'Prochaine rareté : <b style="color:'+GRC[top+1]+'">'+GRN[top+1]+'</b> au niveau '+EGU[top+1]+' de l’Histoire (encore '+need+' niveau'+(need>1?'x':'')+(egVip()?', VIP '+egVip()+' compris':'')+').'}
   function egCost(n,pf){return Math.round((n===1?EGS1:EGS10)*pf)}
-  function egShop(keep){
+  function egShop(keep){if(window.__c294&&window.__c294.on)return eg294(keep);
     var k=eg.k,m=MKS[k],pf=egPf(),have=(S.mat&&S.mat[m])||0,P=PL[k],top=egTop(),st=egSt(),i;
     var tabs=MKS.map(function(x,j){return '<button class="ps17t'+(j===k?' on':'')+'" data-x26="tab:'+j+'" aria-label="Matériau '+PNS[j]+'">'+MATI[x]+'<b>'+PNN[j]+'</b></button>'}).join('');
     var res=eg.res.length?'<div class="eg26res"><b>Obtenu</b>'+eg.res.map(function(d){return gDropHtml(d)}).join('')+'</div>':'';
@@ -13504,6 +13504,79 @@ try{
       '<h3 class="eg26t">Recyclage</h3><div class="eg26rc"><button class="btn tiny" data-act="gdisg">Démonter…</button><span>Les éclats et pièces récupérés financent l’amélioration.</span></div>'+
       '<button class="close" data-act="closeModal">Fermer</button>');
     var s2=document.querySelector('#modal .sheet');if(s2){s2.setAttribute('data-th','shop');s2.classList.add('eg26s');if(keep)s2.scrollTop=sc}}
+  /* ---------- e294 (6 déc) : invocation d’équipement ----------
+     Demandes de Jordan : « faire un autre système plus intuitif », puis « on fait un truc ×1, ×10 […] au plus t’as avancé l’histoire, au plus t’as
+     de taux de drop élevés pour les trucs les plus rares […] par palier […] c’est invocation d’équipement ».
+     ① choisir la pièce (Casque, Plastron, Jambières, Sandales) ; elle se paie avec le matériau du portail qui la fabrique
+        (Enfers → Casque, Crète → Plastron, Troie → Jambières, Olympe → Sandales) ;
+     ② invoquer ×1 / ×10 (mêmes prix qu’avant ; ×10 : 1 violet ou mieux garanti ; Or garanti au 20e tirage sans Or, Rouge au 60e) ;
+     ③ les chances montent à chaque palier de 50 niveaux d’Histoire (bonus VIP compris), affichées avec celles du palier suivant.
+     Plus d’achat direct. Le butin des portails garde son propre tirage (egRoll). window.__c294.on=0 rend l’ancienne boutique. */
+  var K294=[0,.03,.05,.07,.09,.11],PAL294=50,PMAX294=20;
+  function kOf294(sl){for(var k=0;k<4;k++)if(PL[k].sl===sl)return k;return 0}
+  function pl294(x){return /s$/.test(x)?x:x+'s'}
+  function lv294(){return 2*egEff()}                                         /* niveau d’Histoire franchi (VIP compris), même unité que les déblocages */
+  function pal294(L){return Math.min(PMAX294,Math.floor(L/PAL294))}
+  function top294(L){var t=0,r;for(r=1;r<6;r++)if(L>=2*EGU[r])t=r;return t}
+  function rates294(L){var p=pal294(L),top=top294(L),w=[],t=0,i;
+    for(i=0;i<6;i++){w[i]=i<=top?EGB[i]*(1+K294[i]*p):0;t+=w[i]}
+    return w.map(function(x){return t?x/t*100:0})}
+  function roll294(mn){var L=lv294(),top=top294(L),rt=rates294(L),t=0,i;mn=Math.min(mn||0,top);
+    for(i=0;i<6;i++){if(i<mn)rt[i]=0;t+=rt[i]}
+    if(t<=0)return mn;var x=Math.random()*t;for(i=0;i<6;i++){x-=rt[i];if(x<0)return i}return top}
+  function pc294(v){return (v>=10?Math.round(v):Math.round(v*10)/10).toString().replace('.',',')+' %'}
+  function eg294(keep){
+    if(eg.sl==null)eg.sl=(S.pp<4&&PL[S.pp]&&PL[S.pp].sl>=0)?PL[S.pp].sl:0;
+    var sl=eg.sl,k=kOf294(sl),m=MKS[k],M=matBy(m),pf=egPf(),have=(S.mat&&S.mat[m])||0;
+    var L=lv294(),p=pal294(L),top=top294(L),rt=rates294(L),Ln=(p+1)*PAL294,rn=p<PMAX294?rates294(Ln):null,topn=p<PMAX294?top294(Ln):top;
+    var sls=[0,1,2,3].map(function(j){var mm=MKS[kOf294(j)],hv=(S.mat&&S.mat[mm])||0;
+      return '<button class="eg294s'+(j===sl?' on':'')+'" data-x26="sl:'+j+'" aria-pressed="'+(j===sl)+'">'+gIcon(j,top)+'<b>'+GSL[j]+'</b><span>'+MATI[mm]+fmt(hv)+'</span></button>'}).join('');
+    var info='<p class="eg294i">Matériau des <b>'+pl294(GSL[sl])+'</b> : <b>'+M.n+'</b> (tu en as <b>'+fmt(have)+'</b>). On en gagne dans le '+M.w.charAt(0).toLowerCase()+M.w.slice(1)+'.</p>';
+    var c1=egCost(1,pf),c10=egCost(10,pf);
+    var ch='<div class="eg294c"><button class="eg294b eg294bg'+(have>=c1?'':' off')+'" data-x26="s2:1"><em>Invoquer ×1</em><span>'+MATI[m]+fmt(c1)+'</span></button>'+
+      '<button class="eg294b eg294bg'+(have>=c10?'':' off')+'" data-x26="s2:10"><em>Invoquer ×10</em><span>'+MATI[m]+fmt(c10)+'</span>'+(top>=2?'<small>1 violet ou mieux garanti</small>':'')+'</button></div>';
+    var bag=gearList().length,full=bag>=GCAP?'<p class="eg294w">Sac plein ('+bag+' / '+GCAP+') : les nouvelles pièces sont démontées, sauf la meilleure. Fais de la place avec « Démonter ».</p>':'';
+    var pit='';
+    if(top>=3)pit+='Or garanti dans <b>'+Math.max(1,EGPY3-(S.egn3||0))+'</b> invocation'+(EGPY3-(S.egn3||0)>1?'s':'');
+    if(top>=4)pit+=' · Rouge garanti dans <b>'+Math.max(1,EGPY4-(S.egn4||0))+'</b>';
+    var bar=p<PMAX294?'<div class="eg294p"><div><b>Palier '+p+'</b><span>Histoire niveau '+fmt(L)+'</span></div><i><u style="width:'+Math.round((L-p*PAL294)/PAL294*100)+'%"></u></i><small>Palier '+(p+1)+' au niveau '+fmt(Ln)+' de l’Histoire (encore '+(Ln-L)+')</small></div>'
+      :'<div class="eg294p"><div><b>Palier '+p+' (maximum)</b><span>Histoire niveau '+fmt(L)+'</span></div></div>';
+    var rows=[0,1,2,3,4,5].map(function(r){
+      if(r>topn)return '<div class="eg294q lk" style="--rc:'+GRC[r]+'"><b>'+GRN[r]+'</b><span>s’ouvre au niveau '+fmt(2*EGU[r])+'</span></div>';
+      var now=r<=top?pc294(rt[r]):'—',nx='';
+      if(rn){var d=rn[r]-(r<=top?rt[r]:0);if(Math.abs(d)>=.05)nx='<em class="'+(d>0?'up':'dn')+'">'+(d>0?'▲ ':'▼ ')+pc294(rn[r])+'</em>'}
+      return '<div class="eg294q" style="--rc:'+GRC[r]+'"><b>'+GRN[r]+'</b><span>'+now+'</span>'+nx+'</div>'}).join('');
+    var sh0=document.querySelector('#modal .sheet'),sc=sh0?sh0.scrollTop:0;
+    openModal('<h2 class="mt">Invocation d’équipement</h2><div class="eg294">'+
+      '<div class="eg294h"><i>1</i>Choisis la pièce</div><div class="eg294sl">'+sls+'</div>'+info+
+      '<div class="eg294h"><i>2</i>Invoque</div>'+(eg.res.length?'<div class="eg294res"><b>Obtenu</b>'+eg.res.map(function(d){return gDropHtml(d)}).join('')+'</div>':'')+ch+full+
+      '<div class="eg294h"><i>3</i>Tes chances</div>'+bar+
+      '<div class="eg294tb"><div class="eg294q hd"><b>Rareté</b><span>Maintenant</span>'+(rn?'<em>Palier '+(p+1)+'</em>':'')+'</div>'+rows+'</div>'+
+      '<p class="eg294n">Chaque palier de '+PAL294+' niveaux d’Histoire augmente les chances des pièces rares. Ton bonus VIP compte comme des niveaux d’Histoire.'+(pit?'<br>'+pit+'.':'')+'</p>'+
+      '<div class="eg294f"><button class="eg294d" data-act="gdisg">Démonter mes pièces en trop</button><span>Rend des éclats pour améliorer ton équipement.</span></div>'+
+      '</div><button class="close" data-act="closeModal">Fermer</button>');
+    var s2=document.querySelector('#modal .sheet');if(s2){s2.setAttribute('data-th','shop');s2.classList.add('eg26s','eg294m');if(keep)s2.scrollTop=sc}}
+  function eg294sum(n){
+    var sl=eg.sl||0,k=kOf294(sl),m=MKS[k],pf=egPf(),cost=egCost(n,pf),top=top294(lv294()),i,got=false,out=[];
+    if(!S.mat)S.mat={};
+    var hv=S.mat[m]||0;if(hv<cost){toast('Il te manque '+fmt(cost-hv)+' '+matBy(m).n);return}
+    S.mat[m]-=cost;
+    for(i=0;i<n;i++){
+      var mn=0;
+      if(n===10&&i===9&&!got)mn=2;
+      if(top>=3&&(S.egn3||0)>=EGPY3-1)mn=Math.max(mn,3);
+      if(top>=4&&(S.egn4||0)>=EGPY4-1)mn=Math.max(mn,4);
+      var r=roll294(mn);
+      if(r>=2)got=true;
+      S.egn3=r>=3?0:(S.egn3||0)+1;S.egn4=r>=4?0:(S.egn4||0)+1;
+      out.push(gAdd(newGear(sl,r)))}
+    eg.res=out;try{qEv('gsum',n)}catch(e){}
+    save();render();egShop(1)}
+  function eg294act(a,p){
+    if(a==='sl'){eg.sl=+p[1];eg.res=[];egShop(1)}
+    else if(a==='s2')eg294sum(+p[1])}
+  window.__eg294={kOf:kOf294,sum:eg294sum,rates:rates294,lv:lv294,pal:pal294,roll:roll294};
+
   function egSummon(n){
     var k=eg.k,m=MKS[k],pf=egPf(),cost=egCost(n,pf),P=PL[k],top=egTop(),i,got=false,out=[];
     if(!S.mat)S.mat={};
@@ -13534,19 +13607,19 @@ try{
   var _gb=gBagHtml;gBagHtml=function(){
     var h=_gb.apply(this,arguments),top=egTop();
     h=h.replace(/<p class="grelt gpy17">.*?<\/p>/,'<p class="grelt gpy17">Butin d’équipement : <b>dans les 4 portails</b> uniquement. Garantie : après '+GPY+' victoires de portail sans pièce, la suivante est violette ou mieux (<b>'+Math.min(GPY,S.gpy||0)+' / '+GPY+'</b>). Un marteau garantit +1 niveau sur une pièce.</p>');
-    var ban='<div class="eg26bn"><div><b>Boutique d’équipement</b><small>Raretés ouvertes : '+[0,1,2,3,4,5].filter(function(r){return r<=top}).map(function(r){return '<i style="color:'+GRC[r]+'">'+GRN[r]+'</i>'}).join(' · ')+'. '+egNext()+'</small></div><button class="btn tiny gold" data-x26="shop">Ouvrir</button></div>';
+    var ban='<div class="eg26bn"><div><b>Invocation d’équipement</b><small>Raretés ouvertes : '+[0,1,2,3,4,5].filter(function(r){return r<=top}).map(function(r){return '<i style="color:'+GRC[r]+'">'+GRN[r]+'</i>'}).join(' · ')+'. '+egNext()+'</small></div><button class="btn tiny gold" data-x26="shop">Ouvrir</button></div>';
     var i=h.indexOf('<div class="gfl">');
     if(i>-1)h=h.slice(0,i)+ban+h.slice(i);
     return h};
   var _vb=vBattle;vBattle=function(){
     var h=_vb.apply(this,arguments);
     if(S.pp<4&&h.indexOf('eg26btn')<0){
-      h=h.replace(/(<button class="rds17"[^>]*>.*?<\/button>)/,function(m){return m+'<button class="rds17 eg26btn" data-x26="shop:'+S.pp+'" aria-label="Boutique d’équipement">'+gIcon(1,3)+'</button>'})}
+      h=h.replace(/(<button class="rds17"[^>]*>.*?<\/button>)/,function(m){return m+'<button class="rds17 eg26btn" data-x26="shop:'+S.pp+'" aria-label="Invocation d’équipement">'+gIcon(1,3)+'</button>'})}
     return h};
   var _om=openModal;openModal=function(html){
     if(typeof html==='string'&&html.indexOf('class="ps17t4"')>-1&&html.indexOf('eg26')<0&&html.indexOf('Boutique de')>-1){
       var mm=/ps17t on" data-x17="shop:(\d)"/.exec(html);
-      if(mm)html=html.replace('<button class="close"','<button class="btn gold eg26ps" data-x26="shop:'+mm[1]+'">Boutique d’équipement</button><button class="close"')}
+      if(mm)html=html.replace('<button class="close"','<button class="btn gold eg26ps" data-x26="shop:'+mm[1]+'">Invocation d’équipement</button><button class="close"')}
     return _om.apply(this,arguments)};
 
   /* ---------- textes : l’Histoire ne donne plus d’équipement ---------- */
@@ -13557,11 +13630,11 @@ try{
   document.addEventListener('click',function(e){
     var b=e.target.closest&&e.target.closest('[data-x26]');if(!b)return;
     e.stopPropagation();var p=b.getAttribute('data-x26').split(':'),a=p[0];
-    if(a==='shop'){if(p[1]!=null&&p[1]!=='')eg.k=+p[1];eg.res=[];egShop()}
+    if(a==='shop'){if(p[1]!=null&&p[1]!==''){eg.k=+p[1];if(eg.k<4&&PL[eg.k].sl>=0)eg.sl=PL[eg.k].sl}eg.res=[];egShop()}
     else if(a==='tab'){eg.k=+p[1];eg.res=[];egShop(1)}
     else if(a==='sum'){egSummon(+p[1])}
     else if(a==='buy'){egBuy(+p[1],+p[2])}
-    else if(a==='gift'){var sl=+p[1],r=+p[2];if(r!==(S.egg||0)+1)return;var g=newGear(sl,r);(window.gAddForce288||gAdd)(g);S.egg=r;save();closeModal();render();toast(gName(g)+' ('+GRN[r]+') ajouté à ton équipement')}
+    else if(a==='sl'||a==='b2'||a==='s2'){eg294act(a,p)}else if(a==='gift'){var sl=+p[1],r=+p[2];if(r!==(S.egg||0)+1)return;var g=newGear(sl,r);(window.gAddForce288||gAdd)(g);S.egg=r;save();closeModal();render();toast(gName(g)+' ('+GRN[r]+') ajouté à ton équipement')}
   },true);
 })();
 
@@ -23293,7 +23366,7 @@ function setInfo(g){var h='<div class="eq172i"><h4>Bonus de set</h4><ul>';
     else h+='<li>Cette pièce n’est portée par personne.</li>'}catch(e){}
   h+='<li><b>Set classique</b> : 4 pièces de la <b>même couleur</b> sur un héros donnent un bonus de PV, ATQ et DEF. Plus la couleur est rare, plus le bonus est fort.</li>'+
      '<li><b>Set élémentaire</b> : à part, un par élément. Il s’améliore avec les essences et sert à tous les héros de cet élément.</li>'+
-     '<li><b>Où en trouver</b> : combats et Raid de l’Histoire et butin AFK (qualité modeste), boss des portails, coffres, boutiques de portail et boutique d’équipement.</li></ul></div>';
+     '<li><b>Où en trouver</b> : combats et Raid de l’Histoire et butin AFK (qualité modeste), boss des portails, coffres, boutiques de portail et invocation d’équipement.</li></ul></div>';
   return h}
 if(typeof gearSheet==='function'){var _gs=gearSheet;gearSheet=function(gid){var r=_gs.apply(this,arguments);try{var g=gById(gid),sh=document.querySelector('#gm .gsheet');
   if(g&&sh&&!sh.querySelector('.eq172i')){var row=sh.querySelector('.grow');var d=document.createElement('div');d.innerHTML=setInfo(g);if(row)sh.insertBefore(d.firstChild,row);else sh.appendChild(d.firstChild)}}catch(e){}return r}}
@@ -29910,6 +29983,58 @@ window.__cr293=function(){
    '<p class="cr293n">Musiques de combat sous licence Creative Commons Attribution 4.0 (creativecommons.org/licenses/by/4.0). Extraits adaptés : début et fin raccourcis, volume ajusté.</p></div>'+
    '<button class="close" data-act="sett">Retour</button>'};
 }catch(e){try{console.error('e293',e)}catch(_){}}})();
+/* e294 (6 déc) — invocation d’équipement (×1 / ×10, chances par palier d’Histoire) : styles et réglage. Le code est inséré par mk294 dans le module
+   de la boutique (eg294, eg294sum, roll294, rates294, à côté d’egShop). window.__c294.on=0 rend l’ancienne boutique (onglets de matériaux). */
+(function(){try{
+window.__c294={on:1};
+var st=document.createElement('style');st.textContent=
+ '.eg294p{padding:9px 10px 10px;border-radius:10px;background:#1c1230eb;color:#f3ead6;border:2px solid #ffd35a66}'+
+ '.eg294p>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}'+
+ '.eg294p>div b{color:#ffe27a;font-size:15px}.eg294p>div span{font-size:12.5px;color:#e9dcc0}'+
+ '.eg294p>i{display:block;height:9px;margin:7px 0 5px;border-radius:6px;background:#00000066;box-shadow:inset 0 0 0 1px #ffffff22;overflow:hidden}'+
+ '.eg294p>i u{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#e59a1c,#ffe07a)}'+
+ '.eg294p small{display:block;font-size:12px;color:#cbbd9c}'+
+ '.eg294tb{display:flex;flex-direction:column;gap:3px;padding:6px 8px;border-radius:10px;background:#1c1230eb}'+
+ '.eg294q{display:grid;grid-template-columns:minmax(0,1fr) 92px 92px;align-items:center;gap:6px;padding:5px 4px;border-bottom:1px solid #ffffff14;color:#f3ead6;font-size:13.5px}'+
+ '.eg294q:last-child{border-bottom:0}'+
+ '.eg294q b{color:var(--rc);font-size:14px}.eg294q span{text-align:right;font-weight:700}'+
+ '.eg294q em{font-style:normal;text-align:right;font-weight:700;font-size:13px}.eg294q em.up{color:#7dff9a}.eg294q em.dn{color:#ff9a8a}'+
+ '.eg294q.hd{font-size:11.5px;color:#cbbd9c;text-transform:uppercase;letter-spacing:.06em}.eg294q.hd b,.eg294q.hd span,.eg294q.hd em{color:#cbbd9c;font-size:11.5px;font-weight:700}'+
+ '.eg294q.lk{opacity:.6}.eg294q.lk span{grid-column:2/4;font-weight:600;font-size:12.5px}'+
+ '.eg294w{margin:0;padding:7px 10px;border-radius:10px;background:#5a1a10e6;border:2px solid #ff8a6a;color:#ffe6dc;font-size:12.5px;line-height:1.35}'+
+ '.eg294{display:flex;flex-direction:column;gap:8px;margin:4px 0 10px;text-align:left}'+
+ '.eg294h{display:flex;align-items:center;gap:8px;margin-top:4px;padding:6px 10px;border-radius:9px;background:#2a1408e6;color:#fff3da;font-weight:800;font-size:15px;letter-spacing:.01em;box-shadow:inset 0 0 0 1px #ffd35a55}'+
+ '.eg294h i{font-style:normal;flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:linear-gradient(#ffe07a,#e59a1c);color:#3a1f0c;font-size:13px;font-weight:900}'+
+ '.eg294sl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}'+
+ '.eg294s{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px 7px;border-radius:12px;border:2px solid #ffffff2a;background:#1c1230eb;color:#fff;font:inherit;cursor:pointer;min-width:0}'+
+ '.eg294s svg{width:46px;height:46px;display:block}'+
+ '.eg294s b{font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}'+
+ '.eg294s span{display:flex;align-items:center;gap:3px;font-size:12px;color:#f3e2b8}'+
+ '.eg294s .cur{width:15px;height:15px}'+
+ '.eg294s.on{border-color:#ffd35a;background:linear-gradient(#6a4310,#2c1a08);box-shadow:0 0 0 2px #ffd35a44,0 0 14px #ffd35a77}'+
+ '.eg294s.on b{color:#ffe27a}'+
+ '.eg294i,.eg294n{margin:0;padding:8px 10px;border-radius:10px;background:#1c1230e0;color:#f3ead6;font-size:13px;line-height:1.4}'+
+ '.eg294i b,.eg294n b{color:#ffd35a}.eg294n{font-size:12.5px}.eg294n i{font-style:normal;font-weight:700}'+
+ '.eg294r{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;border:2px solid var(--rc);background:#1c1230eb;color:#fff}'+
+ '.eg294ic svg{width:48px;height:48px;display:block}'+
+ '.eg294t{min-width:0}.eg294t b{display:block;color:var(--rc);font-size:14.5px}'+
+ '.eg294t span{display:block;font-size:12.5px;color:#f3ead6}.eg294t small{display:block;font-size:11.5px;color:#cbbd9c}'+
+ '.eg294b{min-width:84px;padding:6px 8px 7px;border-radius:10px;border:0;background:linear-gradient(#ffe07a,#e59a1c);color:#3a1f0c;font:inherit;font-weight:800;display:flex;flex-direction:column;align-items:center;gap:1px;box-shadow:0 3px 0 #a8650f;cursor:pointer}'+
+ '.eg294b em{font-style:normal;font-size:12.5px}'+
+ '.eg294b span{display:flex;align-items:center;gap:3px;font-size:14px}.eg294b .cur{width:16px;height:16px}'+
+ '.eg294b small{font-size:10.5px;font-weight:700;line-height:1.15}'+
+ '.eg294b.off{background:linear-gradient(#b9ad95,#8c7f68);box-shadow:0 3px 0 #5d5343;color:#2b2418}'+
+ '.eg294b[disabled]{opacity:.45;cursor:default}'+
+ '.eg294b.eg294bg{min-width:0;padding:9px 6px 10px}.eg294b.eg294bg em{font-size:15px}'+
+ '.eg294c{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
+ '.eg294lk{margin:0;padding:7px 10px;border-radius:10px;border:2px dashed #ffffff40;background:#1c1230b3;color:#e9dcc0;font-size:12.5px}'+
+ '.eg294res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px;border-radius:10px;background:#123a20eb;border:2px solid #5be07a;color:#fff}'+
+ '.eg294res .grw{margin:0;min-width:0;font-size:11.5px;padding:3px 6px 3px 3px}.eg294res .grw em{white-space:normal;line-height:1.15}.eg294res .grw .gi{flex:none}'+
+ '.eg294res>b{grid-column:1/-1;color:#9dffb4;font-size:13px}'+
+ '.eg294f{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#1c1230e0;color:#e9dcc0;font-size:12.5px;line-height:1.35}'+
+ '.eg294d{flex:none;padding:8px 10px;border-radius:10px;border:0;background:linear-gradient(#cfd8ea,#8d9cbc);color:#1b2440;font:inherit;font-weight:800;font-size:13px;box-shadow:0 3px 0 #56627f;cursor:pointer}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e294',e)}catch(_){}}})();
 
 
 
