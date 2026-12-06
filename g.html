@@ -27493,7 +27493,7 @@ function credits(){return pTitle('Crédits','Musiques de combat')+'<div class="c
   '<button class="close" data-act="sett">Retour</button>'}
 C.credits=credits;
 if(typeof setHtml==='function'){var _sh=setHtml;setHtml=function(){var h=_sh.apply(this,arguments);try{var k='data-act="expo">Sauvegarde</button>';if(h.indexOf(k)>=0&&h.indexOf('data-act="cr259"')<0)h=h.replace(k,k+'<button class="btn small" data-act="cr259">Crédits</button>')}catch(e){}return h}}
-document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[data-act="cr259"]');if(!t)return;ev.preventDefault();modalSk(credits())}catch(e){}});
+document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[data-act="cr259"]');if(!t)return;ev.preventDefault();modalSk(window.__cr293?window.__cr293():credits())}catch(e){}});
 }catch(e){try{console.error('e259',e)}catch(_){}}})();
 /* e260 (4 déc, nuit) — un compte n'hérite plus tout seul de la partie de l'appareil. Signalement de Jordan : il crée un NOUVEAU compte et retrouve la partie
    déjà présente sur son téléphone (« Bon retour »). Cause : e128 envoyait d'office la partie locale sur tout compte sans sauvegarde.
@@ -29880,6 +29880,36 @@ function fixQ(){try{if(!C.on||typeof S==='undefined'||!S||!S.qs)return;['d','w',
 fixQ();setInterval(fixQ,1500);C.fixQ=fixQ;
 try{SHOP.forEach(function(it){if(it&&it.rw&&it.rw.stone&&it.t==='Pierre de dépassement')it.lim=5})}catch(e){}
 }catch(e){try{console.error('e292',e)}catch(_){}}})();
+/* e293 (6 déc) — Crédits : mention de droit d'auteur + toutes les musiques.
+   Demande de Jordan : dans les Crédits (Profil › Réglages › Crédits), mettre les musiques et « le petit C » avec un nom (nom de scène à venir).
+   window.__c293.nom = nom affiché après « © 2026 » (vide tant que Jordan n'a pas choisi). mk293 fait appeler window.__cr293() par le bouton Crédits de e259.
+   Musique de la Cité : titre et auteur tirés du nom du fichier fourni (« moonpub-ancient-greek-inspired-folk »), source à confirmer par Jordan. */
+(function(){try{
+var C=window.__c293={on:1,an:2026,nom:''};
+var st=document.createElement('style');st.textContent=
+ '.cr293{margin:8px 2px 12px;display:flex;flex-direction:column;gap:9px;font-size:14px;line-height:1.4}'+
+ '.cr293c{border:1.5px solid #c9a24a;border-radius:10px;padding:12px 12px 11px;text-align:center;background:linear-gradient(180deg,#fdf6e4,#f3e6c4);box-shadow:0 2px 0 rgba(120,90,30,.25)}'+
+ '.cr293c b{display:block;font-family:var(--display);font-size:22px;color:#7a4e0e;letter-spacing:.04em}'+
+ '.cr293c span{display:block;font-size:14.5px;font-weight:700;margin-top:3px;color:#2c3e66}'+
+ '.cr293c small{display:block;color:#5a5446;font-size:12.5px;margin-top:6px}'+
+ '.cr293h{margin:6px 2px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7a4e0e;font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.7)}'+
+ '.cr293 .li{margin-bottom:0}.cr293 .li em{font-style:normal;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#9a6512;font-weight:700;display:block}'+
+ '.cr293 .li b{font-size:15px}.cr293 .li small{display:block}'+
+ '.cr293n{font-size:12.5px;color:var(--mute);text-align:center;margin:2px 4px 0}';
+document.head.appendChild(st);
+function row(sc,t,a,u){return '<div class="li"><div><em>'+sc+'</em><b>« '+t+' »</b>'+a+(u?'<small>'+u+'</small>':'')+'</div></div>'}
+window.__cr293=function(){
+  var nm=(C.nom||'').replace(/[<>&"]/g,'');
+  return pTitle('Crédits','Panthéon')+'<div class="cr293">'+
+   '<div class="cr293c"><b>Panthéon</b><span>© '+C.an+(nm?' '+nm:'')+' · Tous droits réservés</span>'+
+   '<small>Le code, les personnages, les illustrations et les textes du jeu sont protégés par le droit d’auteur. Toute copie ou réutilisation sans autorisation est interdite.</small></div>'+
+   '<div class="cr293h">Musiques</div>'+
+   row('Cité','Ancient Greek Inspired Folk','MoonPub','')+
+   row('Combats','Crusader','Scott Buckley','www.scottbuckley.com.au · CC BY 4.0')+
+   row('Combats','Passage Of Arms','Shane Ivers','www.silvermansound.com · CC BY 4.0')+
+   '<p class="cr293n">Musiques de combat sous licence Creative Commons Attribution 4.0 (creativecommons.org/licenses/by/4.0). Extraits adaptés : début et fin raccourcis, volume ajusté.</p></div>'+
+   '<button class="close" data-act="sett">Retour</button>'};
+}catch(e){try{console.error('e293',e)}catch(_){}}})();
 
 
 
