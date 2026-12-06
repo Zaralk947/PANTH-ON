@@ -7699,8 +7699,8 @@ function gBagHtml(){var fl=gFilter,rr='<div class="grel4">'+ELK.map(function(e){
 function openModal(html){var m=$('#modal');m.className='';m.innerHTML='<div class="sheet">'+html+'</div>';m.hidden=false}
 function closeModal(){var m=$('#modal');m.hidden=true;m.className='';m.innerHTML=''}
 function brkHtml(id,o){if(o.lvl>=MAXLV)return '<div class="row2" style="grid-template-columns:1fr"><button class="btn small" disabled>Niveau maximum</button></div>';
-  var st=brkStones(o),gd=brkGold(o),ok=(S.stone||0)>=st&&S.gold>=gd;
-  return '<div class="brk"><p>Niveau '+o.lvl+' atteint : une <b>pierre de dépassement</b> est nécessaire pour aller jusqu’au niveau '+(capOf(o)+CAPSTEP>MAXLV?MAXLV:capOf(o)+CAPSTEP)+'.</p><button class="btn gold small" data-act="brk" data-id="'+id+'">Dépasser<br><span class="cost'+(ok?'':' no')+'">'+STNI+st+' '+COIN+gd.toLocaleString('fr-FR')+'</span></button></div>'}
+  var st=brkStones(o),gd=brkGold(o),ok=(S[window.__stk300?window.__stk300(id):'stone']||0)>=st&&S.gold>=gd;
+  return '<div class="brk"><p>Niveau '+o.lvl+' atteint : une <b>pierre de dépassement</b> est nécessaire pour aller jusqu’au niveau '+(capOf(o)+CAPSTEP>MAXLV?MAXLV:capOf(o)+CAPSTEP)+'.</p><button class="btn gold small" data-act="brk" data-id="'+id+'">Dépasser<br><span class="cost'+(ok?'':' no')+'">'+(window.__stk300&&window.__stk300(id)==='stl'?window.STLI300:STNI)+st+' '+COIN+gd.toLocaleString('fr-FR')+'</span></button></div>'}
 function showHero(id){
   S._gh=id;var h=H[id],ow=S.heroes[id],s=stats(id);
   var cost=ow?lvCost(ow.lvl):0,xc=ow?xpCost(ow.lvl):0,cap=ow?capOf(ow):0;
@@ -8350,8 +8350,8 @@ document.addEventListener('click',function(ev){
     case 'chest':(function(){if(!(S.chests>0))return;qEv('chest',1);var cp=chpGet(),q=id!=null&&id!==''&&cp[+id]>0?+id:[4,0,1,2,3].filter(function(z){return cp[z]>0})[0];if(q==null)return;S.chests--;cp[q]--;var r=chestOpen(q,1);save();render();chestShow([r])})();break;
     case 'ploot':openModal(plHtml()+'<button class="close" data-act="closeModal">Fermer</button>');break;
     case 'brk':(function(){var o=S.heroes[id];if(!o||o.lvl<capOf(o)||o.lvl>=MAXLV)return;var st=brkStones(o),gd=brkGold(o);
-      if((S.stone||0)<st){toast('Il faut '+st+' pierre'+(st>1?'s':'')+' de dépassement');return}if(S.gold<gd){toast('Pas assez de pièces');return}
-      S.stone-=st;S.gold-=gd;o.brk=(o.brk||0)+1;qEv('brk',1);save();render();showHero(id);toast(H[id].n+' : niveau max '+capOf(o))})();break;
+      var SK300=window.__stk300?window.__stk300(id):'stone';if((S[SK300]||0)<st){toast('Il faut '+st+' pierre'+(st>1?'s':'')+' de dépassement'+(SK300==='stl'?' Lumière · Où en trouver : Marché (1 par jour), Pass Panthéon':''));return}if(S.gold<gd){toast('Pas assez de pièces');return}
+      S[SK300]-=st;S.gold-=gd;o.brk=(o.brk||0)+1;qEv('brk',1);save();render();showHero(id);toast(H[id].n+' : niveau max '+capOf(o))})();break;
     case 'twsel':twSel=id;render();break;
     case 'twfl':(function(){var m=Math.min(TWMAX,TS(twSel).best+1);twFloor=Math.max(1,Math.min(m,twFloor+ +id));render()})();break;
     case 'twtgt':if(!S.twT)S.twT={};S.twT[twSel]=id||'';save();render();break;
@@ -9203,7 +9203,7 @@ function heroList14(){var o={SS:0,SP:1,S:2,R:3,N:4};
     return o[a.r]-o[b.r]||power(b.id)-power(a.id)});
   return l}
 function canUp14(id){var ow=S.heroes[id];return !!ow&&ow.lvl<capOf(ow)&&S.gold>=lvCost(ow.lvl)&&(S.exp||0)>=xpCost(ow.lvl)}
-function canBrk14(id){var ow=S.heroes[id];return !!ow&&ow.lvl>=capOf(ow)&&ow.lvl<MAXLV&&(S.stone||0)>=brkStones(ow)&&S.gold>=brkGold(ow)}
+function canBrk14(id){var ow=S.heroes[id];return !!ow&&ow.lvl>=capOf(ow)&&ow.lvl<MAXLV&&(S[window.__stk300?window.__stk300(id):'stone']||0)>=brkStones(ow)&&S.gold>=brkGold(ow)}
 function hcard14(id,i){var h=H[id],ow=S.heroes[id],x='',c=card(id);
   if(ow){if(canUp14(id))x+='<span class="hup">▲</span>';else if(canBrk14(id))x+='<span class="hup brk">⇧</span>';
     if(fuReady(id))x+='<span class="hfu">✦</span>';
@@ -9353,9 +9353,9 @@ var _om15=openModal;openModal=function(html){var m=$('#modal'),was=!m.hidden&&m.
   try{if(!was&&m.animate)m.animate([{opacity:0},{opacity:1}],{duration:200})}catch(e){}};
 /* glisser vers le bas pour fermer les fenêtres */
 var SD15=null;
-document.addEventListener('touchstart',function(e){var sh=e.target.closest&&e.target.closest('#modal .sheet:not(.fs)');if(!sh||e.touches.length!==1||e.target.closest('input,textarea,select,[data-noswipe]'))return;SD15={sh:sh,y:e.touches[0].clientY,x:e.touches[0].clientX,d:0,on:0}},{passive:true});
+document.addEventListener('touchstart',function(e){var sh=e.target.closest&&e.target.closest('#modal .sheet:not(.fs)');if(!sh||e.touches.length!==1||e.target.closest('input,textarea,select,[data-noswipe]'))return;if(window.__sc300&&window.__sc300(e.target,sh,e.touches[0].clientY))return;SD15={sh:sh,t:e.target,y:e.touches[0].clientY,x:e.touches[0].clientX,d:0,on:0}},{passive:true});
 document.addEventListener('touchmove',function(e){if(!SD15)return;var t=e.touches[0],dy=t.clientY-SD15.y,dx=t.clientX-SD15.x;
-  if(!SD15.on){if(dy>12&&dy>Math.abs(dx)*1.5&&SD15.sh.scrollTop<=0)SD15.on=1;else{if(Math.abs(dx)>14||dy<-6)SD15=null;return}}
+  if(!SD15.on){if(dy>12&&dy>Math.abs(dx)*1.5&&SD15.sh.scrollTop<=0&&!(window.__sc300&&window.__sc300(SD15.t,SD15.sh,SD15.y)))SD15.on=1;else{if(Math.abs(dx)>14||dy<-6)SD15=null;return}}
   SD15.d=dy;SD15.sh.style.transition='none';SD15.sh.style.transform='translateY('+Math.max(0,dy*.92)+'px)';e.preventDefault()},{passive:false});
 document.addEventListener('touchend',function(){var s=SD15;SD15=null;if(!s||!s.on)return;var sh=s.sh;sh.style.transition='transform .22s cubic-bezier(.22,1,.36,1)';
   if(s.d>110){sh.style.transform='translateY(100%)';setTimeout(function(){closeModal()},170)}else{sh.style.transform='';setTimeout(function(){sh.style.transition=''},240)}},{passive:true});
@@ -11219,7 +11219,7 @@ new MutationObserver(function(){norm(rv)}).observe(rv,{childList:true,subtree:tr
       {k:'gold',n:'Pièces',i:COIN,v:S.gold,src:'Combats, balayage, coffres, récolte hors ligne, démontage d’équipement.',use:'Monter les héros de niveau, les dépasser et améliorer l’équipement.'},
       {k:'gems',n:'Gemmes',i:GEM,v:S.gems,src:'Première victoire d’un niveau, quêtes, calendrier, tirelire.',use:'Invocations et Boutique.'},
       {k:'exp',n:'EXP',i:EXPI,v:S.exp||0,src:'Combats, balayage, coffres, récolte hors ligne.',use:'Monter les héros de niveau.'},
-      {k:'stone',n:'Pierres de dépassement',i:STNI,v:S.stone||0,src:'Surtout dans les boutiques : Marché, Boutiques de portail, Comptoir du Kolizeum, Autel de l’Abîme, événements. Un peu dans l’Histoire (gros boss), les Donjons élémentaires et les derniers coffres des quêtes de la semaine et du mois.',use:'Dépasser le palier de 25 niveaux d’un héros.'},
+      {k:'stone',n:'Pierres de dépassement',i:STNI,v:S.stone||0,src:'Surtout dans les boutiques : Marché, Boutiques de portail, Comptoir du Kolizeum, Autel de l’Abîme, événements. Un peu dans l’Histoire (gros boss), les Donjons élémentaires et les derniers coffres des quêtes de la semaine et du mois.',use:'Dépasser le palier de 25 niveaux d’un héros.'},{k:'stl',n:'Pierres de dépassement Lumière',i:(window.STLI300||STNI),v:S.stl||0,src:'Marché (cher, 1 par jour) et Pass Panthéon (gratuit, Premium, Double) seulement.',use:'Dépasser le palier de 25 niveaux de Panthéon : lui seul en a besoin.'},{k:'egt',n:'Parchemins d’invocation d’équipement',i:(window.EGTI300||''),v:S.egt||0,src:'Coffres des quêtes et des chemins.',use:'Une invocation d’équipement ×1 gratuite (Invocation d’équipement).'},
       {k:'trn',n:'Éclats de forge',i:TRNI,v:S.trn||0,src:'Combats, coffres, quêtes, démontage de pièces, Boutiques de portail.',use:'Améliorer l’équipement de +1 à +20 (chaque essai peut échouer).'},
       {k:'ham',n:'Marteaux d’Héphaïstos',i:HAMI,v:S.ham||0,src:'Coffres, quêtes de la semaine et du mois, Boutiques de portail.',use:'Faire monter une pièce d’équipement de +1 niveau, réussite garantie et sans éclats ni pièces.'},
       {k:'ecl',n:'Éclairs d’invocation',i:ECLI,v:S.ecl||0,src:'Quêtes, calendrier, Boutique, événements, Boutiques de portail.',use:'Invoquer des héros (utilisés avant les gemmes).'},
@@ -18195,9 +18195,9 @@ function draw(){var el=document.getElementById('vy');if(!el)return;var v=V(),H0=
   var nodes='';for(var i=0;i<N;i++){var y=total-60-i*H0;pts.push([i%2===0?30:70,y]);nodes+=node(i,y)}
   var d='';pts.forEach(function(p,k){var X=p[0]*5.2,Y=p[1];d+=(k?'S '+((pts[k-1][0]+p[0])/2*5.2)+' '+((pts[k-1][1]+Y)/2)+' ':'M ')+X+' '+Y+' '});
   var path='<svg class="vpath" viewBox="0 0 520 '+total+'" preserveAspectRatio="none"><path d="'+d+'" fill="none" stroke="rgba(0,0,0,0.158)" stroke-width="12" stroke-linecap="round"/><path d="'+d+'" fill="none" stroke="#f6e3a8" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 14"/></svg>';
-  el.innerHTML='<div class="vyh"><button class="vyb" data-act="vyback" aria-label="Retour">‹</button><b>Périple</b><span class="vyt">'+ico('vt')+'<span>'+(S.vt||0)+'</span></span></div>'+runsHtml()
+  var om300=el.querySelector('.vym'),os300=om300?om300.scrollTop:-1;el.innerHTML='<div class="vyh"><button class="vyb" data-act="vyback" aria-label="Retour">‹</button><b>Périple</b><span class="vyt">'+ico('vt')+'<span>'+(S.vt||0)+'</span></span></div>'+runsHtml()
    +'<div class="vym"><div class="vmw" style="height:'+total+'px">'+path+nodes+'</div></div>';
-  var m=el.querySelector('.vym');if(m&&!draw.sc){m.scrollTop=m.scrollHeight;draw.sc=1}}
+  var m=el.querySelector('.vym');if(m&&!draw.sc){m.scrollTop=m.scrollHeight;draw.sc=1}else if(m&&os300>=0)m.scrollTop=os300}
 function open(){var el=document.getElementById('vy');if(!el){el=document.createElement('div');el.id='vy';document.body.appendChild(el)}el.hidden=false;draw.sc=0;V();save();draw();clearInterval(tmr);
   tmr=setInterval(function(){var e=document.getElementById('vy');if(!e||e.hidden){clearInterval(tmr);return}var n=Date.now(),re=false;
    e.querySelectorAll('.tm[data-end]').forEach(function(t){var end=+t.getAttribute('data-end');if(end<=n&&!t.getAttribute('data-f')){t.setAttribute('data-f','1');re=true}else if(end>n){var s=t.querySelector('span');if(s)s.textContent=fmtT(end-n)}});
@@ -28432,7 +28432,7 @@ setInterval(aft,80);
 function canLvl(o){try{if(!o||o.cp)return false;var G=window.__cap198;if(G&&G.gated&&G.gated(o))return false;
   return o.lvl<capOf(o)&&S.gold>=lvCost(o.lvl)&&(S.exp||0)>=xpCost(o.lvl)}catch(e){return true}}
 function canBrk(o){try{if(!o||o.cp)return false;var G=window.__cap198;if(G&&G.gated&&G.gated(o))return false;
-  return o.lvl>=capOf(o)&&o.lvl<MAXLV&&(S.stone||0)>=brkStones(o)&&S.gold>=brkGold(o)}catch(e){return true}}
+  return o.lvl>=capOf(o)&&o.lvl<MAXLV&&(S[window.__stk300?window.__stk300(o):'stone']||0)>=brkStones(o)&&S.gold>=brkGold(o)}catch(e){return true}}
 function grey(){try{if(!C.on)return;var m=document.getElementById('modal');if(!m||m.hidden)return;
   m.querySelectorAll('.btn[data-act="lvl"],.btn[data-act="brk"]').forEach(function(b){var o=S.heroes[b.getAttribute('data-id')],ok=b.getAttribute('data-act')==='lvl'?canLvl(o):canBrk(o);
     if(b.classList.contains('no266')===ok)b.classList.toggle('no266',!ok)})}catch(e){}}
@@ -28514,7 +28514,7 @@ function hero(){var sh=document.querySelector('#modal .sheet.fs'),fb=sh&&sh.quer
   var cap=capOf(o),atcap=o.lvl>=cap,max=o.lvl>=MAXLV,cp=!!o.cp,h='';
   h+=pill('exp',I.exp||'<i>✦</i>',S.exp||0,(!cp&&!atcap)?xpCost(o.lvl):null,'EXP','Elle sert à monter le niveau des héros.');
   h+=pill('gold',I.gold||'<i>●</i>',S.gold||0,cp||max?null:(atcap?brkGold(o):lvCost(o.lvl)),'Pièces d’or','Chaque amélioration en coûte.');
-  h+=pill('stone',I.stone||'<i>◆</i>',S.stone||0,(!cp&&atcap&&!max)?brkStones(o):null,'Pierres de dépassement','Elles débloquent le plafond de niveau d’un héros.');
+  if(id==='pantheon'&&window.STLI300&&window.__stk300&&window.__stk300(id)==='stl')h+=pill('stl',String(window.STLI300).replace(/ class="[^"]*"/,' class="cur"'),S.stl||0,(!cp&&atcap&&!max)?brkStones(o):null,'Pierres de dépassement Lumière','Seul Panthéon en a besoin pour dépasser son palier de 25 niveaux. On en trouve au Marché et dans le Pass Panthéon.');else h+=pill('stone',I.stone||'<i>◆</i>',S.stone||0,(!cp&&atcap&&!max)?brkStones(o):null,'Pierres de dépassement','Elles débloquent le plafond de niveau d’un héros.');
   try{if((o.stars||0)>=4&&window.__st225&&window.__st225.on&&(o.rs||0)<window.__st225.max)h+=pill('sd','<i>★</i>',S.sd||0,null,'Poussière d’étoile','Elle sert aux étoiles rouges, après ★5.')}catch(e){}
   put(fb,{},h)}
 function gear(){var sh=document.querySelector('#gm .gsheet');if(!sh)return;
@@ -29319,7 +29319,7 @@ window.BRI284=BRI;
 function LUM(){try{return essI('lumiere')}catch(e){return '✦'}}
 function ic(k){try{return k==='br'?BRI:k==='lum'?LUM():k==='stone'?STNI:k==='ecl'?ECLI:k==='gems'?GEM:k==='gold'?COIN:''}catch(e){return ''}}
 function chips(r){return Object.keys(r).map(function(k){return '<span class="pa284k">'+ic(k)+'<b>'+nf(r[k])+'</b></span>'}).join('')}
-function giveR(r){if(r.br)S.br284=(S.br284|0)+r.br;if(r.lum){if(!S.ess)S.ess={};S.ess.lumiere=(S.ess.lumiere|0)+r.lum}if(r.stone)S.stone=(S.stone||0)+r.stone;if(r.ecl)S.ecl=(S.ecl||0)+r.ecl;if(r.gems)S.gems=(S.gems||0)+r.gems;if(r.gold)S.gold=(S.gold||0)+r.gold;try{var o297={},n297=0;for(var k297 in r)if(/^(exp|tk|kt|cR|cS|cSP|cSS|sc_[a-z]+)$/.test(k297)){o297[k297]=r[k297];n297++}if(n297)give(o297)}catch(e){}}
+function giveR(r){if(r.br)S.br284=(S.br284|0)+r.br;if(r.lum){if(!S.ess)S.ess={};S.ess.lumiere=(S.ess.lumiere|0)+r.lum}if(r.stone)S.stone=(S.stone||0)+r.stone;if(r.stl)S.stl=(S.stl||0)+r.stl;if(r.ecl)S.ecl=(S.ecl||0)+r.ecl;if(r.gems)S.gems=(S.gems||0)+r.gems;if(r.gold)S.gold=(S.gold||0)+r.gold;try{var o297={},n297=0;for(var k297 in r)if(/^(exp|tk|kt|cR|cS|cSP|cSS|sc_[a-z]+)$/.test(k297)){o297[k297]=r[k297];n297++}if(n297)give(o297)}catch(e){}}
 
 /* ---------- pass : saison d'un mois ---------- */
 function month(){return new Date().toISOString().slice(0,7)}
@@ -29328,9 +29328,9 @@ function weekK(){return Math.floor((Date.now()/864e5+3)/7)}
 function ps(){var p=S.pp284;if(!p)p=S.pp284={s:'perm',xp:0,cf:[],cp:[],cd:[],pr:0,db:0,m:{}};if(p.s!=='perm')p.s='perm';if(!p.m)p.m={};
   var d=dayK(),w=weekK();if(!p.m.d||p.m.d.k!==d)p.m.d={k:d,c:{},got:{}};if(!p.m.w||p.m.w.k!==w)p.m.w={k:w,c:{},got:{},l0:(po()&&po().lvl)||1};return p}
 function cap296(){return Math.max(0,Math.floor(advLv()/C.PSH))}function lvl(){return Math.min(C.PSL,Math.floor(ps().xp/C.PSX),cap296())}C.cap=cap296;C.adv=advLv;
-function g297(l){return Math.round((5+.5*l))*1000}function x297(l){return Math.round((4+.4*l))*1000}var SC297=['sc_feu','sc_eau','sc_nature','sc_ether'];function sc297(l){var o={};o[SC297[Math.floor(l/5)%4]]=1;return o}function mix297(a,b){for(var k in b)a[k]=b[k];return a}function rwF(l){if(l%10===0)return {br:20,gems:80,cS:1};if(l%5===0)return {br:15,gold:g297(l),cR:1};var m=l%5;return m===1?{br:6,gold:g297(l)}:m===2?{br:6,exp:x297(l)}:m===3?{br:6,gems:30}:{br:6,tk:2}}
-function rwP(l){if(l%10===0)return {br:40,stone:2,lum:6,ecl:1,cSP:1};if(l%5===0)return {br:25,stone:1,lum:4,cS:1};var m=l%5;return m===1?{br:12,lum:2,gold:2*g297(l)}:m===2?{br:12,lum:2,exp:2*x297(l)}:m===3?{br:12,lum:2,ecl:1}:mix297({br:12,lum:2},sc297(l))}
-function rwD(l){if(l===C.PSL)return {br:150,stone:8,lum:30,ecl:5,cSS:1};if(l%10===0)return {br:50,stone:3,lum:10,ecl:2,cSP:1};if(l%5===0)return {br:35,stone:2,lum:6,ecl:1,cS:1};var m=l%5;return m===1?{br:14,lum:3,gems:50}:m===2?{br:14,lum:3,kt:1}:m===3?{br:14,lum:3,stone:1}:mix297({br:14,lum:3},sc297(l))}
+function g297(l){return Math.round((5+.5*l))*1000}function x297(l){return Math.round((4+.4*l))*1000}var SC297=['sc_feu','sc_eau','sc_nature','sc_ether'];function sc297(l){var o={};o[SC297[Math.floor(l/5)%4]]=1;return o}function mix297(a,b){for(var k in b)a[k]=b[k];return a}function rwF(l){if(l%10===0)return {br:20,gems:80,stl:1,cS:1};if(l%5===0)return {br:15,gold:g297(l),stl:1,cR:1};var m=l%5;return m===1?{br:6,gold:g297(l)}:m===2?{br:6,exp:x297(l)}:m===3?{br:6,gems:30}:{br:6,tk:2}}
+function rwP(l){if(l%10===0)return {br:40,stl:2,lum:6,ecl:1,cSP:1};if(l%5===0)return {br:25,stl:1,lum:4,cS:1};var m=l%5;return m===1?{br:12,lum:2,gold:2*g297(l)}:m===2?{br:12,lum:2,exp:2*x297(l)}:m===3?{br:12,lum:2,ecl:1}:mix297({br:12,lum:2},sc297(l))}
+function rwD(l){if(l===C.PSL)return {br:150,stl:5,lum:30,ecl:5,cSS:1};if(l%10===0)return {br:50,stl:2,lum:10,ecl:2,cSP:1};if(l%5===0)return {br:35,stl:1,lum:6,ecl:1,cS:1};var m=l%5;return m===1?{br:14,lum:3,gems:50}:m===2?{br:14,lum:3,kt:1}:m===3?{br:14,lum:3,ecl:1}:mix297({br:14,lum:3},sc297(l))}
 var MD=[['d1','Gagner 8 combats avec Panthéon dans l’équipe','pwin',8,40],['d2','Lancer 4 fois l’ultime de Panthéon','pult',4,30],['d3','Franchir 3 nouveaux niveaux de l’Histoire','sfirst',3,30],['d4','Faire 2 Raids (balayages)','raid',2,20],['d5','Récupérer le butin AFK','afk',1,20]];
 var MW=[['w1','Gagner 60 combats avec Panthéon dans l’équipe','pwin',60,150],['w2','Lancer 25 fois l’ultime de Panthéon','pult',25,120],['w3','Monter Panthéon de 3 niveaux','plv',3,100],['w4','Réussir 3 fois l’Épreuve du jour','trial',3,100]];
 function mcur(g,m){var p=ps(),b=p.m[g];if(m[2]==='plv'){var o=po();return Math.max(0,((o&&o.lvl)||1)-(b.l0||1))}return b.c[m[2]]|0}
@@ -29544,7 +29544,7 @@ C.card=function(){if(!C.on)return '';var I=C.img,o=own(),h='<div class="pa284car
   else if(o)h+='<span class="pa284ok">✓ Il est à toi</span><button type="button" class="pa284btn kb284" data-wp286="view">Voir en grand</button>';
   else h+='<button type="button" class="pa284btn '+((S.gems||0)>=C.GEM?'ko284':'kd284')+'" data-wp286="gem">'+gem()+nf(C.GEM)+'</button><button type="button" class="pa284btn kr284" data-wp286="eur">'+C.EUR+(window.__AGT?' · test gratuit':'')+'</button>';
   return h+'</div></div></div>'};
-function launcher(){try{if(!C.img)return;var ok=0;try{ok=own()}catch(e){}if(!ok){var sv=JSON.parse(localStorage.getItem('pantheon-save-v1')||'{}');ok=!!(sv&&sv.wp286)}
+function launcher(){try{if(!C.img||!C.on)return;var ok=0;try{ok=own()}catch(e){}if(!ok){var sv=JSON.parse(localStorage.getItem('pantheon-save-v1')||'{}');ok=!!(sv&&sv.wp286)}
   if(!ok)return;var l=document.querySelector('#launcher .lart');if(l&&l.getAttribute('src')!==C.img)l.setAttribute('src',C.img)}catch(e){}}
 C.launcher=launcher;launcher();
 function view(){if(!C.img)return;var o=document.createElement('div');o.className='wv286';
@@ -30211,14 +30211,14 @@ C.off=function(){C.on=0;st.disabled=true};
 (function(){try{
 var C=window.__c297={on:1};
 /* ---------- (1) Pass : affichage des objets ---------- */
-var NM={br:'Braises de Panthéon',lum:'Essences de Lumière (arme de Panthéon)',stone:'Pierres de dépassement',ecl:'Éclairs',gems:'Gemmes',gold:'Pièces d’or',exp:'Expérience',tk:'Ordres de balayage',kt:'Ticket Kolizeum',
+var NM={stl:'Pierres de dépassement Lumière (Panthéon)',br:'Braises de Panthéon',lum:'Essences de Lumière (arme de Panthéon)',stone:'Pierres de dépassement',ecl:'Éclairs',gems:'Gemmes',gold:'Pièces d’or',exp:'Expérience',tk:'Ordres de balayage',kt:'Ticket Kolizeum',
   cR:'Coffre de fragments R',cS:'Coffre de fragments S',cSP:'Coffre de fragments S+',cSS:'Coffre de fragments SS',sc_feu:'Clé des liens (Feu)',sc_eau:'Clé des liens (Eau)',sc_nature:'Clé des liens (Nature)',sc_ether:'Clé des liens (Éther)'};
-var ORD=['cSS','cSP','cS','cR','br','lum','stone','ecl','sc_feu','sc_eau','sc_nature','sc_ether','kt','tk','gems','gold','exp'];
+var ORD=['cSS','cSP','cS','cR','br','stl','lum','stone','ecl','sc_feu','sc_eau','sc_nature','sc_ether','kt','tk','gems','gold','exp'];
 function short(n){n=+n||0;return n>=10000?(Math.round(n/1000)+'K'):n>=1000?((Math.round(n/100)/10)+'K').replace('.',','):String(n)}
 function icon(k){try{if(k==='br')return window.BRI284;if(k==='lum')return essI('lumiere');var o={};o[k]=1;return String(rwTxt(o)||'').replace(/<span[^>]*>/g,'').replace(/<\/span>/g,'').replace(/\s*1\s*$/,'').trim()}catch(e){return ''}}
 window.__chips297=function(r){var ks=Object.keys(r).sort(function(a,b){return ORD.indexOf(a)-ORD.indexOf(b)});
   return ks.map(function(k){var rare=/^c(S|SP|SS)$/.test(k);return '<span class="pp296k pp297k'+(rare?' rare':'')+'" title="'+NM[k]+'">'+icon(k)+'<b>'+short(r[k])+'</b></span>'}).join('')};
-var SN={br:'braises',lum:'essences de Lumière',stone:'pierres',ecl:'éclairs',gems:'gemmes',gold:'or',exp:'EXP',tk:'ordres',kt:'ticket Kolizeum',cR:'coffre R',cS:'coffre S',cSP:'coffre S+',cSS:'coffre SS',sc_feu:'clé Feu',sc_eau:'clé Eau',sc_nature:'clé Nature',sc_ether:'clé Éther'};
+var SN={stl:'pierres Lumière',br:'braises',lum:'essences de Lumière',stone:'pierres',ecl:'éclairs',gems:'gemmes',gold:'or',exp:'EXP',tk:'ordres',kt:'ticket Kolizeum',cR:'coffre R',cS:'coffre S',cSP:'coffre S+',cSS:'coffre SS',sc_feu:'clé Feu',sc_eau:'clé Eau',sc_nature:'clé Nature',sc_ether:'clé Éther'};
 window.__names297=function(r){return Object.keys(r).sort(function(a,b){return ORD.indexOf(a)-ORD.indexOf(b)}).map(function(k){return (k==='gold'||k==='exp'?short(r[k]):r[k])+' '+(SN[k]||k)}).join(', ')};
 window.addEventListener('click',function(e){try{if(!C.on)return;var c=e.target.closest&&e.target.closest('#modal .pp296c[data-off]');if(!c)return;
   var K=window.__c284,t=c.getAttribute('data-t'),l=+c.getAttribute('data-l'),rw=t==='f'?K.rwF(l):t==='p'?K.rwP(l):K.rwD(l);
@@ -30327,6 +30327,184 @@ try{if(/[?&]lite=[01]/.test(q))localStorage.setItem('lite299',on?'1':'0')}catch(
 try{if(!on&&window.parent&&window.parent!==window&&/[?&]lite=1/.test(window.parent.location.search))on=1}catch(e){}
 window.__lite299=on;
 }catch(e){try{console.error('e299',e)}catch(_){}}})();
+/* e300 (6 déc 2026, 22 h 27 → 22 h 37, Jordan) :
+   (1) « Parfois ça bug dans certains menus genre périple … quand on clique quelque part ça descend tout seul ou ça quitte » :
+       le geste « glisser vers le bas pour fermer » (e15) partait dès que la fenêtre elle-même était en haut, même quand on
+       remontait une liste intérieure (Pass, Panthéon, quêtes…) : la page glissait vers le bas puis se fermait. Il ne part plus
+       si la liste touchée n'est pas en haut, et, sur les pages plein écran, seulement depuis le bandeau du haut (64 px).
+       Périple : après « Récupérer » ou un départ, la carte gardait sa place au lieu de sauter (remplacements dans mk300.py).
+   (2) Fond d'écran Panthéon retiré pour l'instant (window.__c286.on=0, le lanceur ne le pose plus).
+   (3) Pass : deux sous-onglets « Pass » et « Missions » ; « Tout récupérer » tout en haut et collé en haut pendant qu'on
+       fait défiler ; « Tout récupérer » aussi pour les missions.
+   (4) Quêtes : toutes les tuiles à la taille de la plus petite (récompenses sur une ligne, titre sur 2 lignes au plus).
+   (5) Coffres plus variés : chaque coffre de quête et chaque coffre de chemin ajoute 1 à 3 objets tirés au sort
+       (marteaux, essences, éclats de forge, parchemins d'équipement, pièces d'équipement, ordres de balayage, ticket
+       Kolizeum, clé des liens, poussière d'étoile, coffre de fragments). Nouvel objet : Parchemin d'invocation
+       d'équipement (S.egt) = une invocation ×1 gratuite dans l'Invocation d'équipement.
+   (6) Pierre de dépassement Lumière (S.stl) : seule pierre qui dépasse Panthéon. Pass Panthéon (gratuit, Premium, Double)
+       et Marché (1 500 gemmes, 1 par jour). Les cases déjà récupérées du Pass la donnent une fois (rattrapage).
+   (7) Fiche héros : tout le panneau sous le personnage 10 % plus petit ; un toucher sur une stat ouvre une fenêtre
+       translucide : base (bleu) + bonus (vert), avec le détail équipement / autres bonus.
+   Préfixes : pp300, q300, sb300, eg300. Réglages : window.__c300. */
+(function(){try{
+var C=window.__c300={on:1,sub:'pass',shop:1500};
+function nf(n){try{return Math.round(+n||0).toLocaleString('fr-FR')}catch(e){return String(n)}}
+var STLI='<img class="cur" alt="Pierre de dépassement Lumière" src="data:image/webp;base64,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">';window.STLI300=STLI;
+var EGTI='<svg class="cur" viewBox="0 0 64 64" aria-label="Parchemin d’équipement"><path d="M16 12h32v40H16z" fill="#f4e2b4" stroke="#8a5a1c" stroke-width="3" stroke-linejoin="round"/><rect x="11" y="6" width="42" height="10" rx="5" fill="#c99448" stroke="#7a4b12" stroke-width="3"/><rect x="11" y="48" width="42" height="10" rx="5" fill="#c99448" stroke="#7a4b12" stroke-width="3"/><path d="M22 22h20M22 28h14" stroke="#b58a4c" stroke-width="3" stroke-linecap="round"/><circle cx="40" cy="38" r="9" fill="#6d55d8" stroke="#33227a" stroke-width="3"/><path d="M36 42l8-8M38 34l6 6" stroke="#fff3c4" stroke-width="2.6" stroke-linecap="round"/></svg>';window.EGTI300=EGTI;
+
+/* ---------- (1) glisser pour fermer ---------- */
+window.__sc300=function(t,sh,y){try{if(!C.on||!sh)return 0;var r=sh.getBoundingClientRect();
+  if(r.height>=innerHeight*.88&&y!=null&&y>r.top+64)return 1;
+  for(var n=t;n&&n!==sh&&n.nodeType===1;n=n.parentElement){if(n.scrollTop>0){var cs=getComputedStyle(n);if(/(auto|scroll)/.test(cs.overflowY))return 1}}}catch(e){}return 0};
+
+/* ---------- (2) fond d'écran Panthéon : retiré pour l'instant ---------- */
+try{if(window.__c286)window.__c286.on=0}catch(e){}
+
+/* ---------- (6) Pierre de dépassement Lumière ---------- */
+window.__stk300=function(x){try{if(!C.on)return 'stone';if(x==='pantheon')return 'stl';if(x&&typeof x==='object'&&S.heroes&&x===S.heroes.pantheon)return 'stl'}catch(e){}return 'stone'};
+try{var _gv=give;give=function(rw){var r=_gv.apply(this,arguments);try{if(rw){if(rw.stl)S.stl=(S.stl||0)+rw.stl;if(rw.egt)S.egt=(S.egt||0)+rw.egt}}catch(e){}return r}}catch(e){}
+try{var _rt=rwTxt;rwTxt=function(rw){var h=_rt.apply(this,arguments);try{if(rw&&rw.egt)h='<span class="cost">'+EGTI+rw.egt+'</span> '+h;if(rw&&rw.stl)h='<span class="cost">'+STLI+rw.stl+'</span> '+h}catch(e){}return h}}catch(e){}
+try{if(!SHOP.some(function(it){return it&&it.rw&&it.rw.stl}))SHOP.push({t:'Pierre de dépassement Lumière',cost:C.shop,rw:{stl:1},lim:1,ic:1})}catch(e){}
+try{var _bh=brkHtml;brkHtml=function(id,o){var h=_bh.apply(this,arguments);try{if(window.__stk300(id)==='stl')h=String(h).replace('<b>pierre de dépassement</b>','<b>pierre de dépassement Lumière</b>')}catch(e){}return h}}catch(e){}
+/* rattrapage : les cases du Pass déjà récupérées donnent leurs pierres Lumière une fois */
+function mig(){try{if(!C.on||typeof S==='undefined'||!S||!S.heroes||S.m300)return;var K=window.__c284;if(!K||!K.rwF)return;var p=S.pp284,n=0;
+  if(p){(p.cf||[]).forEach(function(l){n+=K.rwF(l).stl||0});(p.cp||[]).forEach(function(l){n+=K.rwP(l).stl||0});(p.cd||[]).forEach(function(l){n+=K.rwD(l).stl||0})}
+  S.m300=1;if(n>0){S.stl=(S.stl||0)+n;try{toast('Pass Panthéon : +'+n+' pierre'+(n>1?'s':'')+' de dépassement Lumière')}catch(e){}}try{save()}catch(e){}}catch(e){}}
+setInterval(mig,2500);
+
+/* ---------- (5) coffres plus variés ---------- */
+var EL4=['feu','eau','nature','ether'];
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function sp(ic,n,t){return '<span class="cost"'+(t?' title="'+t+'"':'')+'>'+ic+nf(n)+'</span>'}
+var POOL=[
+ {w:3,f:function(t){var n=[1,1,2][t];S.ham=(S.ham||0)+n;return sp(window.HAMI||'',n,'Marteau d’Héphaïstos')}},
+ {w:3,f:function(t){var el=rnd(EL4),n=[6,15,30][t];if(!S.ess)S.ess={};S.ess[el]=(S.ess[el]||0)+n;return sp(essI(el),n,'Essences '+(EL[el]||el))}},
+ {w:2,f:function(t){var n=[10,25,60][t];S.trn=(S.trn||0)+n;return sp(TRNI,n,'Éclats de forge')}},
+ {w:2,f:function(t){var n=[1,1,2][t];S.egt=(S.egt||0)+n;return sp(EGTI,n,'Parchemin d’invocation d’équipement')}},
+ {w:2,f:function(t){var g=chestGear(1,Math.floor(Math.random()*4));return g?'<span class="qeq">'+String(g).replace(/ · $/,'')+'</span>':''}},
+ {w:2,f:function(t){var n=[2,3,5][t];give({tk:n});return rwTxt({tk:n})}},
+ {w:1,f:function(t){give({kt:1});return rwTxt({kt:1})}},
+ {w:1,m:1,f:function(t){var o={};o['sc_'+rnd(EL4)]=1;give(o);return rwTxt(o)}},
+ {w:1,f:function(t){var n=[10,25,50][t];give({sd:n});return rwTxt({sd:n})}},
+ {w:1,m:1,f:function(t){give({cR:1});return rwTxt({cR:1})}}
+];
+function bonus(t,n){var out=[],used={};for(var i=0;i<n;i++){var P=[];POOL.forEach(function(p,j){if(!used[j]&&(!p.m||t>=1))P.push(j)});if(!P.length)break;
+  var tot=0;P.forEach(function(j){tot+=POOL[j].w});var x=Math.random()*tot,pk=P[0];for(var k=0;k<P.length;k++){x-=POOL[P[k]].w;if(x<0){pk=P[k];break}}
+  used[pk]=1;try{var h=POOL[pk].f(t);if(h)out.push(String(h).trim())}catch(e){}}return out.join(' ')}
+C.bonus=bonus;
+try{QCT.d[0].trn=QCT.d[0].trn||6}catch(e){}
+try{var _qc=qChest;qChest=function(p,i){var r=_qc.apply(this,arguments);if(!r||!C.on)return r;try{var t={d:0,w:1,m:2}[p]||0,n=t===0?1:2;if(QCT[p]&&+i===QCT[p].length-1)n++;var b=bonus(t,n);if(b)r+=' '+b;save()}catch(e){}return r}}catch(e){}
+try{var _co=chestOpen;chestOpen=function(q,n){var r=_co.apply(this,arguments);try{if(C.on&&r&&r.h){var d=0;try{d=bestD()}catch(e){}var t=d>=300?2:d>=100?1:0,k=Math.min(3,Math.max(1,Math.round((n||1)/2)));var b=bonus(t,k);if(b)r.h.push(b)}}catch(e){}return r}}catch(e){}
+
+/* Parchemin d'invocation d'équipement : une invocation ×1 gratuite */
+function egSl(){var b=document.querySelector('#modal .eg294s.on');var m=b&&/sl:(\d)/.exec(b.getAttribute('data-x26')||'');return m?+m[1]:0}
+window.addEventListener('click',function(e){try{if(!C.on||!(S.egt>0))return;var b=e.target.closest&&e.target.closest('#modal .eg294m [data-x26="s2:1"]');if(!b)return;
+  var E=window.__eg294;if(!E)return;var cs=b.querySelector('span'),tx=(cs?cs.textContent:'').replace(/[\s\u202f\u00a0]/g,''),mm=/([\d.,]+)([KkM]?)/.exec(tx);
+  var cost=mm?Math.round(parseFloat(mm[1].replace(/\./g,'').replace(',','.'))*(mm[2]?(mm[2]==='M'?1e6:1e3):1)):0;if(!(cost>0))return;
+  var m=['troie','crete','enfers','olympe'][E.kOf(egSl())]||'troie';if(!S.mat)S.mat={};S.mat[m]=(S.mat[m]||0)+cost;S.egt--}catch(_){}},true);
+function egPaint(){try{if(!C.on)return;var b=document.querySelector('#modal .eg294m [data-x26="s2:1"]');if(!b||b.getAttribute('data-eg300')===String(S.egt||0))return;b.setAttribute('data-eg300',String(S.egt||0));
+  var old=b.querySelector('.eg300p');if(old)old.remove();if(!(S.egt>0))return;b.classList.remove('off');
+  var sp2=b.querySelector('span');if(sp2)sp2.insertAdjacentHTML('afterend','<span class="eg300p">'+EGTI+'Parchemin · '+nf(S.egt)+'</span>');if(sp2)sp2.style.display='none'}catch(e){}}
+
+/* ---------- (3) Pass : sous-onglets Pass / Missions ---------- */
+function sub(h){var K=window.__c284,tr=K.tReady(),mr=K.mReady();
+  var t=document.createElement('div');t.innerHTML=h;var b=t.querySelector('.pp288b'),root=t.querySelector('.pp296');if(!b||!root)return h;
+  var mis=C.sub==='mis';root.classList.add('pp300',mis?'pp300m':'pp300p');
+  var bar=document.createElement('div');bar.className='pa284tabs pp300tb';
+  bar.innerHTML='<button type="button" data-pp300="pass" class="'+(mis?'':'tab284on')+'">Pass'+(tr?'<i class="dot"></i>':'')+'</button><button type="button" data-pp300="mis" class="'+(mis?'tab284on':'')+'">Missions'+(mr?'<i class="dot"></i>':'')+'</button>';
+  root.insertBefore(bar,b);
+  var inM=false,me=null,ms1=null;[].slice.call(b.children).forEach(function(e){var c=String(e.className||'');
+    if(/\bpp296me\b/.test(c)){me=e;return}
+    if(/\bpp296n\b/.test(c)){e.classList.add('pp300mi');return}
+    if(/\bpp288sec\b/.test(c))inM=/Missions/.test(e.textContent||'');
+    if(inM&&/\b(pp288sec|pp296ms)\b/.test(c)){e.classList.add('pp300mi');if(!ms1)ms1=e}else e.classList.add('pp300pa')});
+  var all=b.querySelector('.pp296all');
+  if(!all&&tr>=1){all=document.createElement('button');all.type='button';all.className='pp296btn pp296all';all.setAttribute('data-pa284','all');all.textContent='Tout récupérer ('+tr+')'}
+  if(all){all.classList.add('pp300pa','pp300st');if(me&&me.nextSibling)b.insertBefore(all,me.nextSibling);else b.insertBefore(all,b.firstChild)}
+  if(mr>=1&&ms1){var ma=document.createElement('button');ma.type='button';ma.className='pp296btn pp296all pp300mi pp300st';ma.setAttribute('data-pp300','misall');ma.textContent='Tout récupérer ('+mr+')';b.insertBefore(ma,ms1)}
+  return t.innerHTML}
+try{var _pg=window.__pg296;if(_pg)window.__pg296=function(){var h=_pg.apply(this,arguments);if(!h||!C.on)return h;try{return sub(h)}catch(e){return h}}}catch(e){}
+function repaint(top){try{if(window.__c288&&window.__c288.paint)window.__c288.paint()}catch(e){}if(top){var b=document.querySelector('#modal .pp288b');if(b)b.scrollTop=0}}
+window.addEventListener('click',function(e){try{var t=e.target.closest&&e.target.closest('#modal [data-pp300]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();
+  var a=t.getAttribute('data-pp300');
+  if(a==='pass'||a==='mis'){if(C.sub!==a){C.sub=a;repaint(1)}return}
+  if(a==='misall'){var n=0;for(var i=0;i<16;i++){var m=document.querySelector('#modal .pp296mr[data-pa284="mis"]:not([disabled])');if(!m)break;m.click();n++}if(!n)repaint(0)}}catch(_){}},true);
+
+/* ---------- (4) quêtes : tuiles égales ---------- */
+function qNeed(r,z){var cs=getComputedStyle(r),R=r.getBoundingClientRect(),sc=R.width/(r.clientWidth||1),g=(parseFloat(cs.columnGap)||0)*sc,w=0,n=0;
+  [].forEach.call(r.children,function(c){var b=c.getBoundingClientRect().width;if(b){w+=b;n++}});return w/(z||1)+g*Math.max(0,n-1)}
+function qFit(){try{var L=document.querySelectorAll('#modal .sheet.qs .qr .qrw');for(var i=0;i<L.length;i++){var r=L[i],K=r.children,cw=r.getBoundingClientRect().width;if(!cw||!K.length)continue;
+    var z=parseFloat(K[0].style.zoom)||1,need=qNeed(r,z);
+    if(!r.classList.contains('q300c')&&need>cw+.5){r.classList.add('q300c');need=qNeed(r,z)}
+    var k=need>cw+.5?Math.max(.66,Math.floor(cw/need*100)/100):1;
+    if(Math.abs(k-z)>.005)[].forEach.call(K,function(c){c.style.zoom=k===1?'':String(k)})}}catch(e){}}
+
+/* ---------- (7) fiche héros : détail des stats ---------- */
+function brk(id){var h=H[id],o=S.heroes[id];if(!h||!o)return null;var tot=stats(id),ng;
+  var gb=gearBonus;gearBonus=function(){return {hp:0,atk:0,def:0,spd:0}};try{ng=stats(id)}finally{gearBonus=gb}
+  var L=o.lvl;try{var C1=window.__cap198;if(C1&&C1.f)L=C1.f(Math.min(C1.max,o.lvl))}catch(e){}
+  var st=window.__st225,m=(1+.08*(L-1))*(1+(st?st.s:.18)*(o.stars||0)+(st?st.r*(o.rs||0):0));
+  var base={hp:Math.round(h.hp*m),atk:Math.round(h.atk*m),def:Math.round(h.def*m),spd:Math.round(h.spd)};
+  return {tot:tot,base:base,eq:{hp:tot.hp-ng.hp,atk:tot.atk-ng.atk,def:tot.def-ng.def,spd:tot.spd-ng.spd},ot:{hp:ng.hp-base.hp,atk:ng.atk-base.atk,def:ng.def-base.def,spd:ng.spd-base.spd}}}
+C.brk=brk;
+function kOf(lb){lb=String(lb||'').toUpperCase();return /PV|VIE/.test(lb)?'hp':/ATT|ATQ/.test(lb)?'atk':/D[ÉE]F/.test(lb)?'def':/VIT/.test(lb)?'spd':''}
+function sg(n){return (n<0?'− ':'+ ')+nf(Math.abs(n))}
+function sbOpen(){var id=S._gh,d=brk(id);if(!d)return;sbClose();var rows='';
+  document.querySelectorAll('#modal .sheet.fs .fst .fht').forEach(function(t){var lb=(t.querySelector('small')||{}).textContent||'',k=kOf(lb);if(!k)return;var im=t.querySelector('img');
+    var bo=d.tot[k]-d.base[k];
+    rows+='<div class="sb300r">'+(im?'<img alt="" src="'+im.getAttribute('src')+'">':'<i></i>')+'<div class="sb300x"><span class="sb300n">'+lb+'</span>'+
+      '<span class="sb300v"><b class="sb300b">'+nf(d.base[k])+'</b>'+(bo?'<b class="sb300p">'+sg(bo)+'</b>':'')+'<b class="sb300e">= '+nf(d.tot[k])+'</b></span>'+
+      '<small>'+(d.eq[k]?'Équipement '+sg(d.eq[k]):'Équipement 0')+(d.ot[k]?' · Autres bonus '+sg(d.ot[k]):'')+'</small></div></div>'});
+  if(!rows)return;
+  var w=document.createElement('div');w.id='sb300';w.setAttribute('role','dialog');w.setAttribute('aria-label','Détail des statistiques');
+  w.innerHTML='<div class="sb300w"><b class="sb300t">'+(H[id]?H[id].n:'')+' · statistiques</b>'+rows+
+    '<p class="sb300f"><b class="sb300b">Bleu</b> : base (niveau et étoiles) · <b class="sb300p">vert</b> : équipement et autres bonus (sets, arme, liens, Légion…).</p><small class="sb300c">Touche pour fermer</small></div>';
+  document.body.appendChild(w)}
+function sbClose(){var w=document.getElementById('sb300');if(w)w.remove()}
+window.addEventListener('click',function(e){try{if(document.getElementById('sb300')){if(e.target.closest&&e.target.closest('#sb300')){e.stopImmediatePropagation();e.preventDefault();sbClose()}return}
+  if(!C.on)return;var t=e.target.closest&&e.target.closest('#modal .sheet.fs .fst .fht');if(!t)return;e.stopImmediatePropagation();e.preventDefault();sbOpen()}catch(_){}},true);
+
+/* ---------- observateur : quêtes, invocation d'équipement, fenêtre des stats ---------- */
+var pend=0;function tick(){pend=0;qFit();egPaint();try{var m=document.getElementById('modal');if((!m||m.hidden||!m.querySelector('.sheet.fs'))&&document.getElementById('sb300'))sbClose()}catch(e){}}
+try{new MutationObserver(function(){if(!pend){pend=1;requestAnimationFrame(tick)}}).observe(document.getElementById('modal'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
+setInterval(tick,1200);
+
+var Q='html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal .sheet.qs .qr ';
+var css=document.createElement('style');css.id='e300';css.textContent=
+ /* Pass */
+ '#modal .pp300 .pp300tb{padding:0 26px 6px!important;gap:12px!important}'+
+ '#modal .pp300 .pp300tb button{height:32px!important;font-size:14px!important}'+
+ '#modal .pp300m .pp300pa,#modal .pp300p .pp300mi{display:none!important}'+
+ '#modal .pp300 .pp300st{position:sticky;top:4px;z-index:6;margin:8px auto 10px!important;display:block;box-shadow:0 6px 16px rgba(0,0,0,.55)}'+
+ /* quêtes */
+ Q+'.qrw{flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;height:22px!important;min-height:22px!important;max-height:22px!important;overflow:hidden!important;white-space:normal!important}'+
+ Q+'.qrw>*{flex:none!important;transform:none!important;margin:0!important}'+
+ Q+'.qrw.q300c{gap:2px!important}'+
+ Q+'.qrw.q300c .cost{padding:2px 4px 2px 2px!important;gap:2px!important}'+
+ Q+'.qbt.qrecv{width:40px!important;height:40px!important;min-width:0!important;min-height:0!important;max-height:40px!important;margin:-5px auto -5px!important}'+
+ Q+'.qt>b{display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important}'+
+ /* invocation d'équipement */
+ '#modal .eg294m .eg300p{display:inline-flex;align-items:center;gap:4px;font-weight:800}#modal .eg294m .eg300p svg{width:18px;height:18px}'+
+ /* fiche héros : 10 % plus petit */
+ 'html body #modal .sheet.fs .fpanel>.fpane,html body #modal .sheet.fs .fpanel>.ftabs,html body #modal .sheet.fs .fbar{zoom:.9}'+
+ 'html body #modal .sheet.fs .fpanel>.fpane{padding-left:4.5%!important;padding-right:4.5%!important}'+
+ 'html body #modal .sheet.fs .fst .fht{cursor:pointer}'+
+ /* fenêtre des stats */
+ '#sb300{position:fixed;inset:0;z-index:99980;display:grid;place-items:center;padding:20px;background:rgba(8,6,26,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);animation:sb300i .16s ease-out}'+
+ '@keyframes sb300i{from{opacity:0}to{opacity:1}}'+
+ '#sb300 .sb300w{width:min(340px,100%);padding:14px 14px 10px;border-radius:18px;background:rgba(20,14,52,.74);border:1.5px solid rgba(255,214,120,.75);box-shadow:0 10px 30px rgba(0,0,0,.5),inset 0 0 24px rgba(120,90,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font-family:var(--ui,system-ui,sans-serif)}'+
+ '#sb300 .sb300t{display:block;text-align:center;font:400 18px/1.2 var(--game,Georgia,serif);color:#ffe7a6;text-shadow:0 2px 3px #000;margin-bottom:8px}'+
+ '#sb300 .sb300r{display:flex;align-items:center;gap:10px;padding:7px 4px;border-top:1px solid rgba(255,255,255,.12)}'+
+ '#sb300 .sb300r>img{width:38px;height:38px;object-fit:contain;flex:none}'+
+ '#sb300 .sb300x{min-width:0;flex:1;display:grid;gap:1px}'+
+ '#sb300 .sb300n{font-size:11px;font-weight:800;letter-spacing:.08em;color:#d8cff5}'+
+ '#sb300 .sb300v{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:19px;font-weight:900;line-height:1.1}'+
+ '#sb300 .sb300b{color:#6ec8ff}#sb300 .sb300p{color:#7fe38f}#sb300 .sb300e{color:#fff;font-size:14px;font-weight:800;opacity:.9}'+
+ '#sb300 .sb300x small{font-size:11px;color:#cfc6ee}'+
+ '#sb300 .sb300f{margin:8px 2px 2px;font-size:11.5px;line-height:1.35;color:#e5ddff}#sb300 .sb300f b{font-weight:900}'+
+ '#sb300 .sb300c{display:block;text-align:center;margin-top:6px;font-size:11px;color:#bdb3e6}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e300',e)}catch(_){}}})();
 
 
 
