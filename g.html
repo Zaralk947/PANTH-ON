@@ -8006,12 +8006,12 @@ function endBattle(win){
     var stars=B.fallen===0?3:B.fallen<=2?2:1,gold=goldDrop(B.trial?n:D(n)),gems=0,ftxt='',xp=xpDrop(B.trial?n:D(n)),lucky=Math.random()<.2,stn=0,chs=0,gdr=null,trn=0,mtd=null;
     if(B.trial){gold*=2;xp*=2;gems=15;stn=1;trn=3;S.trialDay=today()}
     else if(B.tower){var tw=B.tower,TT=TS(tw.el),fl=tw.floor,bs=fl%5===0;gold=Math.round(gold*.8);xp=Math.round(xp*1.1);
-      trn=bs?3:1;if(fl>TT.best){TT.best=fl;gems=bs?15:0;if(bs)stn=2}
+      trn=bs?3:1;if(fl>TT.best){TT.best=fl;gems=bs?15:0;if(bs)stn=window.__c291&&window.__c291.on?(fl%10===0?1:0):2}
       var pool=owned().filter(function(id){return H[id].el===tw.el}),tg=S.twT&&S.twT[tw.el];
       if(tg&&S.heroes[tg]&&H[tg].el===tw.el)pool=[tg];
       if(pool.length){var hid=pool[Math.floor(Math.random()*pool.length)],fa=twFrag(fl);addFrag(hid,fa);ftxt='<span>'+FRG+' +'+fa+' '+H[hid].n+'</span>'}
       if(fl===TT.best&&twFloor===fl)twFloor=Math.min(TWMAX,fl+1)}
-    else{var first=!S.cleared[n];mtd=matDrop(n,bt(n));var rt=rewT(n,first);gems=rt.gems;stn=bt(n)?rt.st:(Math.random()<.07?1:0);S.cleared[n]=Math.max(S.cleared[n]||0,stars);if(n===S.stage)S.stage++;if(n%(S.pp===4?20:10)===0&&(!first||S.pp!==3))chs=1;gdr=gDrop(n,bt(n),D(n));trn=trnDrop(bt(n));var PM=PL[S.pp];gold=Math.round(gold*PM.g);xp=Math.round(xp*PM.x);trn=prr(trn*PM.t);stn=prr(stn*PM.s);gems=Math.round(gems*PM.gm);if(mtd)mtd=prr(mtd*PM.m)||null;var fd=fragDrop(n,bt(n),S.pp);if(fd)ftxt+='<span>'+FRG+' +'+fd.n+' '+H[fd.id].n+'</span>'}
+    else{var first=!S.cleared[n];mtd=matDrop(n,bt(n));var rt=rewT(n,first);gems=rt.gems;stn=bt(n)?rt.st:(Math.random()<(window.__c291&&window.__c291.on?window.__c291.ord:.07)?1:0);S.cleared[n]=Math.max(S.cleared[n]||0,stars);if(n===S.stage)S.stage++;if(n%(S.pp===4?20:10)===0&&(!first||S.pp!==3))chs=1;gdr=gDrop(n,bt(n),D(n));trn=trnDrop(bt(n));var PM=PL[S.pp];gold=Math.round(gold*PM.g);xp=Math.round(xp*PM.x);trn=prr(trn*PM.t);stn=prr(stn*PM.s);gems=Math.round(gems*PM.gm);if(mtd)mtd=prr(mtd*PM.m)||null;var fd=fragDrop(n,bt(n),S.pp);if(fd)ftxt+='<span>'+FRG+' +'+fd.n+' '+H[fd.id].n+'</span>'}
     if(lucky)xp*=2;xp=Math.round(xp*(.7+stars*.1));S.gold+=gold;S.gems+=gems;S.exp=(S.exp||0)+xp;S.stone=(S.stone||0)+stn;S.trn=(S.trn||0)+trn;S.chests=(S.chests||0)+chs;if(chs)chpAdd(S.pp,chs);var MK=['troie','crete','enfers','olympe'][0];MK=['troie','crete','enfers','olympe'][S.pp];if(mtd&&MK){S.mat[MK]=(S.mat[MK]||0)+mtd}save();
     html='<div class="result"><h2>Victoire</h2><img class="rimg" alt="" src="'+SCN.vic+'"><div class="stg">'+STG(stars)+'<i>'+STR0(3-stars)+'</i></div><div class="rew"><span class="xpw'+(lucky?' lucky':'')+'">'+EXPI+xp.toLocaleString('fr-FR')+(lucky?' <em>×2 !</em>':'')+'</span><span>'+COIN+gold.toLocaleString('fr-FR')+'</span>'+(stn?'<span class="stw">'+STNI+stn+'</span>':'')+(trn?'<span class="trw">'+TRNI+trn+'</span>':'')+(mtd&&MK?'<span class="mtw" style="--mc:'+matBy(MK).c+'">'+MATI[MK]+mtd+'</span>':'')+(gdr?gDropHtml(gdr):'')+(chs?'<span class="chw">'+CHI+' Coffre ×1</span>':'')+(gems?'<span>'+GEM+gems+'</span>':'')+ftxt+'</div>'+statsHtml()+'<div class="rbtns">'+(B.tower||B.trial?'':'<button class="btn" data-act="again" data-id="'+n+'">Rejouer</button>')+'<button class="btn gold" data-act="endBattle">Continuer</button></div></div>'}
   else html='<div class="result lose"><h2>Défaite</h2><img class="rimg" alt="" src="'+SCN.def+'"><p style="color:var(--mute);margin:0;max-width:260px">Montez vos héros de niveau, ajustez la formation ou invoquez de nouveaux renforts.</p>'+statsHtml()+'<div class="rbtns">'+(B.tower||B.trial?'':'<button class="btn gold" data-act="again" data-id="'+n+'">Réessayer</button>')+'<button class="btn" data-act="endBattle">Retour</button></div></div>';
@@ -8408,7 +8408,7 @@ var _give0=give;give=function(rw){_give0(rw);if(rw.tk)S.tk=(S.tk||0)+rw.tk;if(rw
 /* --- Balayage --- */
 function sweepOnce(n,T){
   var tb=bt(n),dn=D(n),PM=PL[S.pp],gold=goldDrop(dn),xp=xpDrop(dn),mtd=matDrop(n,tb),rt=rewT(n,false),
-    stn=tb?rt.st:(Math.random()<.07?1:0),chs=n%10===0?1:0,gdr=gDrop(n,tb,dn),trn=trnDrop(tb),lucky=Math.random()<.2;
+    stn=tb?rt.st:(Math.random()<(window.__c291&&window.__c291.on?window.__c291.ord:.07)?1:0),chs=n%10===0?1:0,gdr=gDrop(n,tb,dn),trn=trnDrop(tb),lucky=Math.random()<.2;
   gold=Math.round(gold*PM.g);xp=Math.round(xp*PM.x);trn=prr(trn*PM.t);stn=prr(stn*PM.s);if(mtd)mtd=prr(mtd*PM.m)||0;
   var fd=fragDrop(n,tb,S.pp);if(lucky)xp*=2;
   S.gold+=gold;S.exp=(S.exp||0)+xp;S.stone=(S.stone||0)+stn;S.trn=(S.trn||0)+trn;S.chests=(S.chests||0)+chs;if(chs)chpAdd(S.pp,chs);
@@ -29834,6 +29834,19 @@ var css=document.createElement('style');css.id='e290';css.textContent=
 document.head.appendChild(css);
 C.set=function(v){C.on=v?1:0};
 }catch(e){try{console.error('e290',e)}catch(_){}}})();
+/* e291 (6 déc 2026, 11 h 18, Jordan : « niveau 10 de l'Histoire, 6 pierres… baisse le taux de drop, et plus vite que ça ») :
+   pierres de dépassement beaucoup plus rares.
+   - Histoire : plus de pierre au hasard sur les niveaux ordinaires (avant 7 %), plus rien sur les mini-boss ;
+     1re victoire d'un gros boss (tous les 10 niveaux) : 1 pierre ; fin de chapitre (tous les 50 niveaux) : 2 pierres ;
+     portails : 1 pierre au boss de fin de zone (tous les 25 niveaux). Rejouer ou faire un Raid : 0.
+   - Donjons élémentaires : 1 pierre à la 1re victoire d'un étage multiple de 10 (avant 2 tous les 5 étages).
+   - Inchangé : Épreuve du jour, quêtes, pass, boutiques.
+   Réglages : window.__c291 = {on, ord (chance sur un niveau ordinaire), story(n, first)}. */
+(function(){try{
+var C=window.__c291={on:1,ord:0};
+C.story=function(n,first){if(!first)return 0;if(S.pp===4)return n%50===0?2:n%10===0?1:0;return n%25===0?1:0};
+var _rt=rewT;rewT=function(n,first){var r=_rt.apply(this,arguments);try{if(C.on&&r){var P=(typeof PL!=='undefined'&&PL&&PL[S.pp])||{s:1},k=P.s||1;r.st=C.story(n,first)/k}}catch(e){}return r};
+}catch(e){try{console.error('e291',e)}catch(_){}}})();
 
 
 
