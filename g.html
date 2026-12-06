@@ -29753,6 +29753,87 @@ var C=window.__c289={on:1,step:1};
 var _bs=brkStones;brkStones=function(o){if(!C.on)return _bs.apply(this,arguments);return C.step*(((o&&o.brk)|0)+1)};
 try{if(window.__c278)window.__c278.brk=null}catch(e){}
 }catch(e){try{console.error('e289',e)}catch(_){}}})();
+/* e290 (6 déc 2026, 10 h 46, Jordan : « Oui fais-moi ça ») : page « Récap des joueurs » dans le jeu, réservée au créateur du jeu.
+   Serveur : script srv/admin_recap.sql (page « Serveur de Panthéon », étape 6) = table admins + fonction admin_recap() (lecture seule,
+   sécurisée : elle ne renvoie rien à un compte qui n'est pas dans admins). Entrée : Compte › « Récap des joueurs » (bouton visible
+   seulement si le compte connecté est administrateur). Une fiche par joueur : dernière partie, niveau d'Histoire, héros, niveau max,
+   puissance, invocations, victoires, gemmes, jours joués, forme de Panthéon, date d'inscription. Tri : activité / Histoire / puissance.
+   Préfixe : rc290. Réglages : window.__c290. */
+(function(){try{
+var C=window.__c290={on:1,admin:null,uid:null,rows:null,err:'',sort:'act',busy:0};
+function J(){return window.__jz8}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nf(n){if(n==null||n==='')return '–';try{return (+n).toLocaleString('fr-FR')}catch(e){return String(n)}}
+function big(n){if(n==null)return '–';n=+n;return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace('.',',')+' M':n>=1e4?Math.round(n/1e3)+' k':nf(n)}
+function d0(t){var d=new Date(t);d.setHours(0,0,0,0);return d.getTime()}
+function when(t){if(!t)return 'jamais';var d=new Date(t),now=Date.now(),m=Math.round((now-d)/6e4),hm=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),dd=Math.round((d0(now)-d0(d))/864e5);
+  if(m<2)return 'à l’instant';if(m<60)return 'il y a '+m+' min';if(dd===0)return 'aujourd’hui à '+hm;if(dd===1)return 'hier à '+hm;if(dd<7)return 'il y a '+dd+' jours';return 'le '+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)}
+function day(t){if(!t)return '–';var d=new Date(t);return ('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)}
+var FN=['R','S','S+','SS'];
+/* ---------- est-ce que le compte connecté est administrateur ? ---------- */
+function check(){var j=J();if(!j||!j.M||!j.M.r||!j.M.uid)return Promise.resolve(false);if(C.uid===j.M.uid&&C.admin!=null)return Promise.resolve(C.admin);
+  C.uid=j.M.uid;C.admin=null;
+  return j.rest('/rest/v1/admins?select=user_id&user_id=eq.'+j.M.uid).then(function(r){C.admin=!!(r&&r.s===200&&Array.isArray(r.j)&&r.j.length);return C.admin},function(){C.admin=null;return false})}
+C.check=check;
+function inject(){try{var m=document.querySelector('#modal:not([hidden]) .sheet');if(!m)return;var ac=m.querySelector('.jz8ac');if(!ac||m.querySelector('.rc290btn'))return;
+  check().then(function(ok){try{if(!ok||m.querySelector('.rc290btn'))return;var bt=m.querySelector('.jz8bt');var d=document.createElement('div');d.className='jz8bt';
+    d.innerHTML='<button type="button" class="btn small gold rc290btn" data-rc290="open"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 20V10h3v10H4Zm6.5 0V4h3v16h-3ZM17 20v-7h3v7h-3Z"/></svg>Récap des joueurs</button>';
+    if(bt)bt.parentNode.insertBefore(d,bt.nextSibling);else ac.parentNode.insertBefore(d,ac.nextSibling)}catch(e){}})}catch(e){}}
+try{var ra=0,mo=new MutationObserver(function(){if(ra)return;ra=requestAnimationFrame(function(){ra=0;if(C.on)inject()})});mo.observe(document.getElementById('modal')||document.body,{childList:true,subtree:true})}catch(e){}
+/* ---------- chargement ---------- */
+function load(){var j=J();C.busy=1;C.err='';paint();
+  return j.rest('/rest/v1/rpc/admin_recap',{m:'POST',b:'{}'}).then(function(r){C.busy=0;
+    if(r&&r.s===200&&Array.isArray(r.j)){C.rows=r.j;C.at=Date.now()}
+    else if(r&&r.s===404)C.err='La fonction du récap n’existe pas encore sur le serveur : lance le script de l’étape 6 de la page « Serveur de Panthéon ».';
+    else C.err='Le serveur a refusé la demande ('+(r&&r.s)+').';paint()},
+   function(){C.busy=0;C.err='Serveur injoignable pour l’instant.';paint()})}
+/* ---------- page ---------- */
+function sorted(){var a=(C.rows||[]).slice();
+  if(C.sort==='hist')a.sort(function(x,y){return (y.histoire||0)-(x.histoire||0)||(y.puissance||0)-(x.puissance||0)});
+  else if(C.sort==='pow')a.sort(function(x,y){return (y.puissance||0)-(x.puissance||0)});
+  else a.sort(function(x,y){return (y.derniere_partie?Date.parse(y.derniere_partie):0)-(x.derniere_partie?Date.parse(x.derniere_partie):0)});return a}
+function card(r,i){var t=r.derniere_partie?Date.parse(r.derniere_partie):0,today=t&&d0(t)===d0(Date.now()),week=t&&Date.now()-t<7*864e5,me=C.me&&r.joueur===C.me;
+  function st(l,v){return '<span><small>'+l+'</small><b>'+v+'</b></span>'}
+  return '<div class="rc290c'+(today?' rc290on':'')+(me?' rc290me':'')+'"><div class="rc290c1"><i class="rc290k">'+(i+1)+'</i><div class="rc290id"><b>'+esc(r.joueur)+(me?' <em>toi</em>':'')+'</b><small><u class="rc290dot'+(today?' rc290d1':week?' rc290d2':'')+'"></u>'+esc(when(r.derniere_partie))+'</small></div>'+
+    '<div class="rc290h1"><small>Histoire</small><b>'+(r.histoire!=null?nf(r.histoire):'–')+'</b></div></div>'+
+    '<div class="rc290g">'+st('Héros',nf(r.heros))+st('Niveau max',nf(r.niveau_max))+st('Puissance',big(r.puissance))+st('Invocations',nf(r.invocations))+st('Victoires',nf(r.victoires))+st('Gemmes',big(r.gemmes))+st('Jours joués',r.jours?nf(r.jours):'–')+st('Panthéon',r.forme!=null&&FN[r.forme]?FN[r.forme]:'–')+'</div>'+
+    '<p class="rc290f">Inscrit le '+day(r.inscrit)+(r.derniere_partie?'':' · aucune partie envoyée')+'</p></div>'}
+function html(){var R=C.rows||[],n=R.length,now=Date.now(),td=R.filter(function(r){return r.derniere_partie&&d0(Date.parse(r.derniere_partie))===d0(now)}).length,wk=R.filter(function(r){return r.derniere_partie&&now-Date.parse(r.derniere_partie)<7*864e5}).length;
+  var h='<div class="rc290"><div class="rc290hd"><button type="button" class="rc290x" data-rc290="close" aria-label="Retour">‹</button><h2>Récap des joueurs</h2><button type="button" class="rc290x rc290r" data-rc290="reload" aria-label="Actualiser">↻</button></div>';
+  h+='<div class="rc290s"><span><b>'+n+'</b><small>compte'+(n>1?'s':'')+'</small></span><span><b>'+td+'</b><small>actif'+(td>1?'s':'')+' aujourd’hui</small></span><span><b>'+wk+'</b><small>sur 7 jours</small></span></div>';
+  h+='<div class="rc290t">'+[['act','Activité'],['hist','Histoire'],['pow','Puissance']].map(function(x){return '<button type="button" data-rc290="sort" data-id="'+x[0]+'" class="'+(C.sort===x[0]?'rc290ton':'')+'">'+x[1]+'</button>'}).join('')+'</div><div class="rc290b">';
+  if(C.busy&&!C.rows)h+='<p class="rc290n">Chargement…</p>';
+  if(C.err)h+='<p class="rc290n rc290e">'+esc(C.err)+'</p>';
+  if(C.rows&&!n)h+='<p class="rc290n">Personne n’a encore de compte.</p>';
+  h+=sorted().map(card).join('');
+  if(C.rows)h+='<p class="rc290n">Seuls les joueurs du site avec un compte apparaissent. Les parties jouées sans compte, ou dans Claude, restent sur le téléphone du joueur.'+(C.at?' Mis à jour '+when(C.at)+'.':'')+'</p>';
+  return h+'</div></div>'}
+function paint(){try{var sh=document.querySelector('#modal .sheet');if(!sh||!sh.querySelector('.rc290'))return;var b=sh.querySelector('.rc290b'),y=b?b.scrollTop:0;sh.innerHTML=html();var b2=sh.querySelector('.rc290b');if(b2)b2.scrollTop=y}catch(e){}}
+function open(){try{var j=J();C.me=j&&j.M&&j.M.pseudo;openModal(html());var sh=document.querySelector('#modal .sheet');if(sh)sh.dataset.p180='rc290';load()}catch(e){try{console.error('rc290',e)}catch(_){}}}
+C.open=open;C.load=load;
+function tap(ev){try{var t=ev.target,a=t&&t.closest&&t.closest('[data-rc290]');if(!a)return;ev.stopPropagation();ev.preventDefault();if(ev.type!=='click')return;var k=a.getAttribute('data-rc290');
+  if(k==='open'){open();return}if(k==='close'){try{closeModal()}catch(e){}return}if(k==='reload'){load();return}if(k==='sort'){C.sort=a.getAttribute('data-id');paint();var b=document.querySelector('#modal .rc290b');if(b)b.scrollTop=0;return}}catch(e){}}
+window.addEventListener('click',tap,true);window.addEventListener('pointerdown',function(ev){try{var t=ev.target;if(t&&t.closest&&t.closest('[data-rc290]'))ev.stopPropagation()}catch(e){}},true);
+var css=document.createElement('style');css.id='e290';css.textContent=
+ '.btn.rc290btn svg{display:inline-block;width:16px;height:16px;margin-right:5px;vertical-align:-3px}'+
+ 'html body #modal#modal#modal#modal#modal .sheet:has(.rc290){width:100%!important;max-width:480px!important;height:100%!important;max-height:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;border-image:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;background:radial-gradient(120% 50% at 50% 0,#4a2f7a 0,#1f1648 55%,#110c2a 100%)!important;color:#f4ecff!important;box-shadow:none!important}'+
+ 'html body #modal#modal#modal#modal#modal .sheet:has(.rc290)>:not(.rc290){display:none!important}'+
+ '.rc290{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-top:var(--sat253,env(safe-area-inset-top,0px));font:500 13px/1.3 var(--ui,system-ui)}'+
+ '.rc290hd{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px 6px}.rc290hd h2{flex:1;margin:0;font:400 24px/1.1 var(--game,Georgia,serif);color:#ffe9a8;text-shadow:0 2px 0 #6a3a10}'+
+ '.rc290x{flex:none;width:38px;height:38px;border-radius:50%;border:2px solid #f4d27a;background:radial-gradient(circle at 50% 35%,#5a3f9e,#1d1550);color:#ffe9a8;font:700 21px/1 var(--ui,system-ui);cursor:pointer;padding:0 0 2px}.rc290r{font-size:18px}'+
+ '.rc290s{flex:none;display:flex;gap:6px;padding:2px 12px 8px}.rc290s span{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 4px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(244,210,122,.35)}.rc290s b{font:400 22px/1.1 var(--game,Georgia,serif);color:#ffe08a}.rc290s small{font-size:10.5px;color:#d9ccff;text-align:center}'+
+ '.rc290t{flex:none;display:flex;gap:6px;padding:0 12px 8px}.rc290t button{flex:1;height:34px;border-radius:10px;border:1.5px solid rgba(255,233,168,.45);background:rgba(20,12,50,.55);color:#e6dcff;font:700 13px/1 var(--ui,system-ui);cursor:pointer}.rc290t button.rc290ton{background:linear-gradient(180deg,#ffe08a,#e9a93a);border-color:#fff3c9;color:#3a2206}'+
+ '.rc290b{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 12px calc(18px + var(--sab253,env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;gap:8px}'+
+ '.rc290c{display:flex;flex-direction:column;gap:8px;padding:10px 11px;border-radius:14px;background:linear-gradient(180deg,rgba(64,40,120,.75),rgba(28,18,64,.85));border:1.5px solid rgba(244,210,122,.45)}.rc290c.rc290on{border-color:#8ef0a0;box-shadow:0 0 0 1px rgba(142,240,160,.25)}.rc290c.rc290me{border-color:#ffe08a}'+
+ '.rc290c1{display:flex;align-items:center;gap:9px}.rc290k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#2a2058;border:1.5px solid #8a7ac8;font:800 12px/1 var(--ui,system-ui);font-style:normal;color:#e6dcff}'+
+ '.rc290id{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.rc290id b{font:400 18px/1.15 var(--game,Georgia,serif);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rc290id em{font:800 10px var(--ui,system-ui);font-style:normal;color:#3a2206;background:#ffe08a;border-radius:99px;padding:1px 6px;vertical-align:3px}.rc290id small{display:flex;align-items:center;gap:5px;font-size:11.5px;color:#d9ccff}'+
+ '.rc290dot{width:8px;height:8px;border-radius:50%;background:#7a7398;text-decoration:none}.rc290dot.rc290d1{background:#5be37a;box-shadow:0 0 6px #5be37a}.rc290dot.rc290d2{background:#f0c65a}'+
+ '.rc290h1{flex:none;display:flex;flex-direction:column;align-items:center;min-width:62px;padding:4px 8px;border-radius:12px;background:linear-gradient(180deg,#ffe08a,#d58a10);color:#3a2206}.rc290h1 small{font:800 9.5px var(--ui,system-ui);text-transform:uppercase;letter-spacing:.06em}.rc290h1 b{font:400 22px/1 var(--game,Georgia,serif)}'+
+ '.rc290g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}.rc290g span{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px;border-radius:9px;background:rgba(0,0,0,.22)}.rc290g small{font-size:9.5px;color:#cfc4f0;white-space:nowrap}.rc290g b{font:800 13.5px/1.1 var(--ui,system-ui);color:#fff}'+
+ '.rc290f{margin:0;font-size:11px;color:#b9aedb}.rc290n{margin:6px 2px;text-align:center;color:#d9ccff;font-size:12.5px}.rc290e{color:#ffb0a0}';
+document.head.appendChild(css);
+C.set=function(v){C.on=v?1:0};
+}catch(e){try{console.error('e290',e)}catch(_){}}})();
 
 
 
