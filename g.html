@@ -29745,6 +29745,14 @@ var css=document.createElement('style');css.id='e288';css.textContent=
 document.head.appendChild(css);
 C.set=function(v){C.on=v?1:0};
 }catch(e){try{console.error('e288',e)}catch(_){}}})();
+/* e289 (6 déc 2026, 10 h 32, Jordan) : pierres de dépassement — 1 pierre pour passer le niveau 25, 2 au niveau 50, 3 au niveau 75,
+   4 au niveau 100, et ainsi de suite (+1 par palier de 25). Les gains de pierres ne changent pas (e282).
+   Remplace les coûts de e278 (20, 40, 60, 100, 125…). Réglage : window.__c289 = {on, step}. */
+(function(){try{
+var C=window.__c289={on:1,step:1};
+var _bs=brkStones;brkStones=function(o){if(!C.on)return _bs.apply(this,arguments);return C.step*(((o&&o.brk)|0)+1)};
+try{if(window.__c278)window.__c278.brk=null}catch(e){}
+}catch(e){try{console.error('e289',e)}catch(_){}}})();
 
 
 
