@@ -29502,8 +29502,8 @@ document.head.appendChild(css);
    Choix de Jordan : « Un seul portail des liens », « Une nouvelle ressource », boutique avec « sceaux, fragments des liens, équipement ».
    (1) Portail des liens : remplace l'Invocation élémentaire (4 portails Feu / Eau / Nature / Éther). Chaque lundi, 3 liens d'amitié
        (groupes de 4 héros de e43) sont mis à l'honneur ; leurs héros S et S+ sortent plus souvent (40 % des tirages de leur rareté) et en
-       20 invocations au plus, on obtient un héros S ou S+ d'un de ces liens (S 75 %, S+ 25 %). Taux : R 88 %, S 8 %, S+ 4 % ;
-       S ou mieux garanti en 20, S+ en 30 ; pas de SS (comme l'ancienne invocation élémentaire).
+       20 invocations au plus, on obtient un héros S ou S+ d'un de ces liens (S 95 %, S+ 5 %). Taux (6 déc, Jordan : « les S+ doivent rester rares ») : R 91 %, S 8 %, S+ 1 % ;
+       S ou mieux garanti en 20 (S+ 10 % de ces fois-là), S+ en 90 ; pas de SS. Taux réel mesuré : S+ 1,7 %, S 10,4 %.
    (2) Clés des liens (S.lk287), la nouvelle ressource : 1 clé = 1 invocation, 6 clés = ×7. On les gagne dans les Donjons élémentaires
        (1 clé par nouvel étage, 3 pour un étage de gardien, 2 clés par jour en rejouant), dans leur boutique, et partout où l'on gagnait
        des sceaux (essences, VIP, Labyrinthe, Odyssée…). Les sceaux déjà gagnés deviennent des clés (1 pour 1). Achat : 180 gemmes, 10 par jour.
@@ -29513,7 +29513,7 @@ document.head.appendChild(css);
    Réglages : window.__c287. Préfixes : lp287 (portail), dg287 (donjons). */
 (function(){try{
 var C=window.__c287={on:1,G:20,BOOST:.4,K1:1,KB:3,KR:2,T1:20,TB:60,TR:10,TRN:10,GEM:180,GEML:10,
-  SH:{key:{p:60,l:5},frag:{n:10,p:{R:40,S:80,SP:150},l:3},gear:{p:200,l:2}},GW:{S:75,SP:25}};
+  SH:{key:{p:60,l:5},frag:{n:10,p:{R:40,S:80,SP:150},l:3},gear:{p:200,l:2}},GW:{S:95,SP:5},SPB:1,SB:8,SPS:.1,SPP:90};
 var EL4=['feu','eau','nature','ether'];
 var KEYI='<svg class="cur lk287i" viewBox="0 0 64 64" aria-label="Clé des liens"><defs><linearGradient id="lk287g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".5" stop-color="#f0b43a"/><stop offset="1" stop-color="#a5620e"/></linearGradient></defs><path d="M27 34 50 57l7-7-4-4 4-4-4-4-4 4-12-12" fill="url(#lk287g)" stroke="#5a2f04" stroke-width="3" stroke-linejoin="round"/><circle cx="21" cy="21" r="15" fill="url(#lk287g)" stroke="#5a2f04" stroke-width="3"/><circle cx="21" cy="21" r="7.5" fill="#8a3cff" stroke="#3a0f6a" stroke-width="2.5"/><path d="M18 18l3-3 3 3-3 3z" fill="#f3e2ff"/></svg>';
 var JETI='<svg class="cur dg287i" viewBox="0 0 64 64" aria-label="Jeton des donjons"><defs><radialGradient id="dg287g" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe2b0"/><stop offset=".55" stop-color="#d0843a"/><stop offset="1" stop-color="#7a3d12"/></radialGradient></defs><path d="M32 4 56 18v28L32 60 8 46V18z" fill="url(#dg287g)" stroke="#4a2008" stroke-width="3.5" stroke-linejoin="round"/><path d="M24 44V27l8-6 8 6v17zM28 44v-9h8v9" fill="none" stroke="#4a2008" stroke-width="3" stroke-linejoin="round"/><path d="M21 27h22" stroke="#4a2008" stroke-width="3" stroke-linecap="round"/></svg>';
@@ -29543,7 +29543,7 @@ try{var _rt=rwTxt;rwTxt=function(rw){var h=_rt.apply(this,arguments);try{var n=0
 /* ---------- tirages ---------- */
 function st(){if(!S.lp287)S.lp287={s:0,sp:0,g:0};return S.lp287}
 function rollR(){var P=st(),x=Math.random()*100,r;
-  if(P.sp>=29)r='SP';else if(P.s>=19)r=x<25?'SP':'S';else r=x<4?'SP':x<12?'S':'R';return r}
+  if(P.sp>=C.SPP-1)r='SP';else if(P.s>=19)r=x<C.SPS*100?'SP':'S';else r=x<C.SPB?'SP':x<C.SPB+C.SB?'S':'R';return r}
 function after(P,r){P.s++;P.sp++;if(r==='S'||r==='SP')P.s=0;if(r==='SP')P.sp=0}
 function forcedR(pl){var W=C.GW,c=Object.keys(W).filter(function(r){return pl.some(function(id){return H[id].r===r})}),t=0,x;
   if(!c.length)return null;c.forEach(function(r){t+=W[r]});x=Math.random()*t;for(var i=0;i<c.length;i++){x-=W[c[i]];if(x<0)return c[i]}return c[0]}
@@ -29573,14 +29573,14 @@ function page(){mig();var P=st(),k=keys(),g=Math.max(1,C.G-P.g);
    '<button class="back sm2back" data-act="view" data-id="home">‹ Cité</button>'+
    '<div class="eNt"><i class="elmd lp287md">'+KEYI+'</i><b>Portail des liens</b><small>3 liens à l’honneur · nouveaux liens dans '+left()+'</small></div>'+
    '<div class="elsc eNs lp287sc"><span class="on">'+KEYI+'<b>'+nf(k)+'</b><small>clé'+(k>1?'s':'')+' des liens</small></span><button type="button" class="elplus" data-lp287="help" aria-label="Comment ça marche ?">?</button><button type="button" class="elplus" data-lp287="buy" aria-label="Acheter des clés">+</button></div>'+
-   '<div class="lp287g">'+bonds().map(card).join('')+'<p class="lp287gt">Héros S ou S+ des liens garanti dans <b>'+g+'</b> · S+ dans <b>'+Math.max(1,30-P.sp)+'</b></p></div>'+
+   '<div class="lp287g">'+bonds().map(card).join('')+'<p class="lp287gt">Héros S des liens garanti dans <b>'+g+'</b> · S+ dans <b>'+Math.max(1,C.SPP-P.sp)+'</b></p></div>'+
    '<div class="smNb"><button type="button" class="smNp" data-lp287="pull" data-n="1"'+(k>=1?'':' disabled')+'><b>Invocation ×1</b><span>'+KEYI+'1</span></button><button type="button" class="smNp g" data-lp287="pull" data-n="7"'+(k>=6?'':' disabled')+'><b>Invocation ×7</b><span>'+KEYI+'6</span></button></div>'+
    octTabs19(0)+'</div></div>'}
 try{var _eh=elHtml19;elHtml19=function(){if(!C.on)return _eh.apply(this,arguments);return page()}}catch(e){}
 function help(){openModal('<h2 class="mt">Portail des liens</h2><div class="lp287hl"><ul>'+
   '<li><b>Chaque lundi</b>, 3 liens d’amitié sont à l’honneur. Leurs héros S et S+ sortent plus souvent que les autres.</li>'+
-  '<li><b>En '+C.G+' invocations au plus</b>, tu obtiens un héros S ou S+ de ces liens : le compteur repart de zéro à chaque fois.</li>'+
-  '<li><b>Taux</b> : R 88 %, S 8 %, S+ 4 %. S ou mieux garanti en 20 invocations, S+ en 30. Pas de SS ici.</li>'+
+  '<li><b>En '+C.G+' invocations au plus</b>, tu obtiens un héros S de ces liens (parfois un S+) : le compteur repart de zéro à chaque fois.</li>'+
+  '<li><b>Taux</b> : R 91 %, S 8 %, S+ 1 %. S ou mieux garanti en 20 invocations, S+ en '+C.SPP+'. Les S+ restent rares, et pas de SS ici.</li>'+
   '<li><b>1 clé des liens = 1 invocation</b>, 6 clés = 7 invocations.</li>'+
   '<li><b>Où trouver des clés ?</b> Les Donjons élémentaires (1 clé par nouvel étage, 3 pour un gardien, 2 par jour en rejouant), leur boutique, les essences ramassées, le cadeau VIP, le Labyrinthe, l’Odyssée, et ici contre des gemmes.</li></ul></div>'+
   '<button class="close" data-act="closeModal">Fermer</button>')}
