@@ -13527,7 +13527,7 @@ try{
     var pr=Math.max(1,Math.round(EGP[r]*pf*(P.sl===sl?.75:1)));
     if(!S.mat)S.mat={};
     if((S.mat[m]||0)<pr){toast('Pas assez de '+matBy(m).n);return}
-    S.mat[m]-=pr;st.b[r]++;eg.res=[gAdd(newGear(sl,r))];
+    S.mat[m]-=pr;st.b[r]++;eg.res=[(window.gAddForce288||gAdd)(newGear(sl,r))];
     save();render();egShop(1)}
 
   /* ---------- entrées : sac d’équipement, écran de portail, boutique de portail ---------- */
@@ -13561,7 +13561,7 @@ try{
     else if(a==='tab'){eg.k=+p[1];eg.res=[];egShop(1)}
     else if(a==='sum'){egSummon(+p[1])}
     else if(a==='buy'){egBuy(+p[1],+p[2])}
-    else if(a==='gift'){var sl=+p[1],r=+p[2];if(r!==(S.egg||0)+1)return;var g=newGear(sl,r);gAdd(g);S.egg=r;save();closeModal();render();toast(gName(g)+' ('+GRN[r]+') ajouté à ton équipement')}
+    else if(a==='gift'){var sl=+p[1],r=+p[2];if(r!==(S.egg||0)+1)return;var g=newGear(sl,r);(window.gAddForce288||gAdd)(g);S.egg=r;save();closeModal();render();toast(gName(g)+' ('+GRN[r]+') ajouté à ton équipement')}
   },true);
 })();
 
@@ -29266,7 +29266,7 @@ function mReady(){var p=ps(),n=0;MD.forEach(function(m){if(!p.m.d.got[m[0]]&&mcu
 function tReady(){var p=ps(),L=lvl(),n=0,l;for(l=1;l<=L;l++){if(p.cf.indexOf(l)<0)n++;if(p.pr&&p.cp.indexOf(l)<0)n++;if(p.db&&p.cd.indexOf(l)<0)n++}return n}
 function evoReady(){var P=pst(),f=form();return f<3&&P.got[f]&&!P.used[f]?1:0}
 function todo(){try{return mReady()+tReady()+evoReady()}catch(e){return 0}}
-C.ps=ps;C.lvl=lvl;C.cnt=cnt;C.todo=todo;
+C.ps=ps;C.lvl=lvl;C.cnt=cnt;C.todo=todo;C.rwF=rwF;C.rwP=rwP;C.rwD=rwD;C.MD=MD;C.MW=MW;C.mcur=mcur;C.tReady=tReady;C.mReady=mReady;C.evoReady=evoReady;
 
 /* ---------- compteurs des missions ---------- */
 function inTeam(){try{return S.team.indexOf('pantheon')>=0}catch(e){return false}}
@@ -29348,9 +29348,9 @@ function html(){var n=mReady()+tReady();
   return '<div class="pa284"><div class="pa284h"><button type="button" class="pa284x" data-pa284="close" aria-label="Retour">‹</button><h2>Panthéon</h2><span class="pa284cn" aria-label="Braises de Panthéon">'+BRI+'<b>'+nf(br())+'</b></span></div>'+
     '<div class="pa284tabs"><button type="button" data-pa284="tab" data-id="pan" class="'+(TAB==='pan'?'tab284on':'')+'">Panthéon'+(evoReady()?'<i class="dot"></i>':'')+'</button><button type="button" data-pa284="tab" data-id="pass" class="'+(TAB==='pass'?'tab284on':'')+'">Pass Panthéon'+(n?'<i class="dot"></i>':'')+'</button></div>'+
     '<div class="pa284b">'+(TAB==='pass'?passTab():pTab())+'</div></div>'}
-function isOpen(){return !!document.querySelector('#modal .pa284')}
-function paint(){try{var sh=document.querySelector('#modal .sheet'),o=sh&&sh.querySelector('.pa284');if(!o)return;var b=o.querySelector('.pa284b'),y=b?b.scrollTop:0;sh.innerHTML=html();var b2=sh.querySelector('.pa284b');if(b2)b2.scrollTop=y}catch(e){}}
-function open(t){try{if(t)TAB=t;ps();openModal(html());var sh=document.querySelector('#modal .sheet');if(sh)sh.dataset.p180='pa284'}catch(e){try{console.error('pa284',e)}catch(_){}}}
+function isOpen(){return !!document.querySelector('#modal .pa284,#modal .pp288')}
+function paint(){try{if(window.__c288&&document.querySelector('#modal .pp288')){window.__c288.paint();return}var sh=document.querySelector('#modal .sheet'),o=sh&&sh.querySelector('.pa284');if(!o)return;var b=o.querySelector('.pa284b'),y=b?b.scrollTop:0;sh.innerHTML=html();var b2=sh.querySelector('.pa284b');if(b2)b2.scrollTop=y}catch(e){}}
+function open(t){try{if(t)TAB=t;ps();if(TAB==='pass'&&window.__c288&&window.__c288.on){window.__c288.open();return}openModal(html());var sh=document.querySelector('#modal .sheet');if(sh)sh.dataset.p180='pa284'}catch(e){try{console.error('pa284',e)}catch(_){}}}
 C.open=open;C.paint=paint;
 function claimCell(t,l){var p=ps(),L=lvl();if(l>L)return 0;var arr=t==='f'?p.cf:t==='p'?p.cp:p.cd,own=t==='f'?1:t==='p'?p.pr:p.db;if(!own||arr.indexOf(l)>=0)return 0;arr.push(l);giveR(t==='f'?rwF(l):t==='p'?rwP(l):rwD(l));return 1}
 function tap(ev){try{if(!C.on)return;var t=ev.target;if(!t||!t.closest)return;
@@ -29359,7 +29359,7 @@ function tap(ev){try{if(!C.on)return;var t=ev.target;if(!t||!t.closest)return;
   var a=t.closest('[data-pa284]');if(!a||!isOpen())return;ev.stopPropagation();ev.preventDefault();if(ev.type!=='click')return;
   var k=a.getAttribute('data-pa284'),p=ps();
   if(k==='close'){try{closeModal()}catch(e){}return}
-  if(k==='tab'){TAB=a.getAttribute('data-id');paint();var b=document.querySelector('#modal .pa284b');if(b)b.scrollTop=0;return}
+  if(k==='tab'){open(a.getAttribute('data-id'));return}
   if(k==='spark'){var f=form(),P=pst();if(f>=3||P.got[f])return;if(advLv()<Math.round(THR[f]/2))return;if(br()<C.SPK[f]){toast('Pas assez de Braises de Panthéon');return}
     S.br284-=C.SPK[f];P.got[f]=1;save();toast('✦ Étincelle divine obtenue ! Panthéon peut évoluer en '+FN[f+1]);paint();return}
   if(k==='rs'){var o=po(),n=rs();if(!o||n>=5)return;if(br()<C.RS[n]){toast('Pas assez de Braises de Panthéon');return}S.br284-=C.RS[n];o.rs=n+1;save();try{render()}catch(e){}toast('Étoile rouge '+(n+1)+' : Panthéon +5 % de stats');paint();return}
@@ -29629,7 +29629,7 @@ function buy(k){var w=sw(),p,l,msg;
   if(used(k)>=l)return;if(tok()<p){toast('Pas assez de jetons des donjons');return}
   S.tk287-=p;w.b[k]=used(k)+1;
   if(k==='key'){addK(1);msg='+1 clé des liens'}
-  else if(k==='gear'){var g=null;try{g=gAdd(newGear(slotPick(),gearR()))}catch(e){}msg=g&&g.auto?'Sac plein : la pièce a été démontée en éclats':'Pièce d’équipement reçue (dans le Sac)'}
+  else if(k==='gear'){var g=null;try{g=(window.gAddForce288||gAdd)(newGear(slotPick(),gearR()))}catch(e){}msg=g&&g.auto?'Sac plein : la pièce a été démontée en éclats':'Pièce d’équipement reçue (dans le Sac)'}
   else{var hid=k.slice(2),nw=false;try{nw=fragGain19(hid,C.SH.frag.n)}catch(e){addFrag(hid,C.SH.frag.n)}msg=nw?H[hid].n+' débloqué !':'+'+C.SH.frag.n+' fragments de '+H[hid].n}
   save();try{render()}catch(e){}toast(msg);paintShop()}
 /* ---------- clics ---------- */
@@ -29677,6 +29677,74 @@ var css=document.createElement('style');css.id='e287';css.textContent=
 document.head.appendChild(css);
 C.set=function(v){C.on=v?1:0};
 }catch(e){try{console.error('e287',e)}catch(_){}}})();
+/* e288 (6 déc 2026, 10 h 14, Jordan) :
+   (1) « Quand j'achète un item, faut être sûr qu'il aille dans le sac » : une pièce d'équipement achetée (boutique des donjons,
+       boutique de la forge des portails, cadeau de nouvelle rareté) va toujours dans le Sac, même plein ; elle n'est plus démontée.
+   (2) « Refais-moi le Pass de Panthéon en plus beau » : l'onglet Pass Panthéon devient une page dans le style du Pass de l'Olympe
+       (fond, bannière ailée, jauge de niveau, cartes d'achat, cases de récompenses à trois pistes), avec le buste de Panthéon en tête.
+       Mêmes règles qu'en e284 ; seules la présentation et les textes changent. Préfixe : pp288. */
+(function(){try{
+window.gAddForce288=function(g){var a=gearList();a.push(g);return{g:g}};
+var C=window.__c288={on:1};
+var MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+function nf(n){try{return (+n||0).toLocaleString('fr-FR')}catch(e){return String(n)}}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function LUM(){try{return essI('lumiere')}catch(e){return '✦'}}
+function ic(k){try{return k==='br'?window.BRI284:k==='lum'?LUM():k==='stone'?STNI:k==='ecl'?ECLI:k==='gems'?GEM:''}catch(e){return ''}}
+function cost(r){return Object.keys(r).map(function(k){return '<span class="cost">'+ic(k)+nf(r[k])+'</span>'}).join(' ')}
+function left(){var d=new Date(),e=new Date(d.getFullYear(),d.getMonth()+1,1),j=Math.ceil((e-d)/864e5);return j>1?j+' jours':'moins d’un jour'}
+function page(){var K=window.__c284,p=K.ps(),L=K.lvl(),X=K.PSX||150,PL=K.PSL||30,xp=p.xp-L*X,AGT=!!window.__AGT,tr=K.tReady(),mr=K.mReady(),ev=K.evoReady(),h='';
+  var ico=window.__ico285||'';
+  h+='<div class="pp288"><div class="pa284h"><button type="button" class="pa284x" data-pa284="close" aria-label="Retour">‹</button><h2>Panthéon</h2><span class="pa284cn" aria-label="Braises de Panthéon">'+window.BRI284+'<b>'+nf(S.br284|0)+'</b></span></div>'+
+   '<div class="pa284tabs"><button type="button" data-pa284="tab" data-id="pan">Panthéon'+(ev?'<i class="dot"></i>':'')+'</button><button type="button" data-pa284="tab" data-id="pass" class="tab284on">Pass Panthéon'+(tr+mr?'<i class="dot"></i>':'')+'</button></div>'+
+   '<div class="pp288b">';
+  h+='<div class="pp288hero">'+(ico?'<i class="pp288sun"></i><img alt="Panthéon" src="'+ico+'">':'')+'</div>'+
+   '<div class="pp288t"><b>Pass Panthéon</b></div><p class="pp288ss">Saison de '+MOIS[new Date().getMonth()]+' · encore '+left()+'</p>'+
+   '<div class="psmeter"><div class="psl"><small>Niveau</small><b>'+L+'</b></div><div class="psb"><div class="bar"><i style="width:'+(L>=PL?100:xp/X*100).toFixed(1)+'%"></i></div><small>'+(L>=PL?'Niveau maximum':nf(xp)+' / '+X+' points vers le niveau '+(L+1))+'</small></div></div>'+
+   '<p class="note pp288n">Gagne des points avec les missions de Panthéon, plus bas.</p>';
+  h+='<div class="psbuys">'+
+    '<div class="psc c1'+(p.pr?' on':'')+'"><b class="pst">Premium</b><span class="psp">'+GEM+nf(K.PREMG||800)+'</span><small>Deux fois plus de braises, des Essences de Lumière pour son arme, des pierres et des éclairs tous les 5 niveaux</small>'+
+      (p.pr?'<div class="psok">✓ Actif</div>':'<button type="button" class="btn gold small" data-pa284="buyp">Acheter</button>')+'</div>'+
+    '<div class="psc c2'+(p.db?' on':'')+'"><i class="psrib">Meilleure valeur</i><b class="pst">Double</b><span class="psp">'+esc(K.PRD||'14,99 €')+'</span><small>Premium inclus + piste Double : encore plus de braises, d’Essences, de pierres et d’éclairs, et un gros lot au niveau '+PL+'</small>'+
+      (p.db?'<div class="psok">✓ Actif</div>':'<button type="button" class="btn small" data-pa284="buyd">Acheter<small>'+(AGT?'Test : gratuit':'bientôt')+'</small></button>')+'</div></div>';
+  function mrow(g,m){var c=Math.min(m[3],K.mcur(g,m)),got=!!p.m[g].got[m[0]],ok=c>=m[3];
+    return '<div class="pa284m'+(got?' mgot284':ok?' mok284':'')+'"><div class="pa284mt"><b>'+esc(m[1])+'</b><div class="pa284bar bs284"><i style="width:'+(c/m[3]*100).toFixed(0)+'%"></i><em>'+c+' / '+m[3]+'</em></div></div>'+
+      (got?'<span class="pa284ck">✓</span>':'<button type="button" class="pa284btn '+(ok?'kg284':'kd284')+' ks284" data-pa284="mis" data-g="'+g+'" data-id="'+m[0]+'"'+(ok?'':' disabled')+'>+'+m[4]+'</button>')+'</div>'}
+  h+='<div class="pp288sec"><b>Missions du jour</b><small>Nouvelles demain</small></div><div class="pp288ms">'+K.MD.map(function(m){return mrow('d',m)}).join('')+'</div>'+
+   '<div class="pp288sec"><b>Missions de la semaine</b><small>Nouvelles lundi</small></div><div class="pp288ms">'+K.MW.map(function(m){return mrow('w',m)}).join('')+'</div>';
+  h+='<div class="pp288sec"><b>Récompenses</b><small>30 niveaux</small></div>'+(tr>1?'<button type="button" class="qbt qgold qall" data-pa284="all">Tout récupérer ('+tr+')</button>':'')+
+   '<div class="pshd p3"><span>Niv.</span><span>Gratuit</span><span>Premium</span><span>Double</span></div><div class="pslist">';
+  for(var l=1;l<=PL;l++){var un=l<=L;
+    function cell(t,arr,own,rw,cls){var got=arr.indexOf(l)>-1;
+      return '<button type="button" class="pc'+cls+(got?' got':(un&&own)?' rdy':' lk')+'" data-pa284="cl" data-t="'+t+'" data-l="'+l+'"'+((un&&own&&!got)?'':' data-off="1" aria-disabled="true"')+'><span class="pcr">'+cost(rw)+'</span>'+(got?'<i class="pck">✓</i>':(!own?'<i class="pcl">'+LOCK+'</i>':''))+'</button>'}
+    h+='<div class="prow p3'+(l===L+1?' nx':'')+(l%5===0?' pp288big':'')+'" id="pp288_'+l+'"><b class="pl'+(un?' on':'')+'">'+l+'</b>'+cell('f',p.cf,1,K.rwF(l),'')+cell('p',p.cp,p.pr,K.rwP(l),' prem')+cell('d',p.cd,p.db,K.rwD(l),' xtr')+'</div>'}
+  return h+'</div></div></div>'}
+function open(){try{window.__c284.ps();modalSk(page());var sh=document.querySelector('#modal .sheet');if(sh){sh.dataset.p180='pp288';sh.dataset.th='pass'}}catch(e){try{console.error('pp288',e)}catch(_){}}}
+function paint(){try{var sh=document.querySelector('#modal .sheet');if(!sh||!sh.querySelector('.pp288'))return;var b=sh.querySelector('.pp288b'),y=b?b.scrollTop:0;sh.innerHTML=page();var b2=sh.querySelector('.pp288b');if(b2)b2.scrollTop=y}catch(e){}}
+C.open=open;C.paint=paint;C.page=page;
+var css=document.createElement('style');css.id='e288';css.textContent=
+ 'html body #modal#modal#modal#modal#modal .sheet:has(.pp288){width:100%!important;max-width:480px!important;height:100%!important;max-height:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;border-image:none!important;overflow:hidden!important;display:flex!important;flex-direction:column!important;background:linear-gradient(rgba(20,4,50,.12),rgba(20,4,50,.12)),url(a/tx_pass.webp) center/cover!important;color:#f8efd8!important;box-shadow:none!important}'+
+ 'html body #modal#modal#modal#modal#modal .sheet:has(.pp288)>:not(.pp288){display:none!important}'+
+ '.pp288{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-top:var(--sat253,env(safe-area-inset-top,0px));font:500 13px/1.3 var(--ui,system-ui)}'+
+ '.pp288 .pa284h{background:linear-gradient(180deg,rgba(20,8,48,.85),rgba(20,8,48,0))}.pp288 .pa284tabs{padding-bottom:4px}'+
+ '.pp288b{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 10px calc(18px + var(--sab253,env(safe-area-inset-bottom,0px)));display:flex;flex-direction:column;align-items:stretch}'+
+ '.pp288hero{position:relative;flex:none;height:150px;display:grid;place-items:center;margin:2px 0 -26px;z-index:1;pointer-events:none}'+
+ '.pp288hero img{position:relative;height:150px;width:auto;max-width:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6)) drop-shadow(0 0 14px rgba(255,200,90,.45))}'+
+ '.pp288sun{position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.85) 0,rgba(255,190,80,.35) 32%,transparent 66%),repeating-conic-gradient(from 0deg,rgba(255,226,150,.28) 0 8deg,transparent 8deg 20deg);-webkit-mask:radial-gradient(circle,#000 38%,transparent 70%);mask:radial-gradient(circle,#000 38%,transparent 70%);animation:pa284spin 40s linear infinite}'+
+ '.pp288t{position:relative;z-index:2;align-self:center;flex:none;width:min(350px,98%);height:66px;box-sizing:border-box;padding:4px 92px 0;background:url(a/bn_pass.webp) center/100% 100% no-repeat;display:flex;align-items:center;justify-content:center}'+
+ '.pp288t b{font:400 21px/1.05 var(--game,Georgia,serif);color:#fff2c0;text-shadow:0 2px 0 #8c4aef,0 0 8px rgba(0,0,0,.45);white-space:nowrap}'+
+ '.pp288ss{margin:0 0 2px;text-align:center;font:800 10.5px/1.3 var(--ui,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#ffe9a8;text-shadow:0 1px 2px #000}'+
+ 'html body #modal#modal#modal .sheet[data-th="pass"] .pp288 .prow.p3:not(#p99) .pc .pcr:has(>.cost:nth-child(3)){display:flex!important;flex-wrap:wrap!important;width:84px;max-width:100%;margin:0 auto;gap:4px!important;justify-content:center}'+
+ 'html body #modal#modal#modal .sheet[data-th="pass"] .pp288 .prow.p3:not(#p99) .pc .pcr:has(>.cost:nth-child(3))>.cost{flex:none;width:38px;max-width:38px}'+
+ '.pp288 .psmeter{margin-top:6px}.pp288n{margin:2px 0 8px!important;text-align:center}'+
+ '.pp288sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:12px 2px 6px}.pp288sec>b{font:400 19px/1.1 var(--game,Georgia,serif);color:#ffe9a8;text-shadow:0 2px 0 #5a2a8a,0 0 8px rgba(0,0,0,.6)}.pp288sec small{color:#efe4ff;font-size:11.5px;text-shadow:0 1px 2px #000}'+
+ '.pp288ms{display:flex;flex-direction:column;gap:6px}'+
+ '.pp288 .qall{margin:0 auto 8px!important}'+
+ '.pp288 .pcr .cost .br284i{width:22px!important;height:22px!important;margin:0 1px 0 0!important;vertical-align:middle}'+
+ '.pp288 .prow.pp288big .pl{box-shadow:0 0 10px rgba(255,210,100,.9)}';
+document.head.appendChild(css);
+C.set=function(v){C.on=v?1:0};
+}catch(e){try{console.error('e288',e)}catch(_){}}})();
 
 
 
