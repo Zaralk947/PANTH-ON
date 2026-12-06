@@ -8004,9 +8004,9 @@ function endBattle(win){
   if(win){
     ensureDay();S.q.done.battle++;qWin();S.wins++;S.piggy=Math.min(300,S.piggy+(S.wins%2));
     var stars=B.fallen===0?3:B.fallen<=2?2:1,gold=goldDrop(B.trial?n:D(n)),gems=0,ftxt='',xp=xpDrop(B.trial?n:D(n)),lucky=Math.random()<.2,stn=0,chs=0,gdr=null,trn=0,mtd=null;
-    if(B.trial){gold*=2;xp*=2;gems=15;stn=1;trn=3;S.trialDay=today()}
+    if(B.trial){gold*=2;xp*=2;gems=15;stn=0;trn=3;S.trialDay=today()}
     else if(B.tower){var tw=B.tower,TT=TS(tw.el),fl=tw.floor,bs=fl%5===0;gold=Math.round(gold*.8);xp=Math.round(xp*1.1);
-      trn=bs?3:1;if(fl>TT.best){TT.best=fl;gems=bs?15:0;if(bs)stn=window.__c291&&window.__c291.on?(fl%10===0?1:0):2}
+      trn=bs?3:1;if(fl>TT.best){TT.best=fl;gems=bs?15:0;if(bs)stn=window.__c291&&window.__c291.on?(fl%25===0?1:0):2}
       var pool=owned().filter(function(id){return H[id].el===tw.el}),tg=S.twT&&S.twT[tw.el];
       if(tg&&S.heroes[tg]&&H[tg].el===tw.el)pool=[tg];
       if(pool.length){var hid=pool[Math.floor(Math.random()*pool.length)],fa=twFrag(fl);addFrag(hid,fa);ftxt='<span>'+FRG+' +'+fa+' '+H[hid].n+'</span>'}
@@ -11219,7 +11219,7 @@ new MutationObserver(function(){norm(rv)}).observe(rv,{childList:true,subtree:tr
       {k:'gold',n:'Pièces',i:COIN,v:S.gold,src:'Combats, balayage, coffres, récolte hors ligne, démontage d’équipement.',use:'Monter les héros de niveau, les dépasser et améliorer l’équipement.'},
       {k:'gems',n:'Gemmes',i:GEM,v:S.gems,src:'Première victoire d’un niveau, quêtes, calendrier, tirelire.',use:'Invocations et Boutique.'},
       {k:'exp',n:'EXP',i:EXPI,v:S.exp||0,src:'Combats, balayage, coffres, récolte hors ligne.',use:'Monter les héros de niveau.'},
-      {k:'stone',n:'Pierres de dépassement',i:STNI,v:S.stone||0,src:'Boss et mégabosses, coffres, quêtes, Boutique, Boutiques de portail.',use:'Dépasser le palier de 25 niveaux d’un héros.'},
+      {k:'stone',n:'Pierres de dépassement',i:STNI,v:S.stone||0,src:'Surtout dans les boutiques : Marché, Boutiques de portail, Comptoir du Kolizeum, Autel de l’Abîme, événements. Un peu dans l’Histoire (gros boss), les Donjons élémentaires et les derniers coffres des quêtes de la semaine et du mois.',use:'Dépasser le palier de 25 niveaux d’un héros.'},
       {k:'trn',n:'Éclats de forge',i:TRNI,v:S.trn||0,src:'Combats, coffres, quêtes, démontage de pièces, Boutiques de portail.',use:'Améliorer l’équipement de +1 à +20 (chaque essai peut échouer).'},
       {k:'ham',n:'Marteaux d’Héphaïstos',i:HAMI,v:S.ham||0,src:'Coffres, quêtes de la semaine et du mois, Boutiques de portail.',use:'Faire monter une pièce d’équipement de +1 niveau, réussite garantie et sans éclats ni pièces.'},
       {k:'ecl',n:'Éclairs d’invocation',i:ECLI,v:S.ecl||0,src:'Quêtes, calendrier, Boutique, événements, Boutiques de portail.',use:'Invoquer des héros (utilisés avant les gemmes).'},
@@ -12338,14 +12338,14 @@ function LB(){
   if(l.ed!==today()){l.ed=today();l.en=0;l.bx=0}
   return l}
 const lbLeft=()=>{const l=LB();return Math.max(0,LBX+l.bx-l.en)};
-function lbMs(){return[[3,{gold:bdG(1),tk:2}],[6,{gems:20,trn:4}],[10,{stone:1,sc_eau:1}],[15,{gems:30,trn:8}],[25,{stone:2,ecl:1,gems:60}]]}
+function lbMs(){return[[3,{gold:bdG(1),tk:2}],[6,{gems:20,trn:4}],[10,{gems:20,sc_eau:1}],[15,{gems:30,trn:8}],[25,{ecl:1,gems:60}]]}
 function lbPay(d){
   const rw={};if(d>0){rw.gold=bdG(.25*d);rw.exp=bdX(.25*d)}
   const tk=Math.floor(d/3);if(tk)rw.tk=tk;
   const tr=Math.floor(d/2);if(tr)rw.trn=tr;
   const gm=5*Math.floor(d/8);if(gm)rw.gems=gm;
   for(let i=1;i<=Math.min(1,Math.floor(d/5));i++){const e=pick(EL4);rw['sc_'+e]=(rw['sc_'+e]||0)+1}
-  if(d>=15)rw.stone=d>=25?2:1;
+  
   return rw}
 function lbRank(){const l=LB(),f=1-wbLeft()/(7*864e5),N=['Thésée','Ariane','Dédale','Icare','Minos','Pasiphaé','Cadmos','Atalante','Orphée'],F=[34,28,24,20,17,14,11,8,6];
   const L=N.map((n,i)=>({n:n,p:Math.max(1,Math.round(F[i]*(.35+.65*Math.min(1,f*1.3))))}));L.push({n:'Toi',p:l.wb,me:1});L.sort((a,b)=>b.p-a.p);return L}
@@ -12557,13 +12557,13 @@ function fgRw(c,t){
   if(t<=3)return{gold:bdG(.25*v),exp:bdX(.25*v)};
   if(t===4)return{gold:bdG(1.4),exp:bdX(1.4),trn:2};
   if(t===5)return{gold:bdG(2.6),trn:4,tk:1};
-  return{stone:1,trn:6,tk:2}}
+  return{trn:8,tk:2}}
 function fgOrder(f){
   let c,t,tries=0;
   do{c=Math.random()<.6?1:2;const mx=FGC[c].max-1,hi=Math.min(mx,3+Math.floor(f.oc/6));t=RI(Math.max(2,hi-2),hi)}
   while(++tries<12&&f.o.some(o=>o.c===c&&o.t===t));
   return{c:c,t:t,rw:fgRw(c,t)}}
-function fgTopRw(c){return c===1?{stone:1,trn:10,gems:20}:Object.assign({trn:6,gems:10},{['sc_'+pick(EL4)]:1})}
+function fgTopRw(c){return c===1?{trn:12,gems:20}:Object.assign({trn:6,gems:10},{['sc_'+pick(EL4)]:1})}
 G.fg={info(){const f=FG(),n=f.o.filter(o=>f.b.indexOf(fgCode(o.c,o.t))>-1).length;return{st:'Énergie '+f.e+'/'+FGMAX+(n?' · '+n+' commande'+(n>1?'s':'')+' prête'+(n>1?'s':''):''),dot:n>0||f.e>=FGMAX}},draw:fgDraw};
 let fgSel=null,drag=null;
 function fgSpawn(ch){
@@ -12768,7 +12768,7 @@ const ODD=[
  {id:'cyclope',n:'Antre de Polyphème',h:4,el:'feu',col:'#ff8a3a',x:70,y:30,rw:()=>({gold:bdG(5),exp:bdX(5),tk:2,trn:3}),ev:['Polyphème rugit, mais l’équipage s’enfuit avec le butin de sa grotte.','Les moutons du Cyclope cachent un trésor sous leur toison.','Un rocher s’écrase derrière la poupe : de justesse !']},
  {id:'circe',n:'Île de Circé',h:4,el:'ether',col:'#b07aff',x:38,y:24,rw:()=>({gold:bdG(4),exp:bdX(6),tk:1,sc_ether:1,trn:2}),ev:['Circé offre un breuvage… que tes héros refusent poliment, et un coffre en échange.','L’île embaume l’encens ; d’étranges bêtes veillent sur un trésor.','Hermès te souffle le moly, l’herbe qui brise les sortilèges.']},
  {id:'sirenes',n:'Détroit des Sirènes',h:8,el:'eau',col:'#3aa8ff',x:72,y:68,rw:()=>({gold:bdG(10),exp:bdX(10),gems:30,sc_eau:2,trn:6}),ev:['Le chant des Sirènes résonne, mais la cire dans les oreilles sauve l’équipage.','Un chant envoûtant guide les héros vers une épave pleine d’or.','Les vagues se lèvent puis s’apaisent : Poséidon est de bonne humeur.']},
- {id:'ithaque',n:'Retour à Ithaque',h:12,el:'*',col:'#ffd24a',x:50,y:46,lock:6,rw:()=>({gold:bdG(16),exp:bdX(16),gems:60,stone:1,ecl:1,trn:10,tk:3}),ev:['Après tant d’épreuves, les rivages d’Ithaque surgissent à l’horizon.','Pénélope a tout gardé : un festin t’attend.','Athéna guide ton navire jusqu’au port, un sourire aux lèvres.']}
+ {id:'ithaque',n:'Retour à Ithaque',h:12,el:'*',col:'#ffd24a',x:50,y:46,lock:6,rw:()=>({gold:bdG(16),exp:bdX(16),gems:60,ecl:1,trn:10,tk:3}),ev:['Après tant d’épreuves, les rivages d’Ithaque surgissent à l’horizon.','Pénélope a tout gardé : un festin t’attend.','Athéna guide ton navire jusqu’au port, un sourire aux lèvres.']}
 ];
 const odD=id=>ODD.filter(d=>d.id===id)[0];
 const odSlots=()=>{let v=0;try{v=vipLv()}catch(e){}return v>=3?3:2};
@@ -17837,7 +17837,7 @@ var ELS=['feu','eau','nature','ether'],ELN={feu:'Feu',eau:'Eau',nature:'Nature',
 var SEC=[
  {k:'vt',w:10,t:'Ticket de périple',a:function(){return 1}},
  {k:'gold',w:24,t:'Pièces',a:function(){return bdG(18)}},
- {k:'stone',w:10,t:'Pierre de dépassement',a:function(){return 1}},
+ {k:'gems',w:10,t:'Gemmes',a:function(){return 50}},
  {k:'ess',w:14,t:'Essence',a:function(){return 5}},
  {k:'exp',w:16,t:'EXP',a:function(){return bdX(18)}},
  {k:'ecl',w:3,t:'Éclair',a:function(){return 1}},
@@ -18096,7 +18096,7 @@ function nameOf(id){return (H[id]&&H[id].n)||id}
 function roll(ci,oi,hs){var h=OPT[oi].h,cm=1+.2*ci,el=CITY[ci][1],m=0;hs.forEach(function(id){if(H[id]&&H[id].el===el)m++});var aff=1+.2*m,r={};
   var V2=window.__vy222||{};r.gold=Math.round(idleRate()*h*(V2.gold!=null?V2.gold:.7)*cm*aff);r.exp=Math.round(bdX(1)*h*(V2.xp!=null?V2.xp:2)*cm*aff);
   if(h>=6){r.trn=Math.round((h===6?3:9)*cm*aff);r.mat={k:MATK[el],n:Math.round((h===6?3:9)*aff)}}
-  if(h===12&&Math.random()<.3*aff)r.stone=1;
+  
   var pf=h===12?.45:h===6?.12:0;if(pf&&Math.random()<pf*aff){var id=hs[Math.floor(Math.random()*hs.length)];r.frag={id:hs[0]===id?id:id,n:2+Math.floor(ci/3)}}
   if(Math.random()<(h===12?.15:h===6?.05:0))r.off=1;
   if(h===1&&Math.random()<.12)r.vt=1;
@@ -18222,7 +18222,7 @@ var D={
 };
 function roll(mode,Bq,win){var L=[];
  if(mode==='kol'){
-  if(win){mk(L,.3,function(L){D.off(L,1)});mk(L,.25,function(L){D.st(L,2)});mk(L,.3,function(L){D.tk(L,1)});mk(L,.2,function(L){D.mat(L,2)})}
+  if(win){mk(L,.3,function(L){D.off(L,1)});mk(L,.3,function(L){D.tk(L,1)});mk(L,.2,function(L){D.mat(L,2)})}
   else mk(L,.15,function(L){D.tk(L,1)});
   return L}
  if(!win)return L;
@@ -18305,11 +18305,11 @@ var L=[
  ['l10','Monter un héros au niveau 10','Dépense pièces et EXP dans la fiche d’un héros.',function(){return maxLv()>=10},C(maxLv,10),'heroes',{gems:20}],
  ['eq4','Équiper 4 pièces d’équipement','Ouvre la fiche d’un héros : chaque pièce ajoute des stats.',function(){return equipped()>=4},C(equipped,4),'heroes',{trn:20}],
  ['tri','Réussir l’Épreuve du jour','Un combat par jour, dans l’Odyssée, avec un beau butin.',function(){return !!S.trialDay},C(function(){return S.trialDay?1:0},1),'odys',{gems:30}],
- ['s5','Atteindre le niveau 5 de l’Histoire','Le gardien du niveau 5 est costaud : monte tes héros avant.',function(){return bestN()>=5},C(bestN,5),'battle',{gems:30,stone:1}],
+ ['s5','Atteindre le niveau 5 de l’Histoire','Le gardien du niveau 5 est costaud : monte tes héros avant.',function(){return bestN()>=5},C(bestN,5),'battle',{gems:30}],
  ['vo1','Envoyer tes héros en Périple','Dans l’Odyssée : ils reviennent avec du butin, même hors ligne.',function(){return voyages()>=1},C(voyages,1),'odys',{gems:30,vt:1}],
  ['h8','Posséder 8 héros','Invoque : plus de héros, plus de choix pour ton équipe.',function(){return owned().length>=8},C(function(){return owned().length},8),'summon',{gems:40}],
  ['s10','Atteindre le niveau 10 de l’Histoire','Un gardien t’attend au niveau 10.',function(){return bestN()>=10},C(bestN,10),'battle',{gems:40}],
- ['brk','Dépasser le niveau 25 d’un héros','Une pierre de dépassement lève sa limite de niveau.',function(){return brkMax()>=1},C(brkMax,1),'heroes',{gems:30,stone:1}],
+ ['brk','Dépasser le niveau 25 d’un héros','Une pierre de dépassement lève sa limite de niveau.',function(){return brkMax()>=1},C(brkMax,1),'heroes',{gems:30}],
  ['l40','Monter un héros au niveau 40','Pense à équiper et améliorer son équipement.',function(){return maxLv()>=40},C(maxLv,40),'heroes',{gems:40}],
  ['tw5','Atteindre l’étage 5 d’un donjon élémentaire','Dans l’Odyssée : deux donjons ouvrent chaque jour.',function(){return maxTower()>=5},C(maxTower,5),'odys',{gems:50,trn:30}],
  ['st2','Faire passer un héros à ★2','Fusionne deux exemplaires (voir « Fusion » d’un héros).',function(){return maxStar()>=1},C(maxStar,1),'heroes',{gems:50}],
@@ -18325,7 +18325,7 @@ var L=[
  ['pan1','Faire évoluer Panthéon en forme S','Fiche de Panthéon, bouton « Évoluer ».',function(){return S.pan&&S.pan.form>=1},C(function(){return S.pan?S.pan.form:0},1),'heroes',{ecl:1,gems:100}],
  ['l100','Monter un héros au niveau 100','',function(){return maxLv()>=100},C(maxLv,100),'heroes',{gems:80}],
  ['h20','Posséder 20 héros','',function(){return owned().length>=20},C(function(){return owned().length},20),'summon',{gems:100}],
- ['tw20','Atteindre l’étage 20 d’un donjon élémentaire','',function(){return maxTower()>=20},C(maxTower,20),'odys',{gems:100,stone:1}],
+ ['tw20','Atteindre l’étage 20 d’un donjon élémentaire','',function(){return maxTower()>=20},C(maxTower,20),'odys',{gems:100}],
  ['s150','Atteindre le niveau 300 de l’Histoire','',function(){return bestN()>=300},C(bestN,300),'battle',{ecl:2,gems:100}],
  ['st4','Faire passer un héros à ★4','',function(){return maxStar()>=3},C(maxStar,3),'heroes',{gems:100}],
  ['s200','Atteindre le niveau 400 de l’Histoire','',function(){return bestN()>=400},C(bestN,400),'battle',{ecl:2,gems:150}],
@@ -20269,7 +20269,7 @@ var SC=window.__SC121||{},B0=window.__bond43;
 function lget(){var s=S.sc121;if(!s||typeof s!=='object')s=S.sc121={got:{},seen:{}};if(!s.got)s.got={};if(!s.seen)s.seen={};return s}
 function fix(t){return String(t).replace(/'/g,'’')}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var RWD=[{gems:50},{gems:80},{gems:120,stone:1},{gems:200,stone:2}],RN=['I','II','III','IV'];
+var RWD=[{gems:50},{gems:80},{gems:120},{gems:200}],RN=['I','II','III','IV'];
 function gcol(gid){var g=null;try{(B0.GROUPS||[]).forEach(function(x){if(x.id===gid)g=x})}catch(e){}var el='ether';if(g){for(var i=0;i<g.m.length;i++){if(S.heroes&&S.heroes[g.m[i]]){el=H[g.m[i]].el;break}}}return EC[el]||'#b583ff'}
 /* échelle de collection : I tous obtenus · II presque tous ★2 · III tous ★2 · IV tous ★3 (étoiles affichées = stars+1) */
 function grp(gid){var g=null;try{(B0.GROUPS||[]).forEach(function(x){if(x.id===gid)g=x})}catch(e){}return g}
@@ -20346,14 +20346,14 @@ function dfjWin(){if(!B||B.skip||B._df121)return;B._df121=1;var d=dfjSync();if(d
   var ids=B.units.filter(function(u){return u.side==='a'&&!u.loan}).map(function(u){return u.id}),t=theme();if(!t.ok(ids))return;
   d.done=1;var y=new Date(Date.now()-864e5).toISOString().slice(0,10);d.streak=(d.last===y?d.streak:(d.last===today()?d.streak:0))+1;d.last=today();save();
   setTimeout(function(){toast('Défi du jour accompli ! Récupère ta récompense.')},1500)}
-function dfjRw(){var d=dfjSync(),s=d.streak||1,rw={gems:60,stone:1};if(s%7===0)rw.gems+=200;else if(s%3===0)rw.gems+=60;return rw}
+function dfjRw(){var d=dfjSync(),s=d.streak||1,rw={gems:60};if(s%7===0)rw.gems+=200;else if(s%3===0)rw.gems+=60;return rw}
 var STAR='<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="21" fill="#7a2fd0" stroke="#6d28e6" stroke-width="3"/><path d="M24 9l4.6 9.6 10.4 1.4-7.6 7.3 1.9 10.4L24 32.6 14.7 37.7l1.9-10.4L9 20l10.4-1.4z" fill="#ffe27a" stroke="#e3971f" stroke-width="2" stroke-linejoin="round"/></svg>';
 var _vh=vHome;vHome=function(){var h=_vh.apply(this,arguments);try{var d=dfjSync(),t=theme(),i=h.indexOf('data-act="pass"'),j=i<0?-1:h.indexOf('</button>',i);
   if(j>0)h=h.slice(0,j+9)+sbtn('jzdf','x','Défi du jour',STAR,{sub:d.got?'Accompli':(d.done?'À récupérer':t.n),dot:!d.got})+h.slice(j+9)}catch(e){}return h};
 function dfjHtml(){var d=dfjSync(),t=theme(),rw=dfjRw(),s=d.streak||0,nx=s%7===6?'Demain : bonus de série ×3 !':(s%3===2?'Demain : bonus de série !':'Bonus de série tous les 3 et 7 jours');
   var hs='';owned().filter(function(i){return H[i]&&t.pool(i)}).sort(function(a,b){return power(b)-power(a)}).slice(0,t.max).forEach(function(i){hs+='<span class="jzdh">'+portrait(i,1)+'</span>'});
   var h=pTitle('Défi du jour','Se renouvelle chaque jour')+'<div class="jzdf" style="--c:'+t.c+'"><div class="jzdt"><small>Thème du jour</small><b>'+t.n+'</b><p>'+t.d+'</p></div>'+
-   '<div class="jzdhs">'+hs+'</div><div class="jzdr"><span>'+GEM+'<b>'+rw.gems+'</b></span><span>'+(typeof STNI!=='undefined'?STNI:'')+'<b>'+rw.stone+'</b></span></div>'+
+   '<div class="jzdhs">'+hs+'</div><div class="jzdr"><span>'+GEM+'<b>'+rw.gems+'</b></span>'+(rw.stone?'<span>'+(typeof STNI!=='undefined'?STNI:'')+'<b>'+rw.stone+'</b></span>':'')+'</div>'+
    '<div class="jzds"><b>Série : '+s+' jour'+(s>1?'s':'')+'</b><small>'+nx+'</small></div></div>';
   if(d.got)h+='<button class="btn" disabled>Récompense récupérée</button>';
   else if(d.done)h+='<button class="btn gold" data-act="jzdfclaim">Récupérer la récompense</button>';
@@ -20740,7 +20740,7 @@ document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.targe
 function stamp(){try{if(S&&S.heroes&&Object.keys(S.heroes).length){S.ls127=Date.now()}}catch(e){}}
 function backGift(){try{if(!S||!S.heroes||!Object.keys(S.heroes).length)return;if(S.tuto&&!S.tuto.d&&S.tuto.i!=null&&S.tuto.i<3)return;
   var ls=S.ls127,now=Date.now();if(!ls){stamp();return}var days=Math.floor((now-ls)/864e5);if(days<3){stamp();return}
-  var g=Math.min(300,days*40),rw={gems:g},ex='';if(days>=7){rw.stone=1;rw.ecl=1}
+  var g=Math.min(300,days*40),rw={gems:g},ex='';if(days>=7){rw.ecl=1}
   var h=pTitle('Bon retour !','Tu nous as manqué')+'<div class="jz7b"><p>Cela fait <b>'+days+' jours</b> que tu n’étais pas passé. Les dieux ont gardé un cadeau pour toi.</p><div class="jz7bw"><span>'+GEM+'<b>'+g+'</b></span>'+(days>=7?'<span>'+(typeof STNI!=='undefined'?STNI:'')+'<b>1</b></span><span>⚡<b>1</b></span>':'')+'</div></div><button class="btn gold" data-act="jz7back">Récupérer</button>';
   window.__jz7rw=rw;modalSk(h)}catch(e){}}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-act="jz7back"]');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();
@@ -21319,7 +21319,7 @@ var _kOpen=kOpen;kOpen=function(msg){_kOpen(msg);try{doSync()}catch(e){}if(!onli
 var EMB=['#e0b04a','#d4352f','#2f7fd8','#6dc985','#8a4fd0','#e8e8f0'];
 function badge(i,sz){var c=EMB[(+i||0)%EMB.length];return'<span class="lg138e" style="--c:'+c+(sz?';width:'+sz+'px;height:'+sz+'px':'')+'"><svg viewBox="0 0 48 52"><path d="M24 3 43 9v15c0 12-8 20-19 25C13 44 5 36 5 24V9z" fill="'+c+'" stroke="#875514" stroke-width="3" stroke-linejoin="round"/><path d="M24 12 34 16v8c0 7-4 12-10 15-6-3-10-8-10-15v-8z" fill="rgba(255,255,255,0.28)" stroke="#875514" stroke-width="2"/><path d="M24 17v18M17 24h14" stroke="#875514" stroke-width="3" stroke-linecap="round"/></svg></span>'}
 var LG={list:null,mem:null,wk:null,err:0,busy:0,sel:0};
-function lgTiers(m){var b=Math.max(60,Math.round(m*45));return[[.25,{gems:20,gold:bdG(3)}],[.5,{gems:50,tk:1}],[1,{gems:100,ecl:1,exp:bdX(4)}],[2,{gems:200,stone:1,ecl:1}]].map(function(t){return{need:Math.round(b*t[0]),rw:t[1]}})}
+function lgTiers(m){var b=Math.max(60,Math.round(m*45));return[[.25,{gems:20,gold:bdG(3)}],[.5,{gems:50,tk:1}],[1,{gems:100,ecl:1,exp:bdX(4)}],[2,{gems:200,ecl:1}]].map(function(t){return{need:Math.round(b*t[0]),rw:t[1]}})}
 function lgLoad(){var s=so(),l=s.lg;
   if(!online()||(l&&l.sim)){LG.list=simLegions();if(l&&l.sim){var ms=simMembers({id:l.id,name:l.name,members:7});ms.push({pseudo:me(),gp:s.gp.v,me:1});ms.sort(function(a,b){return b.gp-a.gp});LG.mem=ms}
     else LG.mem=null;LG.sim=1;return Promise.resolve()}
@@ -22729,7 +22729,7 @@ function bits(m){return (m&1)+((m>>1)&1)+((m>>2)&1)}
 function zoneOf(n){return Math.floor((n-1)/100)}
 function zoneStars(z){var t=0;for(var i=z*100+1;i<=z*100+100;i++)t+=bits(mask(i));return t}
 var TH=[60,120,180,240,300];/* zones de 100 niveaux (Histoire à 1000) : seuils doublés, mêmes récompenses */var LASTN=0;
-function zrw(z,k){return [{gems:300},{gold:20000*(z+1),exp:5000*(z+1)},{gems:600,stone:3},{gems:900,ecl:3},{gems:1500,ecl:5,stone:5}][k]}
+function zrw(z,k){return [{gems:300},{gold:20000*(z+1),exp:5000*(z+1)},{gems:600},{gems:900,ecl:3},{gems:1500,ecl:5}][k]}
 function claimed(z,k){return !!(S.sr160&&S.sr160[z+'_'+k])}
 function canClaim(z){var s=zoneStars(z);for(var k=0;k<TH.length;k++)if(s>=TH[k]&&!claimed(z,k))return true;return false}
 function zname(z){try{return CHAP[advCh(z*100+1)]||('Chapitre '+(z+1))}catch(e){try{return chapName(z*100+1)}catch(e2){return 'Chapitre '+(z+1)}}}
@@ -23240,7 +23240,7 @@ if(NG&&NG.menu){var _mn=NG.menu;NG.menu=function(){var r=_mn.apply(this,argument
 
 /* ---------- Défi des 7 jours : héros S+ en récompense finale ---------- */
 var GIFT='heracles';
-try{if(typeof SVMS!=='undefined'&&SVMS[3]&&H[GIFT]){SVMS[3][1]={hero:GIFT,ecl:3,stone:1};
+try{if(typeof SVMS!=='undefined'&&SVMS[3]&&H[GIFT]){SVMS[3][1]={hero:GIFT,ecl:3};
   var _gx=giveX;giveX=function(rw){if(rw&&rw.hero&&H[rw.hero]){try{giveCopy(rw.hero)}catch(e){}}return _gx.apply(this,arguments)};
   var _rx=rwX;rwX=function(rw){var h=_rx.apply(this,arguments);if(rw&&rw.hero&&H[rw.hero])h='<span class="cost" style="color:#ffd866;font-weight:800">Héros S+ · '+H[rw.hero].n+'</span> '+h;return h};
   var _sh=svHtml;svHtml=function(){var h=_sh.apply(this,arguments);return h.replace('Les 28 missions offrent 30 fragments du héros SS prioritaire.','Les 28 missions offrent le héros S+ '+H[GIFT].n+'.')}}}catch(e){console.error('in171 sv',e)}
@@ -28802,7 +28802,7 @@ function tasks(w){var L=[],lv=Math.min(250,15*w+10),lv5=Math.min(240,12*w+5),hn=
   else L.push(['gm','Améliorer une pièce d’équipement à +'+gm,'Équipement','heroes',gMax(),gm,{trn:20+10*w}]);
   L.push(['gw','Porter '+gw+' pièces d’équipement à +'+gx+' ou plus','Équipement','heroes',gWorn(gx),gw,{trn:20+10*w}]);
   L.push(['tr','Réussir '+(2*w)+' fois l’Épreuve du jour','Épreuve du jour','odys',evn('trial'),2*w,{gems:20+5*w}]);
-  L.push(['to','Atteindre l’étage '+(5*w)+' d’un donjon élémentaire','Donjons','odys',tower(),5*w,{stone:1+Math.floor(w/4)}]);
+  L.push(['to','Atteindre l’étage '+(5*w)+' d’un donjon élémentaire','Donjons','odys',tower(),5*w,{gems:40+10*w}]);
   L.push(['ko','Gagner '+(3*w)+' combats au Kolizeum','Kolizeum','odys',evn('kol'),3*w,{gems:20+5*w}]);
   L.push(['vo','Envoyer '+(3*w)+' Périples','Périple','odys',voy(),3*w,{exp:xd(w)}]);
   L.push(['dq','Accomplir '+(6*w)+' quêtes du jour','Quêtes','quests',evn('dq'),6*w,{gems:20+5*w}]);
@@ -29255,7 +29255,7 @@ function weekK(){return Math.floor((Date.now()/864e5+3)/7)}
 function ps(){var p=S.pp284,m=month();if(!p||p.s!==m)p=S.pp284={s:m,xp:0,cf:[],cp:[],cd:[],pr:0,db:0,m:{}};if(!p.m)p.m={};
   var d=dayK(),w=weekK();if(!p.m.d||p.m.d.k!==d)p.m.d={k:d,c:{},got:{}};if(!p.m.w||p.m.w.k!==w)p.m.w={k:w,c:{},got:{},l0:(po()&&po().lvl)||1};return p}
 function lvl(){return Math.min(C.PSL,Math.floor(ps().xp/C.PSX))}
-function rwF(l){return l%5===0?{br:10,stone:1}:{br:4}}
+function rwF(l){return l%5===0?{br:10}:{br:4}}
 function rwP(l){return l%5===0?{br:20,stone:2,ecl:1}:{br:8,lum:2}}
 function rwD(l){return l===C.PSL?{br:60,stone:5,lum:12,ecl:3}:l%5===0?{br:30,stone:3,lum:6,ecl:2}:{br:12,lum:2}}
 var MD=[['d1','Gagner 8 combats avec Panthéon dans l’équipe','pwin',8,40],['d2','Lancer 4 fois l’ultime de Panthéon','pult',4,30],['d3','Franchir 3 nouveaux niveaux de l’Histoire','sfirst',3,30],['d4','Faire 2 Raids (balayages)','raid',2,20],['d5','Récupérer le butin AFK','afk',1,20]];
@@ -29847,6 +29847,39 @@ var C=window.__c291={on:1,ord:0};
 C.story=function(n,first){if(!first)return 0;if(S.pp===4)return n%50===0?2:n%10===0?1:0;return n%25===0?1:0};
 var _rt=rewT;rewT=function(n,first){var r=_rt.apply(this,arguments);try{if(C.on&&r){var P=(typeof PL!=='undefined'&&PL&&PL[S.pp])||{s:1},k=P.s||1;r.st=C.story(n,first)/k}}catch(e){}return r};
 }catch(e){try{console.error('e291',e)}catch(_){}}})();
+/* e292 (6 déc 2026, 11 h 31, Jordan : « il baisse globalement dans le jeu… il faut que ce soit une ressource qu'on a besoin d'acheter,
+   forcer les joueurs à aller dans les boutiques ») : les pierres de dépassement deviennent une ressource de boutique.
+   Pierres GRATUITES qui restent : Histoire (1 par gros boss, tous les 10 niveaux ; 2 tous les 50 — e291), Donjons élémentaires
+   (1 tous les 20 étages), dernier coffre des quêtes de la semaine (1) et du mois (2), grands paliers d'Histoire 200 / 500 / 800.
+   Retirées partout ailleurs (quêtes, coffres, Épreuve et Défi du jour, Périple, Odyssée, roue, calendriers, Défi des 7 jours, Pass de
+   l'Olympe gratuit, Pass Panthéon gratuit, Boss mondial, Kolizeum, Labyrinthe, Légion, Chemin du héros, objectifs, retour après absence,
+   scènes des liens, forge, événement). Une récompense qui n'avait que des pierres donne 50 gemmes à la place.
+   Inchangé (achats) : Marché (300 gemmes, désormais 5 par jour au lieu de 3), boutiques de portail, Comptoir du Kolizeum, Autel de l'Abîme,
+   boutique d'événement, pistes payantes des pass (Premium, Divin, Double).
+   Le reste est fait par remplacements dans mk292.py. Réglages : window.__c292. */
+(function(){try{
+var C=window.__c292={on:1,gem:50};
+function strip(rw){if(!rw||typeof rw!=='object'||!rw.stone)return rw;delete rw.stone;if(!Object.keys(rw).length)rw.gems=C.gem;return rw}
+function arr(r){try{if(Array.isArray(r))r.forEach(function(x){if(x&&x.rw)strip(x.rw)})}catch(e){}return r}
+try{['d','w','m'].forEach(function(p){(QCT[p]||[]).forEach(function(c){c.st=0})});QCT.w[QCT.w.length-1].st=1;QCT.m[QCT.m.length-1].st=2}catch(e){}
+try{['d','w','m'].forEach(function(p){if(QRW[p])QRW[p].s=0})}catch(e){}
+try{CAL.forEach(strip)}catch(e){}
+try{CAL30.forEach(strip)}catch(e){}
+try{SVM.forEach(function(m){strip(m[4])});SVMS.forEach(function(m){strip(m[1])})}catch(e){}
+try{KMIL.forEach(function(m){var f=m[1];m[1]=function(){return strip(f.apply(this,arguments))}})}catch(e){}
+try{var _pf=psFree;psFree=function(){return C.on?strip(_pf.apply(this,arguments)):_pf.apply(this,arguments)}}catch(e){}
+try{var _wp=wbPM;wbPM=function(){return C.on?arr(_wp.apply(this,arguments)):_wp.apply(this,arguments)}}catch(e){}
+try{var _wc=wbCT;wbCT=function(){return C.on?arr(_wc.apply(this,arguments)):_wc.apply(this,arguments)}}catch(e){}
+try{var _ef=evFirst;evFirst=function(){return C.on?strip(_ef.apply(this,arguments)):_ef.apply(this,arguments)}}catch(e){}
+try{var _kr=kRwd;kRwd=function(){return C.on?strip(_kr.apply(this,arguments)):_kr.apply(this,arguments)}}catch(e){}
+try{window.__bal142.sf=0}catch(e){}
+/* Histoire et portails : 1 pierre seulement à la 1re victoire d'un niveau multiple de 50 (fin de chapitre) */
+try{window.__c291.story=function(n,first){return first&&n%50===0?1:0}}catch(e){}
+/* quêtes déjà tirées avant cette version (semaine, mois) : on retire les pierres qu'elles promettaient encore */
+function fixQ(){try{if(!C.on||typeof S==='undefined'||!S||!S.qs)return;['d','w','m'].forEach(function(p){var o=S.qs[p];if(o&&o.q)o.q.forEach(function(q){if(q&&q.r&&q.r.stone&&!q.c)delete q.r.stone})})}catch(e){}}
+fixQ();setInterval(fixQ,1500);C.fixQ=fixQ;
+try{SHOP.forEach(function(it){if(it&&it.rw&&it.rw.stone&&it.t==='Pierre de dépassement')it.lim=5})}catch(e){}
+}catch(e){try{console.error('e292',e)}catch(_){}}})();
 
 
 
