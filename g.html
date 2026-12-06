@@ -22152,7 +22152,7 @@ if(typeof startBattle==='function'){var _sb157=startBattle;startBattle=function(
   return _sb157.apply(this,arguments)}}
 /* ---------- textures ---------- */
 var TX={};
-function texOf(url){if(!url)return null;var t=TX[url];if(!t){try{t=TX[url]=PIXI.Texture.from(url);(function(t){try{t.baseTexture.once('error',function(){t._bad=1})}catch(e){}})(t)}catch(e){t=TX[url]=PIXI.Texture.EMPTY}}return t}
+function texOf(url){if(!url)return null;if(NG.UK)NG.UK['tx:'+url]=1;var t=TX[url];if(!t){try{t=TX[url]=PIXI.Texture.from(url);(function(t){try{t.baseTexture.once('error',function(){t._bad=1})}catch(e){}})(t)}catch(e){t=TX[url]=PIXI.Texture.EMPTY}}return t}
 function vfi(k){try{return k&&VFI[k]?texOf(VFI[k]):null}catch(e){return null}}
 function sti(k){try{return k&&STI[k]?texOf(STI[k]):null}catch(e){return null}}
 function artUrl(u){try{if(u.side==='a'){var im=document.getElementById('a-'+u.id);return im&&(im.getAttribute('href')||im.getAttribute('xlink:href'))}
@@ -22188,12 +22188,12 @@ function loadAnim(U,k){var a=U.m&&U.m.a[k];if(!a)return null;if(a._ng)return a._
   /* une seule texture par planche : plusieurs animations d'un même ennemi partagent la même image (sinon elle est envoyée 4 à 5 fois à la carte graphique) */
   /* héros : on lit directement la grande planche du héros (1 image) au lieu de la découper en 6 fichiers intermédiaires : lancement du combat beaucoup plus rapide */
   var AE=null,AX=0,AY=0,SM=a.s||1;try{if(!a.url&&!window.__atlOff&&window.__ATL39&&window.__ATL39[a.src]&&!(window.__PK158&&window.__PK158[a.src])){AE=window.__ATL39[a.src];AX=AE.x;AY=AE.y;for(var kk in U.m.a)SM=Math.max(SM,U.m.a[kk].s||1)}}catch(e){AE=null;AX=AY=0}
-  var key=AE?AE.u:(a.url||a.src),SH=NG.SH||(NG.SH={}),E=SH[key];
+  var key=AE?AE.u:(a.url||a.src),SH=NG.SH||(NG.SH={}),E=SH[key];if(NG.UK)NG.UK[key]=1;
   if(E){if(E.bt)cut(E.bt,E.f);else if(E.err)o.bad=1;else{E.q.push(cut);E.o.push(o)}return o}
   E=SH[key]={bt:null,q:[cut],o:[o]};
   var im=new Image();im.onerror=function(){E.err=1;E.o.forEach(function(x){x.bad=1})};im.onload=function(){function go(){try{var src=im,f=1;
       /* allègement : la planche est réduite à la taille réellement affichée avant d'aller dans la carte graphique (jusqu'à 2 à 3 fois moins de mémoire) */
-      try{if(NG.lite!==0&&!window.__liteOff){var uu=U.u||{},res=Math.min(window.devicePixelRatio||1,3),hh=(H||window.innerHeight||750)*.148*(uu.boss?1.25:uu.big?1.1:1);
+      try{if(NG.lite!==0&&!window.__liteOff){var uu=U.u||{},res=Math.min(window.devicePixelRatio||1,window.__lite299?2:3),hh=(H||window.innerHeight||750)*.148*(uu.boss?1.25:uu.big?1.1:1);
         f=Math.min(1,hh*res*(NG.liteQ||1.35)/(385/SM));if(f<.8){var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.naturalWidth*f));cv.height=Math.max(1,Math.round(im.naturalHeight*f));var cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,0,0,cv.width,cv.height);f=cv.width/im.naturalWidth;src=cv}else f=1}}catch(e){src=im;f=1}
       E.f=f;E.bt=PIXI.BaseTexture.from(src);try{E.bt.mipmap=PIXI.MIPMAP_MODES.OFF;E.bt.scaleMode=PIXI.SCALE_MODES.LINEAR}catch(e){}E.q.splice(0).forEach(function(fn){fn(E.bt,f)});if(!NG.on)upSoon(E.bt)}catch(e){}}try{if(im.decode)im.decode().then(go,go);else go()}catch(e){go()}};
   try{if(AE)im.src=AE.u;else if(a.url)im.src=a.url;else if(window.__atlSrc)window.__atlSrc(im,a.src);else im.src='a/'+a.src+'.webp'}catch(e){}return o}
@@ -22272,7 +22272,7 @@ function slash(x,y,col,sz,fl){var s=PP(slashTex(),1);s.tint=col;s.anchor.set(.5,
 function ray(x,y,col,h){var s=PP(rayTex(),1);s.tint=col;s.anchor.set(.5,1);s.position.set(x,y);s.width=26;s.height=h;parts.push({s:s,t0:clock,d:520,k:3,h:h})}
 /* effets animés dessinés (20 effets × 8 images, une seule planche) */
 var FXN='imp_feu imp_eau imp_nature imp_ether imp_lumiere slash ult_feu ult_eau ult_nature ult_ether ult_lumiere soin bouclier bonus malus stun gel ame poison brulure'.split(' '),FXF={},FXB=null;
-function fxaTex(){if(!FXB){try{FXB=texOf('a/fxa.webp');try{FXB.baseTexture.mipmap=PIXI.MIPMAP_MODES.ON}catch(e){}}catch(e){FXB=PIXI.Texture.EMPTY}}return FXB}
+function fxaLite299(){var cv=document.createElement('canvas');cv.width=1792;cv.height=1680;var bt=PIXI.BaseTexture.from(cv,{resolution:.5});try{bt.mipmap=PIXI.MIPMAP_MODES.OFF}catch(e){}var t=new PIXI.Texture(bt);var im=new Image();im.onload=function(){try{var cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,0,0,cv.width,cv.height);bt.update();NG.fxa299=1}catch(e){}};im.src='a/fxa.webp';return t}function fxaTex(){if(!FXB){try{if(window.__lite299)FXB=fxaLite299();else{FXB=texOf('a/fxa.webp');try{FXB.baseTexture.mipmap=PIXI.MIPMAP_MODES.ON}catch(e){}}}catch(e){FXB=PIXI.Texture.EMPTY}}return FXB}
 function afx(n,x,y,h,d,ay,loop){try{var i=FXN.indexOf(n),B=fxaTex();if(i<0||!B||!B.valid||B.width<3000)return false;var fr=FXF[n];
     if(!fr){fr=FXF[n]=[];for(var q=0;q<8;q++)fr.push(new PIXI.Texture(B.baseTexture,new PIXI.Rectangle(((i%2)*8+q)*224+.5,Math.floor(i/2)*336+.5,223,335)))}
     var s=PP(fr[0],0);s.anchor.set(.5,ay==null?.56:ay);s.position.set(x,y);s.scale.set(h/336);parts.push({s:s,t0:clock,d:d,k:7,fr:fr,lp:loop||1});return true}catch(e){return false}}
@@ -22458,11 +22458,11 @@ function teardown(){
   app=NG.app=null;US=[];byI={};texts=[];parts=[];NP=[];WP={};PL=[];ORD=[];POR=[];GEN={};motes=[];cmbT=null;cine=null;
   var be=document.getElementById('battle');if(be){be.classList.remove('ng157');[].slice.call(be.querySelectorAll('.ngk157')).forEach(function(n){n.remove()})}
   try{var P=window.__spr34&&window.__spr34.SPR;if(P)for(var id in P)for(var k in P[id].a)delete P[id].a[k]._ng}catch(e){}
-  try{for(var e1 in ESPR)for(var k1 in ESPR[e1].a)delete ESPR[e1].a[k1]._ng}catch(e){}}
+  try{for(var e1 in ESPR)for(var k1 in ESPR[e1].a)delete ESPR[e1].a[k1]._ng}catch(e){}try{if(window.__lite299&&NG.UK){var n9=0;if(NG.SH)for(var k9 in NG.SH)if(!NG.UK[k9]){var E9=NG.SH[k9];if(!E9.bt)continue;try{E9.bt.destroy()}catch(e){}delete NG.SH[k9];n9++}for(var u9 in TX)if(/\/(h_|m_|sp_|bg|st_)/.test(u9)&&!NG.UK['tx:'+u9]){try{TX[u9].destroy(true)}catch(e){}delete TX[u9];n9++}NG.trim299=(NG.trim299||0)+n9}}catch(e){}}
 /* le moteur graphique est créé une seule fois et gardé entre les combats : les images déjà envoyées à la carte graphique y restent (lancement immédiat) */
 var KA=null;
 function getApp(w,h){try{if(KA&&KA.renderer&&KA.renderer.gl&&KA.renderer.gl.isContextLost()){try{KA.destroy(true,{children:true,texture:false,baseTexture:false})}catch(e){}KA=null}}catch(e){KA=null}
-  if(!KA){KA=new PIXI.Application({width:w,height:h,resolution:Math.min(window.devicePixelRatio||1,3),autoDensity:true,backgroundColor:0x0b0a1c,antialias:false,powerPreference:'high-performance'})}
+  if(!KA){KA=new PIXI.Application({width:w,height:h,resolution:Math.min(window.devicePixelRatio||1,window.__lite299?2:3),autoDensity:true,backgroundColor:0x0b0a1c,antialias:false,powerPreference:'high-performance'})}
   else{try{KA.renderer.resize(w,h)}catch(e){}}
   return KA}
 var UPQ=[],UPT=0;
@@ -22550,7 +22550,7 @@ NG.start=function(stage,trial,opt){
   function go(){
     if(trial)NG.T=JSON.stringify(S);
     NG.arena=!!(opt&&opt.arena157);NG.opt=opt||null;
-    window.__ng157on=1;NG.on=1;Q.length=0;CUR=null;NG.pending=null;NG.fin=null;CMB.n=0;CMB.t=-9;
+    window.__ng157on=1;NG.on=1;NG.UK={};Q.length=0;CUR=null;NG.pending=null;NG.fin=null;CMB.n=0;CMB.t=-9;
     try{startBattle(stage||S.stage,opt)}catch(e){console.error(e)}
     if(typeof B==='undefined'||!B){NG.on=0;window.__ng157on=0;NG.T=null;return}
     clearInterval(B.tm);B.skip=true;B.hold=0;var so=SO();B.manual=!so.auto;B.speed=1;speed=Math.max(1,Math.min(3,so.spd||1));
@@ -22701,7 +22701,7 @@ document.head.appendChild(st);
 openPrep=function(n){var r=_op.apply(this,arguments);try{var N=window.__ng157;if(N&&N.preload&&typeof enemiesFor==='function'){var us=enemiesFor(n).map(function(e){return {side:'e',emb:e.emb}});(S.team||[]).forEach(function(id){if(id)us.push({side:'a',id:id})});setTimeout(function(){N.preload(us)},60)}}catch(e){}return r};
 /* l'équipe est préparée dès l'arrivée dans le jeu : le premier combat part tout de suite */
 try{var _en166=enter;enter=function(){window.__ent166=1;return _en166.apply(this,arguments)}}catch(e){}
-var tk=0,iv=setInterval(function(){try{if(++tk>60){clearInterval(iv);return}if(!window.__ent166&&tk<10)return;var N=window.__ng157;if(!N||!N.preload||N.on||typeof S==='undefined'||!S.team||!document.querySelector('#nav button'))return;var bt=document.getElementById('battle');if(bt&&!bt.hidden)return;if(!window.PIXI)return;clearInterval(iv);N.preload(S.team.filter(function(x){return x}).map(function(id){return {side:'a',id:id}}))}catch(e){}},1500);
+var tk=0,iv=setInterval(function(){try{if(++tk>60){clearInterval(iv);return}if(!window.__ent166&&tk<10)return;var N=window.__ng157;if(!N||!N.preload||N.on||typeof S==='undefined'||!S.team||!document.querySelector('#nav button'))return;var bt=document.getElementById('battle');if(bt&&!bt.hidden)return;if(!window.PIXI)return;clearInterval(iv);if(window.__lite299)return;N.preload(S.team.filter(function(x){return x}).map(function(id){return {side:'a',id:id}}))}catch(e){}},1500);
 }catch(e){}})();
 /* e159h : écran de fin — étoiles en arc tout en haut, « Victoire » dessous, puis le héros du combat, puis les statistiques bien visibles */
 (function(){try{
@@ -27538,7 +27538,7 @@ function next(){try{
   if(!want()){if(!window.__in244&&typeof S==='undefined'&&++tries<60)setTimeout(next,1000);return}
   var N=window.__ng157,b=document.getElementById('battle');
   if(!N||!N.preload||N.on||(b&&!b.hidden)||document.hidden){if(++tries<60)setTimeout(next,1000);return}
-  var id=C.ids[i++];C.st[id]=Date.now();N.preload([{id:id,side:'a'}]);
+  if(window.__lite299)return;var id=C.ids[i++];C.st[id]=Date.now();N.preload([{id:id,side:'a'}]);
   var w=0,t=setInterval(function(){if(rdy(id)||++w>60){clearInterval(t);C.st[id]=rdy(id)?'ok':'lent';next()}},250)}catch(e){}}
 function go(){C.t0=Date.now();setTimeout(next,1200)}
 if(document.readyState==='complete')go();else window.addEventListener('load',go,{once:true});
@@ -30309,6 +30309,24 @@ var css=
 var st=document.createElement('style');st.id='e298';st.textContent=css;document.head.appendChild(st);
 window.__c298.off=function(){st.disabled=true};
 }catch(e){try{console.error('e298',e)}catch(_){}}})();
+/* e299 (6 déc, 21 h 46) — « Un problème récurrent est survenu » sur l'iPhone d'un ami (Safari qui plante, faute de mémoire).
+   Mesuré (Chromium, écran ×3, nouveau joueur) : 148 images au démarrage, dont ~140 Mo de planches de combat envoyées d'avance à la carte
+   graphique (fxa.webp 3584×3360 = 46 Mo, 5 planches du prologue ~94 Mo), et les planches des combats restaient en mémoire graphique
+   pour toujours (cache NG.SH jamais vidé).
+   Mode léger (window.__lite299) — automatique sur iPhone / iPad, forcé avec ?lite=1, coupé avec ?lite=0 :
+   • pas de préchargement des combats au démarrage (il reste fait à l'ouverture de l'écran d'équipe) ;
+   • moteur graphique en résolution ×2 au lieu de ×3 (et planches réduites d'autant) ;
+   • planche d'effets fxa chargée à moitié de sa taille (11 Mo au lieu de 46, mêmes coordonnées : résolution 0,5) ;
+   • à la fin de chaque combat, les planches et portraits qui n'ont pas servi dans ce combat sont libérés de la carte graphique.
+   mk299 pose les crochets dans le moteur (e157 / e159g / prologue). */
+(function(){try{
+var q=location.search||'',ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var f=null;try{f=localStorage.getItem('lite299')}catch(e){}
+var on=/[?&]lite=1/.test(q)?1:/[?&]lite=0/.test(q)?0:f==='1'?1:f==='0'?0:(ios?1:0);
+try{if(/[?&]lite=[01]/.test(q))localStorage.setItem('lite299',on?'1':'0')}catch(e){}
+try{if(!on&&window.parent&&window.parent!==window&&/[?&]lite=1/.test(window.parent.location.search))on=1}catch(e){}
+window.__lite299=on;
+}catch(e){try{console.error('e299',e)}catch(_){}}})();
 
 
 
