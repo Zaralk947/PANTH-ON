@@ -21390,7 +21390,7 @@ var _kHtml=kHtml;kHtml=function(msg){var h=_kHtml(msg);
 var _kOpen=kOpen;kOpen=function(msg){_kOpen(msg);try{doSync()}catch(e){}if(!online())return;kTop().then(function(r){var ch=JSON.stringify(KTOP);KTOP=r;if(ch!==JSON.stringify(KTOP)&&document.querySelector('#modal .kolme'))modalKeep(function(){_kOpen(msg)})})};
 /* ---------- Légion ---------- */
 var EMB=['#e0b04a','#d4352f','#2f7fd8','#6dc985','#8a4fd0','#e8e8f0'];
-function badge(i,sz){var c=EMB[(+i||0)%EMB.length];return'<span class="lg138e" style="--c:'+c+(sz?';width:'+sz+'px;height:'+sz+'px':'')+'"><svg viewBox="0 0 48 52"><path d="M24 3 43 9v15c0 12-8 20-19 25C13 44 5 36 5 24V9z" fill="'+c+'" stroke="#875514" stroke-width="3" stroke-linejoin="round"/><path d="M24 12 34 16v8c0 7-4 12-10 15-6-3-10-8-10-15v-8z" fill="rgba(255,255,255,0.28)" stroke="#875514" stroke-width="2"/><path d="M24 17v18M17 24h14" stroke="#875514" stroke-width="3" stroke-linecap="round"/></svg></span>'}
+function badge(i,sz){if(window.__emb307&&+i>=1000)return window.__emb307(+i,sz);var c=EMB[(+i||0)%EMB.length];return'<span class="lg138e" style="--c:'+c+(sz?';width:'+sz+'px;height:'+sz+'px':'')+'"><svg viewBox="0 0 48 52"><path d="M24 3 43 9v15c0 12-8 20-19 25C13 44 5 36 5 24V9z" fill="'+c+'" stroke="#875514" stroke-width="3" stroke-linejoin="round"/><path d="M24 12 34 16v8c0 7-4 12-10 15-6-3-10-8-10-15v-8z" fill="rgba(255,255,255,0.28)" stroke="#875514" stroke-width="2"/><path d="M24 17v18M17 24h14" stroke="#875514" stroke-width="3" stroke-linecap="round"/></svg></span>'}
 var LG={list:null,mem:null,wk:null,err:0,busy:0,sel:0};
 function lgTiers(m){var b=Math.max(60,Math.round(m*45));return[[.25,{gems:20,gold:bdG(3)}],[.5,{gems:50,tk:1}],[1,{gems:100,ecl:1,exp:bdX(4)}],[2,{gems:200,ecl:1}]].map(function(t){return{need:Math.round(b*t[0]),rw:t[1]}})}
 function lgLoad(){var s=so(),l=s.lg;
@@ -21403,12 +21403,12 @@ function lgLoad(){var s=so(),l=s.lg;
 function lgHtml(msg){var s=so(),l=s.lg,h=pTitle('Légion','Gloire de la semaine : '+dur(wbLeft()))+(msg?'<div class="lg138box" style="text-align:center;color:#fff">'+msg+'</div>':'');
   var tag=LG.sim?'<span class="sc138b">'+(LG.err?'Serveur injoignable':'Hors ligne')+'</span>':'<span class="sc138b on">En ligne</span>';
   if(!l){
-    h+='<div class="qhead"><span>Créer ta Légion '+tag+'</span></div><div class="lg138c"><input id="lg138n" maxlength="16" placeholder="Nom (3 à 16 lettres)" autocomplete="off"><div class="lg138em">'+EMB.map(function(c,i){return'<button class="lg138ei'+(i===LG.sel?' on':'')+'" data-act="lg138" data-id="e'+i+'" aria-label="Emblème '+(i+1)+'">'+badge(i,34)+'</button>'}).join('')+'</div><button class="btn gold" data-act="lg138" data-id="create">Fonder la Légion<small>gratuit</small></button></div>'+
+    h+='<div class="qhead"><span>Créer ta Légion '+tag+'</span></div><div class="lg138c"><input id="lg138n" maxlength="16" placeholder="Nom (3 à 16 lettres)" autocomplete="off">'+(window.__pick307&&window.__pick307(LG)||'<div class="lg138em">'+EMB.map(function(c,i){return'<button class="lg138ei'+(i===LG.sel?' on':'')+'" data-act="lg138" data-id="e'+i+'" aria-label="Emblème '+(i+1)+'">'+badge(i,34)+'</button>'}).join('')+'</div>')+'<button class="btn gold" data-act="lg138" data-id="create">Fonder la Légion<small>gratuit</small></button></div>'+
       '<div class="qhead"><span>Rejoindre une Légion</span></div><div class="lg138l">'+((LG.list||[]).map(function(x){return'<div class="li lg138r">'+badge(x.emb,34)+'<div><b>'+esc(x.name)+'</b><small>'+(x.members||1)+' membre'+((x.members||1)>1?'s':'')+(x.gp!=null?' · '+x.gp+' gloire':'')+'</small></div><button class="btn small gold" data-act="lg138" data-id="j:'+esc(x.id)+'">Rejoindre</button></div>'}).join('')||'<p class="note rtn2">Aucune Légion pour l’instant : fonde la première !</p>')+'</div>'+
       '<p class="note rtn2">Une Légion réunit jusqu’à 20 joueurs. Vos combats (Boss mondial, Kolizeum) rapportent de la <b>gloire</b> à la Légion, et chaque palier atteint donne des récompenses à tous les membres.</p><button class="close" data-act="closeModal">Fermer</button>';
     return h}
   var mem=LG.mem||[{pseudo:me(),gp:s.gp.v,me:1}],tot=mem.reduce(function(a,m){return a+m.gp},0),T=lgTiers(Math.max(5,mem.length)),top=T[T.length-1].need,off=s.off===today();
-  h+='<div class="lg138h">'+badge(l.emb,56)+'<div><b>'+esc(l.name)+'</b><small>'+mem.length+' membre'+(mem.length>1?'s':'')+' · '+tag+'</small></div><div class="lg138g"><small>Gloire de la semaine</small><b>'+tot+'</b></div></div>'+
+  h+='<div class="lg138h"><button type="button" class="lg307eb" data-e307="edit" aria-label="Modifier l’emblème">'+badge(l.emb,56)+'</button><div><b>'+esc(l.name)+'</b><small>'+mem.length+' membre'+(mem.length>1?'s':'')+' · '+tag+'</small></div><div class="lg138g"><small>Gloire de la semaine</small><b>'+tot+'</b></div></div>'+
    '<div class="lg138off"><div><b>Offrande quotidienne</b><small>+5 gloire pour ta Légion et un petit butin</small></div><button class="btn '+(off?'':'gold')+'" data-act="lg138" data-id="offer"'+(off?' disabled':'')+'>'+(off?'Fait ✔':'Offrir')+'</button></div>'+
    '<div class="qhead"><span>Paliers de la Légion</span><span class="qtm">'+tot+' / '+top+'</span></div><div class="wbcom"><div class="qf"><i style="width:'+Math.min(100,tot/top*100)+'%"></i></div></div><div class="svms">'+
    T.map(function(t,i){var ok=tot>=t.need,got=s.cl.indexOf(i)>-1;return'<div class="svm'+(got?' got':ok?' rdy':'')+'"><b>'+t.need+' gloire</b><div class="rew">'+rwX(t.rw)+'</div><button class="qbt '+(got?'qrecv':ok?'qgreen':'qgrey')+'" data-act="lg138" data-id="t'+i+'"'+(ok&&!got?'':' disabled')+'>'+(got?'Reçu':ok?'Récupérer':'Verrouillé')+'</button></div>'}).join('')+'</div>'+
@@ -30854,6 +30854,140 @@ var css=document.createElement('style');css.id='e306';css.textContent=
  '.x306h{display:grid;gap:8px;text-align:left}.x306h .x306hi{justify-self:center;display:flex;align-items:center;gap:6px;font-size:20px}.x306h .x306hi svg{width:44px;height:44px}.x306h ul{margin:0;padding-left:18px}.x306h li{margin:4px 0}';
 document.head.appendChild(css);
 }catch(e){try{console.error('e306',e)}catch(_){}}})();
+/* e307 (7 déc 2026, 16 h 38, Jordan) : « que les gens puissent choisir des icônes pour les légions, et après la couleur qu'ils veulent
+   dans l'icône : il y a 2 couleurs principales, ils choisissent eux-mêmes ».
+   Emblème de Légion = un symbole (18) + la couleur du fond du bouclier + la couleur du symbole (16 couleurs chacune).
+   Codé dans la colonne existante « emb » (entier) : 1000 + symbole×256 + fond×16 + symbole-couleur ; les anciens emblèmes (0 à 5)
+   restent affichés comme avant. Choix à la création de la Légion, et « Modifier l'emblème » ensuite (en touchant l'emblème).
+   Les symboles sont dessinés en attendant les 2 planches d'images de Jordan (prompts « Emblèmes de Légion ») : ses images auront
+   un fond rouge pur et un symbole bleu pur, remplacés par les 2 couleurs choisies.
+   Préfixe e307 / lg307. Réglages : window.__c307. */
+(function(){try{
+var C=window.__c307={on:1};
+var COL=['#d4352f','#ff7a1a','#f2c230','#8bd14a','#2e9d4f','#1fb5a8','#3fa3ff','#2f5fd8','#1d2a6e','#8a4fd0','#d24fb0','#7a2533','#f3efe6','#9aa3ad','#34343c','#8a5a2b'];
+var CN=['Rouge','Orange','Or','Vert clair','Vert','Turquoise','Bleu ciel','Bleu','Bleu nuit','Violet','Rose','Bordeaux','Blanc','Argent','Noir','Bronze'];
+/* symboles dans une boîte 24×24 : fill = couleur du symbole, «F» = couleur du fond (détails creusés) */
+var SY=[
+ ['Chouette','<path d="M4 4l4 4h8l4-4v12c0 5-4 7-8 7s-8-2-8-7z"/><circle cx="8.5" cy="12" r="3" fill="F"/><circle cx="15.5" cy="12" r="3" fill="F"/><circle cx="8.5" cy="12" r="1.3"/><circle cx="15.5" cy="12" r="1.3"/><path d="M11 15h2l-1 2z" fill="F"/>'],
+ ['Lion','<path d="M12 1l2 3 3-2 1 3 3 0-1 3 3 2-3 2 2 3-3 1v3l-3-1-1 3-3-2-3 2-1-3-3 1v-3l-3-1 2-3-3-2 3-2-1-3 3 0 1-3 3 2z"/><circle cx="12" cy="12" r="6" fill="F"/><circle cx="10" cy="11" r="1"/><circle cx="14" cy="11" r="1"/><path d="M10.5 14h3l-1.5 2z"/>'],
+ ['Aigle','<path d="M12 5l2 4 9-4-3 7 3 1-8 3-2 7h-2l-2-7-8-3 3-1-3-7 9 4z"/><circle cx="12" cy="6" r="2.2"/>'],
+ ['Trident','<path d="M11 23V11H7.5C6 11 5 9.5 5 8V3l2 3v2h2V2l2 3v3h2V5l2-3v6h2V6l2-3v5c0 1.5-1 3-2.5 3H13v12z"/>'],
+ ['Éclair','<path d="M14.5 1 4.5 14h6l-2.5 9L19.5 9h-6.5l3-8z"/>'],
+ ['Casque','<path d="M5 21V11c0-5 3.5-8 8-8 3 0 5.5 1.5 6.5 4l-5.5 1.5V12h6v9h-4.5v-5h-3v5z"/><path d="M7 4c2-3 7-3.5 10-1" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'],
+ ['Pégase','<path d="M3 19c6-1 9-4 11-11 1 3 3.5 4 7 3-2 3-2 6 0 8-4 0-6 1.5-7 4-3-3-7-4-11-4z"/><path d="M9 15c2-1 3.5-3 4.5-6" fill="none" stroke="F" stroke-width="1.4"/>'],
+ ['Taureau','<path d="M2 3c1 5 4 7 7 7h6c3 0 6-2 7-7 1 6-1 9-5 10v4c0 3-2 5-5 5s-5-2-5-5v-4c-4-1-6-4-5-10z"/><circle cx="9.5" cy="13" r="1.2" fill="F"/><circle cx="14.5" cy="13" r="1.2" fill="F"/><ellipse cx="12" cy="19" rx="3" ry="1.6" fill="F"/>'],
+ ['Serpent','<path d="M17 4C10 1 4 5 8 10s9 4 7 9c-1.5 3-7 3-9.5 1" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="17.5" cy="4.5" r="2.6"/>'],
+ ['Soleil','<circle cx="12" cy="12" r="5.2"/><path d="M12 0l1.6 4.2h-3.2zM12 24l-1.6-4.2h3.2zM0 12l4.2-1.6v3.2zM24 12l-4.2 1.6v-3.2zM3.5 3.5l4.1 1.9-2.2 2.2zM20.5 20.5l-4.1-1.9 2.2-2.2zM20.5 3.5l-1.9 4.1-2.2-2.2zM3.5 20.5l1.9-4.1 2.2 2.2z"/>'],
+ ['Lune','<path d="M13 2a10 10 0 1 0 8.5 15A8 8 0 1 1 13 2z"/><path d="M18 3l.9 2.1 2.1.9-2.1.9L18 9l-.9-2.1L15 6l2.1-.9z"/>'],
+ ['Lyre','<path d="M5 3c-2 4 0 9 3 11v6h8v-6c3-2 5-7 3-11-1 3-2 5-4 6V7h-6v2c-2-1-3-3-4-6z"/><path d="M10 9v9M12 9v9M14 9v9" stroke="F" stroke-width="1"/><rect x="7" y="19" width="10" height="2.5" rx="1"/>'],
+ ['Labrys','<rect x="11" y="2" width="2" height="21" rx="1"/><path d="M11 6C7 3 3 4 2 7c-1 3 0 6 1 7 1-2 4-3 8-2zM13 6c4-3 8-2 9 1s0 6-1 7c-1-2-4-3-8-2z"/>'],
+ ['Loup','<path d="M3 2l6 6h6l6-6-1 10-3 5-5 5-5-5-3-5z"/><path d="M8 12l2 1M16 12l-2 1" stroke="F" stroke-width="1.6" stroke-linecap="round"/><path d="M10.5 17h3L12 19z" fill="F"/>'],
+ ['Flamme','<path d="M12 1c1 4 7 6 7 13a7 7 0 0 1-14 0c0-3.5 2-6 3.5-8 0 2.5 1 4 2.5 4 0-3.5-1-6 1-9z"/><path d="M12 13c.5 2 3 3 3 6a3 3 0 0 1-6 0c0-2 1-3 2-4 .3 1 .8 1.5 1.5 1.5-.3-1.5-.8-2.5-.5-3.5z" fill="F"/>'],
+ ['Vague','<path d="M1 17c3-7 8-11 14-9 4 1.5 5 5 2.5 7.5-1-2.5-3.5-3-5-.5 3.5-.5 6.5 1 8 4H1z"/>'],
+ ['Laurier','<path d="M12 22C6 20 3 15 4 7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 22c6-2 9-7 8-15" fill="none" stroke="currentColor" stroke-width="1.6"/><ellipse cx="4.5" cy="9" rx="1.6" ry="3" transform="rotate(-20 4.5 9)"/><ellipse cx="5" cy="14" rx="1.6" ry="3" transform="rotate(-40 5 14)"/><ellipse cx="8" cy="18.5" rx="1.6" ry="3" transform="rotate(-60 8 18.5)"/><ellipse cx="19.5" cy="9" rx="1.6" ry="3" transform="rotate(20 19.5 9)"/><ellipse cx="19" cy="14" rx="1.6" ry="3" transform="rotate(40 19 14)"/><ellipse cx="16" cy="18.5" rx="1.6" ry="3" transform="rotate(60 16 18.5)"/>'],
+ ['Armes','<path d="M3 3l2 0 14 14 1.5-1.5 1.5 1.5-2 2 2 2-1.5 1.5-2-2-2 2-1.5-1.5L16.5 18.5 3 5z"/><path d="M21 3l-2.5 0-6 6 2.5 2.5 6-6z"/><circle cx="7" cy="17" r="5" /><circle cx="7" cy="17" r="2" fill="F"/>']];
+C.COL=COL;C.SY=SY;
+function dec(v){v=(+v||0)-1000;return {s:Math.max(0,Math.min(SY.length-1,Math.floor(v/256))),a:(v>>4)&15,b:v&15}}
+function enc(s,a,b){return 1000+s*256+a*16+b}
+C.dec=dec;C.enc=enc;
+function svg(o,sz){var a=COL[o.a],b=COL[o.b],sym=SY[o.s][1].replace(/"F"/g,'"'+a+'"');
+  return '<span class="lg138e lg307e" style="--c:'+a+(sz?';width:'+sz+'px;height:'+sz+'px':'')+'"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M24 3 43 9v15c0 12-8 20-19 25C13 44 5 36 5 24V9z" fill="'+a+'" stroke="#c8962e" stroke-width="3.2" stroke-linejoin="round"/>'+
+   '<path d="M24 6.5 40 11.5v12.5c0 10-7 17-16 21.5C15 41 8 34 8 24V11.5z" fill="none" stroke="rgba(0,0,0,0.25)" stroke-width="1.2"/>'+
+   '<g transform="translate(12 12.5)" fill="'+b+'" color="'+b+'" stroke="rgba(0,0,0,0.45)" stroke-width=".6">'+sym+'</g></svg></span>'}
+window.__emb307=function(v,sz){return svg(dec(v),sz)};
+/* ---------- sélecteur ---------- */
+var CUR={v:enc(0,0,2)};
+function picker(v,edit){var o=dec(v);
+  var h='<div class="lg307" data-v="'+v+'"><div class="lg307pv">'+svg(o,72)+'<div><b>'+SY[o.s][0]+'</b><small>Fond '+CN[o.a].toLowerCase()+' · symbole '+CN[o.b].toLowerCase()+'</small></div></div>';
+  h+='<p class="lg307l">Symbole</p><div class="lg307g">'+SY.map(function(x,i){return '<button type="button" class="lg307s'+(i===o.s?' on':'')+'" data-e307="s'+i+'" aria-label="'+x[0]+'">'+svg({s:i,a:o.a,b:o.b},34)+'</button>'}).join('')+'</div>';
+  h+='<p class="lg307l">Couleur du fond</p><div class="lg307c">'+COL.map(function(c,i){return '<button type="button" class="lg307k'+(i===o.a?' on':'')+'" data-e307="a'+i+'" style="--k:'+c+'" aria-label="Fond '+CN[i]+'"></button>'}).join('')+'</div>';
+  h+='<p class="lg307l">Couleur du symbole</p><div class="lg307c">'+COL.map(function(c,i){return '<button type="button" class="lg307k'+(i===o.b?' on':'')+'" data-e307="b'+i+'" style="--k:'+c+'" aria-label="Symbole '+CN[i]+'"></button>'}).join('')+'</div>';
+  if(edit)h+='<div class="lg307ac"><button type="button" class="btn small" data-e307="cancel">Annuler</button><button type="button" class="btn gold" data-e307="save">Enregistrer</button></div>';
+  return h+'</div>'}
+window.__pick307=function(LG){try{if(!C.on)return null;C.LG=LG;if(!(LG.sel>=1000))LG.sel=CUR.v;return picker(LG.sel,0)}catch(e){return null}};
+function repaint(box,v){var n=document.createElement('div');n.innerHTML=picker(v,!!box.querySelector('.lg307ac'));box.replaceWith(n.firstChild)}
+window.addEventListener('click',function(e){try{var t=e.target.closest&&e.target.closest('[data-e307]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();
+  var k=t.getAttribute('data-e307');
+  if(k==='edit'){edit();return}
+  if(k==='cancel'){reopen();return}
+  if(k==='save'){var bx=document.querySelector('#modal .lg307');if(bx)saveEmb(+bx.getAttribute('data-v'));return}
+  var box=t.closest('.lg307');if(!box)return;var o=dec(+box.getAttribute('data-v')),i=+k.slice(1);
+  if(k[0]==='s')o.s=i;else if(k[0]==='a')o.a=i;else if(k[0]==='b')o.b=i;var v=enc(o.s,o.a,o.b);CUR.v=v;if(C.LG&&!box.querySelector('.lg307ac'))C.LG.sel=v;repaint(box,v)}catch(_){}},true);
+/* ---------- modifier l'emblème d'une Légion existante ---------- */
+function so(){try{return S.soc||null}catch(e){return null}}
+function edit(){var s=so(),l=s&&s.lg;if(!l)return;var h='<h2 class="mt">Emblème de la Légion</h2>'+picker(l.emb>=1000?l.emb:CUR.v,1);try{modalSk(h);var sh=document.querySelector('#modal .sheet');if(sh)sh.setAttribute('data-th','kol')}catch(e){openModal(h)}}
+function reopen(){try{closeModal();var b=document.createElement('button');b.setAttribute('data-act','legion');b.hidden=true;document.body.appendChild(b);b.click();b.remove()}catch(e){}}
+function saveEmb(v){var s=so(),l=s&&s.lg;if(!l)return;var old=l.emb;l.emb=v;try{save()}catch(e){}
+  var j=window.__jz8;if(!l.sim&&j&&j.rest&&j.M&&j.M.uid){j.rest('/rest/v1/legions?id=eq.'+encodeURIComponent(l.id),{m:'PATCH',h:{Prefer:'return=representation'},b:JSON.stringify({emb:v})}).then(function(r){
+      if(!r||r.s>=400||!Array.isArray(r.j)||!r.j.length){l.emb=old;try{save()}catch(e){}toast('Seul le fondateur de la Légion peut changer l’emblème');reopen();return}toast('Emblème enregistré');reopen()},function(){l.emb=old;try{save()}catch(e){}toast('Serveur injoignable, réessaie');reopen()})}
+  else{toast('Emblème enregistré');reopen()}}
+var css=document.createElement('style');css.id='e307';css.textContent=
+ '.lg307{display:grid;gap:6px;margin:6px 0 10px}'+
+ '.lg307pv{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,220,140,.35);color:#fff}.lg307pv b{display:block;font-size:16px}.lg307pv small{font-size:12px;opacity:.85}'+
+ '.lg307l{margin:4px 2px 0;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffe08a}'+
+ '.lg307g{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}'+
+ '.lg307s{display:grid;place-items:center;aspect-ratio:1;padding:2px;border-radius:10px;border:2px solid transparent;background:rgba(255,255,255,.08)}.lg307s.on{border-color:#ffd24a;background:rgba(255,210,74,.18)}'+
+ '.lg307c{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}'+
+ '.lg307k{aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:var(--k);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}.lg307k.on{border:3px solid #fff;box-shadow:0 0 0 2px #ffb300,inset 0 -3px 0 rgba(0,0,0,.25)}'+
+ '.lg307ac{display:flex;justify-content:center;gap:10px;margin-top:6px}'+
+ '.lg307eb{padding:0;border:0;background:none;position:relative}.lg307eb::after{content:"✎";position:absolute;right:-4px;bottom:-2px;width:20px;height:20px;border-radius:50%;background:#ffd24a;color:#4a2a06;font:900 12px/20px system-ui;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.4)}'+
+ '.lg307e svg{width:100%;height:100%}'+
+ '.lg307s .lg138e{width:36px!important;height:39px!important}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e307',e)}catch(_){}}})();
+/* e308 (7 déc 2026, 16 h 32, Jordan) : « dans tous les menus, que l'écriture soit au milieu : des fois elle est trop haute, des fois
+   trop basse ». Centrage optique automatique : dans les boutons, onglets, pastilles et étiquettes d'une seule ligne, le milieu des
+   lettres (entre le haut des capitales et la ligne de base) est mis au milieu exact du cadre. Mesure avec les vraies polices
+   (Lilita One, Barlow…), correction par un petit décalage du texte seul (le cadre ne bouge pas), refaite quand le texte change.
+   Quelques cadres dessinés (onglets Pass / Missions : frise en bas) ont leur propre correction. Préfixe c308. Réglages : window.__c308. */
+(function(){try{
+var C=window.__c308={on:1,max:7,min:.75,n:0,
+  extra:[['.pp300tb button',-3]]};
+var cv=document.createElement('canvas').getContext('2d'),FM={};
+function met(pcs){var k=pcs.fontStyle+'|'+pcs.fontWeight+'|'+pcs.fontSize+'|'+pcs.fontFamily;if(FM[k])return FM[k];
+  cv.font=pcs.fontStyle+' '+pcs.fontWeight+' '+pcs.fontSize+' '+pcs.fontFamily;var m=cv.measureText('H');
+  return FM[k]={fa:m.fontBoundingBoxAscent,cap:m.actualBoundingBoxAscent}}
+var SEL='button,[data-act],[role=tab],.cost,.qn,.avatar b,.smecl i,.smecl b,.chip,.tab';
+function bgish(cs){return cs.backgroundImage!=='none'||(cs.backgroundColor&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')||parseFloat(cs.borderTopWidth)>0||cs.borderImageSource!=='none'}
+function xtra(e){for(var i=0;i<C.extra.length;i++){try{if(e.matches(C.extra[i][0]))return C.extra[i][1]}catch(_){}}return 0}
+function fix(e){
+  if(e.closest('svg,canvas,input,textarea,select,#battle .bhud'))return;
+  var r=e.getBoundingClientRect();if(r.width<14||r.height<14||r.height>64||r.bottom<0||r.top>innerHeight)return;
+  var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;
+  /* un seul nœud texte visible, sur une seule ligne */
+  var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,tn=null,cnt=0;
+  while(n=w.nextNode()){if(!n.nodeValue.trim())continue;cnt++;tn=n;if(cnt>1)return}
+  if(!tn)return;var holder=tn.parentElement;if(!holder)return;
+  if(holder!==e&&holder.closest('[data-act],button')!==e&&holder.parentElement!==e&&!e.contains(holder))return;
+  var hcs=getComputedStyle(holder);if(hcs.display==='none')return;
+  var rg=document.createRange();rg.selectNodeContents(tn);var rs=rg.getClientRects();if(rs.length!==1)return;var tr=rs[0];if(tr.height<6)return;
+  /* étiquette sous une icône : on ne touche pas */
+  var ic=e.querySelector('img,svg');if(ic){var ir=ic.getBoundingClientRect();if(ir.height>8&&ir.bottom<=tr.top+3&&ir.right>tr.left&&ir.left<tr.right)return}
+  var M=met(hcs);
+  /* le décalage déjà appliqué est inclus dans la mesure : on repart de lui */
+  var span=holder.classList.contains('c308t')?holder:null,cur=span?parseFloat(span.style.top)||0:0;
+  var base=tr.top+M.fa,inkc=base-M.cap/2;
+  var bt=parseFloat(cs.borderTopWidth)||0,bb=parseFloat(cs.borderBottomWidth)||0;
+  var bc=(r.top+bt+r.bottom-bb)/2+xtra(e);
+  var d=inkc-bc,want=Math.round((cur-d)*2)/2;
+  if(Math.abs(want)>C.max)return;
+  if(Math.abs(want-cur)<C.min&&!(span&&Math.abs(want)<C.min&&cur!==0))return;
+  if(!span){if(Math.abs(want)<C.min)return;
+    if(holder===e||holder.children.length||holder.matches(SEL)){span=document.createElement('span');span.className='c308t';tn.parentNode.insertBefore(span,tn);span.appendChild(tn)}
+    else if(hcs.position==='static'&&hcs.display.indexOf('inline')===0){span=holder;span.classList.add('c308t')}
+    else{span=document.createElement('span');span.className='c308t';tn.parentNode.insertBefore(span,tn);span.appendChild(tn)}}
+  span.style.top=(Math.abs(want)<C.min?0:want)+'px';C.n++}
+function run(root){try{if(!C.on)return;var L=(root||document).querySelectorAll(SEL);for(var i=0;i<L.length;i++){try{fix(L[i])}catch(_){}}}catch(e){}}
+C.run=run;
+var pend=0,last=0;function busy(){var b=document.getElementById('battle');return b&&!b.hidden&&getComputedStyle(b).display!=='none'}
+function sch(){if(pend)return;pend=1;var wait=Math.max(120,400-(Date.now()-last));setTimeout(function(){pend=0;if(busy())return;requestAnimationFrame(function(){last=Date.now();run(document)})},wait)}
+try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var t=ms[i].target;if(t&&t.nodeType===1&&t.classList&&t.classList.contains('c308t'))continue;sch();return}}).observe(document.body,{childList:true,subtree:true,characterData:true})}catch(e){}
+try{document.fonts&&document.fonts.ready.then(function(){FM={};sch()})}catch(e){}
+addEventListener('resize',function(){FM={};sch()});
+setInterval(sch,1500);
+var css=document.createElement('style');css.id='e308';css.textContent='.c308t{position:relative}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e308',e)}catch(_){}}})();
 
 
 
