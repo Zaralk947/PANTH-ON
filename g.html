@@ -30388,12 +30388,12 @@ var POOL=[
  {w:1,f:function(t){var n=[10,25,50][t];give({sd:n});return rwTxt({sd:n})}},
  {w:1,m:1,f:function(t){give({cR:1});return rwTxt({cR:1})}}
 ];
-function bonus(t,n){var out=[],used={};for(var i=0;i<n;i++){var P=[];POOL.forEach(function(p,j){if(!used[j]&&(!p.m||t>=1))P.push(j)});if(!P.length)break;
+function bonus(t,n,lst){if(window.__c301&&window.__c301.on&&window.__c301.bonus)return window.__c301.bonus(t,n,lst);var out=[],used={};for(var i=0;i<n;i++){var P=[];POOL.forEach(function(p,j){if(!used[j]&&(!p.m||t>=1))P.push(j)});if(!P.length)break;
   var tot=0;P.forEach(function(j){tot+=POOL[j].w});var x=Math.random()*tot,pk=P[0];for(var k=0;k<P.length;k++){x-=POOL[P[k]].w;if(x<0){pk=P[k];break}}
   used[pk]=1;try{var h=POOL[pk].f(t);if(h)out.push(String(h).trim())}catch(e){}}return out.join(' ')}
 C.bonus=bonus;
 try{QCT.d[0].trn=QCT.d[0].trn||6}catch(e){}
-try{var _qc=qChest;qChest=function(p,i){var r=_qc.apply(this,arguments);if(!r||!C.on)return r;try{var t={d:0,w:1,m:2}[p]||0,n=t===0?1:2;if(QCT[p]&&+i===QCT[p].length-1)n++;var b=bonus(t,n);if(b)r+=' '+b;save()}catch(e){}return r}}catch(e){}
+try{var _qc=qChest;qChest=function(p,i){var r=_qc.apply(this,arguments);if(!r||!C.on)return r;try{var t={d:0,w:1,m:2}[p]||0,n=t===0?1:2;var lst=0;if(QCT[p]&&+i===QCT[p].length-1){n++;lst=1}var b=bonus(t,n,lst);if(b)r+=' '+b;save()}catch(e){}return r}}catch(e){}
 try{var _co=chestOpen;chestOpen=function(q,n){var r=_co.apply(this,arguments);try{if(C.on&&r&&r.h){var d=0;try{d=bestD()}catch(e){}var t=d>=300?2:d>=100?1:0,k=Math.min(3,Math.max(1,Math.round((n||1)/2)));var b=bonus(t,k);if(b)r.h.push(b)}}catch(e){}return r}}catch(e){}
 
 /* Parchemin d'invocation d'équipement : une invocation ×1 gratuite */
@@ -30505,6 +30505,88 @@ var css=document.createElement('style');css.id='e300';css.textContent=
  '#sb300 .sb300c{display:block;text-align:center;margin-top:6px;font-size:11px;color:#bdb3e6}';
 document.head.appendChild(css);
 }catch(e){try{console.error('e300',e)}catch(_){}}})();
+/* e301 (7 déc 2026, 10 h 57, Jordan) : « pour les coffres tu gardes un système de rareté des items hein ».
+   Les objets bonus des coffres (e300) passent par 4 raretés : Commun (gris), Rare (bleu), Épique (violet), Légendaire (or).
+   On tire d'abord la rareté selon le coffre, puis un objet de cette rareté. Plus le coffre est grand, plus les raretés
+   hautes sortent : jour 70 / 24 / 5,5 / 0,5 %, semaine 45 / 38 / 14 / 3 %, mois 25 / 42 / 26 / 7 %. Le dernier coffre
+   d'une période ajoute un objet au moins Rare. Coffres des chemins et de la tour : table selon l'avancée (étage 100, 300).
+   Chaque objet bonus a le liseré de sa rareté ; bouton « Taux des coffres » sous les coffres des quêtes.
+   Fenêtre des stats de la fiche héros (e300) : plus transparente, bordure fine (« une case transparente sans grosses bordures »).
+   Préfixe r301. Réglages : window.__c301. */
+(function(){try{
+var C=window.__c301={on:1};
+function nf(n){try{return Math.round(+n||0).toLocaleString('fr-FR')}catch(e){return String(n)}}
+var RN={c:'Commun',r:'Rare',e:'Épique',l:'Légendaire'},RC={c:'#a9b3bf',r:'#4aa3ff',e:'#b070ff',l:'#ffb52e'};
+var RT=[{c:70,r:24,e:5.5,l:.5},{c:45,r:38,e:14,l:3},{c:25,r:42,e:26,l:7}];C.RT=RT;
+var EL4=['feu','eau','nature','ether'];
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function sp(ic,n,t){return '<span class="cost"'+(t?' title="'+t+'"':'')+'>'+ic+nf(n)+'</span>'}
+function ess(n){var el=rnd(EL4);if(!S.ess)S.ess={};S.ess[el]=(S.ess[el]||0)+n;return sp(essI(el),n,'Essences '+(EL[el]||el))}
+function gear(r){try{var g=newGear(slotPick(),r);gAdd(g);return '<span class="cost" title="Pièce d’équipement '+(GRN[r]||'')+'"><i class="r301g" style="--g:'+(GRC[r]||'#fff')+'"></i>'+(GRN[r]||'Pièce')+'</span>'}catch(e){return ''}}
+var EGTI=function(){return window.EGTI300||''};
+/* objets par rareté : n = quantités pour jour / semaine / mois */
+var IT={
+ c:[{t:'Éclats de forge',f:function(t){var n=[10,20,40][t];S.trn=(S.trn||0)+n;return sp(TRNI,n,'Éclats de forge')}},
+    {t:'Ordres de balayage',f:function(t){var n=[2,3,4][t];give({tk:n});return rwTxt({tk:n})}},
+    {t:'Poussière d’étoile',f:function(t){var n=[10,20,40][t];give({sd:n});return rwTxt({sd:n})}},
+    {t:'Essences',f:function(t){return ess([5,10,20][t])}}],
+ r:[{t:'Marteau d’Héphaïstos',f:function(t){S.ham=(S.ham||0)+1;return sp(window.HAMI||'',1,'Marteau d’Héphaïstos')}},
+    {t:'Essences (beaucoup)',f:function(t){return ess([15,30,50][t])}},
+    {t:'Ticket Kolizeum',f:function(t){give({kt:1});return rwTxt({kt:1})}},
+    {t:'Pièce d’équipement bleue',f:function(t){return gear(1)}},
+    {t:'Éclats de forge (beaucoup)',f:function(t){var n=[40,80,150][t];S.trn=(S.trn||0)+n;return sp(TRNI,n,'Éclats de forge')}}],
+ e:[{t:'Parchemin d’invocation d’équipement',f:function(t){S.egt=(S.egt||0)+1;return sp(EGTI(),1,'Parchemin d’invocation d’équipement')}},
+    {t:'Clé des liens',f:function(t){var o={};o['sc_'+rnd(EL4)]=1;give(o);return rwTxt(o)}},
+    {t:'Coffre de fragments R',f:function(t){give({cR:1});return rwTxt({cR:1})}},
+    {t:'Pièce d’équipement violette',f:function(t){return gear(2)}},
+    {t:'2 marteaux',f:function(t){S.ham=(S.ham||0)+2;return sp(window.HAMI||'',2,'Marteaux d’Héphaïstos')}}],
+ l:[{t:'3 parchemins d’équipement',f:function(t){S.egt=(S.egt||0)+3;return sp(EGTI(),3,'Parchemins d’invocation d’équipement')}},
+    {t:'Coffre de fragments S',f:function(t){give({cS:1});return rwTxt({cS:1})}},
+    {t:'Pièce d’équipement or',f:function(t){return gear(3)}},
+    {t:'4 marteaux',f:function(t){S.ham=(S.ham||0)+4;return sp(window.HAMI||'',4,'Marteaux d’Héphaïstos')}}]};
+C.IT=IT;
+function tier(t,min){var R=RT[Math.max(0,Math.min(2,t))],K=['c','r','e','l'].filter(function(k){return !min||k!=='c'}),tot=0;K.forEach(function(k){tot+=R[k]});
+  var x=Math.random()*tot;for(var i=0;i<K.length;i++){x-=R[K[i]];if(x<0)return K[i]}return K[K.length-1]}
+function mark(h,k){h=String(h||'').trim();if(!h)return '';
+  return h.replace(/<span class="cost"/g,'<span class="cost r301 r301'+k+'" data-r301="'+RN[k]+'"').replace(/<span class="qeq"/g,'<span class="qeq r301 r301'+k+'"')}
+C.bonus=function(t,n,lst){var out=[],got={};for(var i=0;i<n;i++){var k=tier(t,lst&&i===n-1),L=IT[k],j=0,pk;
+    for(var a=0;a<6;a++){j=Math.floor(Math.random()*L.length);if(!got[k+j])break}got[k+j]=1;pk=L[j];
+    try{var h=mark(pk.f(t),k);if(h)out.push(h)}catch(e){}}
+  return out.length?'<span class="r301w"><i class="r301h">Objets bonus</i>'+out.join('')+'</span>':''};
+
+/* bouton « Taux » à côté des coffres des quêtes */
+function per(){try{return qTab}catch(e){return 'd'}}
+function rates(){var p=per(),t={d:0,w:1,m:2}[p]||0,R=RT[t],nm={d:'du jour',w:'de la semaine',m:'du mois'}[p]||'',n=t===0?1:2;
+  var rows=['c','r','e','l'].map(function(k){return '<div class="r301x" style="--r:'+RC[k]+'"><b>'+RN[k]+'</b><span>'+String(R[k]).replace('.',',')+' %</span><small>'+IT[k].map(function(o){return o.t}).join(' · ')+'</small></div>'}).join('');
+  var w=document.createElement('div');w.id='r301p';w.setAttribute('role','dialog');w.setAttribute('aria-label','Taux des coffres');
+  w.innerHTML='<div class="r301b"><b class="r301t">Coffres '+nm+' : objets bonus</b><p>En plus de ses récompenses, chaque coffre donne '+n+' objet'+(n>1?'s':'')+' bonus tiré'+(n>1?'s':'')+' au sort, et le dernier coffre un de plus, au moins Rare.</p>'+rows+
+    '<p class="r301n">Plus le coffre est grand (jour → semaine → mois), plus les raretés hautes sortent souvent.</p><small class="r301c">Touche pour fermer</small></div>';
+  document.body.appendChild(w)}
+function inject(){try{if(!C.on)return;var sh=document.querySelector('#modal .sheet.qs');if(!sh||sh.querySelector('.r301btn'))return;
+  var L=sh.querySelectorAll('div,p'),at=null;for(var i=0;i<L.length;i++){var e=L[i];if(e.children.length<3&&/coffre toutes les/.test(e.textContent||'')){at=e;break}}if(!at)return;
+  at.insertAdjacentHTML('afterend','<div class="r301bw"><button type="button" class="r301btn" aria-label="Taux des coffres">Taux des coffres</button></div>')}catch(e){}}
+window.addEventListener('click',function(e){try{var p=document.getElementById('r301p');if(p){if(e.target.closest&&e.target.closest('#r301p')){e.stopImmediatePropagation();e.preventDefault();p.remove()}return}
+  var b=e.target.closest&&e.target.closest('#modal .r301btn');if(!b)return;e.stopImmediatePropagation();e.preventDefault();rates()}catch(_){}},true);
+var pend=0;try{new MutationObserver(function(){if(!pend){pend=1;requestAnimationFrame(function(){pend=0;inject();var p=document.getElementById('r301p'),m=document.getElementById('modal');if(p&&(!m||m.hidden||!m.querySelector('.sheet.qs')))p.remove()})}}).observe(document.getElementById('modal'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
+setInterval(inject,1500);
+
+var css=document.createElement('style');css.id='e301';css.textContent=
+ '.r301w{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px;width:100%;margin-top:6px}'+
+ '.r301h{flex:0 0 100%;text-align:center;font-style:normal;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;opacity:.8}'+
+ 'html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal .cost.r301,html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal .qeq.r301,.cost.r301,.qeq.r301{border:2px solid var(--r)!important;border-radius:9px!important;padding:2px 6px 2px 3px!important;background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.08))!important}'+
+ '.r301c{--r:#a9b3bf}.r301r{--r:#4aa3ff}.r301e{--r:#b070ff;box-shadow:0 0 8px rgba(176,112,255,.55)}.r301l{--r:#ffb52e;box-shadow:0 0 10px rgba(255,181,46,.75)}'+
+ '.r301g{display:inline-block;width:14px;height:14px;margin-right:4px;border-radius:4px;background:var(--g);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25);vertical-align:-2px}'+
+ 'html body #modal .sheet.qs .r301bw{display:flex;justify-content:center;margin:4px 0 8px}html body #modal .sheet.qs .r301btn{position:relative;z-index:3;padding:6px 14px;border-radius:999px;border:2px solid #b8862f;background:linear-gradient(#fff3cf,#e9c77a);color:#4a2a06;font:900 12px/1 system-ui,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.35)}'+
+ '#r301p{position:fixed;inset:0;z-index:99980;display:grid;place-items:center;padding:20px;background:rgba(8,6,26,.42);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}'+
+ '#r301p .r301b{width:min(340px,100%);padding:14px;border-radius:18px;background:rgba(20,14,52,.8);border:1.5px solid rgba(255,214,120,.75);box-shadow:0 10px 30px rgba(0,0,0,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:13px/1.4 system-ui,sans-serif}'+
+ '#r301p .r301t{display:block;text-align:center;font:400 18px/1.2 var(--game,Georgia,serif);color:#ffe7a6;margin-bottom:6px}'+
+ '#r301p p{margin:4px 2px 8px;color:#e5ddff;font-size:12px}'+
+ '#r301p .r301x{display:grid;grid-template-columns:1fr auto;gap:0 8px;padding:7px 10px;margin:5px 0;border-radius:10px;border:2px solid var(--r);background:rgba(255,255,255,.05)}'+
+ '#r301p .r301x b{color:var(--r);font-size:15px}#r301p .r301x span{font-weight:900;font-size:15px}#r301p .r301x small{grid-column:1/-1;color:#cfc6ee;font-size:11px}'+
+ '#sb300 .sb300w{border:1px solid rgba(255,232,180,.38)!important;background:rgba(18,12,46,.58)!important;box-shadow:0 8px 24px rgba(0,0,0,.32)!important}'+
+ '#r301p .r301n{font-size:11.5px;color:#cfc6ee}#r301p .r301c{display:block;text-align:center;margin-top:4px;font-size:11px;color:#bdb3e6}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e301',e)}catch(_){}}})();
 
 
 
