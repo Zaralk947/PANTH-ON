@@ -7327,7 +7327,7 @@ function vBag(){
     '<div class="bstat"><span>Invocations <b>'+S.pulls+'</b></span><span>Victoires <b>'+S.wins+'</b></span><span>Étoiles <b>'+stars+'</b></span></div>'}
   else if(bagTab==='chest'){
     var n=S.chests||0,tl=[];var cp=chpGet();[4,0,1,2,3].forEach(function(q){for(var k=0;k<Math.min(cp[q],8)&&tl.length<15;k++)tl.push('<button class="bgt ch" data-act="chest" data-id="'+q+'"><span class="bti">'+CHSV+'</span><em class="chs">'+CSRC[q]+'</em></button>')});while(tl.length<10)tl.push('<div class="bgt e"></div>');
-    h+='<div class="bgrid">'+tl.join('')+'</div><div class="bdet"><span class="bdi">'+CHSV+'</span><div><b>Coffres · '+n+'</b><small>Touche un coffre pour l’ouvrir. Un coffre tombe tous les 10 niveaux (aventure et portails). Les coffres de portail favorisent l’élément du monde : Troie = Feu, Crète = Eau, Enfers = Nature, Olympe = Éther.</small></div></div>'+
+    h+='<div class="bgrid">'+tl.join('')+'</div><div class="bdet"><span class="bdi">'+CHSV+'</span><div><b>Coffres · '+n+'</b><small>Touche un coffre pour l’ouvrir. Un coffre tombe tous les 10 niveaux (aventure et portails). Chacun donne des pièces, de l’EXP, des gemmes, le matériau du chemin, des fragments, 1 pièce d’équipement, des éclats de forge, des essences et 1 objet bonus.</small><button type="button" class="r305btn" data-r305="ch">Contenu et taux</button></div></div>'+
     '<div class="bact"><button class="btn small gold" data-act="chest"'+(n?'':' disabled')+'>Ouvrir 1</button><button class="btn small" data-act="chestall"'+(n?'':' disabled')+'>Tout ouvrir</button></div>'}
   else if(bagTab==='frag'){
     h+=ids.length?'<div class="grid">'+ids.map(function(id){var o=S.heroes[id];return '<div>'+card(id)+'<p class="note" style="text-align:center;margin:4px 0 0">'+FRG+' '+(S.frag[id]||0)+'/'+NEED+' · ×'+o.copies+'</p></div>'}).join('')+'</div>':'<p class="note">Aucun héros pour l’instant.</p>'}
@@ -21633,9 +21633,9 @@ function prev(n){var P=PL[PP],B=window.__bal142||{},k=n,g=Math.round(goldDrop(k)
 function rows(){var cm=clearedMap(),cl=claimed(),L=[],f;for(f=10;f<=PORTMAX;f+=10){var st=(cm[f]||0)>0?(cl[f]?'done':'ok'):'lock';L.push({f:f,st:st})}return L}
 function nOk(){return rows().filter(function(r){return r.st==='ok'}).length}
 function html(){var R=rows(),dn=R.filter(function(r){return r.st==='done'}).length,ok=R.filter(function(r){return r.st==='ok'}).length;
- return '<h3>Coffres de la Tour</h3><p class="ch143sub">Un coffre tous les 10 étages · '+dn+' / '+R.length+' récupérés</p><div class="ch143bar"><b style="width:'+Math.round(dn/R.length*100)+'%"></b></div>'+
+ return '<h3>Coffres de la Tour</h3><p class="ch143sub">Un coffre tous les 10 étages · '+dn+' / '+R.length+' récupérés</p><div class="r305bw"><button type="button" class="r305btn" data-r305="tw">Taux des objets bonus</button></div><div class="ch143bar"><b style="width:'+Math.round(dn/R.length*100)+'%"></b></div>'+
  '<div class="ch143list">'+R.map(function(r){var p=prev(r.f),txt=r.st==='done'?'<small>Récupéré ✔</small>':r.st==='lock'?'<small>Termine l’étage '+r.f+' pour le débloquer</small>':'';
-  return '<div class="ch143r '+r.st+'" data-f="'+r.f+'"><div class="ch143i">'+((typeof CHSV!=='undefined'&&CHSV)||window.CHI||'')+'</div><div class="ch143t"><b>Étage '+r.f+'</b><div>'+rwTxt(p)+'<span class="cost">+ équipement · fragments</span></div>'+txt+'</div>'+
+  return '<div class="ch143r '+r.st+'" data-f="'+r.f+'"><div class="ch143i">'+((typeof CHSV!=='undefined'&&CHSV)||window.CHI||'')+'</div><div class="ch143t"><b>Étage '+r.f+'</b><div>'+rwTxt(p)+'<span class="cost r305t">+ matériau · fragments · 1 pièce d’équipement · éclats · essences · 1 objet bonus</span></div>'+txt+'</div>'+
    '<button class="ch143b" data-act="ch143c" data-id="'+r.f+'"'+(r.st==='ok'?'':' disabled')+'>'+(r.st==='ok'?'Récupérer':r.st==='done'?'Ouvert':'Verrouillé')+'</button></div>'}).join('')+'</div>'+
  (ok>1?'<button class="ch143b ch143all" data-act="ch143all" data-id="">Tout récupérer ('+ok+')</button>':'')+'<button class="close" data-act="closeModal">Fermer</button>'}
 function show(){openModal('<div class="twm ch143">'+html()+'</div>')}
@@ -23999,9 +23999,9 @@ if(typeof afkHtml==='function'){
       '<div class="rd184k"><small>'+(full?'Coffre plein':'Coffre')+'</small><div class="af185bar"><i style="width:'+Math.round(g.h/AFKCAP*100)+'%"></i></div><em>'+afkFmt(g.h)+' / '+AFKCAP+' h</em></div>'+
       '<p class="rd184d">'+(back?'Pendant ton absence, tes héros ont combattu':'Tes héros combattent seuls')+' au niveau '+afkStage()+'. Par heure : <b>'+short(r.xp)+' EXP</b> et <b>'+short(r.gold)+' pièces</b>.</p></div>'+
       '<div class="rd184b">Butin accumulé</div>'+
-      '<div class="rd184w"><div class="rd184g"><div class="afkch">'+ch+'</div><div class="rew"><span title="EXP">'+EXPI+'<u>'+short(g.xp)+'</u></span><span title="Pièces">'+COIN+'<u>'+short(g.gold)+'</u></span>'+(g.tk?'<span title="Ordres de balayage">'+TKI+'<u>'+g.tk+'</u></span>':'')+'</div></div>'+
+      '<div class="rd184w"><div class="rd184g"><div class="afkch">'+ch+'</div><div class="rew"><span title="EXP">'+EXPI+'<u>'+short(g.xp)+'</u></span><span title="Pièces">'+COIN+'<u>'+short(g.gold)+'</u></span>'+(g.tk?'<span title="Ordres de balayage">'+TKI+'<u>'+g.tk+'</u></span>':'')+(window.__afkGear305?window.__afkGear305(g.h):'')+'</div></div>'+
       '<div class="rd184f"><button class="btn gold rdgo" data-act="afkgo"'+(none?' disabled':'')+'>'+(none?'Rien à récupérer':'Récupérer')+'</button>'+
-      '<p class="rdleft">1 pièce d’équipement toutes les 2 h · 1 ordre de balayage toutes les 4 h · le coffre se remplit en '+AFKCAP+' h. Plus tu avances, plus ça monte.</p></div></div>'+
+      '<p class="rdleft">'+(window.__afkH305&&window.__afkH305()?'1 pièce d’équipement toutes les '+window.__afkH305()+' · ':'')+'1 ordre de balayage toutes les 4 h · le coffre se remplit en '+AFKCAP+' h. Plus tu avances, plus ça monte.</p></div></div>'+
       '<p class="rd184x">Touche à côté pour fermer</p></div>'};
 }
 function mark(){try{var w=document.querySelector('#modal .sheet>.af185');if(w&&!w.parentNode.classList.contains('rd184')){w.parentNode.classList.add('rd184')}}catch(e){}}
@@ -29049,8 +29049,8 @@ gDrop=function(n,bk,d){try{if(C.on&&S.pp===4&&!(typeof B!=='undefined'&&B&&!B.ov
   return _gd.apply(this,arguments)};
 var _ac=afkCollect;
 afkCollect=function(){var h=0;try{h=afkH()}catch(e){}var g=_ac.apply(this,arguments);
-  try{if(C.on&&g){var n=Math.max(0,Math.min(12,Math.floor(h/C.afkH+1e-6))),k=0,d=1;try{d=D(afkStage())}catch(e){}var bp=S.pp;S.pp=4;try{for(var i=0;i<n;i++){if(piece(d,0))k++}}finally{S.pp=bp}
-    if(k){g.gear=k;try{save()}catch(e){}setTimeout(function(){try{toast('Butin AFK : + '+k+' pièce'+(k>1?'s':'')+' d’équipement')}catch(e){}},1200)}}}catch(e){}
+  try{if(C.on&&g){var n=Math.max(0,Math.min(12,Math.floor(h/C.afkH+1e-6))),k=0,d=1;try{d=D(afkStage())}catch(e){}var bp=S.pp,gl305=gearList().length,tr305=S.trn||0;S.pp=4;try{for(var i=0;i<n;i++){if(piece(d,0))k++}}finally{S.pp=bp}var kp305=gearList().length-gl305,dt305=(S.trn||0)-tr305;
+    if(k){g.gear=k;try{save()}catch(e){}setTimeout(function(){try{toast('Butin AFK : + '+k+' pièce'+(k>1?'s':'')+' d’équipement'+(kp305<k&&dt305>0?' (sac plein : '+(k-Math.max(0,kp305))+' démontée'+(k-Math.max(0,kp305)>1?'s':'')+', +'+dt305+' éclats de forge)':''))}catch(e){}},1200)}}}catch(e){}
   return g};
 }catch(e){try{console.error('e279',e)}catch(_){}}})();
 /* e280 (5 déc 2026, 16 h 13, Jordan) : les 6 images du Chemin du héros (prompts « Chemin du héros ») posées dans la page :
@@ -30394,7 +30394,7 @@ function bonus(t,n,lst){if(window.__c301&&window.__c301.on&&window.__c301.bonus)
 C.bonus=bonus;
 try{QCT.d[0].trn=QCT.d[0].trn||6}catch(e){}
 try{var _qc=qChest;qChest=function(p,i){var r=_qc.apply(this,arguments);if(!r||!C.on)return r;try{var t={d:0,w:1,m:2}[p]||0,n=t===0?1:2;var lst=0;if(QCT[p]&&+i===QCT[p].length-1){n++;lst=1}var b=bonus(t,n,lst);if(b)r+=' '+b;save()}catch(e){}return r}}catch(e){}
-try{var _co=chestOpen;chestOpen=function(q,n){var r=_co.apply(this,arguments);try{if(C.on&&r&&r.h){var d=0;try{d=bestD()}catch(e){}var t=d>=300?2:d>=100?1:0,k=Math.min(3,Math.max(1,Math.round((n||1)/2)));var b=bonus(t,k);if(b)r.h.push(b)}}catch(e){}return r}}catch(e){}
+try{var _co=chestOpen;chestOpen=function(q,n){var r=_co.apply(this,arguments);try{if(C.on&&r&&r.h){var d=0;try{d=bestD()}catch(e){}var t=d>=300?2:d>=100?1:0,k=Math.max(1,Math.min(60,n||1));var b=bonus(t,k);if(b)r.h.push(b)}}catch(e){}return r}}catch(e){}
 
 /* Parchemin d'invocation d'équipement : une invocation ×1 gratuite */
 function egSl(){var b=document.querySelector('#modal .eg294s.on');var m=b&&/sl:(\d)/.exec(b.getAttribute('data-x26')||'');return m?+m[1]:0}
@@ -30666,6 +30666,119 @@ setInterval(tick,250);
 var css=document.createElement('style');css.id='e304';css.textContent='body.r304>.t302b,body:has(#battle .result)>.t302b{display:none!important}';
 document.head.appendChild(css);
 }catch(e){try{console.error('e304',e)}catch(_){}}})();
+/* e305 (7 déc 2026, 16 h 22, Jordan) : « fais gaffe que ça affiche bien les bonnes choses : quand on prend un coffre, que ce soit bien
+   ces choses-là qui sont dedans. Dans le coffre AFK il n'y a pas les équipements et au final ça me donne des trucs d'équipement ».
+   Ce qui est écrit = ce qui est donné, partout :
+   (1) Coffre AFK : une case « équipement » dans le butin accumulé, avec le vrai nombre (1 pièce toutes les 1 h 30 : réglage e279
+       modifié plus tard, le texte disait encore 2 h). Si le sac est plein, le message de récolte dit combien de pièces ont été
+       démontées en éclats.
+   (2) Coffres de chemin (Sac) : le détail liste le contenu ; bouton « Contenu et taux » avec, pour chaque chemin, ce que donne
+       un coffre (pièces, EXP, gemmes, pierres, matériau, fragments, 1 pièce d'équipement, éclats, essences, 1 objet bonus) et les
+       taux de rareté de l'objet bonus. Un objet bonus par coffre ouvert (avant : 1 à 3 quand on en ouvrait plusieurs).
+   (3) Coffres de la Tour : l'aperçu de chaque coffre cite tout (matériau, éclats, essences, objet bonus) ; bouton « Taux ».
+   (4) Coffres des quêtes : la fenêtre « Taux des coffres » liste aussi le contenu de chaque coffre de la période.
+   (5) Les objets bonus identiques sont regroupés (« Éclats de forge 60 » au lieu de 3 fois 20).
+   Préfixe r305. Réglages : window.__c305. */
+(function(){try{
+var C=window.__c305={on:1};
+function nf(n){try{return Math.round(+n||0).toLocaleString('fr-FR')}catch(e){return String(n)}}
+var RN={c:'Commun',r:'Rare',e:'Épique',l:'Légendaire'},RC={c:'#a9b3bf',r:'#4aa3ff',e:'#b070ff',l:'#ffb52e'},EL4=['feu','eau','nature','ether'];
+function rnd(a){return a[Math.floor(Math.random()*a.length)]}
+function RT(){return (window.__c301&&window.__c301.RT)||[{c:70,r:24,e:5.5,l:.5},{c:45,r:38,e:14,l:3},{c:25,r:42,e:26,l:7}]}
+
+/* ---------- (5) objets bonus regroupés ---------- */
+/* chaque objet : t = nom ; f(t) donne l'objet et renvoie {id, n, chip(n)} pour le regroupement */
+function cost(ic,n){return '<span class="cost">'+ic+nf(n)+'</span>'}
+function rw(o){return rwTxt(o)}
+var IT={
+ c:[{t:'Éclats de forge',f:function(t){var n=[10,20,40][t];S.trn=(S.trn||0)+n;return {id:'trn',n:n,c:function(n){return cost(TRNI,n)}}}},
+    {t:'Ordres de balayage',f:function(t){var n=[2,3,4][t];give({tk:n});return {id:'tk',n:n,c:function(n){return rw({tk:n})}}}},
+    {t:'Poussière d’étoile',f:function(t){var n=[10,20,40][t];give({sd:n});return {id:'sd',n:n,c:function(n){return rw({sd:n})}}}},
+    {t:'Essences',f:function(t){return ess([5,10,20][t])}}],
+ r:[{t:'Marteau d’Héphaïstos',f:function(t){S.ham=(S.ham||0)+1;return {id:'ham',n:1,c:function(n){return cost(window.HAMI||'',n)}}}},
+    {t:'Essences (beaucoup)',f:function(t){return ess([15,30,50][t])}},
+    {t:'Ticket Kolizeum',f:function(t){give({kt:1});return {id:'kt',n:1,c:function(n){return rw({kt:n})}}}},
+    {t:'Pièce d’équipement bleue',f:function(t){return gear(1)}},
+    {t:'Éclats de forge (beaucoup)',f:function(t){var n=[40,80,150][t];S.trn=(S.trn||0)+n;return {id:'trn',n:n,c:function(n){return cost(TRNI,n)}}}}],
+ e:[{t:'Parchemin d’invocation d’équipement',f:function(t){S.egt=(S.egt||0)+1;return {id:'egt',n:1,c:function(n){return cost(window.EGTI300||'',n)}}}},
+    {t:'Clé des liens',f:function(t){var k='sc_'+rnd(EL4),o={};o[k]=1;give(o);return {id:k,n:1,c:function(n){var p={};p[k]=n;return rw(p)}}}},
+    {t:'Coffre de fragments R',f:function(t){give({cR:1});return {id:'cR',n:1,c:function(n){return rw({cR:n})}}}},
+    {t:'Pièce d’équipement violette',f:function(t){return gear(2)}},
+    {t:'2 marteaux',f:function(t){S.ham=(S.ham||0)+2;return {id:'ham',n:2,c:function(n){return cost(window.HAMI||'',n)}}}}],
+ l:[{t:'3 parchemins d’équipement',f:function(t){S.egt=(S.egt||0)+3;return {id:'egt',n:3,c:function(n){return cost(window.EGTI300||'',n)}}}},
+    {t:'Coffre de fragments S',f:function(t){give({cS:1});return {id:'cS',n:1,c:function(n){return rw({cS:n})}}}},
+    {t:'Pièce d’équipement or',f:function(t){return gear(3)}},
+    {t:'4 marteaux',f:function(t){S.ham=(S.ham||0)+4;return {id:'ham',n:4,c:function(n){return cost(window.HAMI||'',n)}}}}]};
+C.IT=IT;
+function ess(n){var el=rnd(EL4);if(!S.ess)S.ess={};S.ess[el]=(S.ess[el]||0)+n;return {id:'ess_'+el,n:n,c:function(n){return '<span class="cost" title="Essences '+(EL[el]||el)+'">'+essI(el)+nf(n)+'</span>'}}}
+function gear(r){gAdd(newGear(slotPick(),r));return {id:'g'+r,n:1,c:function(n){return '<span class="cost" title="Pièce d’équipement '+(GRN[r]||'')+'"><i class="r301g" style="--g:'+(GRC[r]||'#fff')+'"></i>'+(GRN[r]||'Pièce')+(n>1?' ×'+n:'')+'</span>'}}}
+function tier(t,min){var R=RT()[Math.max(0,Math.min(2,t))],K=['c','r','e','l'].filter(function(k){return !min||k!=='c'}),tot=0;K.forEach(function(k){tot+=R[k]});
+  var x=Math.random()*tot;for(var i=0;i<K.length;i++){x-=R[K[i]];if(x<0)return K[i]}return K[K.length-1]}
+function mark(h,k){return String(h||'').trim().replace(/<span class="cost"/g,'<span class="cost r301 r301'+k+'" data-r301="'+RN[k]+'"')}
+function bonus(t,n,lst){if(C.sim)return '';var agg={},order=[];for(var i=0;i<n;i++){var k=tier(t,lst&&i===n-1),L=IT[k],pk=L[Math.floor(Math.random()*L.length)];
+    try{var o=pk.f(t);if(!o)continue;var key=k+'|'+o.id;if(!agg[key]){agg[key]={k:k,n:0,c:o.c};order.push(key)}agg[key].n+=o.n}catch(e){}}
+  order.sort(function(a,b){return 'lerc'.indexOf(agg[a].k)-'lerc'.indexOf(agg[b].k)});
+  var out=order.map(function(key){var a=agg[key];return mark(a.c(a.n),a.k)}).join('');
+  return out?'<span class="r301w"><i class="r301h">Objet'+(n>1?'s':'')+' bonus</i>'+out+'</span>':''}
+C.bonus=bonus;
+function hook(){try{if(window.__c301&&window.__c301.bonus!==bonus)window.__c301.bonus=bonus}catch(e){}}
+hook();setTimeout(hook,0);
+
+/* ---------- (1) AFK : vrai nombre de pièces d'équipement ---------- */
+function afkStep(){try{return window.__c279&&window.__c279.on?window.__c279.afkH:0}catch(e){return 0}}
+window.__afkH305=function(){var h=afkStep();if(!h)return '';var m=Math.round(h*60);return Math.floor(m/60)+' h'+(m%60?' '+('0'+(m%60)).slice(-2):'')};
+window.__afkGear305=function(h){try{var st=afkStep();if(!C.on||!st)return '';var n=Math.max(0,Math.min(12,Math.floor(h/st+1e-6)));if(!n)return '';
+  return '<span title="Pièces d’équipement (démontées en éclats de forge si le sac est plein)">'+gIcon(0,1)+'<u>'+n+'</u></span>'}catch(e){return ''}};
+
+/* ---------- (2)(3)(4) fenêtres « contenu et taux » ---------- */
+function rates(t){var R=RT();return ['c','r','e','l'].map(function(k){return '<div class="r301x" style="--r:'+RC[k]+'"><b>'+RN[k]+'</b><span>'+String(R[t][k]).replace('.',',')+' %</span><small>'+IT[k].map(function(o){return o.t}).join(' · ')+'</small></div>'}).join('')}
+function tAt(d){return d>=300?2:d>=100?1:0}
+var TN=['avant le niveau 100','du niveau 100 au 299','à partir du niveau 300'],TW=['avant l’étage 100','de l’étage 100 au 299','à partir de l’étage 300'];
+/* simulation d'un coffre (sans rien garder) pour afficher les vraies quantités fixes */
+function sim(q){var keys=Object.keys(S),snap={},r={},sv=save,ts=toast,af=addFrag,ga=gAdd;keys.forEach(function(k){try{snap[k]=JSON.stringify(S[k])}catch(e){}});C.sim=1;
+  try{save=function(){};toast=function(){};addFrag=function(){};gAdd=function(){return null};
+    var a={g:S.gold||0,x:S.exp||0,gm:S.gems||0,st:S.stone||0,m:JSON.stringify(S.mat||{})};chestOpen(q,1);
+    r={g:(S.gold||0)-a.g,x:(S.exp||0)-a.x,gm:(S.gems||0)-a.gm,st:(S.stone||0)-a.st,mat:0};var m0=JSON.parse(a.m),m1=S.mat||{};
+    Object.keys(m1).forEach(function(k){var d=(m1[k]||0)-(m0[k]||0);if(d>0){r.mat+=d;r.mk=k}})}catch(e){}
+  finally{save=sv;toast=ts;addFrag=af;gAdd=ga;C.sim=0;
+    Object.keys(S).forEach(function(k){if(!(k in snap)){delete S[k];return}var j;try{j=JSON.stringify(S[k])}catch(e){return}if(j!==snap[k])S[k]=JSON.parse(snap[k])})}
+  return r}
+C.sim0=sim;
+function pathRow(q){try{var r=sim(q),L=[];
+  if(r.g>0)L.push(nf(r.g)+' pièces');if(r.x>0)L.push(nf(r.x)+' EXP');if(r.gm>0)L.push(nf(r.gm)+' gemmes');if(r.st>0)L.push(r.st+' pierre'+(r.st>1?'s':'')+' de dépassement');
+  if(r.mat>0)L.push(nf(r.mat)+' '+((typeof matBy==='function'&&matBy(r.mk))?matBy(r.mk).n:'matériaux'));
+  L.push('fragments de héros','1 pièce d’équipement avec des éclats de forge et des essences','1 objet bonus');
+  return '<div class="r305c"><b>'+(q<4?(CHROOM[q]?CHROOM[q].n:CSRC[q]):'Histoire')+'</b><small>'+L.join(' · ')+'</small></div>'}catch(e){return ''}}
+function popup(title,intro,body,t,tw){var w=document.createElement('div');w.id='r301p';w.setAttribute('data-r305','1');w.setAttribute('role','dialog');w.setAttribute('aria-label',title);
+  w.innerHTML='<div class="r301b"><b class="r301t">'+title+'</b><p>'+intro+'</p>'+body+'<p class="r301n">Objet bonus ('+(tw?TW:TN)[t]+', ton avancée actuelle) :</p>'+rates(t)+'<small class="r301c">Touche pour fermer</small></div>';
+  document.body.appendChild(w)}
+function openCh(){var d=1;try{d=bestD()}catch(e){}popup('Contenu des coffres','Chaque coffre ouvert donne tout ceci (pour 1 coffre, selon le chemin d’où il vient ; les quantités montent avec ton avancée) :',[4,0,1,2,3].map(pathRow).join(''),tAt(d))}
+function openTw(){var d=1;try{d=bestD()}catch(e){}popup('Coffres de la Tour','Chaque coffre donne les pièces, l’EXP et les gemmes affichées, plus le matériau de l’Olympe, des fragments, 1 pièce d’équipement avec des éclats de forge et des essences, et 1 objet bonus. La rareté de l’objet bonus dépend de l’étage du coffre.','',tAt(d),1)}
+window.addEventListener('click',function(e){try{var b=e.target.closest&&e.target.closest('.r305btn');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
+  if(document.getElementById('r301p'))return;var k=b.getAttribute('data-r305');if(k==='ch')openCh();else if(k==='tw')openTw()}catch(_){}},true);
+/* fermeture de nos fenêtres (e301 ne ferme la sienne que dans les quêtes) */
+window.addEventListener('click',function(e){try{var p=document.getElementById('r301p');if(p&&p.getAttribute('data-r305')&&e.target.closest&&e.target.closest('#r301p')){e.stopImmediatePropagation();e.preventDefault();p.remove()}}catch(_){}},true);
+
+/* (4) quêtes : contenu de chaque coffre dans « Taux des coffres » */
+function qLine(c,i,p){var L=[];if(c.g)L.push('pièces et EXP');if(c.gm)L.push(nf(c.gm)+' gemmes');if(c.st)L.push(c.st+' pierre'+(c.st>1?'s':'')+' de dépassement');
+  if(c.ecl)L.push(c.ecl+' éclair'+(c.ecl>1?'s':'')+' d’invocation');if(c.trn)L.push(nf(c.trn)+' éclats de forge');if(c.ham)L.push(c.ham+' marteau'+(c.ham>1?'x':''));
+  if(c.mat)L.push(nf(c.mat)+' matériaux');if(c.frag)L.push(c.frag+' fragments');if(c.eq)L.push(c.eq+' pièce'+(c.eq>1?'s':'')+' d’équipement (+ éclats et essences)');
+  var t={d:0,w:1,m:2}[p]||0,n=(t===0?1:2)+(i===QCT[p].length-1?1:0);L.push(n+' objet'+(n>1?'s':'')+' bonus'+(i===QCT[p].length-1?' (dont 1 au moins Rare)':''));
+  return '<div class="r305c"><b>Coffre '+(i+1)+'</b><small>'+L.join(' · ')+'</small></div>'}
+function qInject(){try{var p=document.getElementById('r301p');if(!p||p.getAttribute('data-r305')||p.querySelector('.r305q'))return;var per='d';try{per=qTab}catch(e){}
+  var L=QCT[per];if(!L)return;var box=document.createElement('div');box.className='r305q';box.innerHTML='<p class="r301n">Contenu de chaque coffre :</p>'+L.map(function(c,i){return qLine(c,i,per)}).join('');
+  var first=p.querySelector('.r301x');if(first)first.parentNode.insertBefore(box,first);var lab=document.createElement('p');lab.className='r301n';lab.textContent='Rareté des objets bonus :';box.appendChild(lab)}catch(e){}}
+try{new MutationObserver(qInject).observe(document.body,{childList:true})}catch(e){}
+
+var css=document.createElement('style');css.id='e305';css.textContent=
+ '.r305btn{display:inline-block;margin:6px auto 0;padding:6px 14px;border-radius:999px;border:2px solid #b8862f;background:linear-gradient(#fff3cf,#e9c77a);color:#4a2a06;font:900 12px/1 system-ui,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.3)}'+
+ '.r305bw{display:flex;justify-content:center;margin:0 0 8px}'+
+ '.ch143 .ch143t .cost.r305t{white-space:normal!important}'+
+ '#r301p .r305c{display:grid;gap:1px;padding:6px 9px;margin:4px 0;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,232,180,.25);text-align:left}'+
+ '#r301p .r305c b{color:#ffe08a;font-size:13px}#r301p .r305c small{color:#e3dcff;font-size:11.5px;line-height:1.35}'+
+ '#r301p .r301b{max-height:calc(100vh - 40px);overflow:auto}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e305',e)}catch(_){}}})();
 
 
 
