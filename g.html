@@ -20893,19 +20893,23 @@ function ensure(){if(!M.r)return Promise.resolve(false);if(M.a&&Date.now()<M.exp
 function rest(path,o){o=o||{};return ensure().then(function(ok){if(!ok)throw new Error('auth');return api(path,o)}).then(function(r){
   if(r.s===401&&!o._r){M.exp=0;o._r=1;return rest(path,o)}return r})}
 /* ---------- compte ---------- */
-function auth(mode,pseudo,pw){return auth0_311(mode,pseudo,pw).then(function(r){if(r&&r.net311)return new Promise(function(ok){setTimeout(ok,1500)}).then(function(){return auth0_311(mode,pseudo,pw)});return r})}
+function authR312(mode,pseudo,pw){return auth0_311(mode,pseudo,pw).then(function(r){if(r&&r.net311)return new Promise(function(ok){setTimeout(ok,1500)}).then(function(){return auth0_311(mode,pseudo,pw)});return r})}
+function auth(mode,pseudo,pw){return authR312(mode,pseudo,pw).then(function(r){
+  if(mode==='up'&&r&&r.taken312)return authR312('in',pseudo,pw).then(function(r2){return r2&&r2.ok?r2:(r2&&r2.bad312?{err:'Le pseudo « '+esc(pseudo)+' » a déjà un compte, et ce n’est pas son mot de passe. Si c’est le tien, retape ton mot de passe ; sinon choisis un autre pseudo.',raw312:1,d312:'422 puis 400'}:r2)});
+  if(mode==='in'&&r&&r.bad312&&pw!==pw.trim()&&pw.trim().length>=6)return authR312('in',pseudo,pw.trim());
+  return r}).then(function(r){try{if(r&&r.err){if(!r.raw312)r.err=esc(r.err);r.raw312=1;r.err+='<small class="e312d">Diagnostic : '+esc(mode+' · '+(r.d312||'?')+' · '+(navigator.onLine===false?'hors ligne':'en ligne'))+'</small>'}}catch(e){}return r})}
 function auth0_311(mode,pseudo,pw){
   var b=JSON.stringify(mode==='up'?{email:mail(pseudo),password:pw,data:{pseudo:pseudo}}:{email:mail(pseudo),password:pw});
-  return api(mode==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{m:'POST',noauth:1,b:b,to:25000}).then(function(r){
+  return api(mode==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{m:'POST',noauth:1,b:b,to:15000}).then(function(r){
     if(r.s>=200&&r.s<300&&r.j&&r.j.access_token){M.pseudo=pseudo;setSess(r.j);return{ok:1}}
     if(r.s>=200&&r.s<300&&r.j&&!r.j.access_token)return{err:'Le serveur demande encore une confirmation par email. Il faut désactiver « Confirm email » dans Supabase (Authentication › Sign In / Providers › Email).'};
     var c=String(r.j&&(r.j.error_code||r.j.code||'')||'')+' '+String(r.j&&(r.j.msg||r.j.message||r.j.error_description||'')||'');
-    if(/already|exists|registered/i.test(c))return{err:'Ce pseudo est déjà pris. Choisis-en un autre, ou connecte-toi si c’est le tien.'};
-    if(/invalid_credentials|Invalid login/i.test(c))return{err:'Pseudo ou mot de passe incorrect.'};
+    if(/already|exists|registered/i.test(c))return{taken312:1,d312:r.s+' déjà pris',err:'Ce pseudo est déjà pris. Choisis-en un autre, ou connecte-toi si c’est le tien.'};
+    if(/invalid_credentials|Invalid login/i.test(c))return{bad312:1,d312:r.s+' identifiants',err:'Pseudo ou mot de passe incorrect. Pas encore de compte ? Touche « Créer un compte » en haut.'};
     if(/weak|at least|short/i.test(c))return{err:'Mot de passe trop court : 6 caractères minimum.'};
     if(r.s===429||/rate/i.test(c))return{err:'Trop d’essais. Patiente une minute puis réessaie.'};
     if(/signup.*disabled|disabled/i.test(c))return{err:'Les inscriptions sont fermées sur le serveur.'};
-    return{err:'Le serveur a refusé la demande ('+r.s+(c.trim()?' : '+c.trim().slice(0,140):'')+').'}},function(e){return{net311:1,err:'Serveur injoignable ('+String(e&&e.name||'réseau')+'). Vérifie ta connexion, puis réessaie.'}})}
+    return{d312:r.s+' '+c.trim().slice(0,60),err:'Le serveur a refusé la demande ('+r.s+(c.trim()?' : '+c.trim().slice(0,140):'')+'). Tu peux jouer sans compte en attendant : ta partie est gardée sur cet appareil.'}},function(e){return{net311:1,d312:'réseau '+String(e&&e.name||''),err:(navigator.onLine===false?'Tu n’as pas de connexion internet.':'Le serveur de comptes ne répond pas.')+' Réessaie, ou joue sans compte : ta partie est gardée sur cet appareil et ira sur ton compte plus tard.'}})}
 function logout(){var go=function(){M.a=M.r=null;M.uid=null;M.pseudo=null;M.dirty=0;M.skip=0;mput();RELOAD=1;location.reload()};
   if(M.dirty&&M.r)flush().then(go,go);else go()}
 /* ---------- sauvegarde locale <-> serveur ---------- */
@@ -20981,14 +20985,14 @@ function loginHtml(msg,busyB){var up=TAB==='up';
    '<p class="jz8m" id="jz8m">'+(msg||'')+'</p>'+
    '<button type="submit" class="jz8go2" data-act="jz8go"'+(busyB?' disabled':'')+'>'+(busyB?'Un instant…':(up?'Créer mon compte':'Se connecter'))+'</button></form>'+
    (up?'<p class="jz8n">Il n’y a pas de récupération de mot de passe (pas d’email) : note-le bien.</p>':'')+
-   '<button class="jz8lk" data-act="jz8skip">Jouer sans compte</button></div>'}
+   '<button class="jz8lk e312b" data-act="jz8skip">Jouer sans compte<small>Ta partie reste sur cet appareil. Tu pourras créer ton compte plus tard.</small></button></div>'}
 function showLogin(msg){ov(loginHtml(msg));var u=document.getElementById('jz8u');if(u&&!u.value)setTimeout(function(){try{u.focus()}catch(e){}},50)}
-function submit(){var u=((document.getElementById('jz8u')||{}).value||'').trim(),w=(document.getElementById('jz8w')||{}).value||'',w2=document.getElementById('jz8w2'),up=TAB==='up';
+function submit(){if(window.__b312)return;var u=((document.getElementById('jz8u')||{}).value||'').trim(),w=(document.getElementById('jz8w')||{}).value||'',w2=document.getElementById('jz8w2'),up=TAB==='up';
   var bad=!okPseudo(u)?'Pseudo : 3 à 16 caractères (lettres, chiffres, _ ou -).':w.length<6?'Mot de passe : 6 caractères minimum.':(up&&w2&&w2.value!==w)?'Les deux mots de passe sont différents.':'';
   if(bad){var m=document.getElementById('jz8m');if(m)m.textContent=bad;return}
-  M.last=u;var keepU=u;ov(loginHtml('',1));var ui=document.getElementById('jz8u');if(ui)ui.value=keepU;
-  auth(up?'up':'in',u,w).then(function(r){
-    if(!r.ok){ov(loginHtml(esc(r.err)));var ui2=document.getElementById('jz8u');if(ui2)ui2.value=keepU;return}
+  M.last=u;var keepU=u;window.__b312=1;setTimeout(function(){window.__b312=0},45000);ov(loginHtml('',1));var ui=document.getElementById('jz8u');if(ui)ui.value=keepU;
+  auth(up?'up':'in',u,w).then(function(r){window.__b312=0;
+    if(!r.ok){ov(loginHtml(r.raw312?r.err:esc(r.err)));var ui2=document.getElementById('jz8u');if(ui2)ui2.value=keepU;return}
     M.skip=0;M.dirty=M.dirty||0;mput();
     ov('<div class="jz8cd"><div class="jz8t">Connecté</div><p class="jz8p">Synchronisation de ta partie…</p><div class="jz8sp"></div></div>');
     return pull().then(function(){if(!RELOAD&&!CF){ovClose();pushProf();try{toast('Connecté : '+M.pseudo)}catch(e){}if(accOpen)acc()}},function(){ST='off';ovClose();try{toast('Connecté. La synchronisation se fera dès que possible.')}catch(e){}})})}
@@ -31147,6 +31151,21 @@ var css=document.createElement('style');css.id='e311';css.textContent=
  '.ch277ai .ch311t .cur{width:20px!important;height:20px!important;margin:0!important}';
 document.head.appendChild(css);
 }catch(e){try{console.error('e311',e)}catch(_){}}})();
+/* e312 (8 déc 2026, 0 h 28, Jordan) : « débrouille-toi mais faut que ça marche chez tout le monde » (un ami n'arrive pas à se connecter, cause inconnue).
+   Les retouches sont dans e128 (posées par mk312) :
+   - « Créer un compte » avec un pseudo qui existe déjà : le jeu essaie tout seul de se connecter avec ce mot de passe ;
+   - « Connexion » refusée : second essai sans les espaces autour du mot de passe, message qui dit quoi faire ;
+   - serveur muet : 15 s puis un second essai, message clair, et dans tous les cas un vrai bouton « Jouer sans compte »
+     (la partie reste sur l'appareil et se range sur le compte le jour où il est créé) ;
+   - une ligne de diagnostic (code de la réponse) sous le message, à envoyer en capture.
+   Ici : le style du bouton. Préfixe e312. */
+(function(){try{
+var css=document.createElement('style');css.id='e312';css.textContent=
+ '.jz8lk.e312b{display:block;width:100%;margin-top:12px;padding:11px 10px;border:2px solid #b98a2e;border-radius:12px;background:linear-gradient(#fff6dc,#f1d894);color:#4a2f08;text-decoration:none;font:400 16px var(--game,Georgia,serif);box-shadow:0 2px 0 #8a6218}'+
+ '.jz8lk.e312b small{display:block;margin-top:2px;font:600 11px/1.25 var(--ui,system-ui);color:#6a4a14;opacity:.9}'+
+ '.e312d{display:block;margin-top:4px;font:600 10px var(--ui,system-ui);color:#7a6a55;word-break:break-word}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e312',e)}catch(_){}}})();
 
 
 
