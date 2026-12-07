@@ -30988,6 +30988,18 @@ setInterval(sch,1500);
 var css=document.createElement('style');css.id='e308';css.textContent='.c308t{position:relative}';
 document.head.appendChild(css);
 }catch(e){try{console.error('e308',e)}catch(_){}}})();
+/* e309 (7 déc 2026, 16 h 33, Jordan) : « En position d'ultime, Poséidon : mets-le en position d'ultime » (écran de l'Invocation ultime,
+   héros de l'événement). Le grand personnage de l'Invocation ultime prend sa pose d'ultime (a/pose_<id>.webp) quand elle existe,
+   avec une légère respiration. Préfixe u309. Réglages : window.__c309. */
+(function(){try{
+var C=window.__c309={on:1};
+try{var _vs=vSummon;vSummon=function(){var h=_vs.apply(this,arguments);try{if(C.on&&typeof h==='string'&&h.indexOf('smEv')>=0){h=h.replace(/(<button class="smNh"[^>]*><img )alt="([^"]*)" src="a\/h_([a-z0-9_]+)\.webp"/,function(m,a,al,id){return window.POSE36&&POSE36[id]?a+'class="u309" alt="'+al+'" src="a/pose_'+id+'.webp"':m})}}catch(e){}return h}}catch(e){}
+var css=document.createElement('style');css.id='e309';css.textContent=
+ '.smEv .smNh img.u309{object-fit:contain;transform-origin:50% 90%;animation:u309b 3.6s ease-in-out infinite;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}'+
+ '@keyframes u309b{0%,100%{transform:translateY(0) scale(1.04)}50%{transform:translateY(-4px) scale(1.055)}}'+
+ '@media (prefers-reduced-motion:reduce){.smEv .smNh img.u309{animation:none}}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e309',e)}catch(_){}}})();
 
 
 
