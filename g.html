@@ -13140,7 +13140,7 @@ window.doPullEv=doPullEv;window.__evRoll=evRoll;window.__elT={roll:function(e){r
 function doPullEv(n){
   if(!evActive()){toast('L’événement est terminé');SMEL19.ev=0;render();return}
   n=n===1?1:NSUM;var cost=n===1?SUMC1:SUMCOST;
-  if((S.ecl||0)>=n)S.ecl-=n;else{if(S.gems<cost){toast('Pas assez d’éclairs ni de gemmes');return}S.gems-=cost}
+  if((S.tss||0)>=n)S.tss-=n;else{if(S.gems<cost){toast('Pas assez de tickets SS ni de gemmes');return}S.gems-=cost}
   var res=[],nres={};
   for(var i=0;i<n;i++){
     var frc=evP().ss>=EVP-1,r=evRoll();
@@ -13203,7 +13203,7 @@ ratesHtml=function(){
   var p=S.pity,bw=bnWeek(),bf=bnId(),pF=.35+.65/nP,pO=.65/nP;
   return tit+grid([['R',88],['S',8],['SP',4]])+
    '<div class="qhead"><span>Garanties (compteurs en cours)</span></div><div class="pity">'+pbar('S ou +','S',p.s,20)+pbar('S+ ou +','SP',p.sp,40)+'</div>'+
-   '<p class="note rtn2">À la garantie « S ou + » : un S ou un S+ (25 % de S+). À la garantie « S+ ou + » : un S+ à coup sûr. Les compteurs se remettent à zéro quand tu obtiens la rareté correspondante. Les héros SS ne sortent plus ici : ils s’obtiennent pendant les événements, dans l’onglet « Invocation d’événement ».</p>'+
+   '<p class="note rtn2">À la garantie « S ou + » : un S ou un S+ (25 % de S+). À la garantie « S+ ou + » : un S+ à coup sûr. Les compteurs se remettent à zéro quand tu obtiens la rareté correspondante. Les héros SS ne sortent plus ici : ils s’obtiennent pendant les événements, dans l’onglet « Invocation ultime ».</p>'+
    '<div class="qhead"><span>S+ en vedette (ton choix)</span></div>'+
    '<div class="rtb"><span class="rtbp">'+portrait(bf,1)+'</span><p><b>'+H[bf].n+'</b> est ton S+ en vedette : quand tu obtiens un S+, il y a <b>'+Math.round(pF*100)+' %</b> de chances que ce soit lui (au lieu de '+Math.round(100/nP)+' %). Touche son portrait sur l’écran d’invocation pour en choisir un autre quand tu veux.</p></div>'+
    '<div class="qhead"><span>Probabilité par héros (à chaque tirage)</span></div><div class="rtl">'+
@@ -24319,7 +24319,7 @@ function scan(){try{
       d.innerHTML='<div><i>1</i>Choisis un héros</div><div><i>2</i>Il combat seul</div><div><i>3</i>3 duels contre son écho</div>';sh.insertBefore(d,g)}
     else if(has(sh,':scope>.rtg')&&has(sh,':scope>.pity')){sh._s188=1;sh.classList.add('tx188');var n=sh.querySelector(':scope>p.rtn2');
       if(n&&/garantie/.test(n.textContent)){var ul=document.createElement('ul');ul.className='tx188l';
-        ul.innerHTML='<li><i></i><span>Garantie « S ou + » : un S, ou un S+ une fois sur quatre.</span></li><li><i></i><span>Garantie « S+ ou + » : un S+ à coup sûr.</span></li><li><i></i><span>Un compteur repart de zéro dès que tu obtiens cette rareté.</span></li><li><i></i><span>Les héros SS se gagnent pendant les événements, dans l’onglet « Invocation d’événement ».</span></li>';
+        ul.innerHTML='<li><i></i><span>Garantie « S ou + » : un S, ou un S+ une fois sur quatre.</span></li><li><i></i><span>Garantie « S+ ou + » : un S+ à coup sûr.</span></li><li><i></i><span>Un compteur repart de zéro dès que tu obtiens cette rareté.</span></li><li><i></i><span>Les héros SS se gagnent pendant les événements, dans l’onglet « Invocation ultime ».</span></li>';
         n.parentNode.insertBefore(ul,n);n.style.display='none'}}
   }
   /* Boss mondial : le fond est l'arène de l'élément du boss de la semaine (feu, eau, nature, éther), assombrie pour lire le texte */
@@ -29162,7 +29162,7 @@ function load(quiet){var M=me();if(!M)return Promise.resolve();if(!quiet){F.busy
     return ids.length?R('/rest/v1/profiles?select=id,pseudo,power,stage,updated_at&id=in.('+ids.join(',')+')').then(chk).then(function(p){(p||[]).forEach(function(x){F.prof[x.id]=x})},function(){}):null})
   .then(function(){F.err='';F.t=Date.now()},function(e){F.err=/tables/.test(String(e&&e.message))?'tables':'off'})
   .then(function(){F.busy=0;paint();dot()})}
-C.load=load;
+C.load=load;C.paint=function(){paint()};
 function rel(id){if(F.list.some(function(x){return x.id===id}))return 'ami';if(F.sent.some(function(x){return x.id===id}))return 'env';if(F.req.some(function(x){return x.id===id}))return 'rec';return ''}
 function ago(t){try{var m=Math.max(0,(Date.now()-new Date(t).getTime())/6e4);if(m<10)return 'en ligne';if(m<60)return 'vu il y a '+Math.round(m)+' min';if(m<1440)return 'vu il y a '+Math.round(m/60)+' h';return 'vu il y a '+Math.round(m/1440)+' j'}catch(e){return ''}}
 function row(x,btn){var p=F.prof[x.id]||x,nm=p.pseudo||x.pseudo||'?',sub=[];if(p.stage)sub.push('Histoire '+kfmt(p.stage));if(p.power)sub.push('Puissance '+kfmt(Math.round(p.power)));if(p.updated_at)sub.push(ago(p.updated_at));
@@ -29186,7 +29186,7 @@ function html(){var M=me(),GV=C.GV,h='<div class="fr282"><div class="fr282h"><bu
       h+=row(x,F.conf===x.id?'<span class="fr282q">Retirer ?</span><button type="button" class="fr282btn r" data-fr282="del" data-id="'+esc(x.id)+'">Oui</button><button type="button" class="fr282btn n" data-fr282="noconf">Non</button>':
         '<button type="button" class="fr282btn '+(s?'d':'b')+'" data-fr282="send" data-id="'+esc(x.id)+'"'+(s?' disabled':'')+'>'+(s?'Envoyé ✓':'Envoyer '+FPI+GV)+'</button><button type="button" class="fr282m" data-fr282="conf" data-id="'+esc(x.id)+'" aria-label="Retirer '+esc(x.pseudo)+'">×</button>')});
     if(F.sent.length){h+=sec('Demandes envoyées ('+F.sent.length+')');F.sent.forEach(function(x){h+=row(x,'<span class="fr282w">En attente</span><button type="button" class="fr282btn n" data-fr282="ref" data-id="'+esc(x.id)+'">Annuler</button>')})}
-    h+=sec('Ajouter un ami')+'<form class="fr282s" id="fr282f" autocomplete="off"><input id="fr282i" maxlength="16" placeholder="Pseudo de ton ami" value="'+esc(F.q)+'" autocapitalize="off" spellcheck="false"><button type="submit" class="fr282btn b">Chercher</button></form>';
+    if(window.__sug306)h+=window.__sug306(sec,row,rel);h+=sec('Ajouter un ami')+'<form class="fr282s" id="fr282f" autocomplete="off"><input id="fr282i" maxlength="16" placeholder="Pseudo de ton ami" value="'+esc(F.q)+'" autocapitalize="off" spellcheck="false"><button type="submit" class="fr282btn b">Chercher</button></form>';
     F.res.forEach(function(x){var st=rel(x.id);h+=row(x,st==='ami'?'<span class="fr282w">Déjà ami</span>':st==='env'?'<span class="fr282w">Demande envoyée</span>':st==='rec'?'<button type="button" class="fr282btn g" data-fr282="acc" data-id="'+esc(x.id)+'">Accepter</button>':'<button type="button" class="fr282btn g" data-fr282="add" data-id="'+esc(x.id)+'" data-ps="'+esc(x.pseudo)+'">Ajouter</button>')});
     if(F.searched&&!F.res.length)h+='<p class="fr282n">Personne avec ce pseudo.</p>'}
   h+='<p class="fr282foot">Chaque ami peut t’envoyer '+GV+' pièces d’amis par jour. Elles serviront bientôt à des invocations d’amitié.</p>';
@@ -30779,6 +30779,81 @@ var css=document.createElement('style');css.id='e305';css.textContent=
  '#r301p .r301b{max-height:calc(100vh - 40px);overflow:auto}';
 document.head.appendChild(css);
 }catch(e){try{console.error('e305',e)}catch(_){}}})();
+/* e306 (7 déc 2026, 16 h 33 → 16 h 40, Jordan) :
+   (1) « Invocation ultime » : l'onglet « Invocation d'événement » est renommé ; il se paie en Tickets SS (S.tss), puis en gemmes si
+       on n'en a pas assez. Les tickets se gagnent pendant l'événement (1re victoire de chaque étape : 1, étape 5 : 3, étape 10 : 5)
+       et à la boutique de perles de l'événement (5 par événement). Compteur en haut à gauche, comme les éclairs.
+   (2) Portail des liens : les clés s'affichent en haut à gauche, comme les éclairs (même pastille).
+   (3) Boss seul (Boss mondial…) : au milieu du terrain dans la préparation (case du milieu, comme le 2 d'une formation 3-2).
+   (4) Amis : pastille rouge sur le bouton Amis dès qu'il y a une demande (ou un cadeau), vérifiée chaque seconde et rechargée
+       toutes les minutes ; « Suggestions d'amis » : les joueurs actifs récemment, avec « Ajouter ».
+   (5) Coffres : éclairs d'invocation rares et aléatoires parmi les objets bonus (Épique : 1 éclair ; Légendaire : 2 éclairs).
+   Préfixe x306. Réglages : window.__c306. */
+(function(){try{
+var C=window.__c306={on:1,ev:[1,3,5],shop:{c:120,lim:5}};
+function nf(n){try{return Math.round(+n||0).toLocaleString('fr-FR')}catch(e){return String(n)}}
+var TSSI='<svg class="cur tss306" viewBox="0 0 64 64" aria-label="Ticket SS"><defs><linearGradient id="tss306g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8"/><stop offset=".45" stop-color="#ffc94a"/><stop offset="1" stop-color="#e0882a"/></linearGradient><linearGradient id="tss306h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8ad8"/><stop offset=".5" stop-color="#a77bff"/><stop offset="1" stop-color="#6fd6ff"/></linearGradient></defs>'+
+ '<g transform="rotate(-12 32 32)"><path d="M6 18h52v9a5 5 0 0 0 0 10v9H6v-9a5 5 0 0 0 0-10z" fill="url(#tss306g)" stroke="#8a4b0c" stroke-width="3" stroke-linejoin="round"/><path d="M12 22h40v20H12z" fill="none" stroke="url(#tss306h)" stroke-width="2.4" stroke-dasharray="3 2"/>'+
+ '<text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="19" fill="#7a2fc0" stroke="#fff3c0" stroke-width="1.2" paint-order="stroke">SS</text></g></svg>';
+window.TSSI306=TSSI;
+
+/* ---------- (1) Tickets SS ---------- */
+try{var _gv=give;give=function(rw){var r=_gv.apply(this,arguments);try{if(rw&&rw.tss)S.tss=(S.tss||0)+rw.tss}catch(e){}return r}}catch(e){}
+try{var _rt=rwTxt;rwTxt=function(rw){var h=_rt.apply(this,arguments);try{if(rw&&rw.tss)h='<span class="cost" title="Ticket SS">'+TSSI+rw.tss+'</span> '+h}catch(e){}return h}}catch(e){}
+try{var _ef=evFirst;evFirst=function(L){var r=Object.assign({},_ef.apply(this,arguments));if(C.on)r.tss=L===10?C.ev[2]:L===5?C.ev[1]:C.ev[0];return r}}catch(e){}
+try{if(!EVSH.some(function(it){return it&&it.rw&&it.rw.tss}))EVSH.unshift({t:'Ticket SS',c:C.shop.c,lim:C.shop.lim,rw:{tss:1}})}catch(e){}
+function cost(n){var t=S.tss||0;return t>=n?TSSI+n:GEM+nf(n===1?SUMC1:SUMCOST)}
+function pill(){return '<button class="smecl x306p" data-x306="tss" aria-label="Tickets SS : où en trouver">'+TSSI+'<b>'+nf(S.tss||0)+'</b><i>+</i></button>'}
+try{var _vs=vSummon;vSummon=function(){var h=_vs.apply(this,arguments);try{if(C.on&&typeof h==='string'&&h.indexOf('smEv')>=0){
+  h=h.replace(/<button class="smecl"[^>]*>[\s\S]*?<\/button>/,pill());
+  h=h.replace(/(data-act="evpull" data-id="1"><b>Invocation ×1<\/b><span>)[\s\S]*?(<\/span>)/,function(m,a,b){return a+cost(1)+b});
+  h=h.replace(/(data-act="evpull" data-id="7"><b>Invocation ×7<\/b><span>)[\s\S]*?(<\/span>)/,function(m,a,b){return a+cost(NSUM)+b});
+  h=h.replace('<small>Événement · SS</small>','<small>Invocation ultime · SS</small>')}}catch(e){}return h}}catch(e){}
+try{var _ot=octTabs19;octTabs19=function(){var h=_ot.apply(this,arguments);return C.on?String(h).replace('Invocation<br>d’événement','Invocation<br>ultime'):h}}catch(e){}
+function help(){openModal('<h2 class="mt">Tickets SS</h2><div class="x306h"><span class="x306hi">'+TSSI+'<b>'+nf(S.tss||0)+'</b></span>'+
+  '<p>Ils servent à l’<b>Invocation ultime</b>, le seul endroit où sortent les héros SS. Une invocation coûte 1 ticket (7 pour ×7) ; sans ticket, elle se paie en gemmes.</p>'+
+  '<ul><li><b>Événement</b> : 1 ticket à la 1re victoire de chaque étape, 3 à l’étape 5, 5 à l’étape 10.</li><li><b>Boutique de l’événement</b> : '+C.shop.lim+' tickets à '+C.shop.c+' perles.</li></ul></div><button class="close" data-act="closeModal">Fermer</button>')}
+window.addEventListener('click',function(e){try{var t=e.target.closest&&e.target.closest('[data-x306="tss"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();help()}catch(_){}},true);
+
+/* ---------- (2) Portail des liens : clés en haut à gauche ---------- */
+try{var _eh=elHtml19;elHtml19=function(){var h=_eh.apply(this,arguments);try{if(C.on&&typeof h==='string'&&h.indexOf('lp287sc')>=0&&h.indexOf('x306k')<0){
+  var k=0;try{k=window.__c287&&window.__c287.keys?window.__c287.keys():(S.lk287||0)}catch(e){}
+  var m=/<span class="on">([\s\S]*?)<b>([^<]*)<\/b>/.exec(h.slice(h.indexOf('lp287sc')));var ic=m?m[1]:'',nb=m?m[2]:nf(k);
+  h=h.replace(/(<button class="back sm2back"[^>]*>[^<]*<\/button>)/,'$1<button class="smecl x306k" data-lp287="buy" aria-label="Clés des liens : acheter">'+ic+'<b>'+nb+'</b><i>+</i></button>')}}catch(e){}return h}}catch(e){}
+
+/* ---------- (3) boss seul au milieu (préparation) ---------- */
+function mid(){try{if(!C.on)return;var f=document.querySelector('#prep .pfield');if(!f)return;var E=f.querySelectorAll('.u.e');if(E.length!==1)return;
+  var u=E[0],row=u.parentNode,K=row.children;if(K.length!==3||K[1]===u)return;var m=K[1];if(!m.classList.contains('empty'))return;
+  var ph=document.createElement('i');row.replaceChild(ph,u);row.replaceChild(u,m);row.replaceChild(m,ph);u.classList.add('x306c')}catch(e){}}
+try{var _rp=renderPrep;renderPrep=function(){var r=_rp.apply(this,arguments);mid();return r}}catch(e){}
+
+/* ---------- (4) amis : pastille et suggestions ---------- */
+function me(){var j=window.__jz8;return j&&j.M&&j.M.r&&j.M.uid?j.M:null}
+function frDot(){try{if(!C.on)return;var A=window.__c282;if(!A||!A.F)return;var b=document.querySelector('main#main[data-v="home"] .sb[data-act="fr282"]');if(!b)return;
+  var F=A.F,n=me()?(F.req.length+F.gifts.length):0,d=b.querySelector('.dot');if(n&&!d){d=document.createElement('i');d.className='dot';b.appendChild(d)}else if(!n&&d)d.remove();
+  if(me()&&!document.querySelector('#modal .fr282')&&!F.busy&&!F.act&&Date.now()-F.t>60000&&A.load){F.t=Date.now();A.load(1)}}catch(e){}}
+setInterval(frDot,1000);
+var SG={t:0,list:[],busy:0};C.SG=SG;
+function sugLoad(force){var M=me(),j=window.__jz8;if(!M||!j||!j.rest||SG.busy)return;if(!force&&Date.now()-SG.t<60000)return;SG.busy=1;SG.t=Date.now();
+  j.rest('/rest/v1/profiles?select=id,pseudo,power,stage,updated_at&order=updated_at.desc&limit=30',{}).then(function(r){SG.busy=0;if(!r||r.s>=400||!Array.isArray(r.j))return;
+    SG.list=r.j.filter(function(x){return x&&x.id&&x.id!==M.uid&&x.pseudo});try{var A=window.__c282;if(A&&A.paint&&document.querySelector('#modal .fr282'))A.paint()}catch(e){}},function(){SG.busy=0})}
+window.__sug306=function(sec,row,rel){try{if(!C.on)return '';sugLoad(0);var L=SG.list.filter(function(x){return !rel(x.id)}).slice(0,6);
+  var h=sec('Suggestions d’amis');if(!L.length)return h+'<p class="fr282n">'+(SG.busy?'Recherche de joueurs…':'Pas encore d’autres joueurs actifs : les suggestions apparaîtront dès qu’il y en aura.')+'</p>';
+  L.forEach(function(x){var ps=String(x.pseudo||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}),id=String(x.id).replace(/[^\w-]/g,'');
+    h+=row(x,'<button type="button" class="fr282btn g" data-fr282="add" data-id="'+id+'" data-ps="'+ps+'">Ajouter</button>')});return h}catch(e){return ''}};
+
+/* ---------- (5) éclairs rares dans les coffres ---------- */
+function eclItem(n){return {t:n>1?n+' éclairs d’invocation':'Éclair d’invocation',f:function(){give({ecl:n});return {id:'ecl',n:n,c:function(k){return rwTxt({ecl:k})}}}}}
+function addEcl(){try{[window.__c305&&window.__c305.IT,window.__c301&&window.__c301.IT].forEach(function(IT){if(!IT||IT.x306)return;IT.x306=1;IT.e.push(eclItem(1));IT.l.push(eclItem(2))})}catch(e){}}
+addEcl();setTimeout(addEcl,0);
+
+var css=document.createElement('style');css.id='e306';css.textContent=
+ '.smecl .tss306,.cost .tss306{width:24px;height:24px}'+
+ '.x306k .cur,.x306k svg,.x306k img{width:22px!important;height:22px!important}'+
+ 'html body .lp287sc>span.on,html body .lp287sc>[data-lp287="buy"]{display:none!important}'+
+ '.x306h{display:grid;gap:8px;text-align:left}.x306h .x306hi{justify-self:center;display:flex;align-items:center;gap:6px;font-size:20px}.x306h .x306hi svg{width:44px;height:44px}.x306h ul{margin:0;padding-left:18px}.x306h li{margin:4px 0}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e306',e)}catch(_){}}})();
 
 
 
