@@ -18222,9 +18222,9 @@ function apply(r){if(r.gold)S.gold+=r.gold;if(r.exp)S.exp=(S.exp||0)+r.exp;if(r.
 function pv(id){try{return portrait(id,1)}catch(e){return ''}}
 /* écran */
 var tmr=null;
-function node(i,y){var u=i===0||V().done[i-1]>0,run=V().runs.filter(function(r){return r.ci===i}),fin=run.some(function(r){return r.t0+r.h*36e5<=Date.now()});
+function node(i,y){var u=(window.__vyU337?window.__vyU337(i):(i===0||V().done[i-1]>0)),run=V().runs.filter(function(r){return r.ci===i}),fin=run.some(function(r){return r.t0+r.h*36e5<=Date.now()});
   var x=i%2===0?30:70;
-  return '<button class="vnode'+(u?'':' lk')+'" data-act="vycity" data-id="'+i+'" style="left:'+x+'%;top:'+y+'px"><span class="vmd"><span class="vmi" style="background-image:url(a/vm'+('0'+(i+1)).slice(-2)+'.webp)"></span><span class="vlk">🔒</span>'
+  return '<button class="vnode'+(u?'':' lk')+'" data-act="vycity" data-id="'+i+'" style="left:'+x+'%;top:'+y+'px"><span class="vmd"><span class="vmi" style="background-image:url(a/vm'+('0'+(i+1)).slice(-2)+'.webp)"></span><span class="vlk">🔒'+(window.__vyL337?window.__vyL337(i):'')+'</span>'
    +(fin?'<span class="vbd go">!</span>':run.length?'<span class="vbd">'+ico('tm')+'</span>':V().done[i]?'<span class="vbd">✓</span>':'')+'<span class="vel"><img alt="" src="a/el_'+CITY[i][1]+'.webp"></span></span><span class="vnm">'+CITY[i][0]+'</span></button>'}
 function runsHtml(){var v=V(),n=Date.now();if(!v.runs.length)return '<div class="vyn">Choisis une cité, envoie 2 héros et reviens récupérer le butin.</div>';
   return '<div class="vyr">'+v.runs.map(function(r,k){var end=r.t0+r.h*36e5,fin=end<=n;
@@ -18253,7 +18253,7 @@ function optChips(ci,o){var cm=1+.2*ci,el=CITY[ci][1],c=[];
   if(o.h===12){c.push(chip(STNI,'?','rare q'));c.push(chip(FRG,'?','rare q'));c.push(chip(OFI,'?','q'))}
   if(o.h===1)c.push(chip(ico('vt'),'?','q'));
   return c.join('')}
-function cityModal(i){var v=V(),u=i===0||v.done[i-1]>0;if(!u){try{toast('Termine une mission à '+CITY[i-1][0]+' pour débloquer '+CITY[i][0])}catch(e){}return}
+function cityModal(i){var v=V(),u=(window.__vyU337?window.__vyU337(i):(i===0||v.done[i-1]>0));if(!u){try{toast(window.__vyT337?window.__vyT337(i,CITY[i][0]):('Termine une mission à '+CITY[i-1][0]+' pour débloquer '+CITY[i][0]))}catch(e){}return}
   var c=CITY[i],el=c[1],mine=owned().filter(function(id){return H[id]&&H[id].el===el}).sort(function(a,b){return power(b)-power(a)}).slice(0,4);
   var h='<div class="vcm el-'+el+'"><div class="vct"><img alt="" src="a/vc'+('0'+(i+1)).slice(-2)+'.webp"><span class="vcn">CITÉ '+(i+1)+' / '+CITY.length+'</span><button class="vcx" data-act="closeModal" aria-label="Fermer">✕</button>'
    +'<div class="vcl"><h2>'+c[0]+'<i>'+elI(el)+'</i></h2><p>'+c[2]+'</p></div></div>'
@@ -24671,10 +24671,10 @@ function key(b){return b.getAttribute('data-act')+':'+(b.getAttribute('data-id')
 document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('.odmap .zn,[data-act="legion"]');if(!t||!S||S.view!=='odys')return;var s=seen(),k=key(t);if(!s[k]){s[k]=1;try{save()}catch(e){}}}catch(e){}},true);
 function fixOd(){try{if(!S||S.view!=='odys')return;var s=seen();
   document.querySelectorAll('.odmap .zn,#app [data-act="legion"]').forEach(function(z){var host=z.classList.contains('zn')?z.querySelector('.bn'):z;if(!host)return;var k=key(z),d=host.querySelector(':scope>i.dot');
-    if(s[k]){if(d)d.remove()}else if(!d){d=document.createElement('i');d.className='dot od196';host.appendChild(d)}});
+    if(s[k]&&!(k==='agora:x'&&window.__agLive337&&window.__agLive337())){if(d)d.remove()}else if(!d){d=document.createElement('i');d.className='dot od196';host.appendChild(d)}});
   /* onglet Odyssée de la barre du bas : point tant qu'il reste une activité non ouverte aujourd'hui */
 }catch(e){}}
-function navDot(){try{var nb=document.querySelector('#nav button[data-id="odys"]');if(!nb||!S)return;var s=seen(),K=['view:tower','agora:x','kol:x','menu:trial','wb:x','evt:x','vyg:x'],left=K.some(function(k){return !s[k]}),d=nb.querySelector('i.dot.od196n'),o=nb.querySelector('i.dot:not(.od196n)');
+function navDot(){try{var nb=document.querySelector('#nav button[data-id="odys"]');if(!nb||!S)return;var s=seen(),K=['view:tower','agora:x','kol:x','menu:trial','wb:x','evt:x','vyg:x'],left=K.some(function(k){return !s[k]})||!!(window.__agLive337&&window.__agLive337()),d=nb.querySelector('i.dot.od196n'),o=nb.querySelector('i.dot:not(.od196n)');
   if(o)o.style.display='none';
   if(left&&!d){d=document.createElement('i');d.className='dot od196n';nb.appendChild(d)}else if(!left&&d)d.remove()}catch(e){}}
 setInterval(function(){fixEv();fixOd();navDot()},180);try{(window.__now257=window.__now257||[]).push(function(){fixEv();fixOd();navDot()})}catch(e){};
@@ -31977,6 +31977,84 @@ window.__fix336=fix;
 try{var _r=render;render=function(){var r=_r.apply(this,arguments);try{if(S.view==='heroes'){fix();setTimeout(fix,60);setTimeout(fix,400)}}catch(e){}return r}}catch(e){}
 setInterval(fix,700);
 }catch(e){try{console.error('e336',e)}catch(_){}}})();
+/* e337 (9 déc, Jordan 0 h 27) — Odyssée :
+   1) Agora : sa pastille rouge reste tant qu'un de ses jeux a quelque chose à faire (Labyrinthe, Forge, Forge des dieux, Oracle, Roue), même après l'avoir ouverte.
+   2) Périple : les villes se débloquent avec l'Histoire (niveaux window.__vy337.lv) et plus en finissant une mission dans la ville d'avant ;
+      une ville déjà ouverte avec l'ancien système le reste (S.vy.un). Le cadenas affiche le niveau demandé.
+   3) Périple : la carte ne saute plus quand la liste des expéditions du haut change de hauteur (départ, récolte) : ce qu'on regardait reste en place.
+   4) Mini-guide de l'Odyssée à la première ouverture (6 étapes, S.gd322.o). Rejouer : window.__gd337(). */
+(function(){try{
+/* ---------- 1) Agora ---------- */
+var AC={t:0,v:false};
+window.__agLive337=function(){try{var n=Date.now();if(n-AC.t<900)return AC.v;AC.t=n;var v=false,G=window.__ag&&window.__ag.G;
+  try{if(G){if(G.lb&&G.lb.info().dot)v=true;if(G.fg&&G.fg.info().dot)v=true}}catch(e){}
+  try{if(window.__fgClaim&&window.__fgClaim())v=true}catch(e){}
+  try{if(window.__orAvail&&window.__orAvail())v=true}catch(e){}
+  try{if(window.__rwAvail&&window.__rwAvail())v=true}catch(e){}
+  AC.v=v;return v}catch(e){return false}};
+/* ---------- 2) villes du Périple ---------- */
+var C=window.__vy337={on:1,lv:[0,15,30,50,75,100,130,170,210,260]};
+function hist(){try{return (S.pp===4?(S.stage||1):((S.pt&&S.pt[4]&&S.pt[4].stage)||1))-1}catch(e){return 0}}
+function vy(){var v=S.vy;if(!v)return null;if(v.un==null){var u=0,d=v.done||{};for(var i=0;i<20;i++){if(d[i]>0)u=Math.max(u,i+1)}(v.runs||[]).forEach(function(r){u=Math.max(u,r.ci||0)});v.un=u}return v}
+window.__vyU337=function(i){try{if(!C.on){var w=S.vy||{};return i===0||(w.done&&w.done[i-1]>0)}if(i===0)return true;var v=vy();if(v&&i<=v.un)return true;return hist()>=(C.lv[i]!=null?C.lv[i]:9999)}catch(e){return i===0}};
+window.__vyT337=function(i,nm){return nm+' se débloque au niveau '+C.lv[i]+' de l’Histoire (tu es au niveau '+hist()+')'};
+window.__vyL337=function(i){try{return window.__vyU337(i)?'':'<small class="vl337">Histoire '+C.lv[i]+'</small>'}catch(e){return ''}};
+var st=document.createElement('style');st.id='e337';st.textContent=
+ '#vy .vnode .vlk{flex-direction:column;gap:0}#vy .vnode.lk .vlk{display:flex!important;align-items:center;justify-content:center}'+
+ '#vy .vnode .vl337{display:block;margin-top:1px;padding:1px 7px;border-radius:9px;background:rgba(8,10,40,.82);border:1px solid rgba(255,255,255,.35);font:800 10.5px/1.3 var(--ui,system-ui);color:#ffe27a;white-space:nowrap}';
+document.head.appendChild(st);
+/* annonce d'une nouvelle ville */
+function news(){try{if(!C.on||typeof S==='undefined'||!S||!S.heroes)return;var gm=document.getElementById('game');if(gm&&gm.hidden)return;var h=hist(),n=0;for(var i=0;i<C.lv.length;i++)if(h>=C.lv[i])n=i;
+  if(S.vy337==null){S.vy337=n;return}if(n>S.vy337){S.vy337=n;try{if(!window.BOT)toast('Périple : nouvelle ville débloquée')}catch(e){}}}catch(e){}}
+setInterval(news,3000);
+/* ---------- 3) carte stable ---------- */
+var L={top:-1,h:0,vis:false};
+function track(){try{var el=document.getElementById('vy');if(!el||el.hidden){L.vis=false;L.top=-1;return}var m=el.querySelector('.vym');if(!m)return;
+  if(!L.vis){L.vis=true;L.top=m.scrollTop;L.h=m.clientHeight;L.m=m;return}
+  if(m!==L.m){/* la carte vient d'être redessinée */
+    var want=L.top+(L.h-m.clientHeight);want=Math.max(0,Math.min(m.scrollHeight-m.clientHeight,want));if(L.top>=0&&Math.abs(m.scrollTop-want)>1)m.scrollTop=want;L.m=m}
+  L.top=m.scrollTop;L.h=m.clientHeight}catch(e){}}
+try{new MutationObserver(function(){track()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']})}catch(e){}
+document.addEventListener('scroll',function(ev){try{var t=ev.target;if(t&&t.classList&&t.classList.contains('vym')&&t===L.m){L.top=t.scrollTop;L.h=t.clientHeight}}catch(e){}},true);
+setInterval(track,400);
+/* garde : après un appui sur une ville, la carte ne bouge pas toute seule (tant que le doigt ne la fait pas défiler) */
+var G={t:0,top:0,m:null};
+function gset(ev){try{var n=ev.target&&ev.target.closest&&ev.target.closest('#vy .vnode');if(!n)return;var m=document.querySelector('#vy .vym');if(!m)return;G.m=m;G.top=m.scrollTop;G.t=Date.now()+1800}catch(e){}}
+document.addEventListener('touchstart',gset,{capture:true,passive:true});document.addEventListener('mousedown',gset,true);
+document.addEventListener('touchmove',function(){G.t=0},{capture:true,passive:true});document.addEventListener('wheel',function(){G.t=0},{capture:true,passive:true});
+function ghold(){try{if(!G.t||Date.now()>G.t)return;var m=document.querySelector('#vy .vym');if(!m)return;if(m!==G.m){G.top=Math.max(0,Math.min(m.scrollHeight-m.clientHeight,G.top+(G.m.clientHeight-m.clientHeight)));G.m=m}if(Math.abs(m.scrollTop-G.top)>1){m.scrollTop=G.top}L.top=m.scrollTop;L.h=m.clientHeight;L.m=m}catch(e){}}
+document.addEventListener('scroll',function(ev){if(G.t&&ev.target&&ev.target.classList&&ev.target.classList.contains('vym'))ghold()},true);setInterval(ghold,120);
+/* ---------- 4) mini-guide de l'Odyssée (même habillage que les guides Héros et Fusion) ---------- */
+function vis(e){if(!e)return null;var r=e.getBoundingClientRect();return r.width>4&&r.height>4?r:null}
+function uni(a){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,n=0;a.forEach(function(e){var r=vis(e);if(!r)return;n++;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});return n?{left:Math.max(4,x0),top:y0,right:Math.min(window.innerWidth-4,x1),bottom:y1}:null}
+function z(a){return uni(a.map(function(k){return document.querySelector('#app .odmap .zn[data-act="'+k[0]+'"]'+(k[1]?'[data-id="'+k[1]+'"]':''))}).filter(Boolean))}
+var ST=[
+ {t:'L’Odyssée',x:'Chaque île est une activité à part de l’Histoire. Un <b>point rouge</b> signale ce que tu n’as pas encore fait aujourd’hui.',f:function(){return uni([].slice.call(document.querySelectorAll('#app .odmap .zn .bn')))}},
+ {t:'Donjons élémentaires',x:'Un donjon par élément : tu y gagnes de quoi renforcer tes héros de cet élément.',f:function(){return z([['view','tower']])}},
+ {t:'Agora',x:'Les jeux de la cité : Forge, Labyrinthe, Oracle et Roue des dieux. Son point rouge reste tant qu’un jeu t’attend.',f:function(){return z([['agora']])}},
+ {t:'Kolizeum et Boss',x:'Au <b>Kolizeum</b>, tu affrontes les équipes des autres joueurs. Le <b>Boss</b> est un ennemi géant à frapper chaque jour.',f:function(){return z([['kol'],['wb']])}},
+ {t:'Épreuve et événement',x:'L’<b>Épreuve du jour</b> change chaque jour avec ses propres règles. <b>Poséidon</b> est l’événement du moment : 10 étapes et une boutique à part.',f:function(){return z([['menu','trial'],['evt']])}},
+ {t:'Périple',x:'Envoie tes héros en expédition : ils rapportent du butin même quand tu ne joues pas. De nouvelles villes s’ouvrent en avançant dans l’Histoire.',f:function(){return z([['vyg']])}}];
+var cur=null,TR=0;
+function done(){try{S.gd322=S.gd322||{};S.gd322.o=1;save()}catch(e){}}
+function close(){var e=document.getElementById('gd322');if(e)e.remove();if(cur){done();cur=null}}
+function draw(){if(!cur)return;var r=null,s;while(cur.i<ST.length){s=ST[cur.i];try{r=s.f()}catch(e){r=null}if(r)break;cur.i++}if(!r){close();return}
+  var e=document.getElementById('gd322');if(!e){e=document.createElement('div');e.id='gd322';e.innerHTML='<div class="gd322h"></div><div class="gd322c"></div>';document.body.appendChild(e)}
+  var H=window.innerHeight,p=4,h=e.firstChild,c=e.lastChild,top=Math.max(4,r.top-p),bot=Math.min(H-4,r.bottom+p);
+  h.style.left=(r.left-p)+'px';h.style.top=top+'px';h.style.width=(r.right-r.left+2*p)+'px';h.style.height=(bot-top)+'px';
+  var last=cur.i>=ST.length-1;
+  c.innerHTML='<h5>'+s.t+'<small>'+(cur.i+1)+' / '+ST.length+'</small></h5><p>'+s.x+'</p><div class="gd322b"><button class="gd322s" data-gd337="skip">Passer</button><button class="gd322n" data-gd337="next">'+(last?'Compris':'Suivant')+'</button></div>';
+  var ch=c.offsetHeight,y=bot+14;if(y+ch>H-10)y=top-14-ch;if(y<10)y=Math.max(10,(top+bot)/2-ch/2);c.style.top=y+'px'}
+function start(force){try{if(cur)return;if(document.getElementById('gd322'))return;if(!force){if(window.BOT||(S.gd322&&S.gd322.o))return;if(!(S.tuto&&S.tuto.d))return;if(S.view!=='odys')return;
+    var m=document.getElementById('modal');if(m&&!m.hidden&&m.offsetHeight)return;var v=document.getElementById('vy');if(v&&!v.hidden)return;var a=document.getElementById('ag');if(a&&!a.hidden&&a.offsetHeight)return;if(typeof B!=='undefined'&&B)return}
+  if(!document.querySelector('#app .odmap .zn'))return;cur={i:0};draw()}catch(e){cur=null}}
+window.__gd337=function(){start(1)};
+window.addEventListener('click',function(ev){if(!cur)return;var e=document.getElementById('gd322');if(!e){cur=null;return}ev.stopImmediatePropagation();ev.preventDefault();
+  var b=ev.target.closest&&ev.target.closest('[data-gd337]');if(!b)return;if(b.getAttribute('data-gd337')==='skip'){close();return}cur.i++;if(cur.i>=ST.length){close();return}draw()},true);
+window.addEventListener('resize',function(){if(cur)draw()});
+try{var _sv=setView;setView=function(v){var r=_sv.apply(this,arguments);try{if(cur&&S.view!=='odys')close();
+  if(S.view==='odys'&&!(S.gd322&&S.gd322.o)){clearInterval(TR);var n=0;TR=setInterval(function(){n++;try{if(n>25||cur||S.view!=='odys'||(S.gd322&&S.gd322.o)){clearInterval(TR);return}start();if(cur)clearInterval(TR)}catch(e){clearInterval(TR)}},700)}}catch(e){}return r}}catch(e){}
+}catch(e){try{console.error('e337',e)}catch(_){}}})();
 
 
 
