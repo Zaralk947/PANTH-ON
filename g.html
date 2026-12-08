@@ -31781,6 +31781,108 @@ window.__sw326=swap;
 try{var _r=render;render=function(){var r=_r.apply(this,arguments);try{if(S.view==='fusion'){swap();setTimeout(swap,80);setTimeout(swap,400)}}catch(e){}return r}}catch(e){}
 setInterval(swap,600);
 }catch(e){try{console.error('e326',e)}catch(_){}}})();
+/* e333 (8 déc, Jordan 20 h 06 : « dans le profil il y ait l'encyclopédie… tous les liens, qu'est-ce qu'ils apportent… pour 2, 3, 4 persos…
+   les combos élémentaires… chaque fois qu'on déverrouille un lien ou un petit truc, on a un petit bonus… les 4 persos d'un lien : un ticket SS ») :
+   Encyclopédie (bouton dans le Profil). Onglet Liens : chaque lien, ses 4 héros, ses bonus à 2 / 3 / 4, récompenses selon les héros POSSÉDÉS
+   (2 : 30 gemmes, 3 : 1 éclair, lien complet : 1 ticket SS). Onglet Synergies : les 4 éléments (paliers 2 / 3 / 4 / 5) et les combinaisons,
+   découvertes en les alignant en combat (20, 30, 50 gemmes puis 1 éclair ; 1 éclair par combinaison). État : S.en333. Réglages : window.__en333. */
+(function(){try{
+var C=window.__en333={on:1,bond:[[2,{gems:30}],[3,{ecl:1}],[4,{tss:1}]],mono:[{gems:20},{gems:30},{gems:50},{ecl:1}],combo:{ecl:1}};
+var TAB='b';
+var st=document.createElement('style');st.id='e333';st.textContent=
+ '.en333o{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:8px 0 10px;padding:9px 12px;border-radius:14px;border:2px solid #f0c45c;background:linear-gradient(#2c2f93,#1a1d66);color:#fff;text-align:left;cursor:pointer;position:relative;box-shadow:0 3px 0 #0d0f3d}'+
+ '.en333o i{font:400 26px/1 var(--game,Georgia,serif);font-style:normal;color:#ffe27a}.en333o b{display:block;font:400 17px/1.1 var(--game,Georgia,serif);color:#ffe27a}.en333o small{display:block;font:600 12px var(--ui,system-ui);color:#cfd6ff}'+
+ '.en333o em{margin-left:auto;font:800 12px var(--ui,system-ui);font-style:normal;color:#4a2400;background:linear-gradient(#ffd76a,#f0a628);border-radius:10px;padding:4px 9px;white-space:nowrap}'+
+ '#modal .sheet.en333{background:linear-gradient(#20236f,#12143f)!important;color:#eef1ff!important;padding:12px 12px calc(14px + var(--sab253,env(safe-area-inset-bottom,0px)))!important}'+
+ '.en333 h2{margin:0;font:400 24px/1.1 var(--game,Georgia,serif);color:#ffe27a;text-align:center;text-shadow:0 2px 0 rgba(0,0,0,.5)}'+
+ '.en333 .en333s{margin:2px 0 10px;text-align:center;font:600 12.5px var(--ui,system-ui);color:#cfd6ff}'+
+ '.en333 .en333t{display:flex;gap:6px;margin:0 0 10px}.en333 .en333t button{flex:1;min-height:40px;border-radius:12px;border:1.5px solid rgba(160,190,255,.4);background:rgba(255,255,255,.08);color:#dfe4ff;font:800 14px var(--ui,system-ui);cursor:pointer}'+
+ '.en333 .en333t button.on{background:linear-gradient(#ffd76a,#f0a628);border-color:#fff0b8;color:#4a2400}'+
+ '.en333 .en333a{display:block;width:100%;min-height:42px;margin:0 0 10px;border-radius:12px;background:linear-gradient(#7be08a,#2fa04f);border:2px solid #d8ffe0;color:#06320f;font:800 14px var(--ui,system-ui);cursor:pointer}'+
+ '.en333 .en333c{margin:0 0 10px;padding:10px 10px 8px;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(240,196,92,.45)}'+
+ '.en333 .en333c.full{border-color:#ffd76a;box-shadow:0 0 12px rgba(255,205,90,.35)}'+
+ '.en333 .en333h{display:flex;align-items:baseline;gap:8px}.en333 .en333h b{font:400 17px/1.15 var(--game,Georgia,serif);color:#ffe9a8}.en333 .en333h span{margin-left:auto;font:800 12px var(--ui,system-ui);color:#fff;background:rgba(255,255,255,.14);border-radius:9px;padding:1px 8px;white-space:nowrap}'+
+ '.en333 .en333h span svg,.en333 .en333h span img{width:16px!important;height:16px!important;vertical-align:-3px;display:inline-block}'+
+ '.en333 .en333w .cost{display:inline-flex!important;align-items:center;gap:3px;width:auto!important;min-width:0!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;color:inherit!important;font:inherit!important}.en333 .en333w{justify-content:center;min-width:58px;max-width:110px}'+
+ '.en333 .en333d{margin:2px 0 8px;font:500 12px/1.35 var(--ui,system-ui);color:#b9c2ee}'+
+ '.en333 .en333m{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}.en333 .en333m .gp43 small{color:#eef1ff}.en333 .en333m .gp43.miss small{color:#8c93c4}.en333 .en333m .gp43 svg{width:48px;height:48px}'+
+ '.en333 .en333r{display:flex;align-items:center;gap:8px;padding:6px 8px;margin-top:5px;border-radius:10px;background:rgba(10,12,50,.55);font:600 13px var(--ui,system-ui)}'+
+ '.en333 .en333r>i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px var(--ui,system-ui);font-style:normal;background:rgba(255,255,255,.14);color:#cfd6ff}'+
+ '.en333 .en333r.ok>i{background:linear-gradient(#ffd76a,#f0a628);color:#4a2400}'+
+ '.en333 .en333r>span{flex:1;min-width:0;color:#cfd6ff}.en333 .en333r.ok>span{color:#fff}'+
+ '.en333 .en333w{flex:none;display:inline-flex;align-items:center;gap:3px;min-height:30px;padding:0 9px;border-radius:9px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#cfd6ff;font:800 12px var(--ui,system-ui);white-space:nowrap}'+
+ '.en333 .en333w img,.en333 .en333w svg,.en333 .en333w .cur{width:16px!important;height:16px!important}'+
+ '.en333 button.en333w{cursor:pointer;background:linear-gradient(#ffd76a,#f0a628);border:2px solid #fff0b8;color:#4a2400;box-shadow:0 2px 0 #9a5a08}'+
+ '.en333 .en333w.got{color:#8dffab;border-color:rgba(141,255,171,.45)}'+
+ '.en333 .en333k{margin:14px 0 6px;font:800 11px var(--ui,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#f0c45c}'+
+ '.en333 .en333u{color:#8c93c4;font-style:italic}';
+document.head.appendChild(st);
+function E(){if(!S.en333)S.en333={b:{},s:{},sd:{},x:{},xd:{}};var e=S.en333;['b','s','sd','x','xd'].forEach(function(k){if(!e[k])e[k]={}});return e}
+function K(){return window.__bond43}
+function groups(){try{return K().GROUPS}catch(e){return []}}
+function own(i){return !!(S.heroes&&S.heroes[i])}
+function cnt(g){return g.m.filter(own).length}
+function reached(g,n){var c=cnt(g);return c>=n||(n>=4&&c>=g.m.length)}
+function rw(r){try{return rwTxt(r)}catch(e){return r.tss?r.tss+' ticket SS':r.ecl?r.ecl+' éclair':(r.gems||0)+' gemmes'}}
+function pct(v){return Math.round(v*100)}
+/* --- ce qui peut être récupéré --- */
+function pend(){var e=E(),L=[];
+  groups().forEach(function(g){C.bond.forEach(function(s,i){if(reached(g,s[0])&&!((e.b[g.id]||0)>>i&1))L.push({k:'b',id:g.id,i:i,r:s[1]})})});
+  try{Object.keys(SYN_SAME).forEach(function(el){var d=e.sd[el]||0,c=e.s[el]||0;for(var i=c;i<d&&i<C.mono.length;i++)L.push({k:'s',id:el,i:i,r:C.mono[i]})})}catch(_){}
+  combos().forEach(function(x){if(e.xd[x.id]&&!e.x[x.id])L.push({k:'x',id:x.id,i:0,r:C.combo})});
+  return L}
+function combos(){var a=[];try{SYN_X.forEach(function(x){a.push({id:x.id,n:x.n,el:x.el,d:x.d})})}catch(_){}
+  a.push({id:'complet',n:'Panthéon complet',el:['feu','eau','nature','ether'],d:'Toutes les stats +4 %'});return a}
+function take(p){var e=E();if(p.k==='b'){if((e.b[p.id]||0)>>p.i&1)return false;e.b[p.id]=(e.b[p.id]||0)|(1<<p.i)}
+  else if(p.k==='s'){if((e.s[p.id]||0)!==p.i)return false;e.s[p.id]=p.i+1}
+  else{if(e.x[p.id])return false;e.x[p.id]=1}
+  try{give(p.r)}catch(_){}return true}
+function claim(k,id,i){var p=pend().filter(function(x){return x.k===k&&x.id===id&&x.i===i})[0];if(!p)return;if(take(p)){try{save()}catch(_){}try{toast('Reçu : '+String(rw(p.r)).replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim())}catch(_){}}paint()}
+function claimAll(){var L=pend(),t={gems:0,ecl:0,tss:0};L.sort(function(a,b){return a.i-b.i}).forEach(function(p){if(take(p))for(var k in p.r)t[k]=(t[k]||0)+p.r[k]});
+  try{save()}catch(_){}var o=[];if(t.tss)o.push(t.tss+' ticket'+(t.tss>1?'s':'')+' SS');if(t.ecl)o.push(t.ecl+' éclair'+(t.ecl>1?'s':''));if(t.gems)o.push(t.gems+' gemmes');
+  try{if(o.length)toast('Reçu : '+o.join(', '))}catch(_){}paint()}
+/* --- découverte des synergies en combat --- */
+try{var _sb=startBattle;startBattle=function(){var r=_sb.apply(this,arguments);try{if(C.on&&B&&B.units){var n={},e=E(),ch=0;
+    B.units.forEach(function(u){if(u.side!=='a'||u.loan)return;var el=(H[u.id]&&H[u.id].el)||u.el;if(el)n[el]=(n[el]||0)+1});
+    Object.keys(SYN_SAME).forEach(function(el){var t=Math.min(4,(n[el]||0)-1);if(t>(e.sd[el]||0)){e.sd[el]=t;ch=1}});
+    var P=Object.keys(n);combos().forEach(function(x){if(e.xd[x.id])return;var named=x.el.filter(function(k){return k!=='*'}),ok=named.every(function(k){return n[k]});
+      if(ok&&x.el.indexOf('*')>=0)ok=P.some(function(k){return named.indexOf(k)<0});if(ok){e.xd[x.id]=1;ch=1}});
+    if(ch){try{save()}catch(_){}}}}catch(_){}return r}}catch(_){}
+/* --- affichage --- */
+function chip(p,ok,got){if(got)return '<span class="en333w got">✓ Reçu</span>';if(ok)return '<button type="button" class="en333w" data-en333="c:'+p.k+':'+p.id+':'+p.i+'">'+rw(p.r)+'</button>';return '<span class="en333w">'+rw(p.r)+'</span>'}
+function bondsHtml(){var e=E(),G=groups().slice().sort(function(a,b){return cnt(b)/b.m.length-cnt(a)/a.m.length}),h='';
+  G.forEach(function(g){var c=cnt(g),full=c>=g.m.length;
+    h+='<div class="en333c'+(full?' full':'')+'"><div class="en333h"><b>'+g.n+'</b><span>'+c+' / '+g.m.length+'</span></div><p class="en333d">'+g.t+'</p><div class="en333m">'+
+      g.m.map(function(i){var p='';try{p=portrait(i,1)}catch(_){}return '<span class="gp43'+(own(i)?' own':' miss')+'">'+p+'<small>'+(H[i]?H[i].n:i)+'</small></span>'}).join('')+'</div>';
+    C.bond.forEach(function(s,i){var n=s[0],ok=reached(g,n),got=!!((e.b[g.id]||0)>>i&1),b=g.b[n]||g.b[Math.min(n,4)]||g.b[3]||g.b[2];if(!b)return;
+      h+='<div class="en333r'+(ok?' ok':'')+'"><i>'+n+'</i><span>'+(n===4?'Lien complet':n+' héros')+' : <b>'+K().bTxt(b)+'</b></span>'+chip({k:'b',id:g.id,i:i,r:s[1]},ok,got)+'</div>'});
+    h+='</div>'});
+  return '<p class="en333d" style="text-align:center">Le bonus s’active quand les héros du lien combattent ensemble. Les récompenses, elles, se gagnent dès que tu possèdes les héros.</p>'+h}
+function synHtml(){var e=E(),h='<p class="en333k">Même élément</p>',N=[2,3,4,5];
+  Object.keys(SYN_SAME).forEach(function(el){var y=SYN_SAME[el],d=e.sd[el]||0,c=e.s[el]||0,ic='';try{ic=elIcon(el)}catch(_){}
+    h+='<div class="en333c'+(d>=4?' full':'')+'"><div class="en333h"><b>'+y.n+'</b><span>'+ic+' '+EL[el]+'</span></div><p class="en333d">Aligne plusieurs héros '+EL[el]+' dans la même équipe.</p>';
+    y.v.forEach(function(v,i){var ok=d>i;h+='<div class="en333r'+(ok?' ok':'')+'"><i>'+N[i]+'</i><span>'+N[i]+' héros : <b>'+y.t+' +'+pct(v)+' %</b></span>'+chip({k:'s',id:el,i:i,r:C.mono[i]},ok&&c===i,c>i)+'</div>'});
+    h+='</div>'});
+  h+='<p class="en333k">Entre éléments</p>';
+  combos().forEach(function(x){var ok=!!e.xd[x.id],got=!!e.x[x.id];
+    h+='<div class="en333c'+(ok?' full':'')+'"><div class="en333h"><b>'+x.n+'</b></div><div class="en333r'+(ok?' ok':'')+'"><i>'+(ok?'✓':'?')+'</i><span>'+x.el.map(function(k){return k==='*'?'un autre élément':EL[k]}).join(' + ')+' : <b>'+x.d+'</b></span>'+chip({k:'x',id:x.id,i:0,r:C.combo},ok,got)+'</div></div>'});
+  return '<p class="en333d" style="text-align:center">Une synergie est découverte la première fois que tu l’alignes en combat.</p>'+h}
+function html(){var L=pend(),G=groups(),full=G.filter(function(g){return cnt(g)>=g.m.length}).length;
+  return '<h2>Encyclopédie</h2><p class="en333s">'+full+' / '+G.length+' liens complets</p>'+
+   '<div class="en333t"><button type="button" data-en333="t:b" class="'+(TAB==='b'?'on':'')+'">Liens</button><button type="button" data-en333="t:s" class="'+(TAB==='s'?'on':'')+'">Synergies</button></div>'+
+   (L.length?'<button type="button" class="en333a" data-en333="all">Tout récupérer ('+L.length+')</button>':'')+
+   (TAB==='b'?bondsHtml():synHtml())+'<button class="close" data-act="closeModal">Fermer</button>'}
+function paint(){var m=document.getElementById('modal'),sh=m&&m.querySelector('.sheet.en333');if(!sh)return;var y=sh.scrollTop;sh.innerHTML=html();sh.scrollTop=y}
+function open(t){try{if(t)TAB=t;openModal(html());var m=document.getElementById('modal'),sh=m.querySelector('.sheet');sh.classList.add('en333');sh.scrollTop=0}catch(e){try{console.error('en333 open',e&&e.message,e&&e.stack)}catch(_){}}}
+C.open=open;C.pend=function(){return pend().length};
+window.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-en333]');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();
+  var a=b.getAttribute('data-en333').split(':');if(a[0]==='open')open('b');else if(a[0]==='t'){TAB=a[1];paint();var sh=document.querySelector('#modal .sheet.en333');if(sh)sh.scrollTop=0}
+  else if(a[0]==='all')claimAll();else if(a[0]==='c')claim(a[1],a[2],+a[3])},true);
+/* bouton d'entrée dans le Profil */
+setInterval(function(){try{if(!C.on)return;var m=document.getElementById('modal');if(!m||m.hidden)return;var hd=m.querySelector('.pfhead');if(!hd)return;var n=pend().length,b=m.querySelector('.en333o');
+  if(!b){hd.insertAdjacentHTML('afterend','<button type="button" class="en333o" data-en333="open"><i>✦</i><span><b>Encyclopédie</b><small>Liens et synergies : bonus et récompenses</small></span></button>');b=m.querySelector('.en333o')}
+  var em=b.querySelector('em');if(n&&!em)b.insertAdjacentHTML('beforeend','<em>'+n+' à récupérer</em>');else if(n&&em)em.textContent=n+' à récupérer';else if(!n&&em)em.remove()}catch(e){}},500);
+}catch(e){try{console.error('e333',e)}catch(_){}}})();
 
 
 
