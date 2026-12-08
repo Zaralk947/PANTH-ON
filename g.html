@@ -31883,6 +31883,48 @@ setInterval(function(){try{if(!C.on)return;var m=document.getElementById('modal'
   if(!b){hd.insertAdjacentHTML('afterend','<button type="button" class="en333o" data-en333="open"><i>✦</i><span><b>Encyclopédie</b><small>Liens et synergies : bonus et récompenses</small></span></button>');b=m.querySelector('.en333o')}
   var em=b.querySelector('em');if(n&&!em)b.insertAdjacentHTML('beforeend','<em>'+n+' à récupérer</em>');else if(n&&em)em.textContent=n+' à récupérer';else if(!n&&em)em.remove()}catch(e){}},500);
 }catch(e){try{console.error('e333',e)}catch(_){}}})();
+/* e334 (8 déc, Jordan 21 h 17 : « Pass de l'Olympe : un pass premium payant qui donne quelques tickets SS, tu appelles ça le Pass SS, un peu cher ») :
+   troisième offre du Pass de l'Olympe, le « Pass SS » (19,99 €, achat en argent réel : pas encore ouvert, gratuit sur la version Test comme les deux autres).
+   10 tickets SS sur la saison : 1 aux niveaux 4, 8, 12… 40 du Pass. État : S.ps.ss (acheté), S.ps.cs (niveaux récupérés). Réglages : window.__ss334. */
+(function(){try{
+var C=window.__ss334={on:1,price:'19,99 €',lv:[4,8,12,16,20,24,28,32,36,40],n:1};
+var st=document.createElement('style');st.id='e334';st.textContent=
+ '.ss334{position:relative;margin:0 0 10px;padding:11px 10px 10px;border-radius:16px;border:2px solid #ffd56a;background:linear-gradient(#2c2f93,#171a5c);color:#eef1ff;box-shadow:0 3px 0 rgba(0,0,0,.2),0 0 14px rgba(255,205,90,.3)}'+
+ '.ss334.on{border-color:#8dffab}'+
+ '.ss334 .ss334h{display:flex;align-items:center;gap:8px;margin:0 0 4px}.ss334 .ss334h b{font:400 20px/1 var(--game,Georgia,serif);color:#ffe27a;text-shadow:0 2px 0 rgba(0,0,0,.5)}'+
+ '.ss334 .ss334h img{width:28px!important;height:28px!important}'+
+ '.ss334 .ss334h span{margin-left:auto;font:800 16px var(--ui,system-ui);color:#fff}'+
+ 'html body #modal .ss334 p{margin:0 0 8px!important;font:600 12.5px/1.35 var(--ui,system-ui)!important;color:#dfe4ff!important;text-align:left!important}'+
+ '.ss334 .ss334g{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 8px}'+
+ '.ss334 .ss334c{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:50px;padding:3px 2px;border-radius:10px;border:1.5px solid rgba(255,255,255,.22);background:rgba(10,12,50,.55);color:#cfd6ff;font:800 11px var(--ui,system-ui)}'+
+ '.ss334 .ss334c img{width:22px!important;height:22px!important;opacity:.55}.ss334 .ss334c small{font:800 10px var(--ui,system-ui);color:#b9c2ee}'+
+ '.ss334 button.ss334c{cursor:pointer;border:2px solid #fff0b8;background:linear-gradient(#ffd76a,#f0a628);color:#4a2400;box-shadow:0 2px 0 #9a5a08}.ss334 button.ss334c img{opacity:1}.ss334 button.ss334c small{color:#4a2400}'+
+ '.ss334 .ss334c.got{border-color:rgba(141,255,171,.5);color:#8dffab}.ss334 .ss334c.got img{opacity:.9}.ss334 .ss334c.got small{color:#8dffab}'+
+ '.ss334 .ss334c.un img{opacity:.95}'+
+ '.ss334 .ss334b{display:block;width:100%;min-height:42px;border-radius:12px;background:linear-gradient(#ffd76a,#f0a628);border:2px solid #fff0b8;color:#4a2400;font:800 15px var(--ui,system-ui);box-shadow:0 3px 0 #9a5a08;cursor:pointer}'+
+ '.ss334 .ss334b small{display:block;font:700 11px var(--ui,system-ui);opacity:.8}'+
+ '.ss334 .ss334k{text-align:center;font:800 13px var(--ui,system-ui);color:#8dffab}';
+document.head.appendChild(st);
+function ic(){try{return window.TSSI306||''}catch(e){return ''}}
+function P(){var p=psGet();if(!p.cs)p.cs=[];return p}
+function card(){var p=P(),l=psLv(),tot=C.lv.length*C.n,got=p.cs.length*C.n,h='';
+  h+='<div class="ss334'+(p.ss?' on':'')+'"><div class="ss334h">'+ic()+'<b>Pass SS</b><span>'+(p.ss?'✓ Actif':C.price)+'</span></div>'+
+     '<p>'+tot+' tickets SS sur la saison : '+C.n+' tous les 4 niveaux du Pass. Un ticket SS paie une invocation ultime.'+(p.ss?' Reçus : '+got+' / '+tot+'.':'')+'</p><div class="ss334g">';
+  C.lv.forEach(function(L){var un=l>=L,g=p.cs.indexOf(L)>-1;
+    if(g)h+='<span class="ss334c got">'+ic()+'<small>✓</small></span>';
+    else if(un&&p.ss)h+='<button type="button" class="ss334c" data-ss334="c:'+L+'">'+ic()+'<small>Niv. '+L+'</small></button>';
+    else h+='<span class="ss334c'+(un?' un':'')+'">'+ic()+'<small>Niv. '+L+'</small></span>'});
+  h+='</div>';
+  if(!p.ss)h+='<button type="button" class="ss334b" data-ss334="buy">Acheter le Pass SS · '+C.price+'<small>'+(window.__AGT?'Test : gratuit':'bientôt')+'</small></button>';
+  else{var w=C.lv.filter(function(L){return l>=L&&p.cs.indexOf(L)<0}).length;h+='<div class="ss334k">'+(w?w+' ticket'+(w>1?'s':'')+' à récupérer : touche les cases dorées':got>=tot?'Tous les tickets de la saison sont reçus':'Prochain ticket au niveau '+C.lv.filter(function(L){return L>l})[0]+' du Pass')+'</div>'}
+  return h+'</div>'}
+try{var _ph=psHtml;psHtml=function(){var h=_ph.apply(this,arguments);try{if(C.on){var i=h.indexOf('<div class="pshd');var j=h.lastIndexOf('<button class="qbt qgold qall"',i);if(j>0&&i-j<400)i=j;if(i>0)h=h.slice(0,i)+card()+h.slice(i)}}catch(e){}return h}}catch(e){}
+function redraw(){try{save()}catch(e){}try{render()}catch(e){}try{var sh=document.querySelector('#modal .sheet'),y=sh?sh.scrollTop:0;modalSk(psHtml());sh=document.querySelector('#modal .sheet');if(sh)sh.scrollTop=y}catch(e){}}
+window.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-ss334]');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();
+  var a=b.getAttribute('data-ss334').split(':'),p=P();
+  if(a[0]==='buy'){if(!window.__AGT){try{toast('Achat en argent réel : bientôt disponible')}catch(e){}return}if(p.ss)return;p.ss=1;try{toast('Pass SS débloqué !')}catch(e){}redraw();return}
+  if(a[0]==='c'){var L=+a[1];if(!p.ss||psLv()<L||p.cs.indexOf(L)>-1||C.lv.indexOf(L)<0)return;p.cs.push(L);try{give({tss:C.n})}catch(e){}redraw()}},true);
+}catch(e){try{console.error('e334',e)}catch(_){}}})();
 
 
 
