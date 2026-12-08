@@ -31332,6 +31332,93 @@ var st=document.createElement('style');st.id='e317';st.textContent=
  '#prep .df317 button{flex:none;height:30px;padding:0 10px;border-radius:9px;border:1.5px solid #ffe08a;background:linear-gradient(#8a3fd0,#4a1f9a);color:#fff;font:700 11.5px/28px var(--ui,system-ui);white-space:nowrap}';
 document.head.appendChild(st);
 }catch(e){try{console.error('e317',e)}catch(_){}}})();
+/* e318 (8 déc 2026, 13 h 46, Jordan) : Histoire à 2 équipes. « À partir du niveau 200, pour le boss, il faut une équipe qui affronte le boss
+   et son équipe, plus une autre équipe qui joue juste après… il faut que les 2 gagnent. La deuxième équipe ennemie est forte mais un peu moins
+   que la première. Niveau 200, 225, 250, puis tous les 25. À partir du 500 on verra. Entre les deux équipes, pas les mêmes persos. »
+   - Niveaux concernés (Histoire seulement) : 200, 225, puis tous les 25 de 250 à 500. Réglage : window.__c318 (lv(n)).
+   - Écran d'équipe en 2 étapes : équipe 1 (contre le gardien), puis équipe 2 (contre la seconde vague) ; un héros ne peut être que dans une équipe.
+     L'équipe 2 est gardée (S.team2) et proposée d'office la fois suivante.
+   - Combat : manche 1 avec l'équipe 1. Victoire -> la manche 2 s'enchaîne avec l'équipe 2. Les récompenses et le passage du niveau ne tombent
+     qu'après la manche 2. Une défaite à l'une des deux manches = niveau perdu. Les héros tombés en manche 1 comptent pour les étoiles.
+   - Seconde vague : les ennemis du niveau précédent (sans gardien), PV ×1,25 et ATQ ×1,12.
+   Préfixe du318. */
+(function(){try{
+var C=window.__c318={on:1,hp:1.25,atk:1.12,lv:function(n){return n===200||n===225||(n>=250&&n<=500&&n%25===0)}};
+var D={active:0,n:0,round:0,trans:0,f1:0},P={step:0,t1:null};
+window.__d318=D;window.__p318=P;
+function special(o){return !!(o&&(o.trial||o.tower||o.wb||o.ev||o.kol||o.lab||o.arena157||o.team||o.duo2||o.bf||o.tar||o.jx))}
+function duoN(n,o){try{return !!(C.on&&S.pp===4&&C.lv(+n)&&!special(o))}catch(e){return false}}
+function own(id){return !!(id&&S.heroes&&S.heroes[id]&&H[id])}
+function clean2(t1){var t=(S.team2||[]).slice(0,6).map(function(id){return own(id)&&t1.indexOf(id)<0?id:''});while(t.length<6)t.push('');return t}
+function auto2(t1){var out=['','','','','',''];try{var blk=S.fm==='23'?1:4,ids=Object.keys(S.heroes).filter(function(i){return own(i)&&t1.indexOf(i)<0}).sort(function(a,b){return power(b)-power(a)}).slice(0,5);
+  var fr=[0,1,2].filter(function(k){return k!==blk}),bk=[3,4,5].filter(function(k){return k!==blk}),rest=[];
+  ids.forEach(function(id){var L=H[id].row==='front'?fr:bk;if(L.length)out[L.shift()]=id;else rest.push(id)});
+  rest.forEach(function(id){var L=fr.length?fr:bk;if(L.length)out[L.shift()]=id})}catch(e){}return out}
+function team2For(t1){var t=clean2(t1);if(!t.some(Boolean))t=auto2(t1);return t}
+/* ---------- ennemis de la seconde vague ---------- */
+try{var _ff=foesFor;foesFor=function(n,opt){if(opt&&opt.duo2){var L=_ff.call(this,Math.max(1,n-1),null)||[];return L.map(function(e){var c={};for(var k in e)c[k]=e[k];c.boss=false;c.big=false;c.hp=Math.round(c.hp*C.hp);c.atk=Math.round(c.atk*C.atk);return c})}return _ff.apply(this,arguments)}}catch(e){}
+/* ---------- combat ---------- */
+function veil(t1,t2){try{var v=document.getElementById('du318v');if(!v){v=document.createElement('div');v.id='du318v';document.body.appendChild(v)}v.innerHTML='<div><small>'+t1+'</small><b>'+t2+'</b></div>';v.className='on'}catch(e){}}
+function unveil(){try{var v=document.getElementById('du318v');if(v){v.className='';setTimeout(function(){try{v.remove()}catch(e){}},400)}}catch(e){}}
+try{var _sb=startBattle;startBattle=function(n,opt){
+  if(opt&&opt.duo2){var sv=S.team;S.team=(S.team2||[]).slice();try{return _sb.apply(this,arguments)}finally{S.team=sv}}
+  if(duoN(n,opt)&&!window.__ng157on&&!D.active){
+    var t1=S.team.slice(),t2=team2For(t1);
+    if(!t2.some(Boolean)){toast('Ce niveau se joue avec 2 équipes : il te faut au moins un autre héros');return}
+    S.team2=t2;D.active=1;D.n=+n;D.round=1;D.f1=0;D.trans=0;
+    try{if(!window.BOT)toast('Manche 1 sur 2 : le gardien')}catch(e){}}
+  return _sb.apply(this,arguments)}}catch(e){}
+try{var _eb=endBattle;endBattle=function(win){
+  try{if(D.active&&B&&!B.over&&+B.n===D.n&&!B.trial&&!B.tower){
+    if(D.round===1&&win){var n=D.n;D.f1=B.fallen||0;D.round=2;D.trans=1;
+      try{clearInterval(B.tm)}catch(e){}B.over=true;
+      veil('Manche 1 gagnée','Équipe 2, au combat !');
+      setTimeout(function(){try{closeBattle()}catch(e){}},60);
+      setTimeout(function(){try{startBattle(n,{duo2:1})}catch(e){console.error('du318',e)}D.trans=0;setTimeout(unveil,500);
+        try{if(typeof B==='undefined'||!B){D.active=0;unveil()}}catch(e){}},window.BOT?0:1200);
+      return}
+    if(D.round===2){try{if(win)B.fallen=(B.fallen||0)+(D.f1||0)}catch(e){}D.active=0}
+    else D.active=0}}catch(e){}
+  return _eb.apply(this,arguments)}}catch(e){}
+try{var _cb=closeBattle;closeBattle=function(){try{if(!D.trans)D.active=0}catch(e){}return _cb.apply(this,arguments)}}catch(e){}
+setInterval(function(){try{if(D.active&&!D.trans&&(typeof B==='undefined'||!B)&&!window.__ng157on){var b=document.getElementById('battle');if(!b||b.hidden)D.active=0}}catch(e){}},1500);
+/* ---------- écran d'équipe en 2 étapes ---------- */
+function duoPrep(){try{return !!(prep&&S.pp===4&&C.on&&C.lv(+prep.n)&&(!prep.opt||prep.opt.duo2))}catch(e){return false}}
+function back1(){if(P.step!==2)return;S.team2=S.team.slice();S.team=P.t1.slice();try{delete S.duo318}catch(e){}P.step=1;if(prep){prep.opt=null;prep.sel=null}try{save()}catch(e){}}
+try{var _op=openPrep;openPrep=function(n,opt){try{if(P.step===2)back1()}catch(e){}var r=_op.apply(this,arguments);try{P.step=duoPrep()?1:0;P.t1=null;banner()}catch(e){}return r}}catch(e){}
+try{var _cp=closePrep;closePrep=function(){try{if(P.step===2)back1();P.step=0}catch(e){}return _cp.apply(this,arguments)}}catch(e){}
+try{var _pg=pGo;pGo=function(){
+  try{if(duoPrep()){
+    if(P.step!==2){if(!S.team.some(Boolean)){toast('Place au moins un héros dans l’équipe 1');return}
+      P.t1=S.team.slice();var t2=team2For(P.t1);
+      if(!t2.some(Boolean)){toast('Il te faut au moins un héros de plus pour l’équipe 2');return}
+      P.step=2;S.duo318={t1:P.t1.slice()};S.team=t2;prep.opt={duo2:1};prep.sel=null;try{save()}catch(e){}renderPrep();return}
+    if(!S.team.some(Boolean)){toast('Place au moins un héros dans l’équipe 2');return}
+    S.team2=S.team.slice();S.team=P.t1.slice();try{delete S.duo318}catch(e){}prep.opt=null;P.step=0;try{save()}catch(e){}}}catch(e){}
+  return _pg.apply(this,arguments)}}catch(e){}
+try{var _pt=pTray;pTray=function(id){try{if(P.step===2&&P.t1&&P.t1.indexOf(id)>=0){toast(H[id].n+' est déjà dans l’équipe 1');return}}catch(e){}return _pt.apply(this,arguments)}}catch(e){}
+try{var _pb=pTab;pTab=function(){if(P.step===2){toast('Les équipes enregistrées servent pour l’équipe 1');return}return _pb.apply(this,arguments)}}catch(e){}
+try{var _at=autoTeam;autoTeam=function(){if(P.step===2&&P.t1&&prep){S.team=auto2(P.t1);return}return _at.apply(this,arguments)}}catch(e){}
+function banner(){try{var p=document.getElementById('prep');if(!p||p.hidden)return;var old=p.querySelector('.du318');
+  if(!duoPrep()){if(old)old.remove();return}
+  var two=P.step===2,h='<b>Niveau à 2 équipes</b><span>'+(two?'Équipe 2 sur 2 : la seconde vague':'Équipe 1 sur 2 : le gardien')+'</span>'+(two?'<button type="button" data-du318="back">‹ Équipe 1</button>':'');
+  if(!old){old=document.createElement('div');old.className='du318';p.appendChild(old)}
+  if(old.__h!==h){old.innerHTML=h;old.__h=h}
+  var go=p.querySelector('[data-act="pgo"]');if(go){var tx=two?'Combattre':'Équipe 2 ›';if(go.textContent!==tx)go.textContent=tx}}catch(e){}}
+try{var _rp=renderPrep;renderPrep=function(){var r=_rp.apply(this,arguments);banner();return r}}catch(e){}
+window.addEventListener('click',function(ev){try{var b=ev.target&&ev.target.closest&&ev.target.closest('[data-du318]');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();back1();renderPrep()}catch(e){}},true);
+/* une partie fermée pendant l'étape 2 : l'équipe 1 revient */
+try{var _en=enter;enter=function(){try{if(S.duo318&&S.duo318.t1){S.team=S.duo318.t1.slice();delete S.duo318;save()}}catch(e){}return _en.apply(this,arguments)}}catch(e){}
+var st=document.createElement('style');st.id='e318';st.textContent=
+ '#prep .du318{position:absolute;left:10px;right:10px;top:calc(var(--sat253,env(safe-area-inset-top,0px)) + 6px);z-index:41;display:flex;align-items:center;gap:8px;min-height:40px;padding:5px 8px 5px 12px;border-radius:12px;background:rgba(40,10,14,.95);border:2px solid #ffb04a;box-shadow:0 4px 12px rgba(0,0,0,.5);color:#fff;font:700 12px/1.2 var(--ui,system-ui)}'+
+ '#prep .du318 b{font:400 14px/1.1 var(--game,Georgia,serif);color:#ffe9a8;white-space:nowrap}#prep .du318 span{flex:1;min-width:0;color:#ffe6d6}'+
+ '#prep .du318 button{flex:none;height:30px;padding:0 10px;border-radius:9px;border:1.5px solid #ffe08a;background:linear-gradient(#c8541e,#8a2a0c);color:#fff;font:700 11.5px/28px var(--ui,system-ui);white-space:nowrap}'+
+ '#prep .du318~.df317,#prep .df317~.du318{top:calc(var(--sat253,env(safe-area-inset-top,0px)) + 52px)}'+
+ '#du318v{position:fixed;inset:0;z-index:99990;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(60,20,10,.92),rgba(8,4,16,.97));opacity:0;pointer-events:none;transition:opacity .3s}'+
+ '#du318v.on{opacity:1;pointer-events:auto}#du318v div{text-align:center;color:#fff}#du318v small{display:block;font:700 14px var(--ui,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#ffd98a;margin-bottom:6px}'+
+ '#du318v b{font:400 28px/1.15 var(--game,Georgia,serif);color:#fff3c4;text-shadow:0 3px 0 #5a1f02,0 0 18px rgba(255,180,80,.7)}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e318',e)}catch(_){}}})();
 
 
 
