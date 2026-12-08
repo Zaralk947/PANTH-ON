@@ -25998,7 +25998,7 @@ var st=document.createElement('style');st.textContent='.fu226i{font-style:normal
 document.head.appendChild(st);
 function mk(){try{document.querySelectorAll('#modal .mk85c .mk85t').forEach(function(t){if(!/poussières d’étoile/.test(t.textContent))return;var i=t.parentElement.querySelector('.mk85i');if(i&&!i.querySelector('.fu226i'))i.innerHTML='<i class="fu226i fu226g">✦</i>'})}catch(e){}}
 function inj(){mk();try{if(!F.on||typeof S==='undefined'||!S||S.view!=='fusion')return;var body=document.querySelector('#main .fzp .fzbody');
-  if(body&&!body.querySelector('.fu226b'))body.insertAdjacentHTML('afterbegin','<div class="fu226b">'+SD+'Poussière d’étoile : <b>'+fmt(S.sd||0)+'</b><button type="button" class="btn tiny gold" data-bd227="open">Boutique divine</button><br>Il en faut la première fois qu’un héros atteint ★2, ★3, ★4 et ★5 (20, 30, 40, 50), puis 100, 150, 200, 250 et 300 pour les étoiles rouges. L’Histoire en donne 15 tous les 10 niveaux, et 25 de plus à chaque fin de chapitre.</div>');
+  if(body&&!body.querySelector('.fu226b'))body.insertAdjacentHTML('afterbegin','<div class="fu226b">'+SD+'Poussière d’étoile : <b>'+fmt(S.sd||0)+'</b><button type="button" class="btn tiny gold" data-bd227="open">Boutique divine</button><br>Il en faut la première fois qu’un héros atteint ★2, ★3, ★4 et ★5 ('+window.__fu226.dust.join(', ')+'), puis '+window.__st225.dustR.join(', ')+' pour les étoiles rouges. L’Histoire en donne '+(window.__sd327||{n:10}).n+' tous les '+(window.__sd327||{step:15}).step+' niveaux, et '+(window.__sd327||{ch:25}).ch+' de plus à chaque fin de chapitre.</div>');
   document.querySelectorAll('#main .fzl button[data-act="fuse"]').forEach(function(b){if(b.querySelector('.fu226c'))return;var c=fcost(+b.getAttribute('data-n'),b.getAttribute('data-id'));b.insertAdjacentHTML('beforeend','<small class="fu226c">'+(c.g?'✦ '+fmt(c.g)+' · ':'')+fmt(c.o)+' or</small>')})}catch(e){}}
 try{if(typeof render==='function'){var _r=render;render=function(){var x=_r.apply(this,arguments);inj();return x}}}catch(e){}
 setInterval(inj,500);
@@ -26070,7 +26070,7 @@ function grant(){try{if(!D.on||typeof S==='undefined'||!S||!S.heroes)return;var 
   var m=Math.floor((hist()-1)/10),n;
   if(S.sdm==null){var paid=0,id,o,t,j;for(id in S.heroes){o=S.heroes[id];t=0;for(j=1;j<5;j++)if(((o.st&&o.st[j])||0)>0)t=j;paid+=VAL[t]+100*(o.rs||0)}
     S.sdm=m;n=Math.max(0,due(m)-paid-(S.sd||0));if(n>0){S.sd=(S.sd||0)+n;setTimeout(function(){try{toast('Histoire : +'+fmt(n)+' poussières d’étoile')}catch(e){}},1500)}return}
-  if(m>S.sdm){n=due(m)-due(S.sdm);S.sdm=m;S.sd=(S.sd||0)+n;try{toast('Niveau '+(m*10)+' franchi : +'+fmt(n)+' poussières d’étoile')}catch(e){}}}catch(e){}}
+  if(m>S.sdm){n=due(m)-due(S.sdm);S.sdm=m;if(n<=0)return;S.sd=(S.sd||0)+n;try{toast('Niveau '+(m*10)+' franchi : +'+fmt(n)+' poussières d’étoile')}catch(e){}}}catch(e){}}
 D.grant=grant;
 try{if(typeof save==='function'){var _sv=save;save=function(){grant();return _sv.apply(this,arguments)}}}catch(e){}
 setInterval(function(){bar();grant()},400);
@@ -31592,15 +31592,66 @@ try{var _eb=endBattle;endBattle=function(win){var r=_eb.apply(this,arguments);tr
 try{var _en=enter;enter=function(){var r=_en.apply(this,arguments);setTimeout(check,3500);return r}}catch(e){}
 setInterval(function(){try{if(typeof B==='undefined'||!B)check()}catch(e){}},30000);
 }catch(e){try{console.error('e324',e)}catch(_){}}})();
-/* e325 (8 déc) : expérience. +25 % partout (au lieu de +20 %), et un coup de pouce de départ : +50 % jusqu'au niveau 60,
-   qui redescend en douceur vers +25 % au niveau 75. Réglages : window.__xp320.x (base) et window.__xp325 (départ). */
+/* e325 (8 déc) : expérience, +25 % partout (au lieu de +20 %), sans autre coup de pouce : la courbe d'origine est gardée telle quelle.
+   Réglage : window.__xp320.x. */
 (function(){try{
 if(window.__xp320)window.__xp320.x=1.25;
-var C=window.__xp325={on:1,to:60,end:75,k:1.2};
-function f(n){n=+n||1;if(!C.on||n>=C.end)return 1;if(n<=C.to)return C.k;return C.k+(1-C.k)*(n-C.to)/(C.end-C.to)}
-window.__f325=f;
-var _x=xpDrop;xpDrop=function(n){var v=_x.apply(this,arguments);try{return Math.max(1,Math.round(v*f(n)))}catch(e){return v}};
 }catch(e){try{console.error('e325',e)}catch(_){}}})();
+/* e327 (8 déc) — 1) cadeau du créateur à un joueur (Jordan, 18 h 42 puis 18 h 50 : « Le dieu Verrechos vous accorde sa grâce », pseudo « strombo ») :
+   à sa connexion, message au milieu de l'écran + l'EXP et les pièces qu'il faut pour monter 4 héros de son équipe de 3 niveaux. Reçu une seule fois (S.gf327).
+   Pour un autre cadeau : ajouter une ligne à window.__gift327 (id nouveau). */
+(function(){try{
+var G=window.__gift327=[{id:'g1',to:'strombo',msg:'Le dieu Verrechos vous accorde sa grâce.',n:4,lv:3}];
+var st=document.createElement('style');st.id='e327g';st.textContent=
+ '#gf327{position:fixed;inset:0;z-index:99975;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(70,40,10,.72),rgba(6,4,18,.90));opacity:0;transition:opacity .35s}#gf327.on{opacity:1}'+
+ '#gf327 .gf327c{box-sizing:border-box;width:min(330px,calc(100vw - 32px));padding:22px 18px 16px;border-radius:20px;text-align:center;background:linear-gradient(#2c2f93,#171a5c);border:2.5px solid #f0c45c;'+
+  'box-shadow:0 0 34px rgba(255,205,90,.65),0 14px 34px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.2);color:#eef1ff;transform:scale(.86);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}#gf327.on .gf327c{transform:none}'+
+ '#gf327 .gf327s{font-size:34px;line-height:1;color:#ffe27a;text-shadow:0 0 16px rgba(255,210,90,.9)}'+
+ '#gf327 h4{margin:10px 0 12px;font:400 23px/1.2 var(--game,Georgia,serif);color:#ffe9a8;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 14px rgba(255,200,80,.5)}'+
+ '#gf327 .gf327r{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}#gf327 .gf327r span{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:12px;background:rgba(255,255,255,.10);border:1px solid rgba(240,196,92,.5);font:800 16px var(--ui,system-ui);color:#fff}'+
+ '#gf327 .gf327r img,#gf327 .gf327r svg{width:20px;height:20px}'+
+ '#gf327 p{margin:0 0 14px;font:600 13px/1.4 var(--ui,system-ui);color:#cfd6ff}'+
+ '#gf327 button{min-width:150px;min-height:44px;border-radius:14px;background:linear-gradient(#ffd76a,#f0a628);border:2px solid #fff0b8;color:#4a2400;font:800 16px var(--ui,system-ui);box-shadow:0 3px 0 #9a5a08;cursor:pointer}';
+document.head.appendChild(st);
+function fold(p){try{return String(p||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9_-]/g,'')}catch(e){return String(p||'').toLowerCase()}}
+function who(){try{var j=window.__jz8;return j&&j.M&&j.M.uid?fold(j.M.pseudo):''}catch(e){return ''}}
+function nf(n){try{return n.toLocaleString('fr-FR')}catch(e){return String(n)}}
+function amount(g){var ids=(S.team||[]).filter(function(id){return id&&S.heroes[id]});
+  if(ids.length<g.n)Object.keys(S.heroes).sort(function(a,b){return S.heroes[b].lvl-S.heroes[a].lvl}).forEach(function(id){if(ids.length<g.n&&ids.indexOf(id)<0)ids.push(id)});
+  ids.sort(function(a,b){return S.heroes[b].lvl-S.heroes[a].lvl});ids=ids.slice(0,g.n);var x=0,go=0;
+  ids.forEach(function(id){var l=S.heroes[id].lvl;for(var i=0;i<g.lv;i++){x+=xpCost(l+i);go+=lvCost(l+i)}});return {x:Math.max(200,x),g:go}}
+function show(g,a){var e=document.createElement('div');e.id='gf327';
+  var xi='',gi='';try{xi=EXPI}catch(_){}try{gi=COIN}catch(_){}
+  e.innerHTML='<div class="gf327c"><div class="gf327s">✦</div><h4></h4><div class="gf327r"><span>'+xi+'+'+nf(a.x)+' EXP</span><span>'+gi+'+'+nf(a.g)+'</span></div><p>De quoi monter '+g.n+' de tes héros de '+g.lv+' niveaux.</p><button type="button">Merci</button></div>';
+  e.querySelector('h4').textContent=g.msg;e.querySelector('button').onclick=function(){e.classList.remove('on');setTimeout(function(){e.remove()},350)};
+  document.body.appendChild(e);requestAnimationFrame(function(){e.classList.add('on')})}
+function chk(force){try{if(typeof S==='undefined'||!S||!S.heroes)return;var gm=document.getElementById('game');if(gm&&gm.hidden)return;
+  if(document.getElementById('gf327'))return;if(typeof B!=='undefined'&&B)return;if(!(S.tuto&&S.tuto.d))return;
+  var m=document.getElementById('modal');if(m&&!m.hidden&&m.offsetHeight)return;
+  var w=force||who();if(!w)return;
+  for(var i=0;i<G.length;i++){var g=G[i];if(fold(g.to)!==w)continue;if(S.gf327&&S.gf327[g.id])continue;
+    var a=amount(g);S.gf327=S.gf327||{};S.gf327[g.id]=1;S.exp=(S.exp||0)+a.x;S.gold=(S.gold||0)+a.g;try{save()}catch(e){}try{render()}catch(e){}show(g,a);return}}catch(e){}}
+window.__gf327t=function(p){chk(fold(p))};
+setInterval(function(){chk()},2500);
+}catch(e){try{console.error('e327g',e)}catch(_){}}})();
+/* 2) poussière d'étoile (Jordan : « 10 poussières d'étoile tous les 15 niveaux plutôt » et « plus on monte en étoile, plus il en faut ») :
+   Histoire : 10 poussières tous les 15 niveaux (au lieu de 15 tous les 10), toujours 25 de plus à chaque fin de chapitre (tous les 50).
+   Coût de la première montée : ★2 20, ★3 40, ★4 70, ★5 120 (avant 20, 30, 40, 50) ; étoiles rouges 150, 200, 250, 300, 350 (avant 100 à 300).
+   Les niveaux déjà passés ne sont ni repayés ni repris (S.sdl = dernier niveau franchi déjà compté). Réglages : window.__sd327. */
+(function(){try{
+var C=window.__sd327={on:1,step:15,n:10,ch:25,chs:50};
+try{var D=window.__bd227;if(D){D.hist=0;D.boss=0}}catch(e){}
+try{if(window.__fu226)window.__fu226.dust=[20,40,70,120]}catch(e){}
+try{if(window.__st225){window.__st225.dustR=[150,200,250,300,350];window.__st225.dust=150}}catch(e){}
+function due(l){return Math.floor(l/C.step)*C.n+Math.floor(l/C.chs)*C.ch}
+function hist(){try{return S.pp===4?(S.stage||1):((S.pt&&S.pt[4]&&S.pt[4].stage)||1)}catch(e){return 1}}
+function chk(){try{if(!C.on||typeof S==='undefined'||!S||!S.heroes)return;var gm=document.getElementById('game');if(gm&&gm.hidden)return;
+  var l=hist()-1;if(S.sdl==null){S.sdl=l;return}
+  if(l>S.sdl){var n=due(l)-due(S.sdl);S.sdl=l;if(n>0){S.sd=(S.sd||0)+n;try{if(!window.BOT)toast('Niveau '+l+' franchi : +'+n+' poussières d’étoile')}catch(e){}}}}catch(e){}}
+window.__chk327=chk;window.__due327=due;
+try{var _sv=save;save=function(){chk();return _sv.apply(this,arguments)}}catch(e){}
+setInterval(chk,1000);
+}catch(e){try{console.error('e327',e)}catch(_){}}})();
 
 
 
