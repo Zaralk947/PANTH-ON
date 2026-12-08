@@ -31574,6 +31574,24 @@ var T=0;function later(){clearTimeout(T);T=setTimeout(fix,120);setTimeout(fix,70
 try{var _r=render;render=function(){var r=_r.apply(this,arguments);try{if(S.view==='home')later()}catch(e){}return r}}catch(e){}
 window.addEventListener('resize',later);setInterval(function(){try{if(S.view==='home'&&!document.hidden)fix()}catch(e){}},2500);later();
 }catch(e){try{console.error('e323',e)}catch(_){}}})();
+/* e324 (8 déc) : tickets SS aux moments importants. Histoire : 1 ticket à chaque fin de chapitre (niveaux 50, 150, 250…), 2 aux centaines (100, 200, 300…).
+   Portails (Troie, Crète, Enfers, Olympe) : 1 ticket aux gardiens 100 et 200. Donnés une seule fois, y compris pour les niveaux déjà passés (S.tk324).
+   Réglages : window.__tk324. */
+(function(){try{
+var C=window.__tk324={on:1,hs:50,h1:1,h2:2,pl:[100,200],p1:1};
+function stg(i){try{return S.pp===i?(S.stage||1):((S.pt&&S.pt[i]&&S.pt[i].stage)||1)}catch(e){return 1}}
+function due(){var o={n:0,h:0,p:[0,0,0,0]},k=S.tk324||{h:0,p:[0,0,0,0]},c=stg(4)-1,m;
+  o.h=k.h||0;for(m=(k.h||0)+C.hs;m<=c;m+=C.hs){o.n+=(m%100===0?C.h2:C.h1);o.h=m}
+  for(var i=0;i<4;i++){var d=stg(i)-1,g=(k.p&&k.p[i])||0;o.p[i]=g;C.pl.forEach(function(L){if(L>g&&L<=d){o.n+=C.p1;o.p[i]=Math.max(o.p[i],L)}})}
+  return o}
+function check(){try{if(!C.on||typeof S==='undefined'||!S||!S.heroes)return 0;var d=due();if(!d.n)return 0;
+  S.tk324={h:d.h,p:d.p};S.tss=(S.tss||0)+d.n;try{save()}catch(e){}
+  try{if(!window.BOT)toast('Cap franchi : +'+d.n+' ticket'+(d.n>1?'s':'')+' SS')}catch(e){}return d.n}catch(e){return 0}}
+window.__chk324=check;window.__due324=function(){return due().n};
+try{var _eb=endBattle;endBattle=function(win){var r=_eb.apply(this,arguments);try{if(win)setTimeout(check,900)}catch(e){}return r}}catch(e){}
+try{var _en=enter;enter=function(){var r=_en.apply(this,arguments);setTimeout(check,3500);return r}}catch(e){}
+setInterval(function(){try{if(typeof B==='undefined'||!B)check()}catch(e){}},30000);
+}catch(e){try{console.error('e324',e)}catch(_){}}})();
 
 
 
