@@ -31231,7 +31231,13 @@ if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
    Sur téléphone, l'écran-titre charge vraiment : les images mises en attente par e314 et le premier groupe du préchargeur des menus (e215) partent
    pendant « Chargement… N % » ; le bouton « Continuer » / « Entrer dans l'Olympe » n'apparaît qu'à la fin (12 s au plus).
    En mode sécurité, rien ne change : pas de préchargement. Retouches posées par mk315 dans le script de tête, launcher() et e215. */
-(function(){try{window.__c315={on:1}}catch(e){try{console.error('e315',e)}catch(_){}}})();
+(function(){try{window.__c315={on:1};
+/* le texte et la barre de chargement, bien visibles à la place du futur bouton */
+var st=document.createElement('style');st.id='e315';st.textContent=
+ 'html body #launcher .loadtxt{display:block!important;top:79.5%!important;font:400 21px/1.2 var(--game,Georgia,serif)!important;letter-spacing:.02em!important;color:#fff0c4!important;text-shadow:0 2px 4px #000,0 0 12px rgba(0,0,0,.7)!important}'+
+ 'html body #launcher .loadbar{left:19%!important;width:62%!important;top:84%!important;height:14px!important;min-height:14px!important;border-radius:8px!important;background:rgba(8,10,40,.6)!important;box-shadow:0 0 0 2px rgba(255,208,74,.75),0 3px 8px rgba(0,0,0,.5)!important}'+
+ 'html body #launcher .loadbar[hidden]{display:none!important}html body #launcher .loadbar[hidden]~.loadtxt{display:none!important}';
+document.head.appendChild(st)}catch(e){try{console.error('e315',e)}catch(_){}}})();
 
 
 
