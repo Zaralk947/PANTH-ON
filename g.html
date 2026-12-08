@@ -31659,6 +31659,90 @@ setInterval(chk,1000);
 var C=window.__brk329={on:1,t:[0,1,3,4,5,6,7,8,9,10,11,12]};
 var _bs=brkStones;brkStones=function(o){try{if(C.on){var k=Math.max(0,(o&&o.brk)|0);return k<C.t.length?C.t[k]:k+1}}catch(e){}return _bs.apply(this,arguments)};
 }catch(e){try{console.error('e329',e)}catch(_){}}})();
+/* e331 (8 déc, Jordan : « en cliquant, ça nous dit il manque de l'XP… ça nous met où obtenir. Et on peut cliquer pour aller dans des endroits ») :
+   fenêtre « Où en trouver » quand il manque de l'EXP, des pièces, des pierres de dépassement, de la poussière d'étoile ou une étoile.
+   Elle s'ouvre : au toucher d'une pastille de ressource (fiche du héros), à la place des messages « Pas assez d'EXP / de pièces », « Il faut N pierres… »,
+   et au toucher du bouton grisé du bas de la fiche. Chaque ligne a un bouton « Y aller ». Préfixe nd331. Réglage : window.__nd331.on. */
+(function(){try{
+var C=window.__nd331={on:1};
+var st=document.createElement('style');st.id='e331';st.textContent=
+ '#nd331{position:fixed;inset:0;z-index:99960;display:flex;align-items:flex-end;justify-content:center;background:rgba(6,5,22,.62);opacity:0;transition:opacity .18s}#nd331.on{opacity:1}'+
+ '#nd331 .nd331c{box-sizing:border-box;width:min(430px,100vw);max-height:82vh;overflow:auto;padding:14px 14px calc(14px + var(--sab253,env(safe-area-inset-bottom,0px)));border-radius:20px 20px 0 0;background:linear-gradient(#2a2f8f,#171a5c);border:2px solid #f0c45c;border-bottom:0;'+
+  'box-shadow:0 -8px 28px rgba(0,0,0,.55);color:#eef1ff;font:600 14px/1.4 var(--ui,system-ui);transform:translateY(24px);transition:transform .2s}#nd331.on .nd331c{transform:none}'+
+ '#nd331 h5{margin:0 0 2px;font:400 20px/1.15 var(--game,Georgia,serif);color:#ffe27a;text-shadow:0 2px 0 rgba(0,0,0,.5);display:flex;align-items:center;gap:8px}#nd331 h5 img,#nd331 h5 svg{width:24px;height:24px}'+
+ '#nd331 .nd331h{margin:0 0 10px;color:#cfd6ff;font-size:13px}#nd331 .nd331h b{color:#ffb3a6}#nd331 .nd331h b.ok{color:#8dffab}'+
+ '#nd331 .nd331t{margin:0 0 6px;font:800 11px var(--ui,system-ui);letter-spacing:.08em;text-transform:uppercase;color:#f0c45c}'+
+ '#nd331 .nd331r{display:flex;align-items:center;gap:10px;padding:9px 10px;margin:0 0 6px;border-radius:13px;background:rgba(255,255,255,.08);border:1px solid rgba(160,190,255,.28)}'+
+ '#nd331 .nd331r div{flex:1;min-width:0}#nd331 .nd331r b{display:block;color:#fff;font-size:14px}#nd331 .nd331r small{display:block;color:#cfd6ff;font-size:12px;line-height:1.3}'+
+ '#nd331 .nd331g{flex:none;min-height:38px;padding:0 13px;border-radius:11px;background:linear-gradient(#ffd76a,#f0a628);border:2px solid #fff0b8;color:#4a2400;font:800 13px var(--ui,system-ui);box-shadow:0 2px 0 #9a5a08;cursor:pointer;white-space:nowrap}'+
+ '#nd331 .nd331x{display:block;width:100%;min-height:42px;margin-top:6px;border-radius:12px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.3);color:#dfe4ff;font:800 14px var(--ui,system-ui);cursor:pointer}'+
+ 'html body #modal .sheet.fs .fbar button.btn[disabled]{pointer-events:none}';
+document.head.appendChild(st);
+function nf(n){try{return Math.round(n).toLocaleString('fr-FR')}catch(e){return String(n)}}
+var K={
+ exp:{t:'Il manque de l’EXP',t2:'EXP : où en trouver',n:'EXP',rows:[
+   ['Histoire','Chaque victoire en donne, et le coffre de butin se remplit même hors ligne.','battle'],
+   ['Odyssée','Périple, Agora et navires : les plus grosses sources d’EXP.','odys'],
+   ['Quêtes','Les quêtes du jour et de la semaine.','quests'],
+   ['Marché','De l’EXP contre des pièces.','shop']]},
+ gold:{t:'Il manque des pièces',t2:'Pièces : où en trouver',n:'pièces',rows:[
+   ['Histoire','Victoires et coffre de butin hors ligne.','battle'],
+   ['Quêtes','Les quêtes du jour et de la semaine.','quests'],
+   ['Odyssée','Périple, Agora et navires.','odys'],
+   ['Marché','Des pièces contre des gemmes.','shop']]},
+ stone:{t:'Il manque des pierres de dépassement',t2:'Pierres de dépassement',n:'pierres',rows:[
+   ['Marché','5 par jour, contre des gemmes.','shop'],
+   ['Boss de l’Histoire','1 pierre tous les 10 niveaux, 2 à chaque fin de chapitre.','battle'],
+   ['Boutiques de la Cité','Boutiques des portails, Comptoir du Kolizeum, Autel de l’Abîme.','home']]},
+ stl:{t:'Il manque des pierres Lumière',t2:'Pierres Lumière',n:'pierres Lumière',rows:[
+   ['Marché','1 par jour.','shop'],
+   ['Pass Panthéon','Dans les récompenses du Pass.','home']]},
+ sd:{t:'Il manque de la poussière d’étoile',n:'poussières',rows:[
+   ['Histoire','10 tous les 15 niveaux, 25 de plus à chaque fin de chapitre.','battle'],
+   ['Abîme','5 tous les 10 étages, au premier passage.','home'],
+   ['Boutique divine','Contre des gemmes, des pièces et des essences.','fusion']]},
+ star:{t:'Il manque une étoile',n:'',rows:[
+   ['Fusion','2 exemplaires du même héros donnent 1 étoile de plus.','fusion'],
+   ['Invocation','Pour obtenir d’autres exemplaires.','summon'],
+   ['Campement','Un héros installé au Campement suit le niveau du Campement.','heroes']]}};
+function icon(k){try{if(k==='exp')return EXPI;if(k==='gold')return COIN}catch(e){}return ''}
+function ctx(k){try{var m=document.getElementById('modal');if(!m||m.hidden||!m.offsetHeight||!m.querySelector('.sheet.fs'))return null;var id=S._gh,o=id&&S.heroes[id];if(!o)return null;
+  var cap=o.lvl>=capOf(o),have,need;
+  if(k==='exp'){if(cap)return null;have=S.exp||0;need=xpCost(o.lvl)}
+  else if(k==='gold'){have=S.gold||0;need=cap?brkGold(o):lvCost(o.lvl)}
+  else if(k==='stone'||k==='stl'){if(!cap)return null;var sk=window.__stk300?window.__stk300(id):'stone';if((sk==='stl')!==(k==='stl'))return null;have=S[sk]||0;need=brkStones(o)}
+  else return null;
+  return {have:have,need:need}}catch(e){return null}}
+function close(){var e=document.getElementById('nd331');if(e){e.classList.remove('on');setTimeout(function(){e.remove()},180)}}
+function go(w){var e=document.getElementById('nd331');if(e)e.remove();try{closeModal()}catch(e2){}
+  setTimeout(function(){try{if(w==='shop'||w==='quests')showMenu(w);else setView(w)}catch(e3){}},60)}
+function open(k){try{if(!C.on||!K[k])return false;if(typeof B!=='undefined'&&B)return false;var d=K[k],c=ctx(k),old=document.getElementById('nd331');if(old)old.remove();
+  var h='<div class="nd331c"><h5>'+icon(k)+((c&&c.have>=c.need&&d.t2)?d.t2:d.t)+'</h5>';
+  if(c)h+='<p class="nd331h">Tu as <b class="'+(c.have>=c.need?'ok':'')+'">'+nf(c.have)+'</b> '+d.n+' · il en faut <b class="ok">'+nf(c.need)+'</b> pour la prochaine étape.</p>';
+  else h+='<p class="nd331h"> </p>';
+  h+='<p class="nd331t">Où en trouver</p>';
+  d.rows.forEach(function(r){h+='<div class="nd331r"><div><b>'+r[0]+'</b><small>'+r[1]+'</small></div><button type="button" class="nd331g" data-nd331="'+r[2]+'">Y aller ›</button></div>'});
+  h+='<button type="button" class="nd331x" data-nd331="x">Fermer</button></div>';
+  var e=document.createElement('div');e.id='nd331';e.innerHTML=h;document.body.appendChild(e);requestAnimationFrame(function(){e.classList.add('on')});return true}catch(e){return false}}
+window.__open331=open;
+window.addEventListener('click',function(ev){var e=document.getElementById('nd331');
+  if(e){ev.stopImmediatePropagation();ev.preventDefault();var b=ev.target.closest&&ev.target.closest('[data-nd331]');if(b){var w=b.getAttribute('data-nd331');if(w==='x')close();else go(w)}else if(ev.target===e)close();return}
+  /* bouton grisé du bas de la fiche (ne reçoit plus les touchers : on regarde où le doigt est tombé) */
+  try{if(!C.on)return;var m=document.getElementById('modal');if(!m||m.hidden)return;var bs=m.querySelectorAll('.sheet.fs .fbar button.btn[disabled]');
+    for(var i=0;i<bs.length;i++){var r=bs[i].getBoundingClientRect();if(ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom){
+      var t=bs[i].textContent||'',k=/requise/.test(t)&&/★/.test(t)?'star':/pierre/i.test(t)?'stone':'';
+      if(!k){var id=S._gh,o=id&&S.heroes[id];if(o&&o.lvl>=capOf(o)&&o.lvl<MAXLV)k=(window.__stk300&&window.__stk300(id)==='stl')?'stl':'stone'}
+      if(k&&open(k)){ev.stopImmediatePropagation();ev.preventDefault()}return}}}catch(e){}},true);
+/* messages « pas assez » et pastilles : la fenêtre à la place du petit message */
+try{var _t=toast;toast=function(msg){try{if(C.on&&typeof msg==='string'){var k='';
+    if(/^Pas assez d’EXP/.test(msg)||/^EXP : tu en as/.test(msg))k='exp';
+    else if(/^Pas assez de pièces/.test(msg)||/^Pas assez d’or$/.test(msg)||/^Pi[èe]ces[^:]*: tu en as/.test(msg))k='gold';
+    else if(/pierres? de dépassement Lumière/i.test(msg)&&/^(Il faut|Pierres?)/.test(msg))k='stl';
+    else if(/^Il faut \d+ pierres? de dépassement/.test(msg)||/^Pierre de dépassement requise/.test(msg)||/^Pierres? de dépassement[^:]*: tu en as/.test(msg))k='stone';
+    else if(/^Poussières? d’étoile[^:]*: tu en as/.test(msg))k='sd';
+    if(k&&open(k))return}}catch(e){}
+  return _t.apply(this,arguments)}}catch(e){}
+}catch(e){try{console.error('e331',e)}catch(_){}}})();
 
 
 
