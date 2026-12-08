@@ -31592,6 +31592,15 @@ try{var _eb=endBattle;endBattle=function(win){var r=_eb.apply(this,arguments);tr
 try{var _en=enter;enter=function(){var r=_en.apply(this,arguments);setTimeout(check,3500);return r}}catch(e){}
 setInterval(function(){try{if(typeof B==='undefined'||!B)check()}catch(e){}},30000);
 }catch(e){try{console.error('e324',e)}catch(_){}}})();
+/* e325 (8 déc) : expérience. +25 % partout (au lieu de +20 %), et un coup de pouce de départ : +50 % jusqu'au niveau 60,
+   qui redescend en douceur vers +25 % au niveau 75. Réglages : window.__xp320.x (base) et window.__xp325 (départ). */
+(function(){try{
+if(window.__xp320)window.__xp320.x=1.25;
+var C=window.__xp325={on:1,to:60,end:75,k:1.2};
+function f(n){n=+n||1;if(!C.on||n>=C.end)return 1;if(n<=C.to)return C.k;return C.k+(1-C.k)*(n-C.to)/(C.end-C.to)}
+window.__f325=f;
+var _x=xpDrop;xpDrop=function(n){var v=_x.apply(this,arguments);try{return Math.max(1,Math.round(v*f(n)))}catch(e){return v}};
+}catch(e){try{console.error('e325',e)}catch(_){}}})();
 
 
 
