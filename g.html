@@ -31425,6 +31425,54 @@ var st=document.createElement('style');st.id='e319';st.textContent=
  '#du318v b{font:400 28px/1.15 var(--game,Georgia,serif);color:#fff3c4;text-shadow:0 3px 0 #5a1f02,0 0 18px rgba(255,180,80,.7)}';
 document.head.appendChild(st);
 }catch(e){try{console.error('e319',e)}catch(_){}}})();
+/* e320 (8 déc) : +20 % d'expérience partout où elle dépend du niveau atteint (combats, gains hors ligne, ratissages, récompenses de quêtes). Réglage : window.__xp320. */
+(function(){try{
+var C=window.__xp320={x:1.2};
+var _x=xpDrop;xpDrop=function(n){var v=_x.apply(this,arguments);try{return Math.max(1,Math.round(v*C.x))}catch(e){return v}};
+}catch(e){try{console.error('e320',e)}catch(_){}}})();
+/* e321 (8 déc) : écran d'équipe, mini fenêtre d'info au toucher des pastilles Tank / Dégâts / Soutien et élément des ennemis.
+   Les pastilles de lien d'amitié et de synergie (Fureur ardente, Voûte céleste…) gardent leur comportement. */
+(function(){try{
+var st=document.createElement('style');st.id='e321';st.textContent=
+ '#mi321{position:fixed;z-index:99980;box-sizing:border-box;width:min(300px,calc(100vw - 20px));padding:10px 12px 11px;border-radius:14px;'+
+  'background:rgba(14,12,40,.80);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1.5px solid rgba(240,196,92,.85);'+
+  'box-shadow:0 8px 24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);color:#e9edff;font:600 13px/1.38 var(--ui,system-ui);opacity:0;transform:translateY(6px);transition:opacity .14s,transform .14s;pointer-events:auto}'+
+ '#mi321.on{opacity:1;transform:none}'+
+ '#mi321 h5{margin:0 0 5px;font:400 16px/1.15 var(--game,Georgia,serif);color:#ffe27a;text-shadow:0 2px 0 rgba(0,0,0,.5);display:flex;align-items:center;gap:6px}'+
+ '#mi321 h5 small{margin-left:auto;font:800 12px var(--ui,system-ui);color:#fff;background:rgba(255,255,255,.14);border-radius:9px;padding:1px 7px}'+
+ '#mi321 p{margin:3px 0 0}#mi321 p b{color:#fff3c4}#mi321 .mi321g{color:#8dffab;font-weight:800}#mi321 .mi321r{color:#ff9d8f;font-weight:800}#mi321 .mi321d{color:#b9c2ee;font-weight:500}'+
+ '#mi321::after{content:"";position:absolute;left:var(--ax321,50%);bottom:-7px;width:12px;height:12px;margin-left:-6px;background:rgba(14,12,40,.92);border-right:1.5px solid rgba(240,196,92,.85);border-bottom:1.5px solid rgba(240,196,92,.85);transform:rotate(45deg)}'+
+ '#mi321.dn321::after{bottom:auto;top:-7px;transform:rotate(225deg)}'+
+ '#prep .pana .pr:not(.pinfo){cursor:pointer}';
+document.head.appendChild(st);
+var T=0;
+function esc(x){return String(x).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function hide(){clearTimeout(T);var e=document.getElementById('mi321');if(e)e.remove()}
+function show(anchor,html){hide();var e=document.createElement('div');e.id='mi321';e.innerHTML=html;document.body.appendChild(e);
+  var r=anchor.getBoundingClientRect(),W=window.innerWidth,w=e.offsetWidth,h=e.offsetHeight,cx=r.left+r.width/2;
+  var x=Math.max(10,Math.min(W-w-10,cx-w/2)),y=r.top-h-11;
+  if(y<8){y=r.bottom+11;e.classList.add('dn321')}
+  e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--ax321',Math.max(16,Math.min(w-16,cx-x))+'px');
+  requestAnimationFrame(function(){e.classList.add('on')});T=setTimeout(hide,7000)}
+function names(a){return a.map(function(i){return H[i]?H[i].n:i}).join(', ')}
+var RT={Tank:['Tank','Ils encaissent les coups en première ligne et protègent le reste de l’équipe.','Conseil : 1 ou 2 dans l’équipe.'],
+        'Dégâts':['Dégâts','Ce sont eux qui font tomber les ennemis.','Conseil : au moins 2 dans l’équipe.'],
+        Soutien:['Soutien','Ils soignent, protègent, renforcent leurs alliés ou gênent l’ennemi (contrôle).','Conseil : au moins 1 dans l’équipe.']};
+function role(k){var d=RT[k];if(!d)return '';var ids=S.team.filter(function(id){if(!id||!H[id])return false;var r=H[id].role;return k==='Tank'?r==='Tank':k==='Soutien'?(r==='Soutien'||r==='Contrôle'):(r!=='Tank'&&r!=='Soutien'&&r!=='Contrôle')});
+  return '<h5>'+d[0]+'<small>'+ids.length+'</small></h5><p>'+d[1]+'</p>'+(ids.length?'<p>Dans ton équipe : <b>'+esc(names(ids))+'</b>.</p>':'<p class="mi321r">Aucun dans ton équipe.</p>')+'<p class="mi321d">'+d[2]+'</p>'}
+function elem(p){var up=p.querySelector('b.up'),dn=p.querySelector('b.dn'),nu=up?parseInt(up.textContent.replace(/\D/g,''),10)||0:0,nd=dn?parseInt(dn.textContent.replace(/\D/g,''),10)||0:0;
+  var nm='';try{var ic=p.querySelector('i'),t=document.createElement('i');['feu','eau','nature','ether'].some(function(k){t.innerHTML=elIcon(k);if(ic&&t.innerHTML===ic.innerHTML){nm={feu:'Feu',eau:'Eau',nature:'Nature',ether:'Éther'}[k];return true}return false})}catch(e){}
+  var h='<h5>Élément des ennemis'+(nm?'<small>'+nm+'</small>':'')+'</h5><p>Un héros qui a l’avantage d’élément inflige <b>+20 %</b> de dégâts ; à l’inverse, il en inflige <b>−20 %</b>.</p>';
+  h+='<p><span class="mi321g">▲ '+nu+'</span> héros avantagé'+(nu>1?'s':'')+' · <span class="mi321r">▼ '+nd+'</span> désavantagé'+(nd>1?'s':'')+'</p>';
+  return h+'<p class="mi321d">Feu bat Nature, Nature bat Eau, Eau bat Feu. L’Éther est neutre.</p>'}
+function arm(ev){try{var m=document.getElementById('mi321');if(m&&!(ev.target.closest&&ev.target.closest('#mi321')))hide()}catch(e){}}
+window.addEventListener('pointerdown',arm,true);window.addEventListener('touchstart',arm,{capture:true,passive:true});
+window.addEventListener('click',function(ev){try{var p=ev.target.closest&&ev.target.closest('#prep .pana .pr:not(.pinfo)');if(!p)return;
+  var h=p.classList.contains('pel')?elem(p):role(p.textContent.replace(/[\d\s]/g,''));
+  if(!h)return;ev.stopImmediatePropagation();ev.preventDefault();show(p,h)}catch(e){}},true);
+try{var _cp=closePrep;closePrep=function(){hide();return _cp.apply(this,arguments)}}catch(e){}
+window.addEventListener('scroll',hide,true);
+}catch(e){try{console.error('e321',e)}catch(_){}}})();
 
 
 
