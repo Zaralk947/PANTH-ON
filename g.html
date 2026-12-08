@@ -31925,6 +31925,50 @@ window.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.
   if(a[0]==='buy'){if(!window.__AGT){try{toast('Achat en argent réel : bientôt disponible')}catch(e){}return}if(p.ss)return;p.ss=1;try{toast('Pass SS débloqué !')}catch(e){}redraw();return}
   if(a[0]==='c'){var L=+a[1];if(!p.ss||psLv()<L||p.cs.indexOf(L)>-1||C.lv.indexOf(L)<0)return;p.cs.push(L);try{give({tss:C.n})}catch(e){}redraw()}},true);
 }catch(e){try{console.error('e334',e)}catch(_){}}})();
+/* e335 (8 déc, Jordan 23 h 17 : « les noms sur les cartes un tout petit peu plus haut, au centre du rectangle ») :
+   le nom des cartes de héros remonte d'environ 13 % de sa hauteur pour être centré dans son ruban. Réglage : la variable CSS --nm335. */
+(function(){try{
+var st=document.createElement('style');st.id='e335';st.textContent='html body .card.card .nm.nm{translate:0 var(--nm335,-13%)!important}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e335',e)}catch(_){}}})();
+/* e336 (8 déc, Jordan 23 h 17-23 h 18 : « un fond pour le héros vedette pour chaque héros, adapté à sa carte » et
+   « mets la carte au milieu du rectangle, comme ça ça fait un fond des deux côtés ») :
+   panneau Héros vedette du menu Héros : la carte du héros au centre, un fond des deux côtés.
+   Fond : l'image du héros si elle existe dans J (clé = identifiant du héros), sinon la carte elle-même agrandie et floutée.
+   Préfixe vd336. Réglage : window.__vd336.on. */
+(function(){try{
+var J={}
+;
+var C=window.__vd336={on:1,bg:J};
+var P='html body #app .vit.vd336 ';
+var st=document.createElement('style');st.id='e336';st.textContent=
+ 'html body #app .vit.vd336{background:#14153f!important;isolation:isolate}'+
+ P+'.vmain{position:relative;display:block}'+
+ P+'.art{display:none!important}'+
+ P+'.vd336b{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:center/cover no-repeat}'+
+ P+'.vd336b>.card{position:absolute;left:50%;top:50%;width:150%!important;translate:-50% -46%;pointer-events:none;border:0!important}'+
+ P+'.vd336b:not(.im){filter:blur(12px) brightness(.72) saturate(1.15);inset:-24px}'+
+ P+'.vd336b.im::after,'+P+'.vd336b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,34,.55) 0,rgba(10,8,34,.08) 30%,rgba(10,8,34,.08) 70%,rgba(10,8,34,.55) 100%),linear-gradient(0deg,rgba(10,8,34,.5),transparent 40%)}'+
+ P+'.vd336k{position:absolute;z-index:1;left:50%;top:50%;width:96px;translate:-50% -48%;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}'+
+ P+'.vd336k>.card{width:100%!important;display:block;pointer-events:none}'+
+ P+'.vd336k .dot,'+P+'.vd336b .dot,'+P+'.vd336b .nm,'+P+'.vd336b .lv,'+P+'.vd336b .stx,'+P+'.vd336b .rb,'+P+'.vd336b .hup,'+P+'.vd336b .hfu,'+P+'.vd336b .rl272,'+P+'.vd336b .ei{display:none!important}'+
+ P+'.tx{position:absolute;z-index:2;inset:0;padding:0!important;display:block!important;pointer-events:none}'+
+ P+'.tx>b,'+P+'.tx>.pw{display:none!important}'+
+ P+'.tx>small{position:absolute;left:10px;top:9px;max-width:29%;font:800 10.5px/1.25 var(--ui,system-ui)!important;letter-spacing:.07em;text-transform:uppercase;color:#ffe27a!important;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}'+
+ P+'.tx>em{position:absolute;left:10px;bottom:9px;max-width:31%;display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;font:700 11.5px/1.25 var(--ui,system-ui)!important;font-style:normal;color:#fff!important;text-shadow:0 1px 2px #000,0 0 6px rgba(0,0,0,.8)}'+
+ P+'.vgo{z-index:3}'+P+'.vchg{z-index:3}'+P+'.vmain>.dot{z-index:3}';
+document.head.appendChild(st);
+function span(h){return String(h).replace(/^<button/,'<span').replace(/<\/button>\s*$/,'</span>').replace(/ data-act="[^"]*"/,'').replace(/ data-id="[^"]*"/,'')}
+function fix(){try{if(!C.on||typeof S==='undefined'||!S||S.view!=='heroes')return;var v=document.querySelector('#app .vit');if(!v)return;var m=v.querySelector('.vmain');if(!m)return;
+  var id=m.getAttribute('data-id');if(!id||!H[id])return;if(v.classList.contains('vd336')&&v.getAttribute('data-vd336')===id&&m.querySelector('.vd336k'))return;
+  [].forEach.call(m.querySelectorAll('.vd336b,.vd336k'),function(e){e.remove()});
+  var c=span(card(id)),b=document.createElement('span'),k=document.createElement('span');b.className='vd336b';k.className='vd336k';
+  if(J[id]){b.classList.add('im');b.style.backgroundImage='url("'+J[id]+'")'}else b.innerHTML=c;
+  k.innerHTML=c;m.insertBefore(k,m.firstChild);m.insertBefore(b,m.firstChild);v.classList.add('vd336');v.setAttribute('data-vd336',id)}catch(e){}}
+window.__fix336=fix;
+try{var _r=render;render=function(){var r=_r.apply(this,arguments);try{if(S.view==='heroes'){fix();setTimeout(fix,60);setTimeout(fix,400)}}catch(e){}return r}}catch(e){}
+setInterval(fix,700);
+}catch(e){try{console.error('e336',e)}catch(_){}}})();
 
 
 
