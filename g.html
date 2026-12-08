@@ -31652,6 +31652,13 @@ window.__chk327=chk;window.__due327=due;
 try{var _sv=save;save=function(){chk();return _sv.apply(this,arguments)}}catch(e){}
 setInterval(chk,1000);
 }catch(e){try{console.error('e327',e)}catch(_){}}})();
+/* e329 (8 déc, après simulation : l'EXP s'entassait sans servir, les héros restaient bloqués aux paliers 25 et 50 faute de pierres de dépassement) :
+   pierres demandées pour dépasser un palier : 25 → 0 (pièces seulement), 50 → 1, 75 → 3, puis 4, 5, 6… (avant : 1, 2, 3, 4…).
+   Jordan : « il faut qu'ils puissent monter assez rapidement au niveau 50-60 ; vers les 75 il faut commencer à calmer ». Réglage : window.__brk329. */
+(function(){try{
+var C=window.__brk329={on:1,t:[0,1,3,4,5,6,7,8,9,10,11,12]};
+var _bs=brkStones;brkStones=function(o){try{if(C.on){var k=Math.max(0,(o&&o.brk)|0);return k<C.t.length?C.t[k]:k+1}}catch(e){}return _bs.apply(this,arguments)};
+}catch(e){try{console.error('e329',e)}catch(_){}}})();
 
 
 
