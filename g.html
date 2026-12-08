@@ -38,7 +38,7 @@ function flush(){if(open)return;open=1;var i=0,act=0;
     act++;(function(im){var dn=0,fin=function(){if(dn)return;dn=1;act--;next()};ael.call(im,'load',fin);ael.call(im,'error',fin);setTimeout(fin,8000)})(im);send(im)}}
   next();
   setInterval(function(){for(var k=SK.length-1;k>=0;k--){var im=SK[k];if(im.__q314==null){SK.splice(k,1);continue}if(wanted(im)){SK.splice(k,1);send(im)}}},2000)}
-D.flush=flush;
+D.flush=flush;D.tot=0;D.done=0;D.load=function(){if(open)return;open=1;D.tot=Q.length;var i=0,act=0;function next(){while(act<6&&i<Q.length){var im=Q[i++];if(im.__q314==null){D.done++;continue}act++;(function(im){var dn=0,fin=function(){if(dn)return;dn=1;act--;D.done++;next()};ael.call(im,'load',fin);ael.call(im,'error',fin);setTimeout(fin,8000)})(im);send(im)}}next()};
 document.addEventListener('click',function(e){var t=e.target;if(t&&t.id==='lgo')setTimeout(flush,400)},true);
 var iv=setInterval(function(){try{var g=document.getElementById('game');if(open){clearInterval(iv);return}if(g&&!g.hidden){clearInterval(iv);flush()}}catch(e){}},1000);
 }catch(e){}})();
@@ -8338,8 +8338,8 @@ function launcher(){
   $('#lels').innerHTML=['feu','eau','nature','ether'].map(elIcon).join('');
   load();
   var txt=['Allumage du feu sacré…','Réveil des dieux…','Ouverture de l’Olympe…'],p=0;
-  var t=setInterval(function(){p+=Math.random()*11+5;if(p>=100){p=100;clearInterval(t);$('#ltxt').textContent=hasSave?'Votre panthéon vous attend':'Prêt';$('#lbar').hidden=true;$('#lgo').hidden=false;$('#lgo').textContent=hasSave?'Continuer':'Entrer dans l’Olympe';try{if(window.__AGT)$('#lalpha').hidden=false}catch(e){}if(hasSave)$('#lnew').hidden=false}
-    else $('#ltxt').textContent=txt[Math.min(2,Math.floor(p/34))];
+  var t=setInterval(function(){p+=Math.random()*11+5;var D5=window.__d314;if(D5&&!window.__safe313){if(!D5.go){D5.go=1;D5.t0=Date.now();D5.load()}var r5=D5.tot?D5.done/D5.tot:1,P5=window.__pl315,ok5=r5>=1&&(!P5||P5.t1||P5.off315);p=(ok5||Date.now()-D5.t0>12000)?100:Math.min(96,Math.round(r5*80+(P5&&P5.n?Math.min(16,P5.n/4):0)))}if(p>=100){p=100;clearInterval(t);$('#ltxt').textContent=hasSave?'Votre panthéon vous attend':'Prêt';$('#lbar').hidden=true;$('#lgo').hidden=false;$('#lgo').textContent=hasSave?'Continuer':'Entrer dans l’Olympe';try{if(window.__AGT)$('#lalpha').hidden=false}catch(e){}if(hasSave)$('#lnew').hidden=false}
+    else $('#ltxt').textContent=(window.__d314&&window.__d314.go)?'Chargement… '+Math.round(p)+' %':txt[Math.min(2,Math.floor(p/34))];
     $('#lfill').style.width=p+'%'},120)}
 function enter(){$('#launcher').hidden=true;$('#game').hidden=false;toAdv();gStarter();S.view='battle';render()}
 
@@ -25721,10 +25721,10 @@ function one(){
   try{im.decoding='async'}catch(e){}
   if(it[1]<3&&!window.__lite299&&!window.__safe313)PL.keep.push(im);
   im.src='a/'+it[0]+'.webp';setTimeout(function(){fin(0)},15000)}
-PL.start=function(){try{if(run||!PL.on)return;run=1;PL.t0=Date.now();for(var i=0;i<PL.par;i++)one()}catch(e){}};
+window.__pl315=PL;PL.start=function(){try{if(run||!PL.on)return;run=1;PL.t0=Date.now();for(var i=0;i<PL.par;i++)one()}catch(e){}};
 var sd=false;try{sd=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
-function kick314(){try{if(window.__safe313)return;if(window.__lite299){PL.par=2;var h=function(e){if(e.target&&e.target.id==='lgo'){document.removeEventListener('click',h,true);setTimeout(PL.start,5000)}};document.addEventListener('click',h,true);return}}catch(e){}PL.start()}
-if(!sd){if(document.readyState==='complete')setTimeout(kick314,600);else window.addEventListener('load',function(){setTimeout(kick314,600)},{once:true})}
+function kick314(){try{window.__pl315=PL;if(window.__safe313){PL.off315=1;return}if(window.__lite299){PL.par=3}}catch(e){}PL.start()}
+if(sd)PL.off315=1;if(!sd){if(document.readyState==='complete')setTimeout(kick314,600);else window.addEventListener('load',function(){setTimeout(kick314,600)},{once:true})}
 }catch(e){try{console.error('e215',e)}catch(_){}}})();
 
 /* e216 (28 nov 2026) : menu Héros — fond illustré de Jordan (salle du Panthéon de nuit), rangé dans a/ui217.webp
@@ -31226,6 +31226,12 @@ if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
    il commence 5 s après l'entrée dans le jeu, 2 fichiers à la fois. En mode sécurité, il ne part pas du tout (chaque menu charge ses images à l'ouverture).
    La retouche est dans e215 (posée par mk314). */
 (function(){try{window.__c314={on:1}}catch(e){try{console.error('e314',e)}catch(_){}}})();
+/* e315 (8 déc 2026, 12 h 37, Jordan) : « au début il y a écrit chargement, avec Panthéon en fond, ça charge 4-5 secondes et ensuite ça ouvre le jeu…
+   je veux garder les menus préchargés, juste que ça se télécharge pendant le chargement ».
+   Sur téléphone, l'écran-titre charge vraiment : les images mises en attente par e314 et le premier groupe du préchargeur des menus (e215) partent
+   pendant « Chargement… N % » ; le bouton « Continuer » / « Entrer dans l'Olympe » n'apparaît qu'à la fin (12 s au plus).
+   En mode sécurité, rien ne change : pas de préchargement. Retouches posées par mk315 dans le script de tête, launcher() et e215. */
+(function(){try{window.__c315={on:1}}catch(e){try{console.error('e315',e)}catch(_){}}})();
 
 
 
