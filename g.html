@@ -31473,6 +31473,66 @@ window.addEventListener('click',function(ev){try{var p=ev.target.closest&&ev.tar
 try{var _cp=closePrep;closePrep=function(){hide();return _cp.apply(this,arguments)}}catch(e){}
 window.addEventListener('scroll',hide,true);
 }catch(e){try{console.error('e321',e)}catch(_){}}})();
+/* e322 (8 déc) : mini-guides à la première ouverture du menu Héros (tri/filtres, Fusion, barre d'actions, cartes) et du menu Fusion.
+   Une seule fois par joueur (S.gd322), jamais pendant le tutoriel. Rejouer : window.__gd322('h') ou ('f'). */
+(function(){try{
+var st=document.createElement('style');st.id='e322';st.textContent=
+ '#gd322{position:fixed;inset:0;z-index:99970;touch-action:none}'+
+ '#gd322 .gd322h{position:fixed;border-radius:14px;box-shadow:0 0 0 3px #ffd76a,0 0 18px 6px rgba(255,205,90,.65),0 0 0 9999px rgba(6,5,22,.74);transition:left .28s,top .28s,width .28s,height .28s;pointer-events:none}'+
+ '#gd322 .gd322c{position:fixed;left:50%;transform:translateX(-50%);box-sizing:border-box;width:min(340px,calc(100vw - 24px));padding:12px 14px 12px;border-radius:16px;'+
+  'background:linear-gradient(#2a2f8f,#1b1d63);border:2px solid #f0c45c;box-shadow:0 10px 28px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.18);color:#eef1ff;font:600 14px/1.42 var(--ui,system-ui);transition:top .28s}'+
+ '#gd322 h5{margin:0 0 5px;font:400 19px/1.15 var(--game,Georgia,serif);color:#ffe27a;text-shadow:0 2px 0 rgba(0,0,0,.5);display:flex;align-items:baseline;gap:8px}'+
+ '#gd322 h5 small{margin-left:auto;font:800 12px var(--ui,system-ui);color:#cfd6ff;white-space:nowrap}'+
+ '#gd322 p{margin:0}#gd322 p b{color:#fff3c4}'+
+ '#gd322 .gd322b{display:flex;gap:8px;margin-top:11px}'+
+ '#gd322 .gd322b button{flex:1;min-height:40px;border-radius:12px;font:800 14px var(--ui,system-ui);cursor:pointer}'+
+ '#gd322 .gd322s{flex:none!important;padding:0 14px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.30);color:#dfe4ff}'+
+ '#gd322 .gd322n{background:linear-gradient(#ffd76a,#f0a628);border:2px solid #fff0b8;color:#4a2400;box-shadow:0 3px 0 #9a5a08}';
+document.head.appendChild(st);
+function vis(e){if(!e)return null;var r=e.getBoundingClientRect();return r.width>4&&r.height>4?r:null}
+function uni(a){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,n=0;a.forEach(function(e){var r=vis(e);if(!r)return;n++;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});return n?{left:x0,top:y0,right:x1,bottom:y1}:null}
+function q(s){return [].slice.call(document.querySelectorAll(s))}
+var G={
+ h:{view:'heroes',steps:[
+  {t:'Trier et filtrer',x:'<b>Tri</b> range tes héros par rareté, niveau ou puissance. <b>Filtres</b> n’affiche qu’un élément ou un rôle : pratique quand ta collection grandit.',
+   f:function(){return uni(q('#app .hsort,#app .f249'))}},
+  {t:'La Fusion',x:'Deux exemplaires du même héros se fusionnent pour gagner <b>1 étoile</b> : +12 % de stats par étoile. Un point à côté du mot signale une fusion possible.',
+   f:function(){return uni(q('#app .hacts [data-act="view"][data-id="fusion"]'))}},
+  {t:'La barre d’actions',x:'Fais glisser cette barre vers la gauche : Classement, Campement, Monter l’équipe, Album, Maîtrise.',
+   f:function(){var r=uni(q('#app .hacts'));if(r){r.left=Math.max(4,r.left);r.right=Math.min(window.innerWidth-4,r.right)}return r}},
+  {t:'Tes héros',x:'Touche une carte pour ouvrir la fiche du héros : niveau, compétences, équipement. La flèche verte indique qu’il peut monter de niveau.',
+   f:function(){var r=uni(q('#app .grid .card.hc').slice(0,3));if(r)r.bottom=Math.min(r.bottom,window.innerHeight-100);return r&&r.bottom-r.top>40?r:null}}]},
+ f:{view:'fusion',steps:[
+  {t:'Choisis un héros',x:'Fais défiler tes héros et touche celui que tu veux améliorer. Le point rouge montre ceux qui ont une fusion prête.',
+   f:function(){var a=q('#app .card').filter(function(e){var r=vis(e);return r&&r.top<window.innerHeight*.6});if(!a.length)return null;var r=uni(a);r.left=Math.max(4,r.left);r.right=Math.min(window.innerWidth-4,r.right);return r}},
+  {t:'Tout fusionner',x:'Ce bouton fait d’un coup toutes les fusions possibles. Plus bas, <b>Fusionner</b> le fait étoile par étoile : 2 exemplaires de même étoile donnent l’étoile suivante.',
+   f:function(){return uni(q('#app [data-act="jz5all"]'))||uni(q('#app [data-act="fuse"]').slice(0,1))}}]}};
+var cur=null,TR=0;
+function done(k){try{S.gd322=S.gd322||{};S.gd322[k]=1;save()}catch(e){}}
+function close(){var e=document.getElementById('gd322');if(e)e.remove();if(cur){done(cur.k);cur=null}}
+function draw(){if(!cur)return;var g=G[cur.k],r=null,s;
+  while(cur.i<g.steps.length){s=g.steps[cur.i];try{r=s.f()}catch(e){r=null}if(r)break;cur.i++}
+  if(!r){close();return}
+  var e=document.getElementById('gd322');
+  if(!e){e=document.createElement('div');e.id='gd322';e.innerHTML='<div class="gd322h"></div><div class="gd322c"></div>';document.body.appendChild(e)}
+  var H=window.innerHeight,p=6,h=e.firstChild,c=e.lastChild,top=Math.max(4,r.top-p),bot=Math.min(H-4,r.bottom+p);
+  h.style.left=(r.left-p)+'px';h.style.top=top+'px';h.style.width=(r.right-r.left+2*p)+'px';h.style.height=(bot-top)+'px';
+  var last=cur.i>=g.steps.length-1;
+  c.innerHTML='<h5>'+s.t+'<small>'+(cur.i+1)+' / '+g.steps.length+'</small></h5><p>'+s.x+'</p><div class="gd322b"><button class="gd322s" data-gd322="skip">Passer</button><button class="gd322n" data-gd322="next">'+(last?'Compris':'Suivant')+'</button></div>';
+  var ch=c.offsetHeight,y=bot+14;if(y+ch>H-10)y=top-14-ch;if(y<10)y=Math.max(10,H-ch-10);c.style.top=y+'px'}
+function start(k,force){try{if(cur||!G[k])return;if(!force){if(window.BOT||(S.gd322&&S.gd322[k]))return;if(!(S.tuto&&S.tuto.d))return;if(S.view!==G[k].view)return;
+    var m=document.getElementById('modal');if(m&&!m.hidden&&m.offsetHeight)return;if(typeof prep!=='undefined'&&prep)return;if(typeof B!=='undefined'&&B)return}
+  cur={k:k,i:0};draw()}catch(e){cur=null}}
+window.__gd322=function(k){start(k||'h',1)};
+window.addEventListener('click',function(ev){if(!cur)return;var e=document.getElementById('gd322');if(!e){cur=null;return}
+  ev.stopImmediatePropagation();ev.preventDefault();
+  var b=ev.target.closest&&ev.target.closest('[data-gd322]');if(!b)return;
+  if(b.getAttribute('data-gd322')==='skip'){close();return}
+  cur.i++;if(cur.i>=G[cur.k].steps.length){close();return}draw()},true);
+window.addEventListener('resize',function(){if(cur)draw()});
+try{var _sv=setView;setView=function(v){var r=_sv.apply(this,arguments);try{if(cur&&S.view!==G[cur.k].view)close();
+  var k=S.view==='heroes'?'h':S.view==='fusion'?'f':'';if(k&&!(S.gd322&&S.gd322[k])){clearInterval(TR);var n=0;TR=setInterval(function(){n++;try{if(n>25||cur||S.view!==G[k].view||(S.gd322&&S.gd322[k])){clearInterval(TR);return}start(k);if(cur)clearInterval(TR)}catch(e){clearInterval(TR)}},700)}}catch(e){}return r}}catch(e){}
+}catch(e){try{console.error('e322',e)}catch(_){}}})();
 
 
 
