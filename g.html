@@ -20452,7 +20452,7 @@ var TH=[
 function dfj(){var d=S.dfj;if(!d||typeof d!=='object')d=S.dfj={d:'',done:0,got:0,streak:0,last:'',prev:null};return d}
 function dayN(){return Math.floor(new Date(today()+'T00:00:00Z').getTime()/864e5)}
 function feasible(t){var n=0;owned().forEach(function(i){if(H[i]&&t.pool(i))n++});return t.k==='trio'?n>=3:n>=3}
-function theme(){var n=dayN(),i,t;for(i=0;i<TH.length;i++){t=TH[(n+i)%TH.length];if(feasible(t))return t}return TH[5]}
+function theme(){try{var f317=window.__dfjForce;if(f317)for(var q317=0;q317<TH.length;q317++)if(TH[q317].k===f317)return TH[q317]}catch(e){}var n=dayN(),i,t;for(i=0;i<TH.length;i++){t=TH[(n+i)%TH.length];if(feasible(t))return t}return TH[5]}
 function dfjSync(){var d=dfj(),t0=today();if(d.d!==t0){if(d.d&&d.last&&d.last!==t0){var y=new Date(Date.now()-864e5).toISOString().slice(0,10);if(d.last!==y)d.streak=0}d.d=t0;d.done=0;d.got=0}return d}
 function dfjWin(){if(!B||B.skip||B._df121)return;B._df121=1;var d=dfjSync();if(d.done)return;
   var ids=B.units.filter(function(u){return u.side==='a'&&!u.loan}).map(function(u){return u.id}),t=theme();if(!t.ok(ids))return;
@@ -20469,10 +20469,11 @@ function dfjHtml(){var d=dfjSync(),t=theme(),rw=dfjRw(),s=d.streak||0,nx=s%7===6
    '<div class="jzds"><b>Série : '+s+' jour'+(s>1?'s':'')+'</b><small>'+nx+'</small></div></div>';
   if(d.got)h+='<button class="btn" disabled>Récompense récupérée</button>';
   else if(d.done)h+='<button class="btn gold" data-act="jzdfclaim">Récupérer la récompense</button>';
-  else h+='<button class="btn gold" data-act="jzdfprep">Préparer mon équipe</button><p class="note" style="text-align:center;margin:6px 6px 0">Lance ensuite n’importe quel combat (Histoire, Tour, Arène…) : la victoire compte.</p>';
+  else h+='<button class="btn gold" data-act="jzdfprep">Préparer mon équipe</button><p class="note" style="text-align:center;margin:6px 6px 0">Lance ensuite n’importe quel combat (Histoire, Tour, Arène…) : la victoire compte. Tant que le défi est en cours, ton équipe doit respecter le thème et les objectifs d’étoiles s’y adaptent.</p>';
   if(d.prev&&!d.done&&!d.got)h+='<button class="btn small" data-act="jzdfrest">Restaurer mon équipe d’avant</button>';
   h+='<button class="close" data-act="closeModal">Fermer</button>';return h}
 function dfjOpen(){modalSk(dfjHtml())}
+window.__dfj317={theme:theme,sync:dfjSync,TH:TH};
 function dfjPrep(){var d=dfjSync(),t=theme(),ids=owned().filter(function(i){return H[i]&&t.pool(i)}).sort(function(a,b){return power(b)-power(a)}).slice(0,t.max);
   if(ids.length<(t.k==='trio'?1:3)){toast('Pas assez de héros pour ce défi');return}
   if(!d.prev||d.prev.every(function(x){return!x}))d.prev=S.team.slice();
@@ -22839,7 +22840,7 @@ function pick(n){if(OC[n])return OC[n];var a,b;
     if(n>1){var p=pick(n-1),g=0;while(p[0]===a&&p[1]===b&&g++<8)b=(b+1)%nb;if(n>2){var q=pick(n-2);if(q[0]===a&&q[1]===b)a=(a+1)%na}}
     if((n+1)%10===0){var z2=(n+1)/10;if(a===z2%2&&b===[0,1,3][z2%3])b=(b+1)%nb}}
   return OC[n]=[a,b]}
-function objs(n){var k=pick(n);return [PA[k[0]](n),PB[k[1]](n)]}
+function objs(n){var k=pick(n),o=[PA[k[0]](n),PB[k[1]](n)];try{if(window.__adapt317)o=window.__adapt317(o,k,n,{al:al,sup:sup})}catch(e){}return o}
 function advCl(){try{return pInfo(4).cleared||{}}catch(e){return {}}}
 function mask(n){var s=S.st160&&S.st160[n];if(s)return s;var c=advCl()[n]||0;return c>=3?7:c===2?3:c===1?1:0}
 function bits(m){return (m&1)+((m>>1)&1)+((m>>2)&1)}
@@ -31283,6 +31284,54 @@ var st=document.createElement('style');st.id='e316';st.textContent=
  'html body #modal .pp296lv b{font:400 25px/1 var(--game,Georgia,serif)!important;color:#fff3c4!important;text-shadow:0 2px 0 #4a1f02,0 0 10px rgba(255,210,110,.8)!important}';
 document.head.appendChild(st);
 }catch(e){try{console.error('e316',e)}catch(_){}}})();
+/* e317 (8 déc 2026, 13 h 46, Jordan) : Défi du jour « Trio de choc » : « il y a écrit 3 combattants, sauf que j'ai pu en mettre 5 ;
+   pour les étoiles il faut des objectifs adaptés à 3 combattants ».
+   Dès que l'équipe du défi est préparée (et jusqu'à la victoire ou « Quitter le défi ») :
+   - l'écran d'équipe refuse un héros qui ne respecte pas le thème, et tout héros au-delà du maximum (3 pour le Trio) ;
+     un bandeau rappelle la règle et permet de quitter le défi (l'équipe d'avant revient) ;
+   - les objectifs d'étoiles du niveau sont remplacés par leur version faisable avec cette équipe (window.__adapt317, appelé par e160) :
+     Trio : « au moins 2 héros en vie » au lieu de 3, « 3 ultimes » au lieu de 5, « 1 Soutien » au lieu de 2, « 90 secondes » au lieu de 60 ;
+     équipes d'un seul élément : « 3 héros de l'élément » au lieu de « 2 héros d'un autre élément » ou « 3 éléments différents ».
+   Préfixe df317. */
+(function(){try{
+var D=function(){return window.__dfj317};
+function mode(){try{var d=D().sync();if(!d.prev||d.done||d.got)return null;return D().theme()}catch(e){return null}}
+window.__mode317=mode;
+var ELN={feu:'Feu',eau:'Eau',nature:'Nature',ether:'Éther'};
+function rule(t){return t.k==='trio'?'3 héros au maximum':ELN[t.k]?'Uniquement des héros '+ELN[t.k]+' (3 minimum)':'Aucun héros SS (3 minimum)'}
+window.__adapt317=function(o,k,n,h){var t=mode();if(!t)return o;var a=o[0],b=o[1];
+  function alive(B){return h.al(B).filter(function(u){return u.hp>0}).length}
+  if(t.k==='trio'){
+    if(k[0]===0)a={t:'Finir avec au moins 2 héros en vie',ok:function(B){return alive(B)>=2}};
+    if(k[1]===2)b={t:'Gagner en moins de 90 secondes de combat',ok:function(B){return B.t<=90}};
+    if(k[1]===3)b=k[0]===2?{t:'Lancer au moins 4 ultimes',ok:function(B){return (B.u160||0)>=4}}:{t:'Lancer au moins 3 ultimes',ok:function(B){return (B.u160||0)>=3}};
+    if(k[1]===4)b={t:'Jouer avec au moins 1 Soutien',ok:function(B){return h.sup(B)>=1}};
+    if(k[1]===6)b={t:'Gagner avec 3 héros',ok:function(B){return h.al(B).length<=3}}}
+  else if(ELN[t.k]){var e=t.k;
+    if(k[0]===3)a={t:'Aligner au moins 3 héros '+ELN[e],ok:function(B){return h.al(B).filter(function(u){return u.el===e}).length>=3}};
+    if(k[0]===4)a={t:'Finir avec au moins 3 héros en vie',ok:function(B){return alive(B)>=3}}}
+  return [a,b]};
+try{var _pt=pTray;pTray=function(id){try{var t=mode();if(t&&S.team.indexOf(id)<0){
+    if(!t.pool(id)){toast('Défi du jour « '+t.n+' » : ce héros ne convient pas');return}
+    var n=S.team.filter(Boolean).length,repl=prep&&prep.sel!==null&&S.team[prep.sel];
+    if(t.max<=5&&n>=t.max&&!repl){toast('Défi du jour : '+t.max+' héros au maximum');return}}}catch(e){}
+  return _pt.apply(this,arguments)}}catch(e){}
+try{var _pb=pTab;pTab=function(){if(mode()){toast('Quitte le défi pour changer d’équipe');return}return _pb.apply(this,arguments)}}catch(e){}
+function banner(){try{var p=document.getElementById('prep');if(!p||p.hidden)return;var old=p.querySelector('.df317');var t=mode();
+  if(!t){if(old)old.remove();return}
+  var h='<b>Défi du jour · '+t.n+'</b><span>'+rule(t)+'</span><button type="button" data-df317="quit">Quitter le défi</button>';
+  if(old){if(old.__h!==h){old.innerHTML=h;old.__h=h}return}
+  var d=document.createElement('div');d.className='df317';d.style.setProperty('--c',t.c);d.innerHTML=h;d.__h=h;p.appendChild(d)}catch(e){}}
+try{var _rp=renderPrep;renderPrep=function(){var r=_rp.apply(this,arguments);banner();return r}}catch(e){}
+try{var _op=openPrep;openPrep=function(){var r=_op.apply(this,arguments);banner();return r}}catch(e){}
+window.addEventListener('click',function(ev){try{var b=ev.target&&ev.target.closest&&ev.target.closest('[data-df317]');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();
+  var d=D().sync();if(d.prev){S.team=d.prev.slice();d.prev=null;save();toast('Défi quitté : ton équipe est revenue')}try{renderPrep()}catch(e){}}catch(e){}},true);
+var st=document.createElement('style');st.id='e317';st.textContent=
+ '#prep .df317{position:absolute;left:10px;right:10px;top:calc(var(--sat253,env(safe-area-inset-top,0px)) + 6px);z-index:40;display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-radius:12px;background:rgba(18,12,46,.94);border:2px solid var(--c,#ff7ad9);box-shadow:0 4px 12px rgba(0,0,0,.5);color:#fff;font:700 12px/1.2 var(--ui,system-ui)}'+
+ '#prep .df317 b{font:400 14px/1.1 var(--game,Georgia,serif);color:#ffe9a8;white-space:nowrap}#prep .df317 span{flex:1;min-width:0;color:#e9e2ff}'+
+ '#prep .df317 button{flex:none;height:30px;padding:0 10px;border-radius:9px;border:1.5px solid #ffe08a;background:linear-gradient(#8a3fd0,#4a1f9a);color:#fff;font:700 11.5px/28px var(--ui,system-ui);white-space:nowrap}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e317',e)}catch(_){}}})();
 
 
 
