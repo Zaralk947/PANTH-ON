@@ -3,6 +3,21 @@
 <title>Panthéon</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
+/* e313 : mode sécurité (voir le module e313) */
+(function(){try{var K='boot313',o={},now=Date.now();try{o=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){}
+var q=location.search||'';try{if(window.parent!==window)q+='&'+window.parent.location.search}catch(e){}
+var m=/[?&]safe=(\d)/.exec(q);
+if(m){o={lvl:Math.min(2,+m[1]),st:'ok',t:now}}
+else if(o.st&&o.st!=='ok'&&now-(o.t||0)<20*60000){o.lvl=Math.min(2,(o.lvl||0)+1);o.last=o.st;o.n=(o.n||0)+1}
+var B=window.__b313={lvl:o.lvl||0,last:o.last||'',n:o.n||0};window.__safe313=B.lvl;if(B.lvl>=1)window.__res313=B.lvl>=2?1:1.5;
+var tm=0;function put(){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
+window.__st313=function(st,ms){o.st=st;o.t=Date.now();put();clearTimeout(tm);if(st!=='ok'&&ms)tm=setTimeout(function(){window.__st313('ok')},ms)};
+window.__st313('load',0);
+window.addEventListener('load',function(){setTimeout(function(){if(o.st==='load')window.__st313('ok')},6000)});
+function calm(){if(o.st!=='ok'){o.st='ok';put()}}
+window.addEventListener('pagehide',calm);document.addEventListener('visibilitychange',function(){if(document.hidden)calm()});
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.id==='lgo')window.__st313('enter',12000)},true);
+}catch(e){}})();
 /* pack : petites images regroupées dans la page (moins de fichiers) ; décodées à la demande en blob: */
 (function(){
 var PK={
@@ -22198,7 +22213,7 @@ function loadAnim(U,k){var a=U.m&&U.m.a[k];if(!a)return null;if(a._ng)return a._
   E=SH[key]={bt:null,q:[cut],o:[o]};
   var im=new Image();im.onerror=function(){E.err=1;E.o.forEach(function(x){x.bad=1})};im.onload=function(){function go(){try{var src=im,f=1;
       /* allègement : la planche est réduite à la taille réellement affichée avant d'aller dans la carte graphique (jusqu'à 2 à 3 fois moins de mémoire) */
-      try{if(NG.lite!==0&&!window.__liteOff){var uu=U.u||{},res=Math.min(window.devicePixelRatio||1,window.__lite299?2:3),hh=(H||window.innerHeight||750)*.148*(uu.boss?1.25:uu.big?1.1:1);
+      try{if(NG.lite!==0&&!window.__liteOff){var uu=U.u||{},res=Math.min(window.devicePixelRatio||1,(window.__res313||(window.__lite299?2:3))),hh=(H||window.innerHeight||750)*.148*(uu.boss?1.25:uu.big?1.1:1);
         f=Math.min(1,hh*res*(NG.liteQ||1.35)/(385/SM));if(f<.8){var cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.naturalWidth*f));cv.height=Math.max(1,Math.round(im.naturalHeight*f));var cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,0,0,cv.width,cv.height);f=cv.width/im.naturalWidth;src=cv}else f=1}}catch(e){src=im;f=1}
       E.f=f;E.bt=PIXI.BaseTexture.from(src);try{E.bt.mipmap=PIXI.MIPMAP_MODES.OFF;E.bt.scaleMode=PIXI.SCALE_MODES.LINEAR}catch(e){}E.q.splice(0).forEach(function(fn){fn(E.bt,f)});if(!NG.on)upSoon(E.bt)}catch(e){}}try{if(im.decode)im.decode().then(go,go);else go()}catch(e){go()}};
   try{if(AE)im.src=AE.u;else if(a.url)im.src=a.url;else if(window.__atlSrc)window.__atlSrc(im,a.src);else im.src='a/'+a.src+'.webp'}catch(e){}return o}
@@ -22458,7 +22473,7 @@ function conclude(){var w=NG.fin.win;
     be.appendChild(d);try{app.ticker.remove(frame);app.ticker.stop()}catch(e){}return}
   NG.ending=1;try{var cv7=document.createElement('div');cv7.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgb(13,11,34);pointer-events:none;transition:opacity .35s';document.body.appendChild(cv7);setTimeout(function(){cv7.style.opacity='0';setTimeout(function(){cv7.remove()},400)},120)}catch(e){}teardown(false);try{B.skip=false;paint()}catch(e){}try{endBattle(w)}catch(e){console.error(e)}NG.ending=0}
 function teardown(){
-  NG.on=0;window.__ng157on=0;NG.pending=null;NG.fin=null;NG.ready=0;NG.res157=0;PQ=null;PT0=0;cur=null;Q.length=0;CUR=null;skipAll=0;stopT=0;slowT=0;
+  try{window.__st313&&window.__st313('ok')}catch(e){}NG.on=0;window.__ng157on=0;NG.pending=null;NG.fin=null;NG.ready=0;NG.res157=0;PQ=null;PT0=0;cur=null;Q.length=0;CUR=null;skipAll=0;stopT=0;slowT=0;
   try{if(app){app.view.removeEventListener('pointerdown',tap);app.ticker.remove(frame);try{var old=app.stage;app.stage=new PIXI.Container();(function tx(c){try{if(c instanceof PIXI.Text){if(c.parent)c.parent.removeChild(c);c.destroy({texture:true,baseTexture:true});return}if(c.children&&!(PIXI.BitmapText&&c instanceof PIXI.BitmapText))c.children.slice().forEach(tx)}catch(e){}})(old);old.destroy({children:true,texture:false,baseTexture:false})}catch(e){}try{if(app.view.parentNode)app.view.parentNode.removeChild(app.view)}catch(e){}}}catch(e){}
   app=NG.app=null;US=[];byI={};texts=[];parts=[];NP=[];WP={};PL=[];ORD=[];POR=[];GEN={};motes=[];cmbT=null;cine=null;
   var be=document.getElementById('battle');if(be){be.classList.remove('ng157');[].slice.call(be.querySelectorAll('.ngk157')).forEach(function(n){n.remove()})}
@@ -22467,7 +22482,7 @@ function teardown(){
 /* le moteur graphique est créé une seule fois et gardé entre les combats : les images déjà envoyées à la carte graphique y restent (lancement immédiat) */
 var KA=null;
 function getApp(w,h){try{if(KA&&KA.renderer&&KA.renderer.gl&&KA.renderer.gl.isContextLost()){try{KA.destroy(true,{children:true,texture:false,baseTexture:false})}catch(e){}KA=null}}catch(e){KA=null}
-  if(!KA){KA=new PIXI.Application({width:w,height:h,resolution:Math.min(window.devicePixelRatio||1,window.__lite299?2:3),autoDensity:true,backgroundColor:0x0b0a1c,antialias:false,powerPreference:'high-performance'})}
+  if(!KA){KA=new PIXI.Application({width:w,height:h,resolution:Math.min(window.devicePixelRatio||1,(window.__res313||(window.__lite299?2:3))),autoDensity:true,backgroundColor:0x0b0a1c,antialias:false,powerPreference:'high-performance'})}
   else{try{KA.renderer.resize(w,h)}catch(e){}}
   return KA}
 var UPQ=[],UPT=0;
@@ -22553,14 +22568,14 @@ NG.pause=function(v){paused=v?1:0};NG.posOf=function(id){try{var r=app.view.getB
 NG.start=function(stage,trial,opt){
   if(NG.on||(typeof B!=='undefined'&&B))return;
   function go(){
-    if(trial)NG.T=JSON.stringify(S);
+    try{window.__st313&&window.__st313('fight',0)}catch(e){}if(trial)NG.T=JSON.stringify(S);
     NG.arena=!!(opt&&opt.arena157);NG.opt=opt||null;
     window.__ng157on=1;NG.on=1;NG.UK={};Q.length=0;CUR=null;NG.pending=null;NG.fin=null;CMB.n=0;CMB.t=-9;
     try{startBattle(stage||S.stage,opt)}catch(e){console.error(e)}
     if(typeof B==='undefined'||!B){NG.on=0;window.__ng157on=0;NG.T=null;return}
     clearInterval(B.tm);B.skip=true;B.hold=0;var so=SO();B.manual=!so.auto;B.speed=1;speed=Math.max(1,Math.min(3,so.spd||1));
     var be=document.getElementById('battle');be.classList.add('ng157');
-    try{build()}catch(e){console.error('ng build',e);teardown();B.skip=false;B.tm=setInterval(tick,100)}}
+    try{if(window.__safe313>=2)throw new Error('mode sécurité 2');build()}catch(e){console.error('ng build',e);teardown();B.skip=false;B.tm=setInterval(tick,100)}}
   if(window.PIXI)go();else{try{if(window.__pixiL)window.__pixiL()}catch(e){}var n=0,iv=setInterval(function(){if(window.PIXI){clearInterval(iv);go()}else if(++n>100)clearInterval(iv)},100)}};
 if(typeof vHome==='function'){var _vh157=vHome;vHome=function(){var h=_vh157.apply(this,arguments);try{if(typeof h==='string'&&h.indexOf('data-ng="go"')<0)h=h.replace('<div class="motes"','<button class="t157" data-ng="go" aria-label="Panthéon Arène"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l10 10M4 4v4M4 4h4M20 4L10 14M20 4v4M20 4h-4M7 15l2 2M17 15l-2 2M5 19l3-3M19 19l-3-3"/></svg>Arène</button><div class="motes"')}catch(e){}return h}}
 }catch(e){try{console.error('e157',e)}catch(_){}}})();
@@ -25677,10 +25692,10 @@ function one(){
   var im=new Image(),done=0;act++;
   function fin(ok){if(done)return;done=1;act--;PL.n++;if(ok)PL.ok++;else PL.bad++;if(PL.n===n1&&!PL.t1)PL.t1=Date.now();im.onload=im.onerror=null;setTimeout(one,it[1]>1?40:0)}
   /* groupe 1 (bandeaux, icônes, cadres) : décodé et gardé en mémoire ; groupes 2 et 3 : gardés compressés (rien à retélécharger à l'ouverture) */
-  im.onload=function(){if(it[1]===1){try{if(im.decode){im.decode().then(function(){fin(1)},function(){fin(1)});return}}catch(e){}}fin(1)};
+  im.onload=function(){if(it[1]===1&&!window.__lite299&&!window.__safe313){try{if(im.decode){im.decode().then(function(){fin(1)},function(){fin(1)});return}}catch(e){}}fin(1)};
   im.onerror=function(){fin(0)};
   try{im.decoding='async'}catch(e){}
-  if(it[1]<3)PL.keep.push(im);
+  if(it[1]<3&&!window.__lite299&&!window.__safe313)PL.keep.push(im);
   im.src='a/'+it[0]+'.webp';setTimeout(function(){fin(0)},15000)}
 PL.start=function(){try{if(run||!PL.on)return;run=1;PL.t0=Date.now();for(var i=0;i<PL.par;i++)one()}catch(e){}};
 var sd=false;try{sd=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
@@ -30327,10 +30342,10 @@ window.__c298.off=function(){st.disabled=true};
 (function(){try{
 var q=location.search||'',ios=/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 var f=null;try{f=localStorage.getItem('lite299')}catch(e){}
-var on=/[?&]lite=1/.test(q)?1:/[?&]lite=0/.test(q)?0:f==='1'?1:f==='0'?0:(ios?1:0);
+var on=/[?&]lite=1/.test(q)?1:/[?&]lite=0/.test(q)?0:f==='1'?1:f==='0'?0:((ios||/Android|Mobi/i.test(navigator.userAgent))?1:0);
 try{if(/[?&]lite=[01]/.test(q))localStorage.setItem('lite299',on?'1':'0')}catch(e){}
 try{if(!on&&window.parent&&window.parent!==window&&/[?&]lite=1/.test(window.parent.location.search))on=1}catch(e){}
-window.__lite299=on;
+window.__lite299=on||(window.__safe313?1:0);
 }catch(e){try{console.error('e299',e)}catch(_){}}})();
 /* e300 (6 déc 2026, 22 h 27 → 22 h 37, Jordan) :
    (1) « Parfois ça bug dans certains menus genre périple … quand on clique quelque part ça descend tout seul ou ça quitte » :
@@ -31166,6 +31181,21 @@ var css=document.createElement('style');css.id='e312';css.textContent=
  '.e312d{display:block;margin-top:4px;font:600 10px var(--ui,system-ui);color:#7a6a55;word-break:break-word}';
 document.head.appendChild(css);
 }catch(e){try{console.error('e312',e)}catch(_){}}})();
+/* e313 (8 déc 2026, 12 h 04, Jordan) : chez un ami, « ça ouvre un peu et après ça met une erreur est survenue ». Ce message est celui du navigateur
+   quand la page plante (mémoire, le plus souvent). Impossible à reproduire ici, donc le jeu se protège tout seul :
+   - « mode sécurité » : le tout premier script du fichier (posé par mk313) note où en est le démarrage (chargement, entrée, combat). Si la page
+     s'est arrêtée au milieu, le lancement suivant baisse d'un cran : 1 = images de combat en résolution 1,5 ; 2 = résolution 1 et ancien écran de combat
+     (sans moteur graphique). Quitter ou mettre le jeu en arrière-plan ne compte pas. Forcer : ?safe=0, 1 ou 2.
+   - mode léger (iPhone) et mode sécurité : le préchargement des menus ne décode plus et ne garde plus les images en mémoire (elles restent dans le cache du navigateur).
+   - lanceur : voir launcher313.html.
+   Ici : l'étiquette « Mode sécurité » sur l'écran-titre. Préfixe sf313. */
+(function(){try{
+var B=window.__b313||{lvl:0};if(!B.lvl)return;
+var d=document.createElement('div');d.className='sf313';d.textContent='Mode sécurité '+B.lvl+(B.last?' · dernier arrêt : '+({load:'chargement',enter:'entrée',fight:'combat'}[B.last]||B.last):'');
+d.style.cssText='position:fixed;left:0;right:0;bottom:calc(var(--sab253,env(safe-area-inset-bottom,0px)) + 4px);z-index:60;text-align:center;font:600 10px system-ui,sans-serif;color:#ffe9a8;opacity:.8;pointer-events:none';
+function add(){try{document.body.appendChild(d);setTimeout(function(){d.remove()},15000)}catch(e){}}
+if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+}catch(e){try{console.error('e313',e)}catch(_){}}})();
 
 
 

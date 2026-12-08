@@ -30,12 +30,29 @@ fit();window.addEventListener('resize',fit);window.addEventListener('orientation
 try{new ResizeObserver(fit).observe(bx)}catch(e){setInterval(fit,700)}
 /* le jeu prévient dès que son fichier commence à être lu */
 window.__pg253=function(){F.ok=1;try{ms.remove()}catch(e){}};
-var G='g.html?v=76f316f105';
+var G='g.html?v=049ecdba08';
 function direct(){if(F.ok||F.mode==='direct')return;F.mode='direct';fetch(G).then(function(r){return r.text()}).then(function(t){if(F.ok)return;window.__direct253=1;document.open();document.write(t);document.close()}).catch(function(){try{ms.textContent='Le jeu ne se charge pas. Vérifie ta connexion puis recharge la page.'}catch(e){}})}
 function viaText(){if(F.ok||F.mode!=='src')return;F.mode='srcdoc';fetch(G).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(F.ok)return;fr.removeAttribute('src');fr.srcdoc=t;setTimeout(direct,9000)}).catch(direct)}
-F.mode='src';fr.src=G;
+/* e313 (8 déc) : (1) navigateur intégré d'une appli (Snapchat, Instagram, TikTok, Messenger…) : il a peu de mémoire et plante souvent, on propose d'ouvrir dans le vrai navigateur ;
+   (2) si le jeu a déjà planté plusieurs fois au chargement sur cet appareil, on l'explique au lieu de replanter en boucle ;
+   (3) sur iPhone, pas de second téléchargement du fichier (le secours doublait la mémoire). */
+var UA=navigator.userAgent||'',IOS=/iP(hone|od|ad)/.test(UA)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+var APP=/Snapchat/i.test(UA)?'Snapchat':/Instagram/i.test(UA)?'Instagram':/TikTok|musical_ly|Bytedance/i.test(UA)?'TikTok':/FBAN|FBAV|FB_IAB|Messenger/i.test(UA)?'Facebook / Messenger':/Line\//i.test(UA)?'Line':/Twitter/i.test(UA)?'X':/LinkedInApp/i.test(UA)?'LinkedIn':/Pinterest/i.test(UA)?'Pinterest':'';
+F.app=APP;
+function card(h){var d=document.createElement('div');d.id='cd313';d.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:50;background:#fff6dc;color:#3a2408;border:2px solid #b98a2e;border-radius:14px;padding:12px 14px;font:600 14px/1.4 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.5)';d.innerHTML=h;document.body.appendChild(d);return d}
+var BT='style="display:block;width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:#f0a81e;color:#3a2408;font:700 15px system-ui,sans-serif"',B2='style="display:block;width:100%;margin-top:6px;padding:8px;border:0;background:none;color:#6a4a14;text-decoration:underline;font:600 13px system-ui,sans-serif"';
+function copy(b){var u=location.href.split('#')[0];function ok(){b.textContent='Lien copié : colle-le dans '+(IOS?'Safari':'Chrome')}try{navigator.clipboard.writeText(u).then(ok,fb)}catch(e){fb()}function fb(){try{var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();ok()}catch(e){b.textContent=u}}}
+function boot(){F.mode='src';fr.src=G;setTimeout(IOS?slow:viaText,IOS?30000:12000)}
+function slow(){if(!F.ok)try{ms.textContent='Chargement long… garde la page ouverte (le jeu fait 19 Mo).'}catch(e){}}
+var bo={};try{bo=JSON.parse(localStorage.getItem('boot313')||'{}')||{}}catch(e){}
+var loop=bo.st==='load'&&(bo.n||0)>=2&&Date.now()-(bo.t||0)<20*60000;
+if(APP){var c=card('<b>Tu es dans le navigateur de '+APP+'.</b><br>Le jeu y plante souvent. Ouvre plutôt le lien dans '+(IOS?'Safari':'Chrome')+' : touche ⋯ (ou l’icône de partage) puis « Ouvrir dans le navigateur ».<button id="cp313" '+BT+'>Copier le lien</button><button id="go313" '+B2+'>Continuer ici quand même</button>');
+  document.getElementById('cp313').onclick=function(){copy(this)};document.getElementById('go313').onclick=function(){c.remove();boot()}}
+else if(loop){var c2=card('<b>Le jeu n’arrive pas à se charger sur cet appareil</b> ('+(bo.n||0)+' arrêts).<br>Ferme les autres onglets et applis, puis réessaie'+(IOS?' dans Safari':'')+'. Si ça continue, envoie cette capture à Jordan.<br><small>Diagnostic : arrêt au chargement · sécurité '+(bo.lvl||0)+' · '+UA.replace(/^Mozilla\/5\.0 \(/,'').slice(0,70)+'</small><button id="go313" '+BT+'>Réessayer</button>');
+  document.getElementById('go313').onclick=function(){try{bo.st='ok';localStorage.setItem('boot313',JSON.stringify(bo))}catch(e){}c2.remove();boot()}}
+else boot();
 /* le fichier fait 16 Mo : on ne juge pas sur sa fin, seulement sur son début (le signal part dès la première ligne) */
-setTimeout(viaText,12000);
+
 })();
 </script>
 
