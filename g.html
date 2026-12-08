@@ -26868,7 +26868,7 @@ var raf=0,PR=['position','top','bottom','z-index','left','right','margin','isola
 function pf(v){return parseFloat(v)||0}
 function flow(k){if(k.nodeType!==1||k.classList.contains('i236'))return 0;var cs=getComputedStyle(k);return cs.display!=='none'&&cs.position!=='absolute'&&cs.position!=='fixed'&&k.offsetHeight>1}
 function kids(c){var o=[],l=c.children,i;for(i=0;i<l.length;i++)if(flow(l[i]))o.push(l[i]);return o}
-function key(R){try{if(R.tagName==='MAIN')return 'v_'+S.view;var x=window.__i236&&window.__i236.ctx&&window.__i236.ctx();return x&&x[0]||''}catch(e){return ''}}
+function key(R){try{if(R.tagName==='MAIN')return 'v_'+S.view;if(R.querySelector&&R.querySelector('.vpkg'))return 'u_vpk';var x=window.__i236&&window.__i236.ctx&&window.__i236.ctx();return x&&x[0]||''}catch(e){return ''}}
 function box(R){var c=R,n=0,k;while(n++<3){k=kids(c);if(k.length!==1||kids(k[0]).length<2||getComputedStyle(k[0]).overflowY!=='visible')break;c=k[0]}return c}
 function rep(k,n){return !!(k.className&&n&&n.className===k.className&&k.tagName===n.tagName)}
 function foot(k,H){if(k.offsetHeight>H*.14)return 0;if(k.tagName==='BUTTON'||k.classList.contains('btn')||k.classList.contains('close'))return 1;if(k.tagName==='P'||k.tagName==='SMALL')return k.offsetHeight<50;
@@ -31925,10 +31925,16 @@ window.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.
   if(a[0]==='buy'){if(!window.__AGT){try{toast('Achat en argent réel : bientôt disponible')}catch(e){}return}if(p.ss)return;p.ss=1;try{toast('Pass SS débloqué !')}catch(e){}redraw();return}
   if(a[0]==='c'){var L=+a[1];if(!p.ss||psLv()<L||p.cs.indexOf(L)>-1||C.lv.indexOf(L)<0)return;p.cs.push(L);try{give({tss:C.n})}catch(e){}redraw()}},true);
 }catch(e){try{console.error('e334',e)}catch(_){}}})();
-/* e335 (8 déc, Jordan 23 h 17 : « les noms sur les cartes un tout petit peu plus haut, au centre du rectangle ») :
-   le nom des cartes de héros remonte d'environ 13 % de sa hauteur pour être centré dans son ruban. Réglage : la variable CSS --nm335. */
+/* e335 (8-9 déc, Jordan : « les noms sur les cartes au centre du rectangle », puis « certains sont pas bons ») :
+   le nom des cartes de héros est posé par sa ligne de base, pas par sa boîte de texte : sa hauteur ne dépend plus de la façon dont
+   chaque navigateur mesure la police (Safari sur iPhone et Chrome ne placent pas les capitales au même endroit dans une boîte).
+   Le milieu des capitales tombe au centre de la face du ruban, réglé par rareté : variables CSS --f335 (en % de la hauteur de la carte). */
 (function(){try{
-var st=document.createElement('style');st.id='e335';st.textContent='html body .card.card .nm.nm{translate:0 var(--nm335,-13%)!important}';
+var st=document.createElement('style');st.id='e335';st.textContent=
+ 'html body .card.card .nm.nm{--f335:75%;--cap335:.70em;display:block!important;top:auto!important;height:1em!important;line-height:0!important;padding-top:0!important;padding-bottom:0!important;margin-top:0!important;margin-bottom:0!important;'+
+   'translate:none!important;transform:none!important;text-align:center!important;white-space:nowrap!important;bottom:calc(100% - var(--f335) - var(--cap335)/2)!important}'+
+ 'html body .card.card .nm.nm::before{content:"";display:inline-block;width:0;height:1em;vertical-align:baseline}'+
+ 'html body .card.card.r-SS .nm.nm{--f335:74.2%}html body .card.card.r-SP .nm.nm{--f335:75.2%}html body .card.card.r-S .nm.nm{--f335:75.5%}html body .card.card.r-R .nm.nm{--f335:77%}';
 document.head.appendChild(st);
 }catch(e){try{console.error('e335',e)}catch(_){}}})();
 /* e336 (8 déc, Jordan 23 h 17-23 h 18 : « un fond pour le héros vedette pour chaque héros, adapté à sa carte » et
@@ -31940,6 +31946,8 @@ document.head.appendChild(st);
 var J={}
 ;
 var C=window.__vd336={on:1,bg:J};
+/* la fenêtre « Changer de héros vedette » : le système d'en-tête et de pied collants (e241) y mesurait mal le pied et cachait la liste sous un voile flou */
+try{if(window.__sc241&&window.__sc241.cf)window.__sc241.cf.u_vpk={off:1}}catch(e){}
 var P='html body #app .vit.vd336 ';
 var st=document.createElement('style');st.id='e336';st.textContent=
  'html body #app .vit.vd336{background:#14153f!important;isolation:isolate}'+
