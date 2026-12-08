@@ -18,6 +18,30 @@ function calm(){if(o.st!=='ok'){o.st='ok';put()}}
 window.addEventListener('pagehide',calm);document.addEventListener('visibilitychange',function(){if(document.hidden)calm()});
 document.addEventListener('click',function(e){var t=e.target;if(t&&t.id==='lgo')window.__st313('enter',12000)},true);
 }catch(e){}})();
+/* e314 : sur téléphone, les images demandées d'avance par les modules (≈200 avant même d'entrer) attendent l'entrée dans le jeu ;
+   les simples préchargements (personne n'attend leur arrivée) ne partent plus : l'image se charge quand son menu s'ouvre. Couper : ?lite=0 */
+(function(){try{
+var ua=navigator.userAgent||'',f=null;try{f=localStorage.getItem('lite299')}catch(e){}
+var q=location.search||'';try{if(window.parent!==window)q+='&'+window.parent.location.search}catch(e){}
+var on=/[?&]lite=0/.test(q)?0:/[?&]lite=1/.test(q)?1:f==='0'?0:(f==='1'||window.__safe313||/iP(hone|od|ad)|Android|Mobi/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))?1:0;
+if(!on)return;
+var P=HTMLImageElement.prototype,d=Object.getOwnPropertyDescriptor(P,'src');if(!d||!d.set)return;
+var Q=[],SK=[],open=0,D=window.__d314={q:Q,sk:SK,skip:0,sent:0};
+var ael=P.addEventListener;P.addEventListener=function(t){if(t==='load'||t==='error')this.__l314=1;return ael.apply(this,arguments)};
+Object.defineProperty(P,'src',{configurable:true,enumerable:d.enumerable,get:function(){return this.__q314!=null?this.__q314:d.get.call(this)},set:function(v){
+  if(!open&&!this.isConnected&&typeof v==='string'&&/^a\//.test(v)){this.__q314=v;if(!this.__in314){this.__in314=1;Q.push(this)}return}
+  this.__q314=null;d.set.call(this,v)}});
+function wanted(im){return !!(im.onload||im.onerror||im.__l314||im.isConnected)}
+function send(im){var v=im.__q314;if(v==null)return;im.__q314=null;D.sent++;d.set.call(im,v)}
+function flush(){if(open)return;open=1;var i=0,act=0;
+  function next(){while(act<4&&i<Q.length){var im=Q[i++];if(im.__q314==null)continue;if(!wanted(im)){D.skip++;SK.push(im);continue}
+    act++;(function(im){var dn=0,fin=function(){if(dn)return;dn=1;act--;next()};ael.call(im,'load',fin);ael.call(im,'error',fin);setTimeout(fin,8000)})(im);send(im)}}
+  next();
+  setInterval(function(){for(var k=SK.length-1;k>=0;k--){var im=SK[k];if(im.__q314==null){SK.splice(k,1);continue}if(wanted(im)){SK.splice(k,1);send(im)}}},2000)}
+D.flush=flush;
+document.addEventListener('click',function(e){var t=e.target;if(t&&t.id==='lgo')setTimeout(flush,400)},true);
+var iv=setInterval(function(){try{var g=document.getElementById('game');if(open){clearInterval(iv);return}if(g&&!g.hidden){clearInterval(iv);flush()}}catch(e){}},1000);
+}catch(e){}})();
 /* pack : petites images regroupées dans la page (moins de fichiers) ; décodées à la demande en blob: */
 (function(){
 var PK={
@@ -25699,7 +25723,8 @@ function one(){
   im.src='a/'+it[0]+'.webp';setTimeout(function(){fin(0)},15000)}
 PL.start=function(){try{if(run||!PL.on)return;run=1;PL.t0=Date.now();for(var i=0;i<PL.par;i++)one()}catch(e){}};
 var sd=false;try{sd=!!(navigator.connection&&navigator.connection.saveData)}catch(e){}
-if(!sd){if(document.readyState==='complete')setTimeout(PL.start,600);else window.addEventListener('load',function(){setTimeout(PL.start,600)},{once:true})}
+function kick314(){try{if(window.__safe313)return;if(window.__lite299){PL.par=2;var h=function(e){if(e.target&&e.target.id==='lgo'){document.removeEventListener('click',h,true);setTimeout(PL.start,5000)}};document.addEventListener('click',h,true);return}}catch(e){}PL.start()}
+if(!sd){if(document.readyState==='complete')setTimeout(kick314,600);else window.addEventListener('load',function(){setTimeout(kick314,600)},{once:true})}
 }catch(e){try{console.error('e215',e)}catch(_){}}})();
 
 /* e216 (28 nov 2026) : menu Héros — fond illustré de Jordan (salle du Panthéon de nuit), rangé dans a/ui217.webp
@@ -31196,6 +31221,11 @@ d.style.cssText='position:fixed;left:0;right:0;bottom:calc(var(--sab253,env(safe
 function add(){try{document.body.appendChild(d);setTimeout(function(){d.remove()},15000)}catch(e){}}
 if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
 }catch(e){try{console.error('e313',e)}catch(_){}}})();
+/* e314 (8 déc 2026, 12 h 23, Jordan) : « allège-le au max au lancement, au pire que tout se télécharge une fois que le jeu est lancé ».
+   Sur téléphone (mode léger), le préchargement des images des menus (e215, ~150 fichiers) ne part plus pendant l'écran-titre :
+   il commence 5 s après l'entrée dans le jeu, 2 fichiers à la fois. En mode sécurité, il ne part pas du tout (chaque menu charge ses images à l'ouverture).
+   La retouche est dans e215 (posée par mk314). */
+(function(){try{window.__c314={on:1}}catch(e){try{console.error('e314',e)}catch(_){}}})();
 
 
 
