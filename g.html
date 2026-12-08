@@ -29371,24 +29371,37 @@ function month(){return new Date().toISOString().slice(0,7)}
 function dayK(){return new Date().toISOString().slice(0,10)}
 function weekK(){return Math.floor((Date.now()/864e5+3)/7)}
 function ps(){var p=S.pp284;if(!p)p=S.pp284={s:'perm',xp:0,cf:[],cp:[],cd:[],pr:0,db:0,m:{}};if(p.s!=='perm')p.s='perm';if(!p.m)p.m={};
-  var d=dayK(),w=weekK();if(!p.m.d||p.m.d.k!==d)p.m.d={k:d,c:{},got:{}};if(!p.m.w||p.m.w.k!==w)p.m.w={k:w,c:{},got:{},l0:(po()&&po().lvl)||1};return p}
+  var d=dayK(),w=weekK();if(!p.m.d||p.m.d.k!==d)p.m.d={k:d,c:{},got:{}};if(!p.m.w||p.m.w.k!==w)p.m.w={k:w,c:{},got:{},l0:(po()&&po().lvl)||1};if(!p.m.t)p.m.t={c:{},got:{}};try{mdEl316()}catch(e){}return p}
 function cap296(){return Math.max(0,Math.floor(advLv()/C.PSH))}function lvl(){return Math.min(C.PSL,Math.floor(ps().xp/C.PSX),cap296())}C.cap=cap296;C.adv=advLv;
 function g297(l){return Math.round((5+.5*l))*1000}function x297(l){return Math.round((4+.4*l))*1000}var SC297=['sc_feu','sc_eau','sc_nature','sc_ether'];function sc297(l){var o={};o[SC297[Math.floor(l/5)%4]]=1;return o}function mix297(a,b){for(var k in b)a[k]=b[k];return a}function rwF(l){if(l%10===0)return {br:20,gems:80,stl:1,cS:1};if(l%5===0)return {br:15,gold:g297(l),stl:1,cR:1};var m=l%5;return m===1?{br:6,gold:g297(l)}:m===2?{br:6,exp:x297(l)}:m===3?{br:6,gems:30}:{br:6,tk:2}}
 function rwP(l){if(l%10===0)return {br:40,stl:2,lum:6,ecl:1,cSP:1};if(l%5===0)return {br:25,stl:1,lum:4,cS:1};var m=l%5;return m===1?{br:12,lum:2,gold:2*g297(l)}:m===2?{br:12,lum:2,exp:2*x297(l)}:m===3?{br:12,lum:2,ecl:1}:mix297({br:12,lum:2},sc297(l))}
 function rwD(l){if(l===C.PSL)return {br:150,stl:5,lum:30,ecl:5,cSS:1};if(l%10===0)return {br:50,stl:2,lum:10,ecl:2,cSP:1};if(l%5===0)return {br:35,stl:1,lum:6,ecl:1,cS:1};var m=l%5;return m===1?{br:14,lum:3,gems:50}:m===2?{br:14,lum:3,kt:1}:m===3?{br:14,lum:3,ecl:1}:mix297({br:14,lum:3},sc297(l))}
 var MD=[['d1','Gagner 8 combats avec Panthéon dans l’équipe','pwin',8,40],['d2','Lancer 4 fois l’ultime de Panthéon','pult',4,30],['d3','Franchir 3 nouveaux niveaux de l’Histoire','sfirst',3,30],['d4','Faire 2 Raids (balayages)','raid',2,20],['d5','Récupérer le butin AFK','afk',1,20]];
 var MW=[['w1','Gagner 60 combats avec Panthéon dans l’équipe','pwin',60,150],['w2','Lancer 25 fois l’ultime de Panthéon','pult',25,120],['w3','Monter Panthéon de 3 niveaux','plv',3,100],['w4','Réussir 3 fois l’Épreuve du jour','trial',3,100]];
+var EL316=['feu','eau','nature','ether'],ELN316={feu:'Feu',eau:'Eau',nature:'Nature',ether:'Éther'};
+function elDay316(){try{var d=new Date();return EL316[Math.floor((d.getTime()-d.getTimezoneOffset()*60000)/864e5)%4]}catch(e){return 'feu'}}
+function mdEl316(){var e=elDay316();MD[5]=['d6','Gagner 5 combats avec 3 héros '+ELN316[e]+' dans l’équipe','el_'+e,5,30]}
+var TK=[['t1','Avoir {n} héros à 3 étoiles ou plus','st3',[3,6,10,15,20],[100,150,200,250,300]],['t2','Avoir {n} héros à 5 étoiles','st5',[1,3,6,10],[150,200,300,400]],['t3','Posséder {n} héros','own',[10,15,20,25,30],[80,120,160,200,300]],['t4','Atteindre le niveau {n} de l’Histoire','story',[50,100,200,300,400,500,700,1000],[80,100,150,200,250,300,400,500]],['t5','Monter Panthéon au niveau {n}','plvl',[30,60,90,120,150,200],[80,120,160,200,250,300]],['t6','Avoir {n} héros au niveau 50 ou plus','lv50',[3,5,10,15],[100,150,200,300]],['t7','Gagner {n} combats avec Panthéon dans l’équipe','pwinT',[50,200,500,1000,2500],[80,150,200,300,400]]];
+function tcur316(k){try{var hs=S.heroes||{},ids=Object.keys(hs),n=0;
+  if(k==='st3'){ids.forEach(function(i){if((hs[i].stars||0)>=2)n++});return n}
+  if(k==='st5'){ids.forEach(function(i){if((hs[i].stars||0)>=4)n++});return n}
+  if(k==='own')return ids.length;
+  if(k==='lv50'){ids.forEach(function(i){if((hs[i].lvl||1)>=50)n++});return n}
+  if(k==='story')return Math.max(0,advLv()-1);
+  if(k==='plvl'){var o=po();return (o&&o.lvl)||0}
+  return ps().m.t.c[k]|0}catch(e){return 0}}
+function tkRows(){var p=ps();return TK.map(function(t){var ti=p.m.t.got[t[0]]|0,done=ti>=t[3].length,i=Math.min(ti,t[3].length-1);return {id:t[0],txt:t[1].replace('{n}',t[3][i]),cur:tcur316(t[2]),n:t[3][i],pts:t[4][i],done:done,tier:ti,max:t[3].length}})}
 function mcur(g,m){var p=ps(),b=p.m[g];if(m[2]==='plv'){var o=po();return Math.max(0,((o&&o.lvl)||1)-(b.l0||1))}return b.c[m[2]]|0}
-function cnt(k,n){try{if(!S||!S.heroes)return;var p=ps();['d','w'].forEach(function(g){p.m[g].c[k]=(p.m[g].c[k]|0)+(n||1)})}catch(e){}}
-function mReady(){var p=ps(),n=0;MD.forEach(function(m){if(!p.m.d.got[m[0]]&&mcur('d',m)>=m[3])n++});MW.forEach(function(m){if(!p.m.w.got[m[0]]&&mcur('w',m)>=m[3])n++});return n}
+function cnt(k,n){try{if(!S||!S.heroes)return;var p=ps();['d','w'].forEach(function(g){p.m[g].c[k]=(p.m[g].c[k]|0)+(n||1)});if(k==='pwin')p.m.t.c.pwinT=(p.m.t.c.pwinT|0)+(n||1)}catch(e){}}
+function mReady(){var p=ps(),n=0;MD.forEach(function(m){if(!p.m.d.got[m[0]]&&mcur('d',m)>=m[3])n++});MW.forEach(function(m){if(!p.m.w.got[m[0]]&&mcur('w',m)>=m[3])n++});try{tkRows().forEach(function(r){if(!r.done&&r.cur>=r.n)n++})}catch(e){}return n}
 function tReady(){var p=ps(),L=lvl(),n=0,l;for(l=1;l<=L;l++){if(p.cf.indexOf(l)<0)n++;if(p.pr&&p.cp.indexOf(l)<0)n++;if(p.db&&p.cd.indexOf(l)<0)n++}return n}
 function evoReady(){var P=pst(),f=form();return f<3&&P.got[f]&&!P.used[f]?1:0}
 function todo(){try{return mReady()+tReady()+evoReady()}catch(e){return 0}}
-C.ps=ps;C.lvl=lvl;C.cnt=cnt;C.todo=todo;C.rwF=rwF;C.rwP=rwP;C.rwD=rwD;C.MD=MD;C.MW=MW;C.mcur=mcur;C.tReady=tReady;C.mReady=mReady;C.evoReady=evoReady;
+C.ps=ps;C.lvl=lvl;C.cnt=cnt;C.todo=todo;C.rwF=rwF;C.rwP=rwP;C.rwD=rwD;C.MD=MD;C.MW=MW;C.tkRows=tkRows;C.TK=TK;C.mcur=mcur;C.tReady=tReady;C.mReady=mReady;C.evoReady=evoReady;
 
 /* ---------- compteurs des missions ---------- */
 function inTeam(){try{return S.team.indexOf('pantheon')>=0}catch(e){return false}}
-try{var _qe=qEv;qEv=function(e,n,x){var r=_qe.apply(this,arguments);try{if(C.on){if(e==='win'&&inTeam())cnt('pwin',n||1);if(e==='first'&&x&&x.pp===4)cnt('sfirst',n||1);if(e==='trial')cnt('trial',n||1)}}catch(_){}return r}}catch(e){}
+try{var _qe=qEv;qEv=function(e,n,x){var r=_qe.apply(this,arguments);try{if(C.on){if(e==='win'&&inTeam())cnt('pwin',n||1);if(e==='win'&&x&&x.el){for(var q316 in x.el)if(x.el[q316]>=3)cnt('el_'+q316,n||1)}if(e==='first'&&x&&x.pp===4)cnt('sfirst',n||1);if(e==='trial')cnt('trial',n||1)}}catch(_){}return r}}catch(e){}
 try{var _ul=ult;ult=function(u){try{if(C.on&&u&&u.side==='a'&&u.id==='pantheon')cnt('pult',1)}catch(_){}return _ul.apply(this,arguments)}}catch(e){}
 try{var _sw=sweepRes;sweepRes=function(n,k){var r=_sw.apply(this,arguments);try{if(C.on)cnt('raid',k||1)}catch(_){}return r}}catch(e){}
 try{var _ak=afkCollect;afkCollect=function(){var r=_ak.apply(this,arguments);try{if(C.on&&r)cnt('afk',1)}catch(_){}return r}}catch(e){}
@@ -29483,6 +29496,7 @@ function tap(ev){try{if(!C.on)return;var t=ev.target;if(!t||!t.closest)return;
   if(k==='rs'){var o=po(),n=rs();if(!o||n>=5)return;if(br()<C.RS[n]){toast('Pas assez de Braises de Panthéon');return}S.br284-=C.RS[n];o.rs=n+1;save();try{render()}catch(e){}toast('Étoile rouge '+(n+1)+' : Panthéon +5 % de stats');paint();return}
   if(k==='buyp'){if(p.pr)return;if((S.gems||0)<C.PREMG){toast('Il faut '+nf(C.PREMG)+' gemmes');return}S.gems-=C.PREMG;p.pr=1;save();try{render()}catch(e){}toast('Pass Panthéon Premium débloqué !');paint();return}
   if(k==='buyd'){if(p.db)return;if(!window.__AGT){toast('Achat en argent réel : bientôt disponible');return}p.db=1;p.pr=1;save();toast('Pass Panthéon Double débloqué !');paint();return}
+  if(k==='mis'&&a.getAttribute('data-g')==='t'){var r316=tkRows().filter(function(x){return x.id===a.getAttribute('data-id')})[0];if(!r316||r316.done||r316.cur<r316.n)return;p.m.t.got[r316.id]=r316.tier+1;p.xp+=r316.pts;save();toast('+'+r316.pts+' points de Pass Panthéon');paint();return}
   if(k==='mis'){var g=a.getAttribute('data-g'),id=a.getAttribute('data-id'),L=g==='d'?MD:MW,m=L.filter(function(x){return x[0]===id})[0];if(!m||p.m[g].got[id]||mcur(g,m)<m[3])return;p.m[g].got[id]=1;p.xp+=m[4];save();toast('+'+m[4]+' points de Pass Panthéon');paint();return}
   if(k==='cl'){if(claimCell(a.getAttribute('data-t'),+a.getAttribute('data-l'))){save();try{render()}catch(e){}paint()}return}
   if(k==='all'){var n2=0,l;for(l=1;l<=lvl();l++){n2+=claimCell('f',l)+claimCell('p',l)+claimCell('d',l)}if(n2){save();try{render()}catch(e){}toast(n2+' récompense'+(n2>1?'s':'')+' récupérée'+(n2>1?'s':''))}paint();return}
@@ -30141,8 +30155,9 @@ function page(){var K=window.__c284,p=K.ps(),L=K.lvl(),X=K.PSX||150,PL=K.PSL||50
       (p.db?'<div class="pp296ok">✓ Actif</div>':'<button type="button" class="pp296btn" data-pa284="buyd">Acheter<small>'+(AGT?'Test : gratuit':'bientôt')+'</small></button>')+'</div></div>';
   function mrow(g,m){var c=Math.min(m[3],K.mcur(g,m)),got=!!p.m[g].got[m[0]],ok=c>=m[3];
     return '<div class="pp296m'+(got?' got':ok?' ok':'')+'"><b class="pp296mt">'+esc(m[1])+'</b><div class="pp296mbar"><i style="width:'+(c/m[3]*100).toFixed(0)+'%"></i><em>'+c+' / '+m[3]+'</em></div>'+
-      (got?'<span class="pp296mr ck">✓</span>':'<button type="button" class="pp296mr" data-pa284="mis" data-g="'+g+'" data-id="'+m[0]+'"'+(ok?'':' disabled')+'><small>+</small>'+m[4]+'</button>')+'</div>'}
-  h+='<div class="pp288sec"><b>Missions du jour</b><small>Nouvelles demain</small></div><div class="pp296ms">'+K.MD.map(function(m){return mrow('d',m)}).join('')+'</div>'+
+      (got?'<span class="pp296mr ck">✓</span>':'<button type="button" class="pp296mr" data-pa284="mis" data-g="'+g+'" data-id="'+m[0]+'"'+(ok?'':' disabled')+'><span class="mr316">+'+m[4]+'</span>'+(ok?'<i class="tk316">Récupérer</i>':'')+'</button>')+'</div>'}
+  function tk316h(){try{return '<div class="pp288sec"><b>Tâches</b><small>Permanentes</small></div><div class="pp296ms">'+K.tkRows().map(function(r){var ok=!r.done&&r.cur>=r.n;return '<div class="pp296m'+(r.done?' got':ok?' ok':'')+'"><b class="pp296mt">'+esc(r.txt)+'</b><div class="pp296mbar"><i style="width:'+(r.done?100:Math.min(100,r.cur/r.n*100)).toFixed(0)+'%"></i><em>'+(r.done?'Terminé':nf(Math.min(r.cur,r.n))+' / '+nf(r.n))+'</em></div>'+(r.done?'<span class="pp296mr ck">✓</span>':'<button type="button" class="pp296mr" data-pa284="mis" data-g="t" data-id="'+r.id+'"'+(ok?'':' disabled')+'><span class="mr316">+'+r.pts+'</span>'+(ok?'<i class="tk316">Récupérer</i>':'')+'</button>')+'</div>'}).join('')+'</div>'}catch(e){return ''}}
+  h+='<div class="pp288sec"><b>Missions du jour</b><small>Nouvelles demain</small></div><div class="pp296ms">'+K.MD.map(function(m){return mrow('d',m)}).join('')+'</div>'+tk316h()+
    '<div class="pp288sec"><b>Missions de la semaine</b><small>Nouvelles lundi</small></div><div class="pp296ms">'+K.MW.map(function(m){return mrow('w',m)}).join('')+'</div>';
   h+='<div class="pp288sec"><b>Récompenses</b><small>'+PL+' niveaux</small></div>'+(tr>1?'<button type="button" class="pp296btn pp296all" data-pa284="all">Tout récupérer ('+tr+')</button>':'')+
    '<div class="pp296hd"><span>Niv.</span><span><img alt="" src="'+I.medF+'">Gratuit</span><span><img alt="" src="'+I.medP+'">Premium</span><span><img alt="" src="'+I.medD+'">Double</span></div><div class="pp296list">';
@@ -30461,7 +30476,7 @@ function sub(h){var K=window.__c284,tr=K.tReady(),mr=K.mReady();
   var inM=false,me=null,ms1=null;[].slice.call(b.children).forEach(function(e){var c=String(e.className||'');
     if(/\bpp296me\b/.test(c)){me=e;return}
     if(/\bpp296n\b/.test(c)){e.classList.add('pp300mi');return}
-    if(/\bpp288sec\b/.test(c))inM=/Missions/.test(e.textContent||'');
+    if(/\bpp288sec\b/.test(c))inM=/Missions|Tâches/.test(e.textContent||'');
     if(inM&&/\b(pp288sec|pp296ms)\b/.test(c)){e.classList.add('pp300mi');if(!ms1)ms1=e}else e.classList.add('pp300pa')});
   var all=b.querySelector('.pp296all');
   if(!all&&tr>=1){all=document.createElement('button');all.type='button';all.className='pp296btn pp296all';all.setAttribute('data-pa284','all');all.textContent='Tout récupérer ('+tr+')'}
@@ -31238,6 +31253,36 @@ var st=document.createElement('style');st.id='e315';st.textContent=
  'html body #launcher .loadbar{left:19%!important;width:62%!important;top:84%!important;height:14px!important;min-height:14px!important;border-radius:8px!important;background:rgba(8,10,40,.6)!important;box-shadow:0 0 0 2px rgba(255,208,74,.75),0 3px 8px rgba(0,0,0,.5)!important}'+
  'html body #launcher .loadbar[hidden]{display:none!important}html body #launcher .loadbar[hidden]~.loadtxt{display:none!important}';
 document.head.appendChild(st)}catch(e){try{console.error('e315',e)}catch(_){}}})();
+/* e316 (8 déc 2026, 13 h 42 à 13 h 45, Jordan) :
+   (1) Cité, portails verrouillés : l'étiquette « 🔒 Histoire N » remonte à la place de la ligne « Niveau 1 » (elle mangeait le sol de l'image).
+   (2) Pass Panthéon (captures iPhone) : textes des boutons dorés mal placés (« Tout récupérer » trop haut, « Acheter / bientôt » trop bas) :
+       boutons à hauteur fixe, texte centré par la hauteur de ligne (plus de centrage flex avec min-height, mal rendu sur iPhone) ;
+       boucliers « +40 » : nombre centré, étiquette verte « Récupérer » quand la mission est faite, bouclier grisé sinon.
+   (3) Médaillon « Niveau » du Pass : anneau d'or, fond pourpre, gemme.
+   (4) Missions : une mission du jour par élément (5 victoires avec 3 héros Feu / Eau / Nature / Éther, l'élément tourne chaque jour) et une section
+       « Tâches » permanentes à paliers (étoiles, héros possédés, Histoire, niveau de Panthéon…). Logique posée par mk316 dans e284 / e296.
+   Préfixe 316. */
+(function(){try{
+var st=document.createElement('style');st.id='e316';st.textContent=
+ '.pcard.pu195l .pl{display:none!important}.pcard .pu195t{bottom:8%!important}'+
+ 'html body #modal .pp296btn{display:block!important;flex:none!important;height:44px!important;min-height:44px!important;line-height:44px!important;padding:0 6px!important;text-align:center!important;white-space:nowrap}'+
+ 'html body #modal .pp296btn:has(small){height:52px!important;min-height:52px!important;line-height:1.05!important;padding:6px 6px 0!important}'+
+ 'html body #modal .pp296btn small{display:block!important;line-height:1.15!important;margin:1px 0 0!important}'+
+ 'html body #modal .pp296btn .c308t{top:0!important}'+
+ 'html body #modal .pp296all{display:block!important;width:210px!important;margin:0 auto 8px!important}'+
+ 'html body #modal .pp296ms>.pp296m{flex:none!important}'+
+ 'html body #modal .pp296mr{display:block!important;padding:0!important;overflow:visible!important}'+
+ 'html body #modal .pp296mr .mr316{position:absolute;left:0;right:0;top:50%;transform:translateY(-52%);text-align:center;font:400 16px/1 var(--game,Georgia,serif);color:#4a1f02;text-shadow:0 1px 0 rgba(255,244,205,.85)}'+
+ 'html body #modal .pp296mr:disabled{animation:none!important;filter:grayscale(.6) brightness(.82)!important;opacity:1!important}'+
+ 'html body #modal .pp296mr .tk316{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);font:800 9px/1 var(--ui,system-ui);font-style:normal;color:#fff;background:linear-gradient(#3ccf5e,#178a36);border-radius:9px;padding:3px 6px;white-space:nowrap;box-shadow:0 1px 0 #0a4a1a,0 0 6px rgba(120,255,150,.7);text-shadow:0 1px 0 #0a4a1a}'+
+ 'html body #modal .pp296lv{position:relative;width:60px!important;height:60px!important;border:4px solid transparent!important;border-radius:50%!important;color:#fff3c4!important;'+
+   'background:radial-gradient(circle at 50% 36%,#5a2596 0,#2a0f52 58%,#16072e 100%) padding-box,conic-gradient(from 20deg,#fff6c0,#d8921c,#fff0a0,#a85c0a,#ffe9a0,#d8921c,#fff6c0) border-box!important;'+
+   'box-shadow:0 0 0 1.5px #4a2200,0 0 14px rgba(255,200,90,.75),inset 0 0 10px rgba(0,0,0,.65)!important}'+
+ 'html body #modal .pp296lv::before{content:"";position:absolute;left:50%;top:-9px;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:linear-gradient(135deg,#ff8a8a,#c21f3a);border:1.5px solid #ffe9a0;box-shadow:0 0 6px rgba(255,90,110,.8)}'+
+ 'html body #modal .pp296lv small{font:800 8px/1 var(--ui,system-ui)!important;letter-spacing:1.2px;color:#ffd98a!important;text-transform:uppercase}'+
+ 'html body #modal .pp296lv b{font:400 25px/1 var(--game,Georgia,serif)!important;color:#fff3c4!important;text-shadow:0 2px 0 #4a1f02,0 0 10px rgba(255,210,110,.8)!important}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e316',e)}catch(_){}}})();
 
 
 
