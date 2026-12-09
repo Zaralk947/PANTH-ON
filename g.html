@@ -32782,6 +32782,7 @@ var n0=0,iv=setInterval(function(){try{if(++n0>120){clearInterval(iv);return}if(
    (1) Fiche du héros : « pourquoi flou ? […] tu me mets exactement le truc avec le mec au milieu, centré, avec une bonne qualité » :
        plus de flou ni de héros posé devant ; le fond est l'illustration vedette d'origine, recadrée sur le héros au centre, en pleine
        définition (fichiers a/hf_<héros>.webp, 880 × 793, au lieu de l'image 1000 × 400 agrandie). Les tenues gardent leur image actuelle.
+       Dans l'artefact (limite de 512 fichiers), les 36 images sont dans un seul paquet a/hfpack.json, chargé à la première fiche ouverte.
    (2) Bandeau de fin de combat : titre « Victoire » moins gros, dans une bande noire ; même bandeau avec « Défaite » quand on perd.
    (3) Donjons élémentaires : 1 éclat de forge par nouvel étage (au lieu de 15). Réglages : window.__c361. */
 (function(){try{
@@ -32793,17 +32794,16 @@ var st=document.createElement('style');st.id='e361';st.textContent=
  'html body #battle#battle#battle .ko153:has(.ko360){top:30%!important;left:0!important;right:0!important;padding:14px 0 12px!important;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.8) 20%,rgba(0,0,0,.8) 80%,rgba(0,0,0,0))!important}'+
  'html body #battle#battle .ko153 .ko360{width:'+C.w+'%!important;max-width:280px!important}';
 document.head.appendChild(st);
-function key(v){try{if(!v)return '';var m=/a\/(x_[0-9a-f]{14})\.webp/.exec(v);if(m)return T[m[1]]||'';return T[v.length+':'+v.substr(5000,24)]||''}catch(e){return ''}}
-var ok={},PK={"achille": [0, 170172], "acteon": [170172, 218588], "antigone": [388760, 226932], "apollon": [615692, 251196], "artemis": [866888, 240536], "atalante": [1107424, 257028], "athena": [1364452, 230494], "cassandre": [1594946, 181944], "charon": [1776890, 172332], "chiron": [1949222, 195160], "dedale": [2144382, 213786], "hades": [2358168, 166142], "hera": [2524310, 182186], "heracles": [2706496, 198738], "hippolyte": [2905234, 234136], "icare": [3139370, 178020], "iris": [3317390, 174344], "jason": [3491734, 254944], "leonidas": [3746678, 199142], "machaon": [3945820, 165472], "meduse": [4111292, 190760], "narcisse": [4302052, 250418], "orion": [4552470, 217490], "orphee": [4769960, 181000], "pan": [4950960, 251412], "pantheon_r": [5202372, 150646], "pantheon_s": [5353018, 139222], "pantheon_sp": [5492240, 221110], "pantheon_ss": [5713350, 235444], "persee": [5948794, 195746], "polypheme": [6144540, 237300], "poseidon": [6381840, 226880], "thesee": [6608720, 175996], "triton": [6784716, 230030], "ulysse": [7014746, 224824], "zeus": [7239570, 191992]},pk=0,pkU={};
-/* artefact : la page n'accepte pas 36 fichiers de plus, les images y sont dans un seul paquet (a/hfpack.bin), chargé à la première fiche ouverte */
-function pack(){if(pk)return;pk=1;try{fetch('a/hfpack.bin').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(b){for(var k in PK){pkU['a/hf_'+k+'.webp']=URL.createObjectURL(new Blob([b.slice(PK[k][0],PK[k][0]+PK[k][1])],{type:'image/webp'}))}pk=2;for(var u in ok)if(ok[u]===-1)ok[u]=1;tick()}).catch(function(){pk=3})}catch(e){pk=3}}
-function tick(){try{if(!C.on)return;var fs=document.querySelector('#modal .fstage.fb351');if(!fs)return;var bg=fs.querySelector('.fbg');if(!bg)return;var k=key(fs._fb351);if(!k)return;
-  var u='a/hf_'+k+'.webp';if(fs._hf361===u)return;if(ok[u]===-1&&pk===2&&pkU[u])ok[u]=1;
+function key361(v){try{if(!v)return '';var m=/a\/(x_[0-9a-f]{14})\.webp/.exec(v);if(m)return T[m[1]]||'';return T[v.length+':'+v.substr(5000,24)]||''}catch(e){return ''}}
+var ok={},pk=0,pkU={};
+function pack(){if(pk)return;pk=1;try{fetch('a/hfpack.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){for(var k in j)pkU['a/hf_'+k+'.webp']='data:image/webp;base64,'+j[k];pk=2;tick()}).catch(function(){pk=3})}catch(e){pk=3}}
+function tick(){try{if(!C.on)return;var fs=document.querySelector('#modal .fstage.fb351');if(!fs)return;var bg=fs.querySelector('.fbg');if(!bg)return;
+  if(fs._hf361&&bg.style.backgroundImage.indexOf((pkU[fs._hf361]||fs._hf361).slice(0,60))<0)fs._hf361='';
+  var k=key361(fs._fb351);if(!k)return;var u='a/hf_'+k+'.webp';if(fs._hf361===u)return;
+  if(ok[u]===-1&&pk===2&&pkU[u])ok[u]=1;
   if(ok[u]===1){fs._hf361=u;bg.style.setProperty('background-image','url("'+(pkU[u]||u)+'")','important');return}
-  if(ok[u]===undefined){ok[u]=0;var im=new Image();im.onload=function(){ok[u]=1;tick()};im.onerror=function(){ok[u]=-1;pack()};if(C.pack){ok[u]=-1;pack()}else im.src=u}}catch(e){}}
+  if(ok[u]===undefined){if(C.pack){ok[u]=-1;pack();return}ok[u]=0;var im=new Image();im.onload=function(){ok[u]=1;tick()};im.onerror=function(){ok[u]=-1;pack()};im.src=u}}catch(e){}}
 setInterval(tick,150);
-/* e351 remet son image quand on change de héros : on oublie alors la nôtre */
-setInterval(function(){try{var fs=document.querySelector('#modal .fstage.fb351');if(fs&&fs._hf361){var bg=fs.querySelector('.fbg');if(bg&&bg.style.backgroundImage.indexOf(pkU[fs._hf361]||fs._hf361)<0)fs._hf361=''}}catch(e){}},150);
 /* bandeau Défaite dans le combat */
 try{var _eb=endBattle;endBattle=function(win){try{var b=B,J=window.__j341;if(C.on&&!win&&b&&!b.over&&!b.skip&&!b._d361&&J&&J.d0&&!b.bf){b._d361=1;b.hold=(b.hold||0)+1;var self=this;
     var bt=document.getElementById('battle');if(bt&&!bt.hidden){var k=0;try{if(b.ev)k=2;else if(b.wb||(b.units||[]).some(function(u){return u&&u.side==='e'&&u.boss}))k=1}catch(e){}
