@@ -7897,7 +7897,7 @@ function startBattle(n,opt){
   var SY=synergies(S.team.filter(Boolean));units.forEach(function(u){if(u.side!=='a')return;u.atk=Math.round(u.atk*(1+SY.atk+SY.all));u.def=Math.round(u.def*(1+SY.def+SY.all));u.max=Math.round(u.max*(1+SY.hp+SY.all));u.hp=u.max;u.spd=Math.round(u.spd*(1+SY.spd))});
   if(loanOn(n,opt)&&S.team.indexOf(LOANID)<0){var lk=[4,3,5,1,0,2].filter(function(k){return!S.team[k]&&k!==fmBlk()})[0];
     if(lk!=null){var lh=H[LOANID],lm=1+.08*(LOANLV-1);var lmx=Math.round(lh.hp*lm);units.push({i:i++,side:'a',name:lh.n,id:LOANID,el:lh.el,role:lh.role,pos:lk,row:lk<3?'front':'back',max:lmx,hp:lmx,atk:Math.round(lh.atk*lm),def:Math.round(lh.def*lm),spd:lh.spd,ult:lh.ult,um:lh.um,rc:lh.rc,un:lh.un,gauge:rnd(0,35),en:0,stun:0,fx:[],cds:[0,0],mult:1,lv:LOANLV,loan:1})}}
-  foesFor(n,opt).forEach(function(e,k){units.push({i:i++,side:'e',name:e.n,emb:e.emb,el:e.el,role:'Ennemi',pos:(opt&&opt.wb?1:(k===4?5:k)),row:k<3?'front':'back',boss:e.boss,big:e.big,mini:e.mini,max:e.hp,hp:e.hp,atk:e.atk,def:e.def,spd:e.spd,ult:'aoe',um:1,un:'',gauge:rnd(0,35),en:0,stun:0,fx:[],cds:[0,0],mult:e.boss?1.3:1,lv:recLv(opt&&opt.tower?twEq(opt.tower.floor):dnOf(n,opt))+(e.boss?3:0)})});
+  foesFor(n,opt).forEach(function(e,k){units.push({i:i++,side:'e',name:e.n,emb:e.emb,el:e.el,role:'Ennemi',pos:(opt&&(opt.wb||opt.bf)?1:(k===4?5:k)),row:k<3?'front':'back',boss:e.boss,big:e.big,mini:e.mini,max:e.hp,hp:e.hp,atk:e.atk,def:e.def,spd:e.spd,ult:'aoe',um:1,un:'',gauge:rnd(0,35),en:0,stun:0,fx:[],cds:[0,0],mult:e.boss?1.3:1,lv:(e.lv355||recLv(opt&&opt.tower?twEq(opt.tower.floor):dnOf(n,opt))+(e.boss?3:0))})});
   B_units=units;units.forEach(initKit);
   B={n:n,units:units,speed:1,t:0,over:false,fallen:0,tm:null,trial:opt&&opt.trial,tower:opt&&opt.tower,combo:0,hold:0,manual:true,crit:.1+SY.crit,eg:1+SY.eg,um:1+SY.um,regen:SY.regen,syn:SY.list,rt:0};
   var el=$('#battle');
@@ -13164,7 +13164,7 @@ try{var _fd=fragDrop;fragDrop=function(){var r=_fd.apply(this,arguments);if(r&&H
 var _co=chOpen19;
 chOpen19=function(r,all){window.__evB=r==='SS'?1:0;try{_co.apply(this,arguments)}finally{window.__evB=0}};
 /* ---------- invocation d'événement ---------- */
-var EVP=21,EVSP=10;
+var EVP=49,EVSP=10;
 function evP(){return S.evp||(S.evp={s:0,sp:0,ss:0})}
 function evRoll(){
   var p=evP(),r,x;
@@ -17973,12 +17973,12 @@ function menu(){var w=W(),done=w.d===today();
   var d=document.getElementById('rwd');if(d){d.style.transition='none';d.style.transform='rotate('+(rot%360)+'deg)'}}
 function spin(){if(spinning)return;var w=W();if(w.d===today())return;
   var i=pick(),s=SEC[i],r={k:s.k,n:s.a()};if(s.k==='ess')r.el=ELS[Math.floor(Math.random()*4)];
-  w.d=today();w.i=i;w.r=r;apply(r);save();
+  w.d=today();w.i=i;w.r=r;save();
   var th=22.5+45*i+(Math.random()*24-12),target=Math.ceil(rot/360)*360+360*5-th;
   var d=document.getElementById('rwd'),b=document.querySelector('[data-act=rwspin]');spinning=true;if(b){b.disabled=true;b.textContent='…'}
   if(d){void d.offsetWidth;d.style.transition='transform 4.6s cubic-bezier(.12,.62,.12,1)';d.style.transform='rotate('+target+'deg)'}
   rot=target;
-  setTimeout(function(){spinning=false;render();var t=document.getElementById('rwt');if(t){t.className='rwt win';t.innerHTML=winHtml(r,'Tu gagnes !')}var bb=document.querySelector('[data-act=rwspin]');if(bb){bb.disabled=true;bb.textContent='Reviens demain'}try{toast(s.t+' !')}catch(e){}},4800)}
+  setTimeout(function(){spinning=false;try{apply(r);save()}catch(e){}render();var t=document.getElementById('rwt');if(t){t.className='rwt win';t.innerHTML=winHtml(r,'Tu gagnes !')}var bb=document.querySelector('[data-act=rwspin]');if(bb){bb.disabled=true;bb.textContent='Reviens demain'}try{toast(s.t+' !')}catch(e){}},4800)}
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('[data-act=rwspin],[data-act=rwshow]');if(!t||t.disabled)return;ev.stopPropagation();ev.preventDefault();
   if(t.getAttribute('data-act')==='rwspin')spin();else menu()},true);
 function card(){var done=W().d===today();return '<button class="ag-card rwc" data-act="rwshow" data-id="x"><span class="ag-art"><img class="ag-im" alt="" draggable="false" src="a/mn_roue.webp"></span><span class="ag-tx"><b>Roue des dieux</b><em>Un tour gratuit par jour</em><span class="ag-st">'+(done?'Déjà tournée aujourd’hui':'Un tour t’attend')+'</span></span>'+(done?'':'<i class="ag-dot"></i>')+'<span class="ag-go">›</span></button>'}
@@ -20797,7 +20797,7 @@ function bfFoe(id,t){var h=H[id],s=stats(id),el=t===0?weak(h.el):t===1?h.el:stro
   var e=mkEn(MON[TM[t]],el,0,0,10);e.n='Écho de '+h.n;
   /* l'écho est bâti pour que le duel dure à peu près pareil quel que soit le rôle du héros : le héros doit l'abattre en Th coups, l'écho en Th×R coups */
   var D=Math.round(s.atk*K.dm),mE=1000/(1000+D),mH=1000/(1000+s.def),dh=s.atk*.55*mE,Te=K.Th*K.R[t]*(K.adj[h.role]||1);
-  e.def=D;e.hp=Math.round(dh*K.Th);e.atk=Math.round((s.hp/Te)/(.55*mH));e.spd=s.spd;if(t===2)e.big=1;return e}
+  e.def=D;e.hp=Math.round(dh*K.Th);e.atk=Math.round((s.hp/Te)/(.55*mH));e.spd=s.spd;if(t===2)e.big=1;try{e.lv355=Math.max(1,((S.heroes[id]||{}).lvl||1)+[-3,0,3][t])}catch(_e){}return e}
 function rwOf(id,t){var ss=H[id].r==='SS',r;
   if(t===0)r={gold:bdG(1),exp:bdX(1)};
   else if(t===1)r={gold:bdG(1.5),exp:bdX(1.5),frag:ss?0:2,gems:ss?20:0};
@@ -20825,7 +20825,7 @@ window.__bf127={sync:bfSync,list:heroList};
 var _fF=foesFor;foesFor=function(n,opt){if(opt&&opt.bf)return[bfFoe(opt.bf.id,opt.bf.t)];return _fF.apply(this,arguments)};
 var _sb=startBattle;startBattle=function(n,opt){
   if(!(opt&&opt.bf))return _sb.apply(this,arguments);
-  var t0=S.team,o=['','','','','',''];o[0]=opt.bf.id;S.team=o;
+  var t0=S.team,o=['','','','','',''];o[1]=opt.bf.id;S.team=o;
   try{_sb.call(this,n,opt)}finally{S.team=t0}
   try{if(B){B.bf={id:opt.bf.id,t:opt.bf.t};var hd=document.querySelector('#battle .bhead h3');if(hd)hd.textContent='Baptême du feu · '+TN[opt.bf.t]}}catch(e){}};
 var _eb=endBattle;endBattle=function(win){
@@ -32078,7 +32078,7 @@ document.head.appendChild(st);
 function ic(){try{return window.TSSI306||''}catch(e){return ''}}
 function wk(){var d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());t.setDate(t.getDate()-((t.getDay()+6)%7));return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()}
 function T(){var w=wk();if(!S.tk338||S.tk338.w!==w)S.tk338={w:w,b:{}};return S.tk338}
-function html(){try{if(!C.on)return '';var t=T(),h='<div class="tk338h">Tickets SS</div><p class="tk338n">Un ticket paie une invocation ultime : SS garanti toutes les 21 invocations. Un achat de chaque pack par semaine.</p><div class="tk338g">';
+function html(){try{if(!C.on)return '';var t=T(),h='<div class="tk338h">Tickets SS</div><p class="tk338n">Un ticket paie une invocation ultime : SS garanti toutes les 49 invocations (7 invocations ×7). Un achat de chaque pack par semaine.</p><div class="tk338g">';
   C.pk.forEach(function(p){var g=!!t.b[p.id];
     h+='<div class="tk338c'+(g?' got':'')+'">'+(p.tag&&!g?'<span class="tk338t">'+p.tag+'</span>':'')+'<span class="tk338i">'+ic()+'</span><b>× '+p.n+'</b><small>'+(g?'Revient lundi':'ticket'+(p.n>1?'s':'')+' SS')+'</small>'+
        '<button type="button" data-tk338="'+p.id+'"'+(g?' disabled':'')+'>'+(g?'Acheté':p.p+' €')+'</button></div>'});
@@ -32583,6 +32583,25 @@ document.head.appendChild(st);
 /* e354 (9 déc, Jordan 15 h 20 : « baisse le nombre de clés de liens… ou monte le prix, genre 20 clés une multi ») :
    Portail des liens : une invocation coûte 3 clés (au lieu de 1) et la ×7 coûte 20 clés (au lieu de 6). Retouches faites par mk354. Les gains de clés ne changent pas. */
 (function(){try{window.__c354={k1:3,k7:20}}catch(e){try{console.error('e354',e)}catch(_){}}})();
+/* e355 (9 déc, Jordan 15 h 25 : « la roue des dieux, attends que ça finisse de tourner avant d'afficher les gemmes ») :
+   noms des cartes en noir ; le gain de la Roue des dieux n'est ajouté (et affiché en haut) qu'à l'arrêt de la roue. Retouches faites par mk355 dans e83. */
+(function(){try{window.__c355={on:1};var st=document.createElement('style');st.id='e355';/* noms des cartes en noir (Jordan 15 h 27), fin liseré clair pour rester lisible sur les rubans sombres */
+st.textContent='html body .card.card.card .nm.nm.nm{color:#14100a!important;-webkit-text-fill-color:#14100a!important;text-shadow:0 1px 0 rgba(255,255,255,.75),0 -1px 0 rgba(255,255,255,.5),1px 0 0 rgba(255,255,255,.5),-1px 0 0 rgba(255,255,255,.5)!important}';document.head.appendChild(st);/* +15 % d'XP gagné partout (Jordan 15 h 27) */
+try{var _x355=xpDrop;xpDrop=function(){return Math.max(1,Math.round(_x355.apply(this,arguments)*1.15))}}catch(e){}
+/* Pass Panthéon : toucher une mission (pas encore finie) amène là où on la réalise (Jordan 15 h 24). Préfixe mg355. */
+st.textContent+='#modal .pp296m:not(.got):not(.ok){cursor:pointer}#modal .pp296m .pp296mr[disabled]{pointer-events:none}#modal .pp296m:not(.got):not(.ok) .pp296mt::after{content:"  ›";color:#ffd76a;font-weight:900}';
+var W355={pwin:['battle'],pult:['battle'],sfirst:['battle'],raid:['battle'],story:['battle'],pwinT:['battle'],afk:['battle','home','[data-act=afk]'],trial:['!trial'],plv:['@pantheon'],plvl:['@pantheon'],st3:['heroes'],st5:['heroes'],lv50:['heroes'],own:['summon']};
+function go355(k){var w=W355[k]||(/^el_/.test(k)?['battle']:null);if(!w)return false;try{closeModal()}catch(e){}
+  setTimeout(function(){try{if(w[0].charAt(0)==='!'){setView('home');setTimeout(function(){try{showMenu(w[0].slice(1))}catch(e){}},80);return}if(w[0].charAt(0)==='@'){setView('heroes');setTimeout(function(){try{showHero(w[0].slice(1))}catch(e){}},80);return}
+    var sel=w[w.length-1].charAt(0)==='['?w[w.length-1]:'',vs=w.filter(function(x){return x.charAt(0)!=='['}),i,el=null;
+    for(i=0;i<vs.length;i++){setView(vs[i]);if(!sel)break;el=document.querySelector('#app '+sel)||document.querySelector(sel);if(el)break}
+    if(sel&&!el)setView(vs[0]);if(el)setTimeout(function(){try{el=document.querySelector(sel);if(el&&!el.disabled)el.click()}catch(e){}},120)}catch(e){}},60);return true}
+window.__go355=go355;
+window.addEventListener('click',function(ev){try{var r=ev.target.closest&&ev.target.closest('#modal .pp296m');if(!r||r.classList.contains('got')||r.classList.contains('ok'))return;
+  var b=r.querySelector('.pp296mr[data-pa284="mis"]');if(!b)return;var g=b.getAttribute('data-g'),id=b.getAttribute('data-id'),K=window.__c284||window.__pa284||{},k='';
+  var L=g==='d'?K.MD:g==='w'?K.MW:K.TK;(L||[]).forEach(function(m){if(m&&m[0]===id)k=m[2]});if(!k)return;
+  if(go355(k)){ev.stopImmediatePropagation();ev.preventDefault()}}catch(e){}},true);
+}catch(e){try{console.error('e355',e)}catch(_){}}})();
 
 
 
