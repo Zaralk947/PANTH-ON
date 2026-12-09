@@ -27381,6 +27381,7 @@ function on(){try{var s=setOf();return s.snd!==0&&s.mus!==0}catch(e){return true
 function vis(id){var e=document.getElementById(id);return !!(e&&!e.hidden&&e.offsetWidth>0)}
 var MAINV={home:1,heroes:1,battle:1,odys:1,team:1,bag:1,summon:1};
 function tick(){try{
+ if(typeof B!=='undefined'&&B&&!B.over&&!B.skip){if(!b.hidden)b.hidden=true;return}
  var show=!!(C.on&&window.__ent166&&typeof S!=='undefined'&&S&&MAINV[S.view]&&!vis('modal')&&!vis('prep')&&!vis('battle')&&!vis('gm')&&!vis('ag')&&!vis('vy')&&!vis('reveal')&&!vis('coach')&&!vis('cut')&&!document.querySelector('.nga157'));
  if(b.hidden===show)b.hidden=!show;if(!show)return;
  var o=!on();if(b.classList.contains('o255')!==o){b.classList.toggle('o255',o);b.setAttribute('aria-pressed',o?'true':'false');b.setAttribute('aria-label',o?'Remettre la musique':'Couper la musique')}
@@ -30672,8 +30673,9 @@ function tick(){try{if(!C.on)return;
   var pr=document.getElementById('prep');if(pr&&!pr.hidden){var f=pr.querySelector('.pfield');if(f&&!f.querySelector('.t302b'))f.appendChild(badge('p'))}
   /* combat : en haut à gauche, sous la ligne des tours */
   var bt=document.getElementById('battle'),bb=document.querySelector('body>.t302b.t302c');
+  if(bb&&!bb.hidden&&bb._ok363&&bt&&!bt.hidden&&typeof B!=='undefined'&&B&&!B.over&&Date.now()-bb._ok363<4000)return;
   if(bt&&!bt.hidden&&getComputedStyle(bt).display!=='none'){if(!bb){bb=badge('c');document.body.appendChild(bb)}
-    var o=bt.querySelector('.otl116'),top=108;if(o){var r=o.getBoundingClientRect();if(r.height>0)top=Math.round(r.bottom+6)}bb.style.top=top+'px';bb.hidden=false}
+    var o=bt.querySelector('.otl116'),top=108;if(o){var r=o.getBoundingClientRect();if(r.height>0)top=Math.round(r.bottom+6)}bb.style.top=top+'px';bb.hidden=false;bb._ok363=Date.now()}
   else if(bb){bb.hidden=true;var p=document.getElementById('t302p');if(p&&(!pr||pr.hidden))p.remove()}}catch(e){}}
 setInterval(tick,500);
 var css=document.createElement('style');css.id='e302';css.textContent=
@@ -32027,13 +32029,14 @@ document.addEventListener('scroll',function(ev){if(G.t&&ev.target&&ev.target.cla
 /* ---------- 4) mini-guide de l'Odyssée (même habillage que les guides Héros et Fusion) ---------- */
 function vis(e){if(!e)return null;var r=e.getBoundingClientRect();return r.width>4&&r.height>4?r:null}
 function uni(a){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,n=0;a.forEach(function(e){var r=vis(e);if(!r)return;n++;x0=Math.min(x0,r.left);y0=Math.min(y0,r.top);x1=Math.max(x1,r.right);y1=Math.max(y1,r.bottom)});return n?{left:Math.max(4,x0),top:y0,right:Math.min(window.innerWidth-4,x1),bottom:y1}:null}
-function z(a){return uni(a.map(function(k){return document.querySelector('#app .odmap .zn[data-act="'+k[0]+'"]'+(k[1]?'[data-id="'+k[1]+'"]':''))}).filter(Boolean))}
+function z(a){var L=[];a.forEach(function(k){var e=document.querySelector('#app .odmap .zn[data-act="'+k[0]+'"]'+(k[1]?'[data-id="'+k[1]+'"]':''));if(e){L.push(e);var b=e.querySelector('.bn');if(b)L.push(b)}});return uni(L)}
 var ST=[
  {t:'L’Odyssée',x:'Chaque île est une activité à part de l’Histoire. Un <b>point rouge</b> signale ce que tu n’as pas encore fait aujourd’hui.',f:function(){return uni([].slice.call(document.querySelectorAll('#app .odmap .zn .bn')))}},
  {t:'Donjons élémentaires',x:'Un donjon par élément : tu y gagnes de quoi renforcer tes héros de cet élément.',f:function(){return z([['view','tower']])}},
- {t:'Agora',x:'Les jeux de la cité : Forge, Labyrinthe, Oracle et Roue des dieux. Son point rouge reste tant qu’un jeu t’attend.',f:function(){return z([['agora']])}},
+ {t:'Agora',x:'Plusieurs <b>mini-jeux qui rapportent</b> : Forge, Labyrinthe, Roue des dieux… Et chaque jour, un <b>cadeau à récupérer chez l’Oracle</b>. Son point rouge reste tant qu’un jeu t’attend.',f:function(){return z([['agora']])}},
  {t:'Kolizeum et Boss',x:'Au <b>Kolizeum</b>, tu affrontes les équipes des autres joueurs. Le <b>Boss</b> est un ennemi géant à frapper chaque jour.',f:function(){return z([['kol'],['wb']])}},
- {t:'Épreuve et événement',x:'L’<b>Épreuve du jour</b> change chaque jour avec ses propres règles. <b>Poséidon</b> est l’événement du moment : 10 étapes et une boutique à part.',f:function(){return z([['menu','trial'],['evt']])}},
+ {t:'Épreuve du jour',x:'Un boss différent chaque jour, avec ses propres règles. Une victoire par jour.',f:function(){return z([['menu','trial']])}},
+ {t:'Événement',x:'<b>Poséidon</b> est l’événement du moment : 10 étapes et une boutique à part. C’est là qu’on gagne le plus de tickets SS.',f:function(){return z([['evt']])}},
  {t:'Périple',x:'Envoie tes héros en expédition : ils rapportent du butin même quand tu ne joues pas. De nouvelles villes s’ouvrent en avançant dans l’Histoire.',f:function(){return z([['vyg']])}}];
 var cur=null,TR=0;
 function done(){try{S.gd322=S.gd322||{};S.gd322.o=1;save()}catch(e){}}
@@ -32831,6 +32834,12 @@ var n=0,iv=setInterval(function(){try{if(++n>150){clearInterval(iv);return}if(ty
   if(t>0){S.tss=(S.tss||0)+t*2;try{if(!window.BOT)toast('Donjons élémentaires : +'+(t*2)+' tickets SS')}catch(e){}}
   try{save()}catch(e){}try{render()}catch(e){}}catch(e){}},900);
 }catch(e){try{console.error('e363',e)}catch(_){}}})();
+/* e364 (9 déc, Jordan 19 h 01 : « fluidifie le jeu au max ») : mesure faite pendant un combat, deux petites tâches de menu (bouton musique de e255,
+   médaillon des faiblesses de e302) forçaient un recalcul complet de l'écran 3 et 2 fois par seconde, environ 10 ms à chaque fois (une image sautée).
+   Pendant un combat, la première ne fait plus rien et la seconde ne se recale plus que toutes les 4 secondes. Retouches faites par mk364.
+   19 h 04 et 19 h 05 : mini-guide de l'Odyssée : le cadre entoure maintenant l'île ET son étiquette ; « Épreuve du jour » et « Événement » ont chacun
+   leur étape (7 étapes au lieu de 6) ; l'Agora est décrite comme des mini-jeux qui rapportent, avec le cadeau du jour de l'Oracle. */
+(function(){try{window.__c364={on:1}}catch(e){try{console.error('e364',e)}catch(_){}}})();
 
 
 
