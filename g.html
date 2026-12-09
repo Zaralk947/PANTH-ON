@@ -7729,7 +7729,7 @@ function gearPicker(hid,sl){S._gh=hid;var a=gearList().filter(function(g){return
   gmOpen(h+'<button class="btn small" data-act="gclose">Fermer</button>')}
 function gearTo(gid){var g=gById(gid);if(!g)return;var ids=owned().sort(function(a,b){return power(b)-power(a)});
   gmOpen('<button class="gx" data-act="gclose" aria-label="Fermer">×</button><h3 class="gtt">Équiper '+gName(g)+' sur…</h3>'+(ids.length?'<div class="grid">'+ids.map(function(id){return card(id,{act:'gtohero'})}).join('')+'</div>':'<p class="gnote">Invoque d’abord des héros.</p>'))}
-function gDropHtml(d){var g=d.g;return '<span class="grw gq'+g.r+'" style="--rc:'+GRC[g.r]+'"><b class="gi">'+gIco(g)+'</b><em>'+gName(g)+(d.auto?' (démonté)':'')+'</em></span>'}
+function gDropHtml(d){var g=d.g;try{(window.__g366=window.__g366||{})[g.id]={g:g,a:!!d.auto}}catch(e){}return '<span class="grw gq'+g.r+'" data-g366="'+g.id+'" style="--rc:'+GRC[g.r]+'"><b class="gi">'+gIco(g)+'</b><em>'+gName(g)+(d.auto?' (démonté)':'')+'</em></span>'}
 function gBagHtml(){var fl=gFilter,rr='<div class="grel4">'+ELK.map(function(e){return relPc(e,1,null,1)}).join('')+'</div><p class="grelt">Sets élémentaires : un set de 4 pièces par élément, actif sur les héros de cet élément. Touche-en un pour l’améliorer.</p>',a=gearList().slice().sort(gSort),items=a.filter(function(g){return fl<0||g.s===fl}),h='<div class="gfl">'+['Tout'].concat(GSL).map(function(t,i){return '<button class="'+(fl===i-1?'on':'')+'" data-act="gtab" data-id="'+(i-1)+'">'+t+'</button>'}).join('')+'</div>',tl=items.map(function(g){return gCell(g,'gdet',g.id)});
   while(tl.length<20)tl.push('<div class="e0"></div>');
   return rr+h+'<div class="ggrid">'+tl.join('')+'</div><div class="gbar2"><span>'+a.length+' pièce'+(a.length>1?'s':'')+' · '+TRNI+' '+(S.trn||0)+'</span><button class="btn tiny" data-act="gdisg">Démonter les verts</button></div>'}
@@ -32891,6 +32891,30 @@ try{var _eb=endBattle;endBattle=function(win){try{var b=B;if(C.on&&b&&!b.over&&!
       var n=0,iv=setInterval(function(){if(++n>12||bt.querySelector('.result')){clearInterval(iv);d.remove()}},100)}catch(e){}},330)}}}catch(e){}
   return _eb.apply(this,arguments)}}catch(e){}
 }catch(e){try{console.error('e365',e)}catch(_){}}})();
+/* e366 (9 déc, Jordan 19 h 11 : « quand je reçois un équipement, notamment quand je forge, je veux pouvoir cliquer dessus et qu'il y ait en
+   transparent les infos de l'équipement : quel niveau, quelles stats ») : toucher une pièce d'équipement reçue (Forge des dieux, butin)
+   ouvre une petite fiche transparente : nom, rareté, niveau, toutes ses lignes de stats. Préfixe gi366. */
+(function(){try{window.__c366={on:1};
+var st=document.createElement('style');st.id='e366';st.textContent=
+ '[data-g366]{cursor:pointer}'+
+ '#gi366{position:fixed;inset:0;z-index:99970;display:grid;place-items:center;padding:20px;background:rgba(6,5,20,.35)}'+
+ '#gi366 .gi366c{box-sizing:border-box;width:min(300px,86vw);padding:14px 14px 12px;border-radius:18px;border:2px solid var(--rc,#ffd76a);background:rgba(16,13,46,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#eef1ff;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:gi366a .18s ease-out both}'+
+ '@keyframes gi366a{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}'+
+ '#gi366 .gi366h{display:flex;align-items:center;gap:10px;margin:0 0 8px}#gi366 .gi366h .gi{width:52px;height:52px;flex:none;display:block}html body #gi366#gi366#gi366 .gi366h .gi{position:relative!important;overflow:hidden;border-radius:10px}html body #gi366#gi366#gi366 .gi366h .gi *{position:static!important;inset:auto!important;width:52px!important;height:52px!important;max-width:52px!important;max-height:52px!important;transform:none!important;scale:1!important;translate:none!important;margin:0!important;display:block!important;object-fit:contain}'+
+ '#gi366 h5{margin:0;font:400 19px/1.1 var(--game,Georgia,serif);color:#fff}#gi366 .gi366r{font:800 12px var(--ui,system-ui);color:var(--rc,#ffd76a);letter-spacing:.04em;text-transform:uppercase}'+
+ '#gi366 .gi366l{display:flex;justify-content:space-between;padding:6px 8px;border-radius:9px;font:700 14px var(--ui,system-ui)}#gi366 .gi366l:nth-child(odd){background:rgba(255,255,255,.07)}'+
+ '#gi366 .gi366l b{color:#8dffab}#gi366 .gi366l.m{color:#ffe9a8}#gi366 p{margin:8px 0 0;font:600 11.5px/1.3 var(--ui,system-ui);color:#cfd6ff;text-align:center}';
+st.textContent+='html body #modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgr::before{width:92px!important}html body #modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgr{gap:3px!important;margin-bottom:6px!important}';/* résultat de la Forge : l'enclume un peu plus petite pour que les 5 pièces et les boutons tiennent à l'écran */
+document.head.appendChild(st);
+function open(id){try{var o=window.__g366&&window.__g366[id];if(!o)return;var g=o.g,x=document.getElementById('gi366');if(x)x.remove();
+  var h='<div class="gi366c" style="--rc:'+GRC[g.r]+'"><div class="gi366h"><b class="gi">'+gIco(g)+'</b><div><h5>'+gName(g)+'</h5><span class="gi366r">'+(GRN[g.r]||'')+' · niveau +'+(g.lv||0)+' / '+GMAXLV+'</span></div></div><div>';
+  g.L.forEach(function(l,i){h+='<div class="gi366l'+(i===0?' m':'')+'"><span>'+GSTL[l.k][0]+(i===0?' (principale)':'')+'</span><b>'+gFmt(g,i)+'</b></div>'});
+  h+='</div><p>'+(o.a?'Sac plein : cette pièce a été démontée en éclats de forge.':'Rangée dans ton Sac, onglet Équipement.')+' Touche pour fermer.</p></div>';
+  x=document.createElement('div');x.id='gi366';x.innerHTML=h;document.body.appendChild(x)}catch(e){window.__c366.err=''+e}}
+window.__c366.open=open;
+window.addEventListener('click',function(e){try{var x=document.getElementById('gi366');if(x){e.stopImmediatePropagation();e.preventDefault();x.remove();return}
+  var t=e.target.closest&&e.target.closest('[data-g366]');if(!t||!window.__c366.on)return;e.stopImmediatePropagation();e.preventDefault();open(t.getAttribute('data-g366'))}catch(_){}},true);
+}catch(e){try{console.error('e366',e)}catch(_){}}})();
 
 
 
