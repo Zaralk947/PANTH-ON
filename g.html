@@ -21989,7 +21989,7 @@ window.__fin153=function(u,p){
       A.part({kind:'pillar',x:p.x,y:p.y+30,w:120,dur:760,col:[1,.82,.35],a:.9});
       for(var k=0;k<3;k++)A.part({kind:'rays',x:p.x,y:p.y,w:170+k*50,vx:k*1.1,dur:700+k*120,col:[1,.9,.55],a:.75})}
     var f=document.createElement('i');f.className='fl153';bt.appendChild(f);setTimeout(function(){f.remove()},560);
-    setTimeout(function(){try{if(!bt||bt.hidden)return;var d=document.createElement('div');d.className='ko153';d.innerHTML='K.O.<small>COUP DE GRÂCE</small>';bt.appendChild(d);setTimeout(function(){d.remove()},1300)}catch(e){}},260);
+    setTimeout(function(){try{if(!bt||bt.hidden)return;var d=document.createElement('div');d.className='ko153';d.innerHTML=(window.__ko360&&window.__ko360())||'K.O.<small>COUP DE GRÂCE</small>';bt.appendChild(d);setTimeout(function(){d.remove()},1300)}catch(e){}},260);
     try{sfx('boom')}catch(e){}try{vib([40,50,90])}catch(e){}}catch(e){}};
 
 /* la victoire attend la fin du coup de grâce avant d'afficher le bilan */
@@ -32161,7 +32161,7 @@ var st=document.createElement('style');st.id='e341';st.textContent=
  'html body #modal .sheet.en333 .en333c.full .en333h{padding-right:30px}';
 document.head.appendChild(st);
 /* ---- (1) fin de combat ---- */
-function kind(){try{if(B.ev)return 2;if(B.kol||B.arena157)return 3;if(B.wb||(B.units||[]).some(function(u){return u&&u.side==='e'&&u.boss}))return 1}catch(e){}return 0}
+window.__j341=J;function kind(){try{if(B.ev)return 2;if(B.kol||B.arena157)return 3;if(B.wb||(B.units||[]).some(function(u){return u&&u.side==='e'&&u.boss}))return 1}catch(e){}return 0}
 function tick(){try{if(!C.on||!C.res)return;var bt=document.getElementById('battle');if(!bt)return;var r=bt.querySelector('.result');
   if(!r||bt.hidden){if(bt.classList.contains('bg341v')||bt.classList.contains('bg341d')){bt.classList.remove('bg341v');bt.classList.remove('bg341d')}return}
   if(r._t341)return;r._t341=1;
@@ -32713,6 +32713,71 @@ var n=0,iv=setInterval(function(){try{if(++n>200){clearInterval(iv);return}if(ty
  'html body #modal#modal#modal#modal .fstage .fplate .fhp{font-size:21px!important;line-height:1!important;translate:0 -2px}';
 document.head.appendChild(st);
 }catch(e){try{console.error('e359',e)}catch(_){}}})();
+/* e360 (9 déc, Jordan 16 h 41 à 16 h 43) :
+   (1) « Le bandeau victoire à la fin du combat […] c'est dans ce bandeau que je veux les images » : le « K.O. · Coup de grâce » affiché
+       dans le combat est remplacé par le titre illustré « Victoire » (le même jeu d'images que le menu d'après-combat, selon le type de combat).
+   (2) Courrier : un courrier chaque jour (50 gemmes, 1 000 pièces, 300 EXP ; les 3 derniers jours restent), et on peut supprimer les courriers lus.
+   (3) Petit coffre du jour dans certains menus de la Cité (Courrier, Marché, Bonus de connexion, Classement, Forge des dieux, Épreuve du jour) :
+       20 gemmes chacun, une fois par jour.
+   (4) Donjons élémentaires, en plus : 15 éclats de forge par nouvel étage, et à chaque gardien 1 pierre de dépassement + 1 marteau d'Héphaïstos.
+   Préfixes ko360, md360, ck360. Réglages : window.__c360. */
+(function(){try{
+var C=window.__c360={on:1,mail:{gems:50,gold:1000,exp:300},keep:3,ck:20,dg:{trn:15,stone:1,ham:1},
+  menus:['mail','marche','bonus','classement','forged','Épreuve du jour']};
+var st=document.createElement('style');st.id='e360';st.textContent=
+ 'html body #battle#battle .ko153:has(.ko360){top:27%!important;font-size:0!important;text-shadow:none!important}'+
+ '.ko360{display:block;width:88%;max-width:400px;margin:0 auto;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));animation:ko360a .45s cubic-bezier(.2,1.5,.4,1) both}'+
+ '@keyframes ko360a{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}'+
+ 'html body #modal .li{position:relative}'+
+ '.md360{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:1.5px solid #9a5a2a;background:#f3ddb0;color:#7a2a12;font:800 14px/1 var(--ui,system-ui);display:grid;place-items:center;padding:0;cursor:pointer;z-index:2}'+
+ '.mda360{display:block;margin:10px auto 0;padding:9px 16px;border-radius:12px;border:1.5px solid #9a5a2a;background:rgba(40,22,10,.8);color:#ffe2a8;font:700 13px var(--ui,system-ui);cursor:pointer}'+
+ '#ck360{position:absolute;left:62px;top:calc(var(--sat253,env(safe-area-inset-top,0px)) + 8px);z-index:7;width:46px;height:46px;border-radius:14px;border:2px solid #ffd76a;background:radial-gradient(circle at 50% 35%,#6a4bd0,#2a1a70);box-shadow:0 0 12px rgba(255,210,90,.7),0 3px 0 rgba(0,0,0,.35);padding:4px;cursor:pointer;animation:ck360a 1.6s ease-in-out infinite}'+
+ '#ck360 svg,#ck360 img{width:100%!important;height:100%!important;display:block}'+
+ '#ck360 i{position:absolute;right:-5px;top:-5px;width:11px;height:11px;border-radius:50%;background:#ff3b3b;border:2px solid #fff}'+
+ '@keyframes ck360a{0%,100%{transform:none}50%{transform:translateY(-3px) rotate(-4deg)}}';
+document.head.appendChild(st);
+/* (1) bandeau de victoire dans le combat */
+window.__ko360=function(){try{if(!C.on)return '';var J=window.__j341;if(!J)return '';var k=0;try{if(B.ev)k=2;else if(B.kol||B.arena157)k=3;else if(B.wb||(B.units||[]).some(function(u){return u&&u.side==='e'&&u.boss}))k=1}catch(e){}
+  var src=k===2?J.v2:k===3?J.v3:k===1?J.v1:J.v0;return src?'<img class="ko360" alt="Victoire" src="'+src+'">':''}catch(e){return ''}};
+/* (2) courrier du jour + suppression */
+var BASE=null;
+function sync(){try{if(!C.on||typeof S==='undefined'||!S||!S.heroes||typeof MAILS==='undefined')return;if(!BASE)BASE=MAILS.filter(function(m){return !/^dj_/.test(m.id)});
+  if(!S.mailc)S.mailc={};var M=S.mj360||(S.mj360={l:[]}),D=S.mdel360||(S.mdel360={}),id='dj_'+today(),ch=0;
+  if(M.l.indexOf(id)<0){M.l.push(id);ch=1}
+  while(M.l.length>C.keep){var o=M.l.shift();delete S.mailc[o];delete D[o];ch=1}
+  var L=BASE.filter(function(m){return !D[m.id]});
+  M.l.forEach(function(x){if(!D[x])L.push({id:x,t:x===id?'Cadeau des dieux du jour':'Cadeau des dieux ('+x.slice(8).split('-').reverse().join('/')+')',b:'Un présent pour ta fidélité, champion. Reviens demain pour le suivant !',rw:C.mail})});
+  MAILS.length=0;L.forEach(function(m){MAILS.push(m)});if(ch){try{save()}catch(e){}}}catch(e){}}
+C.sync=sync;
+try{var _sm=showMenu;showMenu=function(k){if(k==='mail')sync();return _sm.apply(this,arguments)}}catch(e){}
+try{var _rd=render;render=function(){sync();return _rd.apply(this,arguments)}}catch(e){}
+function deco(){try{var m=document.getElementById('modal');if(!m||m.hidden)return;var k=m.querySelector('.sheet .bt191i[data-k="mail"]');if(!k)return;var sh=m.querySelector('.sheet'),n=0;
+  [].forEach.call(sh.querySelectorAll('.li'),function(li){var b=li.querySelector('button[data-act="mail"]');if(!b||!b.disabled)return;n++;if(li.querySelector('.md360'))return;
+    var x=document.createElement('button');x.type='button';x.className='md360';x.setAttribute('data-md360',b.getAttribute('data-id'));x.setAttribute('aria-label','Supprimer ce courrier');x.textContent='✕';li.appendChild(x)});
+  var a=sh.querySelector('.mda360');if(n>1&&!a){a=document.createElement('button');a.type='button';a.className='mda360';a.setAttribute('data-md360','*');a.textContent='Supprimer les courriers lus';var cl=sh.querySelector('button.close');sh.insertBefore(a,cl||null)}else if(n<2&&a)a.remove()}catch(e){}}
+window.addEventListener('click',function(e){try{var t=e.target.closest&&e.target.closest('[data-md360]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();var id=t.getAttribute('data-md360'),D=S.mdel360||(S.mdel360={});
+  if(id==='*')MAILS.forEach(function(m){if(S.mailc[m.id])D[m.id]=1});else if(S.mailc[id])D[id]=1;
+  sync();try{save()}catch(_){}try{showMenu('mail')}catch(_){}}catch(_){}},true);
+/* (3) petit coffre du jour */
+function mkey(m){try{var k=m.querySelector('.sheet .bt191i[data-k]');if(k&&C.menus.indexOf(k.getAttribute('data-k'))>=0)return k.getAttribute('data-k');var h=m.querySelector('.sheet h2.mt,.sheet .bt191z,.sheet .fgb b');var t=h?(h.textContent||'').trim():'';return C.menus.indexOf(t)>=0?t:''}catch(e){return ''}}
+function ckSt(){var d=today();if(!S.ck360||S.ck360.d!==d)S.ck360={d:d,k:{}};return S.ck360}
+function chest(){try{var m=document.getElementById('modal'),c=document.getElementById('ck360');if(!C.on||!m||m.hidden||typeof S==='undefined'||!S||!S.heroes){if(c)c.remove();return}
+  var k=mkey(m);if(!k||ckSt().k[k]){if(c)c.remove();return}
+  if(c&&c.getAttribute('data-k')===k&&c.parentNode===m)return;if(c)c.remove();
+  c=document.createElement('button');c.type='button';c.id='ck360';c.setAttribute('data-k',k);c.setAttribute('aria-label','Coffre du jour : '+C.ck+' gemmes');var ic='';try{ic=chIcon19('S')}catch(e){}c.innerHTML=ic+'<i></i>';m.appendChild(c)}catch(e){}}
+window.addEventListener('click',function(e){try{var t=e.target.closest&&e.target.closest('#ck360');if(!t)return;e.stopImmediatePropagation();e.preventDefault();var k=t.getAttribute('data-k'),s=ckSt();if(s.k[k])return;
+  s.k[k]=1;S.gems=(S.gems|0)+C.ck;t.remove();try{save()}catch(_){}try{sfx('coin')}catch(_){}try{toast('Petit coffre : +'+C.ck+' gemmes')}catch(_){}
+  try{var g=document.querySelector('#top');if(g)render()}catch(_){}}catch(_){}},true);
+setInterval(function(){deco();chest()},300);
+/* (4) donjons élémentaires : matériaux en plus */
+try{var _eb=endBattle;endBattle=function(win){var tw=null,b0=0;try{if(C.on&&B&&!B.over&&B.tower){tw={el:B.tower.el,f:B.tower.floor};b0=(S.tower&&S.tower[tw.el]&&S.tower[tw.el].best)|0}}catch(e){}
+  var r=_eb.apply(this,arguments);
+  try{if(tw&&win&&tw.f>b0){var g=tw.f%5===0,tx=[];S.trn=(S.trn||0)+C.dg.trn;tx.push('+'+C.dg.trn+' éclats de forge');
+    if(g){S.stone=(S.stone||0)+C.dg.stone;S.ham=(S.ham||0)+C.dg.ham;tx.push('+'+C.dg.stone+' pierre de dépassement');tx.push('+'+C.dg.ham+' marteau d’Héphaïstos')}
+    try{save()}catch(e){}var n=0;(function put(){try{var w=document.querySelector('#battle .result .rew');if(w&&!w.querySelector('.dg360s')){w.insertAdjacentHTML('beforeend','<span class="dg360s" style="font-weight:800;color:#ffe9a8"> '+tx.join(' · ')+'</span>');return}if(!w&&++n<30){setTimeout(put,100);return}if(!w)toast(tx.join(' · '))}catch(e){}})()}}catch(e){}
+  return r}}catch(e){}
+var n0=0,iv=setInterval(function(){try{if(++n0>120){clearInterval(iv);return}if(typeof S!=='undefined'&&S&&S.heroes){clearInterval(iv);sync();try{render()}catch(e){}}}catch(e){}},700);
+}catch(e){try{console.error('e360',e)}catch(_){}}})();
 
 
 
