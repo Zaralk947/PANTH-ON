@@ -32357,6 +32357,16 @@ window.addEventListener('click',function(ev){try{
   if(!h)return;ev.stopImmediatePropagation();ev.preventDefault();
   var e=show(b2,h+'<button type="button" class="mi347a">'+(isB?'Voir tous les liens':'Voir toutes les synergies')+'</button>');e.querySelector('.mi347a')._b=b2}catch(e){}},true);
 }catch(e){try{console.error('e347',e)}catch(_){}}})();
+/* e348 (9 déc, Jordan 12 h 36 : 16 illustrations) : héros vedette, 12 héros de plus (Triton, Atalante, Cassandre, Charon, Dédale, Hippolyte,
+   Machaon, Orphée, Pan, Persée, Polyphème, Thésée) et Panthéon selon sa forme (R, S, S+, SS ; forme lue avec window.__pf164). Images : out348.json. */
+(function(){try{
+var J={"triton": "a/x_b9623230c71f9b.webp", "atalante": "a/x_f424bb63b868d6.webp", "cassandre": "a/x_ff9c6db6cbd0ac.webp", "charon": "a/x_39be3a2d6b4b76.webp", "dedale": "a/x_a9af22b93eb590.webp", "hippolyte": "a/x_bc058f4ae3f058.webp", "machaon": "a/x_5f967d3be60b90.webp", "orphee": "a/x_538a81a79d1aaa.webp", "pan": "a/x_ab775796a97288.webp", "persee": "a/x_7efadf6d53ea39.webp", "polypheme": "a/x_da0eb22a8d50ac.webp", "thesee": "a/x_bf7e20d621d55b.webp", "pantheon_r": "a/x_3901af8b9ffc9a.webp", "pantheon_s": "a/x_f6fdfb7f87b2f4.webp", "pantheon_sp": "a/x_23d25b43bb9022.webp", "pantheon_ss": "a/x_5eca039fdf94ab.webp"};
+Object.keys(J).forEach(function(k){if(k.indexOf('pantheon_')===0)return;try{window.__vp343.img[k]=J[k];window.__vd336.bg[k]=J[k]}catch(e){}});
+var cur='';
+function pf(){var f='';try{f=window.__pf164?window.__pf164():''}catch(e){}if(!J[f]){try{f='pantheon_'+String((H.pantheon&&H.pantheon.r)||'R').toLowerCase()}catch(e){f='pantheon_r'}}return J[f]?f:'pantheon_r'}
+function tick(){try{var f=pf();if(f===cur)return;cur=f;window.__vp343.img.pantheon=J[f];window.__vd336.bg.pantheon=J[f];if(window.__fix336)window.__fix336();var b=document.querySelector('#app .vit .vmain[data-id="pantheon"] .vd336b');if(b)b.style.backgroundImage='url("'+J[f]+'")'}catch(e){}}
+tick();setInterval(tick,1500);window.__pf348=pf;
+}catch(e){try{console.error('e348',e)}catch(_){}}})();
 
 
 
