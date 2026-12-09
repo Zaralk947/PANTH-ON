@@ -13164,7 +13164,7 @@ try{var _fd=fragDrop;fragDrop=function(){var r=_fd.apply(this,arguments);if(r&&H
 var _co=chOpen19;
 chOpen19=function(r,all){window.__evB=r==='SS'?1:0;try{_co.apply(this,arguments)}finally{window.__evB=0}};
 /* ---------- invocation d'événement ---------- */
-var EVP=150,EVSP=30;
+var EVP=21,EVSP=10;
 function evP(){return S.evp||(S.evp={s:0,sp:0,ss:0})}
 function evRoll(){
   var p=evP(),r,x;
@@ -18102,7 +18102,7 @@ function fmt(n){return n.toLocaleString('fr-FR')}
 function menu(){
   var h='<div class="fgb tr"><b>Trésor des dieux</b></div><p class="trn">Packs de gemmes. Plus le trésor est grand, plus il est généreux.</p><div class="trg">'
   +PK.map(function(p,i){var big=i===4;return '<div class="trc'+(big?' xl':'')+'">'+(p[2]?'<span class="tag">'+p[2]+'</span>':'')+'<img class="tri" alt="" src="a/tdp'+(i+1)+'.webp"><div class="trt"><b>'+GEM+fmt(p[0])+'</b><small>gemmes</small><button class="btn small gold" data-act="trbuy">'+p[1]+' €</button></div></div>'}).join('')
-  +'</div><p class="note" style="text-align:center">Les paiements arrivent bientôt. Aucun achat n’est possible pour l’instant.</p>'
+  +'</div>'+(window.__tk338h?window.__tk338h():'')+'<p class="note" style="text-align:center">Les paiements arrivent bientôt. Aucun achat n’est possible pour l’instant.</p>'
   +'<div class="row2" style="grid-template-columns:1fr"><button class="btn" data-act="menu" data-id="shop">Retour au Marché d’Hermès</button></div><button class="close" data-act="closeModal">Fermer</button>';
   openModal(h)}
 function patch(){try{var sh=document.querySelector('#modal:not([hidden]) .sheet[data-th=shop]');if(!sh||sh.querySelector('.dcrow.tr'))return;var r=sh.querySelector('.dcrow[data-dc=shop]');if(!r)return;
@@ -32055,6 +32055,42 @@ window.addEventListener('resize',function(){if(cur)draw()});
 try{var _sv=setView;setView=function(v){var r=_sv.apply(this,arguments);try{if(cur&&S.view!=='odys')close();
   if(S.view==='odys'&&!(S.gd322&&S.gd322.o)){clearInterval(TR);var n=0;TR=setInterval(function(){n++;try{if(n>25||cur||S.view!=='odys'||(S.gd322&&S.gd322.o)){clearInterval(TR);return}start();if(cur)clearInterval(TR)}catch(e){clearInterval(TR)}},700)}}catch(e){}return r}}catch(e){}
 }catch(e){try{console.error('e337',e)}catch(_){}}})();
+/* e338 (9 déc, Jordan 8 h 32 : « tickets SS, on n'en donne pas énormément, mais toutes les 21 invocations tu as un SS garanti…
+   il faudra des packs où ils sont achetables, mais en petite quantité ») :
+   (1) Invocation ultime : SS garanti toutes les 21 invocations (au lieu de 150), S+ ou mieux toutes les 10 (au lieu de 30) : fait par mk338 (EVP, EVSP).
+   (2) Packs de tickets SS dans le Trésor des dieux : 1, 3 et 7 tickets, un achat de chaque par semaine (11 tickets au plus).
+       Achat en argent réel : pas encore ouvert (gratuit sur la version Test). État : S.tk338={w:semaine,b:{id:1}}. Réglages : window.__tk338. */
+(function(){try{
+var C=window.__tk338={on:1,pk:[{id:'a',n:1,p:'1,99'},{id:'b',n:3,p:'4,99',tag:'Populaire'},{id:'c',n:7,p:'9,99',tag:'Meilleure valeur'}]};
+var st=document.createElement('style');st.id='e338';st.textContent=
+ '.tk338h{margin:16px 0 2px;text-align:center;font:400 22px/1.1 var(--game,Georgia,serif);color:#fff3c4;text-shadow:0 2px 0 rgba(0,0,0,.55)}'+
+ 'html body #modal .tk338n{margin:2px 0 10px!important;text-align:center!important;font:600 12.5px/1.35 var(--ui,system-ui)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.7)}'+
+ '.tk338g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}'+
+ '.tk338c{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 5px 9px;border-radius:16px;border:2px solid #d9b45c;background:linear-gradient(#2a2c8c,#15174f);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}'+
+ '.tk338c.got{opacity:.6}'+
+ '.tk338c .tk338i img{width:46px!important;height:auto!important;display:block}'+
+ '.tk338c b{font:400 22px/1 var(--game,Georgia,serif);color:#ffe27a;text-shadow:0 2px 0 rgba(0,0,0,.5)}'+
+ '.tk338c small{font:600 11px/1.2 var(--ui,system-ui);color:#cfd6ff;text-align:center;min-height:13px}'+
+ '.tk338c button{width:100%;min-height:36px;margin-top:3px;padding:0 2px;border-radius:11px;background:linear-gradient(#ffd76a,#f0a628);border:2px solid #fff0b8;color:#4a2400;font:800 14px var(--ui,system-ui);box-shadow:0 3px 0 #9a5a08;cursor:pointer;white-space:nowrap}'+
+ '.tk338c button[disabled]{background:#5a5f8f;border-color:#8087b5;color:#dfe4ff;box-shadow:none;cursor:default}'+
+ '.tk338c .tk338t{position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 9.5px var(--ui,system-ui);letter-spacing:.03em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:linear-gradient(#ff6a4a,#c8281e);color:#fff;border:1px solid #ffd0a0}';
+document.head.appendChild(st);
+function ic(){try{return window.TSSI306||''}catch(e){return ''}}
+function wk(){var d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());t.setDate(t.getDate()-((t.getDay()+6)%7));return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()}
+function T(){var w=wk();if(!S.tk338||S.tk338.w!==w)S.tk338={w:w,b:{}};return S.tk338}
+function html(){try{if(!C.on)return '';var t=T(),h='<div class="tk338h">Tickets SS</div><p class="tk338n">Un ticket paie une invocation ultime : SS garanti toutes les 21 invocations. Un achat de chaque pack par semaine.</p><div class="tk338g">';
+  C.pk.forEach(function(p){var g=!!t.b[p.id];
+    h+='<div class="tk338c'+(g?' got':'')+'">'+(p.tag&&!g?'<span class="tk338t">'+p.tag+'</span>':'')+'<span class="tk338i">'+ic()+'</span><b>× '+p.n+'</b><small>'+(g?'Revient lundi':'ticket'+(p.n>1?'s':'')+' SS')+'</small>'+
+       '<button type="button" data-tk338="'+p.id+'"'+(g?' disabled':'')+'>'+(g?'Acheté':p.p+' €')+'</button></div>'});
+  return h+'</div>'}catch(e){return ''}}
+window.__tk338h=html;
+window.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-tk338]');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();
+  if(!window.__AGT){try{toast('Achat en argent réel : bientôt disponible')}catch(e){}return}
+  var id=b.getAttribute('data-tk338'),p=C.pk.filter(function(x){return x.id===id})[0],t=T();if(!p||t.b[id])return;
+  t.b[id]=1;try{give({tss:p.n})}catch(e){S.tss=(S.tss||0)+p.n}try{save()}catch(e){}try{render()}catch(e){}
+  try{toast('Test : +'+p.n+' ticket'+(p.n>1?'s':'')+' SS')}catch(e){}
+  try{var g=document.querySelector('#modal .tk338g'),sh=document.querySelector('#modal .sheet'),y=sh?sh.scrollTop:0;if(g){var d=document.createElement('div');d.innerHTML=html();var hh=g.previousElementSibling,h0=hh&&hh.previousElementSibling;if(h0&&h0.classList.contains('tk338h'))h0.remove();if(hh)hh.remove();g.outerHTML=d.innerHTML;if(sh)sh.scrollTop=y}}catch(e){}},true);
+}catch(e){try{console.error('e338',e)}catch(_){}}})();
 
 
 
