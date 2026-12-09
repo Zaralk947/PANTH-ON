@@ -13179,7 +13179,7 @@ window.doPullEv=doPullEv;window.__evRoll=evRoll;window.__elT={roll:function(e){r
 function doPullEv(n){
   if(!evActive()){toast('L’événement est terminé');SMEL19.ev=0;render();return}
   n=n===1?1:NSUM;var cost=n===1?window.__u311.c1:window.__u311.c7;
-  if((S.tss||0)>=n)S.tss-=n;else{if(S.gems<cost){toast('Pas assez de tickets SS ni de gemmes');return}S.gems-=cost}
+  if((S.tss||0)>=n)S.tss-=n;else if(window.__c340&&window.__c340.tk){toast('Pas assez de tickets SS');try{if(window.__open331)window.__open331('tss')}catch(e){}return}else{if(S.gems<cost){toast('Pas assez de tickets SS ni de gemmes');return}S.gems-=cost}
   var res=[],nres={};
   for(var i=0;i<n;i++){
     var frc=evP().ss>=EVP-1,r=evRoll();
@@ -28932,7 +28932,7 @@ function tasks(w){var L=[],lv=Math.min(250,15*w+10),lv5=Math.min(240,12*w+5),hn=
     else if(c===2){var af=5*(w-3);L.push(['ab','Atteindre l’étage '+af+' de l’Abîme','Abîme','home',abyss(),af,{gems:30+5*w}])}
     else{var wn=2*(w-2);L.push(['wb','Attaquer '+wn+' fois le Boss mondial','Boss','odys',evn('wb'),wn,{gold:gd(w)}])}}
   return L.map(function(a){return {k:'w'+w+a[0],t:a[1],tag:a[2],go:a[3],cur:Math.max(0,Math.min(a[5],Math.floor(a[4]||0))),max:a[5],rw:a[6]}})}
-function big(w){var b=big0_311(w);b.tss=(window.__c339&&window.__c339.on&&window.__c339.tss)||(w>=11?2:1);return b}function big0_311(w){if(w%2===1)return {k:'ecl',n:w>=11?14:7};if(w%4===2)return {k:'frag',n:50};return {k:'divin',n:1,ham:5}}
+function big(w){var b=big0_311(w);b.tss=window.__t340?window.__t340(w):((window.__c339&&window.__c339.on&&window.__c339.tss)||(w>=11?2:1));if(!b.tss)delete b.tss;return b}function big0_311(w){if(w%2===1)return {k:'ecl',n:w>=11?14:7};if(w%4===2)return {k:'frag',n:50};return {k:'divin',n:1,ham:5}}
 function vedette(){try{return (S.sumSP&&H[S.sumSP])?S.sumSP:bnId()}catch(e){try{return POOL.SP[0]}catch(x){return ''}}}
 function cur(){var o=st(),w;for(w=1;w<=C.NW;w++)if(!o.w[w])return w;return C.NW+1}
 function done(t){return t.cur>=t.max}
@@ -30861,7 +30861,7 @@ try{var _gv=give;give=function(rw){var r=_gv.apply(this,arguments);try{if(rw&&rw
 try{var _rt=rwTxt;rwTxt=function(rw){var h=_rt.apply(this,arguments);try{if(rw&&rw.tss)h='<span class="cost" title="Ticket SS">'+TSSI+rw.tss+'</span> '+h}catch(e){}return h}}catch(e){}
 try{var _ef=evFirst;evFirst=function(L){var r=Object.assign({},_ef.apply(this,arguments));if(C.on)r.tss=L===10?C.ev[2]:L===5?C.ev[1]:C.ev[0];return r}}catch(e){}
 try{if(!EVSH.some(function(it){return it&&it.rw&&it.rw.tss}))EVSH.unshift({t:'Ticket SS',c:C.shop.c,lim:C.shop.lim,rw:{tss:1}})}catch(e){}
-function cost(n){var t=S.tss||0;return t>=n?TSSI+n:GEM+nf(n===1?window.__u311.c1:window.__u311.c7)}
+function cost(n){var t=S.tss||0;return (t>=n||(window.__c340&&window.__c340.tk))?TSSI+n:GEM+nf(n===1?window.__u311.c1:window.__u311.c7)}
 function pill(){return '<button class="smecl x306p" data-x306="tss" aria-label="Tickets SS : où en trouver">'+TSSI+'<b>'+nf(S.tss||0)+'</b><i>+</i></button>'}
 try{var _vs=vSummon;vSummon=function(){var h=_vs.apply(this,arguments);try{if(C.on&&typeof h==='string'&&h.indexOf('smEv')>=0){
   h=h.replace(/<button class="smecl"[^>]*>[\s\S]*?<\/button>/,pill());
@@ -30870,7 +30870,7 @@ try{var _vs=vSummon;vSummon=function(){var h=_vs.apply(this,arguments);try{if(C.
   h=h.replace('<small>Événement · SS</small>','<small>Invocation ultime · SS</small>')}}catch(e){}return h}}catch(e){}
 try{var _ot=octTabs19;octTabs19=function(){var h=_ot.apply(this,arguments);return C.on?String(h).replace('Invocation<br>d’événement','Invocation<br>ultime'):h}}catch(e){}
 function help(){openModal('<h2 class="mt">Tickets SS</h2><div class="x306h"><span class="x306hi">'+TSSI+'<b>'+nf(S.tss||0)+'</b></span>'+
-  '<p>Ils servent à l’<b>Invocation ultime</b>, le seul endroit où sortent les héros SS. Une invocation coûte 1 ticket (7 pour ×7) ; sans ticket, elle se paie en gemmes : 250, ou 1 650 pour ×7, plus cher qu’une invocation divine.</p>'+
+  '<p>Ils servent à l’<b>Invocation ultime</b>, le seul endroit où sortent les héros SS. Une invocation coûte 1 ticket (7 pour ×7). Elle ne se paie qu’en tickets SS, pas en gemmes.</p>'+
   '<ul><li><b>Événement</b> : 1 ticket à la 1re victoire de chaque étape, 3 à l’étape 5, 5 à l’étape 10.</li><li><b>Boutique de l’événement</b> : '+C.shop.lim+' tickets à '+C.shop.c+' perles.</li></ul></div><button class="close" data-act="closeModal">Fermer</button>')}
 window.addEventListener('click',function(e){try{var t=e.target.closest&&e.target.closest('[data-x306="tss"]');if(!t)return;e.stopImmediatePropagation();e.preventDefault();help()}catch(_){}},true);
 
@@ -31182,7 +31182,7 @@ function nf(n){try{return (+n||0).toLocaleString('fr-FR')}catch(e){return ''+n}}
 function TS(){return window.TSSI306||''}
 /* ---- (3) coût de l'ultime sur le bouton « Encore » ---- */
 function again(){try{if(typeof rvS==='undefined'||!rvS||!rvS.ev)return;var sm=document.querySelector('#reveal .rzagain small');if(!sm)return;var n=rvS.n===1?1:NSUM;
-  sm.innerHTML=(S.tss||0)>=n?TS()+'<b>'+n+'</b>':GEM+'<b>'+nf(n===1?U.c1:U.c7)+'</b>'}catch(e){}}
+  sm.innerHTML=((S.tss||0)>=n||(window.__c340&&window.__c340.tk))?TS()+'<b>'+n+'</b>':GEM+'<b>'+nf(n===1?U.c1:U.c7)+'</b>'}catch(e){}}
 try{var _rs=rvSum;rvSum=function(){var r=_rs.apply(this,arguments);again();return r}}catch(e){}
 try{var _dp=doPullEv;doPullEv=function(){var r=_dp.apply(this,arguments);again();return r}}catch(e){}
 /* ---- (4) tickets SS : dernier coffre du mois ---- */
@@ -32109,6 +32109,18 @@ window.__ba339=function(b,a,ic){try{if(!C.on||!b||!b.tss||!window.TSSI306)return
   var o=b.k==='ecl'?'+ '+(/<svg[\s\S]*?<\/svg>|<img[^>]*>/.exec(a)||[''])[0]+'×'+b.n:b.k==='frag'?'+ '+b.n+' frag.':'+ éclat divin';
   return '<span class="ch277ai t339"><img class="k339" alt="Ticket SS" src="'+src+'"><b>×'+b.tss+'</b><i class="ch339o">'+o+'</i></span>'}catch(e){return null}};
 }catch(e){try{console.error('e339',e)}catch(_){}}})();
+/* e340 (9 déc, Jordan 9 h 13 et 9 h 14) :
+   (1) « monte beaucoup le prix en gemmes pour les invocations ultimes », puis 9 h 16 : « non, pour l'instant on laisse que en ticket,
+       on verra plus tard » : l'invocation ultime ne se paie plus qu'en tickets SS (C.tk=1, retouches faites par mk340).
+       Le prix en gemmes est gardé en réserve pour plus tard (600 et 4 000 au lieu de 250 et 1 650) : il ne sert que si C.tk=0.
+   (2) « mets [les 3 tickets SS] que sur certains défis, genre 15 sur 20 » : les défis 2, 6, 10, 14 et 18 du Chemin du héros
+       (ceux qui donnent 50 fragments S+) n'ont pas de ticket ; les 15 autres en donnent 3 (45 tickets en tout).
+   Réglages : window.__c340. */
+(function(){try{
+var C=window.__c340={on:1,tk:1,c1:600,c7:4000,no:[2,6,10,14,18],tss:3};
+try{if(window.__u311){window.__u311.c1=C.c1;window.__u311.c7=C.c7}}catch(e){}
+window.__t340=function(w){try{return C.no.indexOf(+w)>=0?0:C.tss}catch(e){return 0}};
+}catch(e){try{console.error('e340',e)}catch(_){}}})();
 
 
 
