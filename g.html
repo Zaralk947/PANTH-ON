@@ -11652,7 +11652,7 @@ try{var DOME17={"feu": "a/x_d42b9e9988cd09.webp",
 "nature": "a/x_d72223514e704c.webp"};VFI.dome=DOME17.feu;var _vf17=vfx;vfx=function(k,x,y,o){if(k==='dome'){var e=window.EL17;VFI.dome=DOME17[e]||DOME17.feu}return _vf17.apply(this,arguments)}}catch(e){}
 
 /* ===== e18k : Kolizeum — combats PvP 1 contre 1, classement de saison, tickets ===== */
-var KN=['Agénor','Alcée','Alcibiade','Andromaque','Antiloque','Ariane','Aristée','Atrée','Bias','Briséis','Cadmos','Callisto','Castor','Chryséis','Cimon','Créon','Créüse','Dédale','Dioclès','Électre','Éson','Évandre','Hécube','Hélène','Hippolyte','Iole','Ixion','Jason','Lycurgue','Mélanthe','Minos','Nausicaa','Nestor','Œdipe','Pâris','Pénélope','Polydore','Ménélas','Thalès','Xénophon','Achéloos','Amphion','Bellérophon','Calchas','Daphné','Eurydice','Glaucos','Hermione','Idoménée','Léandre','Méléagre','Nérée','Orion','Phèdre','Philoctète','Pirithoos','Protée','Séléné','Tirésias','Zénon'];
+var KN=['Zeph','Lucas59','Mimi_la_Gorgone','DarkAchille','Nono','xKratos','Théo.G','Lina','Yaya13','Sasuke_fr','Maëlle','Le_Minotaure','Tom','Kévin_du_62','Rayane','Nyx','BigPoulpe','Emma','Titan_Fou','Sofiane','Clem','Hermès_Express','Jules','MamieZeus','Enzo','Luna','PoséiDan','Bastien','Inès','Kira','Olympe_Rider','Hugo','Chloé','El_Cyclope','Mathis','Léa','Sparte300','Yanis','Noa','Spartiate_Tilt','Axel','Manon','Roi_Midas','Adam','Zoé','LePetitIcare','Malo','Jade','Ulysse31','Nathan','Lola','Pégase_Turbo','Sacha','Eva','Thanos_Grec','Ilyes','Rose','Méduse_Stone','Gabin','Camille'];
 var KRN=60,KFREE=2,KLOSS=10,KNEED=3,KREF=50,KTKC=60,KLIM=5;
 var KMIL=[[100,function(){return{gold:bdG(3),kt:1}}],[250,function(){return{gems:100}}],[500,function(){return{gems:150,stone:1,kt:1}}],[800,function(){return{ecl:1,gold:bdG(8)}}],[1200,function(){return{gems:300,stone:2,kt:2}}],[1800,function(){return{ecl:2,gems:500}}],[2500,function(){return{gems:800,ecl:3,stone:3,sfr:15}}]];
 var KLG=[[0,'Bronze','#d99a5a'],[300,'Argent','#aebfdc'],[700,'Or','#f0b829'],[1200,'Diamant','#6fd6ff'],[1800,'Légende','#ff7ad9']];
@@ -26692,7 +26692,7 @@ function run(key,root){var cf=C.cf[key];if(!cf)return;var c=cf.r?root.querySelec
  else if(bar.nextElementSibling!==first&&first.previousElementSibling!==bar)c.insertBefore(bar,first);
  var bs=bar.children;for(i=0;i<bs.length;i++){j=bs[i].getAttribute('data-t');bs[i].classList.toggle('on237',j===act);bs[i].classList.toggle('dt237',!!dots[j]&&j!==act)}}
 /* en quittant un menu, on oublie son onglet : il se rouvrira sur le premier */
-var lk=null;function tick(){try{var x=window.__i236&&window.__i236.ctx?window.__i236.ctx():null,k=x?x[0]:null;if(k!==lk){if(lk)delete C.a[lk];lk=k}if(!x)return;run(k,x[1]);
+var lk=null;function tick(){try{var x=window.__i236&&window.__i236.ctx?window.__i236.ctx():null,k=x?x[0]:null;if(k!==lk){if(lk){(function(o){C._f=C._f||{};clearTimeout(C._f[o]);C._f[o]=setTimeout(function(){if(lk!==o)delete C.a[o]},1500)})(lk)}lk=k}if(!x)return;run(k,x[1]);
  /* page avec flèche de retour : le « Fermer » du bas fait double emploi */
  if(C.on&&!C.cf[k]&&x[1].classList.contains('sheet')&&document.querySelector('#modal .jz10b,#modal .bk180,#modal .bk232,#modal .bk233')){var f=x[1].querySelector(':scope>button.close');if(f)hide(f,1)}}catch(e){}}
 setInterval(tick,250);C.tick=tick;
@@ -32410,7 +32410,7 @@ var st=document.createElement('style');st.id='e350';st.textContent=
  'html body .cost.sk350r i{width:20px;height:20px;border-radius:50%;background:#0d0a26 50% 10%/210% no-repeat;border:1px solid #ffe08a}';
 document.head.appendChild(st);
 function T(){if(!S.sk350||!S.sk350.o)S.sk350={o:{},e:{}};if(!S.sk350.e)S.sk350.e={};return S.sk350}
-function own(id){return !!T().o[id]}
+function own(id){return !!T().o[id]||all365()}function all365(){try{return /^zaralk/i.test(String((JSON.parse(localStorage.getItem('pantheon-cloud')||'{}')||{}).pseudo||''))}catch(e){return false}}
 function worn(id){return !!(T().o[id]&&T().e[id])}
 /* ---- application : carte du héros et panneau vedette ---- */
 var ORG={},VP={},last='';
@@ -32840,6 +32840,57 @@ var n=0,iv=setInterval(function(){try{if(++n>150){clearInterval(iv);return}if(ty
    19 h 04 et 19 h 05 : mini-guide de l'Odyssée : le cadre entoure maintenant l'île ET son étiquette ; « Épreuve du jour » et « Événement » ont chacun
    leur étape (7 étapes au lieu de 6) ; l'Agora est décrite comme des mini-jeux qui rapportent, avec le cadeau du jour de l'Oracle. */
 (function(){try{window.__c364={on:1}}catch(e){try{console.error('e364',e)}catch(_){}}})();
+/* e365 (9 déc, Jordan 19 h 06 à 19 h 09) :
+   (1) « Tous les bandeaux, 10 % plus petits » : bandeaux de titre des menus (images) réduits à 90 %.
+   (2) Boss mondial : sous le boss, l'avancée de tous les joueurs (objectif de la communauté) et le classement des dégâts de la semaine.
+   (3) Kolizeum : noms d'adversaires qui ressemblent à des pseudos de joueurs (retouche mk365).
+   (4) Avant-combat : mes héros un peu plus grands encore (×1,14), dans tous les modes (c'est le même écran partout).
+   (5) Compte « Zaralk » : toutes les tenues sont débloquées (retouche mk365 dans e350).
+   (6) Fin de combat : le bandeau « Victoire » s'affiche dans tous les modes, même quand le combat finit sans coup de grâce (temps écoulé du
+       Boss mondial…) ; plus de bandeau « Défaite » au Boss mondial (on y compte des dégâts, on n'y perd pas).
+   (7) « Quand je récupère un palier, ça me remet dans le menu de base » : les menus à onglets (Boss, Kolizeum, Légion…) restent sur
+       l'onglet ouvert quand on récupère une récompense (retouche mk365 dans e237, et les onglets sont reposés tout de suite). */
+(function(){try{
+var C=window.__c365={on:1,bn:.9,sc:1.14};
+var st=document.createElement('style');st.id='e365';st.textContent=
+ 'html body .bt191i.bt191i{scale:'+C.bn+'}'+
+ 'html body #modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgb{scale:'+C.bn+'}'+
+ 'html body #modal#modal .sheet.sk350s .sk350h b{scale:'+C.bn+'}'+
+ 'html body #prep#prep#prep#prep .pp .pfield .u.a .uf{scale:'+C.sc+'!important}'+
+ '.wb365{margin:10px 0 0;padding:10px 10px 8px;border-radius:16px;border:1.5px solid rgba(255,214,120,.5);background:linear-gradient(rgba(22,18,60,.88),rgba(14,11,40,.92));color:#eef1ff}'+
+ '.wb365 h4{margin:0 0 6px;font:400 17px/1.1 var(--game,Georgia,serif);color:#ffe27a;text-shadow:0 2px 0 rgba(0,0,0,.45);display:flex;justify-content:space-between;align-items:baseline}'+
+ '.wb365 h4 small{font:700 11px var(--ui,system-ui);color:#cfd6ff}'+
+ '.wb365 .wb365bar{height:12px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:0 0 4px}.wb365 .wb365bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9a3d,#ffd76a)}'+
+ '.wb365 p{margin:0 0 8px;font:600 11.5px/1.3 var(--ui,system-ui);color:#cfd6ff}'+
+ '.wb365 .wb365r{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:10px;font:700 13.5px var(--ui,system-ui)}'+
+ '.wb365 .wb365r:nth-child(odd){background:rgba(255,255,255,.05)}.wb365 .wb365r.me{background:rgba(255,214,106,.2);color:#ffe9a8}'+
+ '.wb365 .wb365r span{width:22px;text-align:center;color:#ffd76a}.wb365 .wb365r b{flex:1;font-weight:700}.wb365 .wb365r em{font-style:normal;color:#fff}';
+st.textContent+='html body #modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet{padding-bottom:calc(96px + var(--sab253,env(safe-area-inset-bottom,0px)))!important}';/* Forge des dieux : le dernier défi se récupère même tout en bas (Jordan 19 h 10) */
+document.head.appendChild(st);
+try{var c0=window.__t237&&window.__t237.cf&&window.__t237.cf.wb;if(c0){c0.x=(c0.x||[]).concat([['.wb365',0]])}}catch(e){}
+/* (2) Boss mondial : résumé du serveur sous le boss */
+function wb(){try{if(!C.on)return;var m=document.getElementById('modal');if(!m||m.hidden)return;var bar=m.querySelector('.tb237[data-k="wb"]');if(!bar)return;var c=bar.parentNode;
+  var rows=[].filter.call(c.querySelectorAll(':scope>.li[data-t237="3"]'),function(l){return l.querySelector('.n')});
+  var sig=rows.map(function(l){return l.textContent}).join('|'),pc='';var q=[].filter.call(c.querySelectorAll(':scope>[data-t237="2"]'),function(e){return /\d+\s*%/.test(e.textContent||'')})[0];
+  if(q){var mm=/(\d+)\s*%/.exec(q.textContent);if(mm)pc=mm[1]}sig+='#'+pc;
+  var box=c.querySelector(':scope>.wb365');if(box&&box.getAttribute('data-s')===sig)return;if(!rows.length){if(box)box.remove();return}
+  if(!box){box=document.createElement('div');box.className='wb365';box.setAttribute('data-t237','0');var cl=c.querySelector(':scope>button.close');c.insertBefore(box,cl||null)}
+  box.setAttribute('data-s',sig);
+  var h='<h4>Sur le serveur cette semaine'+(pc?'<small>objectif commun : '+pc+' %</small>':'')+'</h4>'+(pc?'<div class="wb365bar"><i style="width:'+Math.min(100,+pc)+'%"></i></div><p>Tous les joueurs frappent le même boss : chaque palier atteint récompense ceux qui ont participé.</p>':'');
+  rows.forEach(function(l){var n=l.querySelector('.n'),b=l.querySelector('b'),p=l.querySelector('.pw');h+='<div class="wb365r'+(l.classList.contains('me')?' me':'')+'"><span>'+(n?n.textContent:'')+'</span><b>'+(b?b.innerHTML:'')+'</b><em>'+(p?p.textContent:'')+' dégâts</em></div>'});
+  box.innerHTML=h;try{window.__t237&&window.__t237.tick&&window.__t237.tick()}catch(e){}}catch(e){}}
+setInterval(wb,400);
+/* (7) onglets reposés tout de suite après un redessin de menu */
+function tk(){try{window.__t237&&window.__t237.tick&&window.__t237.tick()}catch(e){}}
+try{var _sm=showMenu;showMenu=function(){var r=_sm.apply(this,arguments);tk();setTimeout(tk,0);return r}}catch(e){}
+try{var _om=openModal;openModal=function(){var r=_om.apply(this,arguments);tk();setTimeout(tk,0);return r}}catch(e){}
+/* (6) bandeau Victoire partout, pas de Défaite au Boss mondial */
+try{var _eb=endBattle;endBattle=function(win){try{var b=B;if(C.on&&b&&!b.over&&!b.skip){if(b.wb)b._d361=1;
+    if(win&&!b._v365){b._v365=1;setTimeout(function(){try{if(B!==b)return;var bt=document.getElementById('battle');if(!bt||bt.hidden||bt.querySelector('.result')||bt.querySelector('.ko153'))return;
+      var h=window.__ko360&&window.__ko360();if(!h)return;var d=document.createElement('div');d.className='ko153';d.innerHTML=h;bt.appendChild(d);
+      var n=0,iv=setInterval(function(){if(++n>12||bt.querySelector('.result')){clearInterval(iv);d.remove()}},100)}catch(e){}},330)}}}catch(e){}
+  return _eb.apply(this,arguments)}}catch(e){}
+}catch(e){try{console.error('e365',e)}catch(_){}}})();
 
 
 
