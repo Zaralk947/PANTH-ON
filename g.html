@@ -32590,6 +32590,8 @@ st.textContent='html body .card.card.card .nm.nm.nm{color:#14100a!important;-web
 try{var _x355=xpDrop;xpDrop=function(){return Math.max(1,Math.round(_x355.apply(this,arguments)*1.15))}}catch(e){}
 /* Pass Panthéon : toucher une mission (pas encore finie) amène là où on la réalise (Jordan 15 h 24). Préfixe mg355. */
 st.textContent+='#modal .pp296m:not(.got):not(.ok){cursor:pointer}#modal .pp296m .pp296mr[disabled]{pointer-events:none}#modal .pp296m:not(.got):not(.ok) .pp296mt::after{content:"  ›";color:#ffd76a;font-weight:900}';
+/* Héros vedette : le bandeau garde toujours le format de l'illustration (5:2), l'image n'est plus écrasée sur les écrans larges ou étroits (Jordan 15 h 41) */
+st.textContent+='html body #app#app#app#app .vit.vit.vit.vp343{height:auto!important;aspect-ratio:5/2!important;max-height:none!important;min-height:0!important}html body #app#app#app#app .vit.vit.vit.vp343>.vmain{height:auto!important;max-height:none!important;min-height:0!important;align-self:stretch!important}';
 var W355={pwin:['battle'],pult:['battle'],sfirst:['battle'],raid:['battle'],story:['battle'],pwinT:['battle'],afk:['battle','home','[data-act=afk]'],trial:['!trial'],plv:['@pantheon'],plvl:['@pantheon'],st3:['heroes'],st5:['heroes'],lv50:['heroes'],own:['summon']};
 function go355(k){var w=W355[k]||(/^el_/.test(k)?['battle']:null);if(!w)return false;try{closeModal()}catch(e){}
   setTimeout(function(){try{if(w[0].charAt(0)==='!'){setView('home');setTimeout(function(){try{showMenu(w[0].slice(1))}catch(e){}},80);return}if(w[0].charAt(0)==='@'){setView('heroes');setTimeout(function(){try{showHero(w[0].slice(1))}catch(e){}},80);return}
