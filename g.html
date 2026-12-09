@@ -32457,6 +32457,40 @@ function ssTick(){try{if(!C.on||typeof S==='undefined'||!S||!S.ps)return;Object.
 setInterval(ssTick,400);
 setInterval(tick,300);try{window.__now257.push(tick)}catch(e){}
 }catch(e){try{console.error('e350',e)}catch(_){}}})();
+/* e351 (9 déc, Jordan 14 h 40 : « fais le minimum mais ce qu'il faut côté légal dans les crédits ») :
+   section « Informations légales » ajoutée à l'écran Crédits (Réglages) : éditeur et contact, hébergeur, données personnelles, achats, invocations.
+   À compléter par Jordan : window.__lg351.ed (nom ou nom de scène) et .mail (adresse de contact). */
+(function(){try{
+var L=window.__lg351={on:1,ed:'',mail:''};
+var st=document.createElement('style');st.id='e351';st.textContent=
+ '.lg351{margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(20,14,50,.08);border:1px solid rgba(60,40,20,.25);text-align:left}'+
+ '.lg351 h4{margin:10px 0 3px;font:800 12.5px var(--ui,system-ui);text-transform:uppercase;letter-spacing:.04em}'+
+ '.lg351 h4:first-child{margin-top:0}.lg351 p{margin:0 0 4px;font:500 12.5px/1.45 var(--ui,system-ui)}';
+document.head.appendChild(st);
+function esc(s){return String(s||'').replace(/[<>&"]/g,'')}
+function html(){var ed=esc(L.ed)||esc((window.__c293||{}).nom),h='<div class="lg351">';
+  h+='<h4>Éditeur</h4><p>Panthéon est un jeu amateur, gratuit, édité à titre personnel'+(ed?' par '+ed:'')+'.'+(L.mail?' Contact : '+esc(L.mail):'')+'</p>';
+  h+='<h4>Hébergement</h4><p>Site : GitHub Pages (GitHub, Inc., San Francisco, États-Unis). Comptes et sauvegardes : Supabase.</p>';
+  h+='<h4>Tes données</h4><p>Le jeu enregistre ton pseudo, ton mot de passe (chiffré, illisible pour nous) et ta partie, pour la sauvegarde en ligne, le classement et les amis. Pas d’adresse e-mail, pas de publicité, pas de traceur, aucune revente.</p><p>Tu peux demander la suppression de ton compte et de tes données à l’éditeur.</p>';
+  h+='<h4>Achats</h4><p>Aucun achat en argent réel n’est possible pour l’instant. Les prix affichés sont donnés à titre indicatif.</p>';
+  h+='<h4>Invocations</h4><p>Les invocations sont des tirages au hasard. Les chances d’obtenir chaque rareté sont affichées dans l’écran d’invocation.</p>';
+  return h+'</div>'}
+function hook(){try{var f=window.__cr293;if(!f||f._lg351)return;var g=function(){var h=f.apply(this,arguments);try{if(L.on){var k='<button class="close"';var i=h.lastIndexOf(k);if(i>0)h=h.slice(0,i)+html()+h.slice(i)}}catch(e){}return h};g._lg351=1;window.__cr293=g}catch(e){}}
+hook();setTimeout(hook,1500);
+/* fiche du héros : son illustration de héros vedette en fond, zoomée sur lui (Jordan 14 h 42), à la place du fond de couleur.
+   Le héros est déjà dans l'illustration : le détourage posé devant est masqué. window.__fb351.on=0 pour revenir à l'ancien fond. */
+var F=window.__fb351={on:1,cur:''};
+st.textContent+='html body #modal#modal .fstage.fb351 .fbg{inset:0!important;background-color:#0d0a26!important;background-position:50% 50%!important;background-size:auto 100%!important;background-repeat:no-repeat!important;opacity:1!important;filter:none!important;animation:none!important;transform:none!important}'+
+ 'html body #modal#modal .fstage.fb351 .faura,html body #modal#modal .fstage.fb351 .frays{display:none!important}'+
+ 'html body #modal#modal .fstage.fb351 .fport{opacity:0!important;pointer-events:none}'+
+ 'html body #modal#modal .fstage.fb351 .fbg::before,html body #modal#modal .fstage.fb351 .fbg::after,html body #modal#modal .fstage.fb351::before,html body #modal#modal .fstage.fb351 .motes::before,html body #modal#modal .fstage.fb351 .motes::after{display:none!important;content:none!important}'+
+ 'html body #modal#modal .fstage.fb351::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(8,6,30,.55));pointer-events:none;z-index:0}';
+try{var _sh=showHero;showHero=function(id){F.cur=id;return _sh.apply(this,arguments)}}catch(e){}
+function fb(){try{var fs=document.querySelector('#modal .fstage');if(!fs)return;var im=F.on&&F.cur&&window.__vp343&&window.__vp343.img[F.cur],bg=fs.querySelector('.fbg');if(!bg)return;
+  if(!im){if(fs.classList.contains('fb351')){fs.classList.remove('fb351');bg.style.backgroundImage=''}return}
+  if(fs._fb351!==im){fs._fb351=im;bg.style.setProperty('background-image','url("'+im+'")','important');fs.classList.add('fb351')}}catch(e){}}
+setInterval(fb,200);try{(window.__now257=window.__now257||[]).push(fb)}catch(e){}
+}catch(e){try{console.error('e351',e)}catch(_){}}})();
 
 
 
