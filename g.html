@@ -32432,7 +32432,7 @@ function cardH(id){var k=SK[id],o=own(id),w=worn(id),hn=H[id]?H[id].n:id,has=!!(
 function html(focus){var ids=Object.keys(SK);if(focus&&SK[focus]){ids.splice(ids.indexOf(focus),1);ids.unshift(focus)}
   return '<div class="sk350h"><b>L’Atelier d’Arachné</b><small>Les tenues des héros</small></div>'+'<p class="sk350i">Arachné tisse des tenues rares pour tes héros. Une tenue change la carte du héros et son décor de héros vedette. Elle ne change pas sa puissance.</p>'+ids.map(cardH).join('')+'<p class="note" style="text-align:center">Les paiements arrivent bientôt. Aucun achat n’est possible pour l’instant.</p><button class="close" data-act="closeModal">Fermer</button>'}
 function open(focus){modalSk(html(focus));try{var sh=document.querySelector('#modal .sheet');if(sh){sh.classList.add('sk350s');sh.scrollTop=0}}catch(e){}}
-C.open=open;C.own=own;C.worn=worn;
+C.open=open;C.own=own;C.worn=worn;C.J=J;
 function re(focus){var sh=document.querySelector('#modal .sheet'),y=sh?sh.scrollTop:0;open(focus);sh=document.querySelector('#modal .sheet');if(sh)sh.scrollTop=y}
 window.addEventListener('click',function(ev){try{
   var o=ev.target.closest&&ev.target.closest('.sk350o');if(o){ev.stopImmediatePropagation();ev.preventDefault();open(o.getAttribute('data-h')||'');return}
@@ -32445,7 +32445,7 @@ window.addEventListener('click',function(ev){try{
 /* ---- portes d'entrée : Marché d'Hermès et fiche du héros ---- */
 var cur='';try{var _sh=showHero;showHero=function(id){cur=id;return _sh.apply(this,arguments)}}catch(e){}
 function btn(h,t,s){return '<button type="button" class="sk350o" data-h="'+(h||'')+'"><i style="background-image:url('+J['c_'+(h||'meduse')]+')"></i><span><b>'+t+'</b><small>'+s+'</small></span><u>›</u></button>'}
-function tick(){try{var m=document.getElementById('modal');if(!m||m.hidden)return;var sh=m.querySelector('.sheet');if(!sh||sh.querySelector('.sk350o')||sh.classList.contains('sk350s'))return;
+function tick(){try{var m=document.getElementById('modal');if(!m||m.hidden)return;var sh=m.querySelector('.sheet');if(!sh||sh.querySelector('.sk350o,.pn352')||sh.classList.contains('sk350s'))return;
   var tr=sh.querySelector('[data-act=trshow]');
   if(tr){var d=document.createElement('div');d.innerHTML=btn('','L’Atelier d’Arachné','Les tenues des héros');var host=tr.closest('.shopban')||tr;host.parentNode.insertBefore(d.firstChild,host.nextSibling);return}
   var fp=[].filter.call(sh.querySelectorAll('.fpane'),function(x){return x.offsetHeight>0})[0];
@@ -32491,6 +32491,85 @@ function fb(){try{var fs=document.querySelector('#modal .fstage');if(!fs)return;
   if(fs._fb351!==im){fs._fb351=im;bg.style.setProperty('background-image','url("'+im+'")','important');fs.classList.add('fb351')}}catch(e){}}
 setInterval(fb,200);try{(window.__now257=window.__now257||[]).push(fb)}catch(e){}
 }catch(e){try{console.error('e351',e)}catch(_){}}})();
+/* e352 (9 déc, Jordan 14 h 57 : 8 images) :
+   (1) petits messages (#toast) et bulles d'information (#mi321) sur de vraies plaques ;
+   (2) bandeau « Quête accomplie » (parchemin) et bandeau « Objectif accompli » du Chemin du héros (marbre ailé), qui glissent en haut de l'écran
+       à la place du petit message ; (3) Atelier d'Arachné : décor en tête, icône ; (4) fiche du héros : panneau « changer de tenue » à deux vitrines.
+   Images : out352.json (cut352.py). Réglages : window.__c352. */
+(function(){try{
+var J={"pan": "a/x_159d0adc99d6f4.webp", "pan_s": [900, 303], "atbg": "a/x_be4e1e7c9b9fb9.webp", "atbg_s": [900, 450], "atic": "a/x_3950d475c2f6a1.webp", "atic_s": [150, 152], "toast": "a/x_ec6034fae5cf41.webp", "toast_s": [640, 176], "bub": "a/x_0bf6a4a4d7b33a.webp", "bub_s": [640, 186], "quest": "a/x_1a17a9266714cb.webp", "quest_s": [760, 230], "miss": "a/x_1e0a898a760668.webp", "miss_s": [760, 234]};
+var C=window.__c352={on:1,ban:1,ms:3600};
+var M='html body #modal#modal ';
+var st=document.createElement('style');st.id='e352';st.textContent=
+ 'html body #toast#toast{background:none!important;border-style:solid!important;border-color:transparent!important;border-width:13px 22px!important;border-image:url('+J.toast+') 24% 10% fill / 13px 22px stretch!important;border-radius:0!important;box-shadow:none!important;padding:1px 4px!important;color:#fff!important;text-shadow:0 1px 2px #000!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));min-width:150px;text-align:center}'+
+ 'html body #mi321#mi321{background:none!important;border-style:solid!important;border-color:transparent!important;border-width:14px 16px!important;border-image:url('+J.bub+') 22% 8% fill / 14px 16px stretch!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:drop-shadow(0 5px 9px rgba(0,0,0,.55));padding:0 2px!important}'+
+ 'html body #mi321#mi321::after,html body #mi321#mi321::before{display:none!important}'+
+ /* bandeaux */
+ '#bn352{position:fixed;left:50%;top:calc(var(--sat253,env(safe-area-inset-top,0px)) + 58px);z-index:99990;width:min(94vw,400px);transform:translate(-50%,-180%);transition:transform .45s cubic-bezier(.2,1.3,.4,1);pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}'+
+ '#bn352.on{transform:translate(-50%,0)}'+
+ '#bn352 img{display:block;width:100%;height:auto}'+
+ '#bn352 .tx352{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:1px;text-align:left}'+
+ '#bn352 .tx352 b{font:400 16px/1.1 var(--game,Georgia,serif);letter-spacing:.02em}'+
+ '#bn352 .tx352 span{font:700 11.5px/1.2 var(--ui,system-ui);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+ '#bn352 .ic352{position:absolute;display:grid;place-items:center;font:400 22px var(--game,Georgia,serif)}'+
+ '#bn352.q .tx352{left:27.5%;right:19%;top:24%;bottom:24%;color:#4a2a08}#bn352.q .tx352 b{color:#1f6b2e}'+
+ '#bn352.q .ic352{left:8.3%;top:24%;width:14.5%;height:48%;color:#1f6b2e}'+
+ '#bn352.m .tx352{left:31%;right:10%;top:38%;bottom:20%;color:#3a2550}#bn352.m .tx352 b{color:#8a5a00}'+
+ '#bn352.m .ic352{left:11.5%;top:39%;width:14%;height:45%;color:#b47a00}'+
+ /* Atelier d'Arachné */
+ 'html body #modal#modal#modal#modal#modal#modal#modal#modal.at352::before{background:#1c1040 url('+J.atbg+') 50% 0/100% auto no-repeat!important;opacity:1!important;filter:none!important}'+
+ 'html body #modal#modal#modal#modal#modal#modal#modal#modal.at352::after{background:linear-gradient(rgba(28,16,64,0) 0,rgba(28,16,64,0) 150px,#1c1040 225px)!important;opacity:1!important;filter:none!important;backdrop-filter:none!important}'+
+ M+'.sheet.sk350s.sk350s{background:none!important;border-image:none!important;border-color:transparent!important;box-shadow:none!important}'+
+ M+'.sheet.sk350s.sk350s.sk350s::before,'+M+'.sheet.sk350s.sk350s.sk350s::after{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}'+
+ /* en-têtes fixes : plus de cache derrière le titre, le contenu et le fond défilent dessous (Jordan, 15 h) */
+ 'html body .sf241.sf241.sf241.sf241::before{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;border:0!important}'+
+ M+'.sheet.sk350s .sk350h{margin:116px 10px 8px!important}'+
+ M+'.sheet.sk350s .sk350i{color:#f1e9ff!important}'+
+ 'html body .sk350o i.i352{background:url('+J.atic+') center/contain no-repeat!important;border:0!important;border-radius:0!important;width:44px!important;height:44px!important}'+
+ /* fiche du héros : changer de tenue */
+ '.pn352{position:relative;width:100%;aspect-ratio:900/303;margin:6px 0 10px;background:url('+J.pan+') center/100% 100% no-repeat;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}'+
+ '.pn352 button{position:absolute;top:21%;height:51%;width:19.6%;padding:0;border:0;background:none;cursor:pointer;overflow:hidden;border-radius:38% 38% 4% 4%/26% 26% 3% 3%}'+
+ '.pn352 button.a{left:18.4%}.pn352 button.b{left:62%}'+
+ '.pn352 button img{position:absolute;left:50%;bottom:0;height:112%;width:auto;transform:translateX(-50%)}'+
+ '.pn352 button.lk img{filter:grayscale(.7) brightness(.55)}'+
+ '.pn352 button.on{box-shadow:inset 0 0 0 2px #8dffab,inset 0 0 14px rgba(141,255,171,.7)}'+
+ '.pn352 u{position:absolute;top:80.5%;height:10.5%;width:17.8%;display:flex;align-items:center;justify-content:center;text-decoration:none;font:800 8.5px/1 var(--ui,system-ui);color:#4a2a08;white-space:nowrap;overflow:hidden;pointer-events:none}'+
+ '.pn352 u.a{left:19.3%}.pn352 u.b{left:62.9%}'+
+ '.pn352 s{position:absolute;left:62%;width:19.6%;top:40%;text-align:center;text-decoration:none;font:800 9px var(--ui,system-ui);color:#ffe27a;text-shadow:0 1px 2px #000;pointer-events:none}';
+document.head.appendChild(st);
+/* ---- bandeaux ---- */
+var bt=0,queue=[],busy=0;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function next(){if(busy||!queue.length)return;busy=1;var x=queue.shift(),e=document.getElementById('bn352');if(!e){e=document.createElement('div');e.id='bn352';document.body.appendChild(e)}
+  e.className=x.k;e.innerHTML='<img alt="" src="'+(x.k==='m'?J.miss:J.quest)+'"><i class="ic352">'+(x.k==='m'?'★':'✓')+'</i><div class="tx352"><b>'+esc(x.t)+'</b><span>'+esc(x.s)+'</span></div>';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){e.classList.add('on')})});
+  clearTimeout(bt);bt=setTimeout(function(){e.classList.remove('on');setTimeout(function(){busy=0;next()},500)},C.ms)}
+function banner(k,t,s){queue.push({k:k,t:t,s:s});if(queue.length>4)queue.shift();next()}
+window.__bn352=banner;
+try{var _t=toast;toast=function(t){try{if(C.on&&C.ban&&typeof t==='string'){
+    if(t.indexOf('Quête accomplie : ')===0){banner('q','Quête accomplie',t.slice(18));return}
+    if(t.indexOf('Objectif accompli')===0){banner('m','Objectif accompli',t.replace(/^Objectif accompli\s*[:!]?\s*/,'')||'Chemin du héros : récompense à récupérer');return}
+    if(t.indexOf('Défi du jour accompli')===0){banner('m','Défi du jour accompli','Récupère ta récompense');return}
+    if(t.indexOf('Succès : ')===0){banner('m','Succès',t.slice(9));return}}}catch(e){}
+  return _t.apply(this,arguments)}}catch(e){}
+/* ---- fiche du héros : panneau des tenues ---- */
+function tick(){try{var K=window.__sk350;if(!K||!K.J)return;
+  [].forEach.call(document.querySelectorAll('.sk350o:not([data-h352])'),function(b){b.setAttribute('data-h352','1');var id=b.getAttribute('data-h')||'';
+    if(!id){var i=b.querySelector('i');if(i){i.className='i352';i.style.backgroundImage=''}return}
+    if(!K.sk[id]||!b.closest('.fpane'))return;
+    var own=K.own(id),w=K.worn(id),d=document.createElement('div');d.className='pn352';d.setAttribute('data-h352','1');
+    d.innerHTML='<button type="button" class="a'+(w?'':' on')+'" data-t352="off:'+id+'" aria-label="Tenue d’origine"><img alt="" src="a/h_'+id+'.webp"></button><u class="a">Classique</u>'+
+      '<button type="button" class="b'+(w?' on':'')+(own?'':' lk')+'" data-t352="'+(own?'on':'shop')+':'+id+'" aria-label="'+K.sk[id].n+'"><img alt="" src="'+K.J['c_'+id]+'"></button><u class="b">'+esc(K.sk[id].n)+'</u>'+(own?'':'<s>🔒 Voir</s>');
+    b.parentNode.replaceChild(d,b)})}catch(e){}}
+setInterval(function(){try{var m=document.getElementById('modal');if(m)m.classList.toggle('at352',!!m.querySelector('.sheet.sk350s'))}catch(e){}},200);
+setInterval(tick,250);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
+window.addEventListener('click',function(ev){try{var b=ev.target.closest&&ev.target.closest('[data-t352]');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();
+  var p=b.getAttribute('data-t352').split(':'),id=p[1],K=window.__sk350;
+  if(p[0]==='shop'){K.open(id);return}
+  if(!S.sk350||!S.sk350.o||!S.sk350.o[id])return;if(p[0]==='on')S.sk350.e[id]=1;else delete S.sk350.e[id];
+  try{save()}catch(e){}var pn=b.closest('.pn352');if(pn){pn.querySelector('button.a').classList.toggle('on',p[0]!=='on');pn.querySelector('button.b').classList.toggle('on',p[0]==='on')}
+  try{toast(p[0]==='on'?'Tenue portée : '+K.sk[id].n:'Tenue d’origine')}catch(e){}}catch(e){}},true);
+}catch(e){try{console.error('e352',e)}catch(_){}}})();
 
 
 
