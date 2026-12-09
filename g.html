@@ -9,7 +9,7 @@ var q=location.search||'';try{if(window.parent!==window)q+='&'+window.parent.loc
 var m=/[?&]safe=(\d)/.exec(q);
 if(m){o={lvl:Math.min(2,+m[1]),st:'ok',t:now}}
 else if(o.st&&o.st!=='ok'&&now-(o.t||0)<20*60000){o.lvl=Math.min(2,(o.lvl||0)+1);o.last=o.st;o.n=(o.n||0)+1}
-var B=window.__b313={lvl:o.lvl||0,last:o.last||'',n:o.n||0};window.__safe313=B.lvl;if(B.lvl>=1)window.__res313=B.lvl>=2?1:1.5;
+var B=window.__b313={lvl:o.lvl||0,last:o.last||'',n:o.n||0};window.__safe313=B.lvl;if(B.lvl>=1)window.__res313=B.lvl>=2?1:1.5;else if(/iP(hone|od|ad)/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))window.__res313=1.5;
 var tm=0;function put(){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
 window.__st313=function(st,ms){o.st=st;o.t=Date.now();put();clearTimeout(tm);if(st!=='ok'&&ms)tm=setTimeout(function(){window.__st313('ok')},ms)};
 window.__st313('load',0);
@@ -32290,6 +32290,12 @@ var N=['Soldats','Créatures','Gardiens','Boss mondiaux'];
 function tick(){try{var m=document.getElementById('modal');if(!m||m.hidden)return;[].forEach.call(m.querySelectorAll('.bs44g:not([data-c344])'),function(p,i){var t=p.textContent||'',k=-1;N.forEach(function(n,j){if(t.indexOf(n)===0)k=j});p.setAttribute('data-c344',k<0?'x':k)})}catch(e){}}
 setInterval(tick,300);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
 }catch(e){try{console.error('e344',e)}catch(_){}}})();
+/* e345 (9 déc, Jordan 11 h 06 : « fais en sorte que même sur un iPhone 12 on puisse jouer ») :
+   l'ami de Jordan a toujours « une erreur est survenue » (page fermée par le navigateur), sur Safari comme sur Chrome iPhone (même moteur).
+   Non reproductible ici. Deux allègements : (1) site : les images sortent du fichier du jeu (ext345.py, 22 → 13 Mo) ;
+   (2) sur iPhone / iPad, le moteur graphique dessine en résolution 1,5 au lieu de 2 dès le premier lancement (retouche de mk345 dans le script de démarrage),
+   soit presque 2 fois moins de points à garder en mémoire. Le mode sécurité reste par-dessus. Réglage : window.__res313. */
+(function(){try{window.__c345={ios:/iP(hone|od|ad)/.test(navigator.userAgent||''),res:window.__res313||0}}catch(e){try{console.error('e345',e)}catch(_){}}})();
 
 
 
