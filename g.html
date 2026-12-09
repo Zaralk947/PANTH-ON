@@ -32811,6 +32811,18 @@ try{var _eb=endBattle;endBattle=function(win){try{var b=B,J=window.__j341;if(C.o
     setTimeout(function(){try{if(B!==b||b.over)return;if(b.hold>0)b.hold--;_eb.call(self,win)}catch(e){}},1100);return}}catch(e){}
   return _eb.apply(this,arguments)}}catch(e){}
 }catch(e){try{console.error('e361',e)}catch(_){}}})();
+/* e362 (9 déc, Jordan 16 h 53 : « vérifie dans l'Odyssée qu'il n'y a pas d'endroit où tu cliques et la caméra bug ») :
+   Donjons élémentaires : toucher une flèche d'étage ou un autre donjon redessinait l'écran ; le bandeau du titre (image) n'était reposé
+   qu'un instant après, donc tout le contenu remontait de 118 px puis redescendait. La place du titre est maintenant gardée pendant le
+   redessin et la page reste exactement à sa position quand on reste sur le même écran. Périple : 10 villes testées, aucun saut.
+   Réglage : window.__c362.on. */
+(function(){try{var C=window.__c362={on:1};
+var _r=render;render=function(){var m=null,v='',t=0,hh=0;try{if(C.on){m=document.getElementById('main');v=S.view;t=m?m.scrollTop:0;var h0=m&&m.querySelector(':scope > .hd');hh=h0?h0.getBoundingClientRect().height:0}}catch(e){}
+  var r=_r.apply(this,arguments);
+  try{if(C.on&&m&&S.view===v){var m2=document.getElementById('main');if(m2){var h1=m2.querySelector(':scope > .hd');if(h1&&hh>20&&h1.getBoundingClientRect().height<hh-2)h1.style.minHeight=hh+'px';
+    if(t>0&&Math.abs(m2.scrollTop-t)>1){var mx=m2.scrollHeight-m2.clientHeight;m2.scrollTop=Math.min(t,Math.max(0,mx))}}}}catch(e){}
+  return r};
+}catch(e){try{console.error('e362',e)}catch(_){}}})();
 
 
 
