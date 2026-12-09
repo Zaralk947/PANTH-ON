@@ -12590,7 +12590,7 @@ function FG(){
   const f=a.fg;if(f.ed!==today()){f.ed=today();f.eb=0}
   while(f.o.length<3)f.o.push(fgOrder(f));
   fgSync(f);return f}
-function fgSync(f){const now=Date.now();if(f.e>=FGMAX){f.t=now;return}const n=Math.floor((now-f.t)/FGREG);if(n>0){f.e=Math.min(FGMAX,f.e+n);f.t=f.e>=FGMAX?now:f.t+n*FGREG}}
+function fgSync(f){const now=Date.now();if(f.e>=FGMAX){f.t=now;return}f.t=now}
 function fgRw(c,t){
   const v=Math.pow(2,t-1);
   if(t<=3)return{gold:bdG(.25*v),exp:bdX(.25*v)};
@@ -12640,11 +12640,11 @@ function fgDraw(pop){
   let cells='';for(let i=0;i<FGN;i++)cells+=fgCell(f,i);
   const selv=fgSel!=null?f.b[fgSel]:0;
   paint('ag-fg','<div class="fg-glow"></div><div class="fg-em"><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
-   '<div class="fg-hud"><button class="ag-x" data-ag="hub" aria-label="Retour">‹</button><div class="lb-ttl"><small>Fusion</small><b>Forge d’Héphaïstos</b></div><div class="fg-en"><b id="fg-e">'+en+'</b><small>/'+FGMAX+'</small></div></div>'+
-   '<div class="fg-sub"><span>Souffle des forges '+nx+'</span>'+(f.eb<3?'<button class="fg-buy" data-ag="fgbuy">+8 <i>'+GEM+'</i>'+(AGTEST?'0':'60')+'</button>':'')+'</div>'+
+   '<div class="fg-hud"><button class="ag-x" data-ag="hub" aria-label="Retour">‹</button><div class="lb-ttl"><small>Fusion</small><b>Forge d’Héphaïstos</b></div><div class="fg-en"><b id="fg-e">'+en+'</b><small class="pio367">pioche'+(en>1?'s':'')+'</small></div></div>'+
+   '<div class="fg-sub"><span>Pioches : on en gagne un peu partout</span>'+(f.eb<3?'<button class="fg-buy" data-ag="fgbuy">+8 <i>'+GEM+'</i>'+(AGTEST?'0':'60')+'</button>':'')+'</div>'+
    '<div class="fg-ords">'+ords+'</div>'+
    '<div class="fg-board" id="fgb">'+cells+'</div>'+
-   '<div class="fg-gens"><button class="fg-g m" data-ag="fgsp" data-v="1"><span>'+fgSvg(1,1)+'</span><b>Minerai</b><em>1 énergie</em></button><button class="fg-g f" data-ag="fgsp" data-v="2"><span>'+fgSvg(2,1)+'</span><b>Braise</b><em>1 énergie</em></button><button class="fg-g r" data-ag="fgrec"'+(selv?'':' disabled')+'><b>Recycler</b><em>'+(selv?'objet choisi':'choisis un objet')+'</em></button></div>'+
+   '<div class="fg-gens"><button class="fg-g m" data-ag="fgsp" data-v="1"><span>'+fgSvg(1,1)+'</span><b>Minerai</b><em>1 pioche</em></button><button class="fg-g f" data-ag="fgsp" data-v="2"><span>'+fgSvg(2,1)+'</span><b>Braise</b><em>1 pioche</em></button><button class="fg-g r" data-ag="fgrec"'+(selv?'':' disabled')+'><b>Recycler</b><em>'+(selv?'objet choisi':'choisis un objet')+'</em></button></div>'+
    '<p class="fg-help">Glisse un objet sur un identique pour le fusionner (ou touche-les l’un après l’autre). Livre les commandes pour gagner or, éclats de forge et pierres.</p>'+
    (AGTEST?'<button class="fg-test" data-ag="fgtest">Test : énergie pleine</button>':''),
    ()=>{if(scr!=='fg')return;const f2=FG(),e=document.getElementById('fg-e');if(e&&+e.textContent!==f2.e){fgDraw();return}const n=document.getElementById('fg-nx');if(n)n.textContent='prochain dans '+tfmt(f2.t+FGREG-Date.now())});
@@ -12654,7 +12654,7 @@ G.fg.click=function(a,v){
   switch(a){
    case 'fgsp':fgSpawn(+v);return true;
    case 'fgdel':{const o=f.o[+v];if(!o)return true;const code=fgCode(o.c,o.t),i=f.b.indexOf(code);if(i<0){toast('Il te manque cet objet');return true}
-     f.b[i]=0;giveX(o.rw);f.e=Math.min(f.e+1,FGMAX+5);if(f.e>=FGMAX)f.t=Date.now();f.oc++;f.o[+v]=fgOrder(f);if(fgSel===i)fgSel=null;sv();try{render()}catch(e){}toast('Commande livrée');fgDraw();return true}
+     f.b[i]=0;giveX(o.rw);f.oc++;f.o[+v]=fgOrder(f);if(fgSel===i)fgSel=null;sv();try{render()}catch(e){}toast('Commande livrée');fgDraw();return true}
    case 'fgrec':{if(fgSel==null||!f.b[fgSel])return true;const val=Math.pow(2,fgT(f.b[fgSel])-1);giveX({gold:bdG(.02*val)});f.b[fgSel]=0;fgSel=null;sv();try{render()}catch(e){}fgDraw();return true}
    case 'fgbuy':{if(f.eb>=3)return true;if(!AGTEST&&S.gems<60){toast('Pas assez de gemmes');return true}if(!AGTEST)S.gems-=60;f.eb++;f.e+=8;sv();try{render()}catch(e){}fgDraw();return true}
    case 'fgtest':f.e=FGMAX;f.t=Date.now();sv();fgDraw();return true;
@@ -12744,9 +12744,9 @@ function fgx(){try{
   var step=rdy?3:pairs.length?2:1,tip,cls='';
   if(rdy){tip='Une commande est prête : appuie sur <b>Livrer</b> pour gagner ta récompense !';cls=' ok'}
   else if(pairs.length){tip='Les objets qui <b>brillent</b> sont identiques : glisse-en un sur l’autre pour les fusionner.'}
-  else if(f.e<1){tip='Plus d’énergie : attends le souffle des forges ou recharge avec le bouton <b>+8</b>.';cls=' warn'}
+  else if(f.e<1){tip='Plus de pioche : on en gagne avec le courrier du jour, le bonus de connexion, les petits coffres, la Roue, l’Oracle, l’Épreuve du jour et le Périple. Ou prends-en 8 avec le bouton <b>+8</b>.';cls=' warn'}
   else if(!empty){tip='Plateau plein : <b>recycle</b> un objet (touche-le puis « Recycler »).';cls=' warn'}
-  else{tip='Crée un objet avec <b>Minerai</b> ou <b>Braise</b> (1 énergie), puis fusionne les paires.'}
+  else{tip='Crée un objet avec <b>Minerai</b> ou <b>Braise</b> (1 pioche), puis fusionne les paires.'}
   var steps='<div class="fg136-steps"><span class="fg136-st'+(step===1?' on':'')+'"><i>1</i>Crée</span><span class="fg136-ar">›</span><span class="fg136-st'+(step===2?' on':'')+'"><i>2</i>Fusionne</span><span class="fg136-ar">›</span><span class="fg136-st'+(step===3?' on':'')+'"><i>3</i>Livre</span></div><div class="fg136-tip'+cls+'">'+tip+'</div>';
   var ords=root.querySelector('.fg-ords');if(ords)ords.insertAdjacentHTML('beforebegin',steps);
   /* commandes : état de chaque objet demandé */
@@ -32915,6 +32915,31 @@ window.__c366.open=open;
 window.addEventListener('click',function(e){try{var x=document.getElementById('gi366');if(x){e.stopImmediatePropagation();e.preventDefault();x.remove();return}
   var t=e.target.closest&&e.target.closest('[data-g366]');if(!t||!window.__c366.on)return;e.stopImmediatePropagation();e.preventDefault();open(t.getAttribute('data-g366'))}catch(_){}},true);
 }catch(e){try{console.error('e366',e)}catch(_){}}})();
+/* e367 (9 déc, Jordan 19 h 14 et 19 h 28 : « mets la pioche pour la forge ») : Forge d'Héphaïstos (jeu de fusion de l'Agora).
+   L'énergie « Souffle des forges » (15, +1 toutes les 4 minutes) est remplacée par un objet, la PIOCHE : créer un Minerai ou une Braise
+   coûte 1 pioche ; plus de recharge automatique ni de pioche rendue à la livraison (retouches mk367). Les marteaux gardent leur rôle (équipement).
+   On gagne des pioches un peu partout, jamais en butin de combat, environ 46 par jour en faisant tout :
+   courrier du jour 6, bonus de connexion 6, petits coffres 2 chacun (12), Roue des dieux 4, Oracle 4, Épreuve du jour 5, Périple 3 par départ (9).
+   Achat : +8 pour 60 gemmes, 3 fois par jour (inchangé). Compteur : S.ag.fg.e ; suivi du jour : S.pio367. Réglages : window.__c367. */
+(function(){try{
+var C=window.__c367={on:1,mail:6,cal:6,ck:2,rw:4,or:4,trial:5,vy:3};
+var st=document.createElement('style');st.id='e367';st.textContent='.fg-en small.pio367{display:block;font-size:10px!important;letter-spacing:.02em}';document.head.appendChild(st);
+function cnt(){var t=today(),o={};try{o.mail=(S.mailc&&S.mailc['dj_'+t])?C.mail:0}catch(e){}
+  try{o.cal=(S.cal&&S.cal.last===t)?C.cal:0}catch(e){}
+  try{var k=S.ck360&&S.ck360.d===t?Object.keys(S.ck360.k||{}).length:0;o.ck=k*C.ck}catch(e){}
+  try{o.rw=(S.rw&&S.rw.d===t&&S.rw.r)?C.rw:0}catch(e){}
+  try{o.or=(S.or&&S.or.d===t)?C.or:0}catch(e){}
+  try{o.trial=(S.trialDay===t)?C.trial:0}catch(e){}
+  try{o.vy=(S.vy&&S.vy.d===t&&S.vy.runs)?Math.min(3,S.vy.runs.length)*C.vy:0}catch(e){}
+  return o}
+function tick(){try{if(!C.on||typeof S==='undefined'||!S||!S.heroes)return;if(typeof B!=='undefined'&&B&&!B.over)return;var t=today(),P=S.pio367;
+  if(!P||P.d!==t){var first=!P;P=S.pio367={d:t,k:first?cnt():{},p:(P&&P.p)|0};if(first){try{save()}catch(e){}return}}
+  var c=cnt(),add=0,k;for(k in c){var d=(c[k]|0)-(P.k[k]|0);if(d>0){add+=d;P.k[k]=c[k]}}
+  if(add>0)P.p=(P.p|0)+add;
+  if((P.p|0)>0&&S.ag&&S.ag.fg){S.ag.fg.e=(S.ag.fg.e|0)+P.p;P.p=0;var e=document.getElementById('fg-e');if(e)e.textContent=S.ag.fg.e}
+  if(add>0){try{save()}catch(e){}try{if(!window.BOT)toast('+'+add+' pioche'+(add>1?'s':'')+' pour la Forge d’Héphaïstos')}catch(e){}}}catch(e){}}
+C.tick=tick;setInterval(tick,2500);
+}catch(e){try{console.error('e367',e)}catch(_){}}})();
 
 
 
