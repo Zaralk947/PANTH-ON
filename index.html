@@ -43,7 +43,7 @@ function card(h){var d=document.createElement('div');d.id='cd313';d.style.cssTex
 var BT='style="display:block;width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:#f0a81e;color:#3a2408;font:700 15px system-ui,sans-serif"',B2='style="display:block;width:100%;margin-top:6px;padding:8px;border:0;background:none;color:#6a4a14;text-decoration:underline;font:600 13px system-ui,sans-serif"';
 function copy(b){var u=location.href.split('#')[0];function ok(){b.textContent='Lien copié : colle-le dans '+(IOS?'Safari':'Chrome')}try{navigator.clipboard.writeText(u).then(ok,fb)}catch(e){fb()}function fb(){try{var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();ok()}catch(e){b.textContent=u}}}
 function boot(){F.mode='src';fr.src=G;setTimeout(IOS?slow:viaText,IOS?30000:12000)}
-function slow(){if(!F.ok)try{ms.textContent='Chargement long… garde la page ouverte (le jeu fait 19 Mo).'}catch(e){}}
+function slow(){if(!F.ok)try{ms.textContent='Chargement long… garde la page ouverte (le jeu fait 13 Mo).'}catch(e){}}
 var bo={};try{bo=JSON.parse(localStorage.getItem('boot313')||'{}')||{}}catch(e){}
 var loop=bo.st==='load'&&(bo.n||0)>=2&&Date.now()-(bo.t||0)<20*60000;
 if(APP){var c=card('<b>Tu es dans le navigateur de '+APP+'.</b><br>Le jeu y plante souvent. Ouvre plutôt le lien dans '+(IOS?'Safari':'Chrome')+' : touche ⋯ (ou l’icône de partage) puis « Ouvrir dans le navigateur ».<button id="cp313" '+BT+'>Copier le lien</button><button id="go313" '+B2+'>Continuer ici quand même</button>');
