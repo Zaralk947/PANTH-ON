@@ -29734,7 +29734,7 @@ try{var _eb=endBattle;endBattle=function(win){var tw=null,b0=0;try{if(C.on&&B&&!
 try{var _vt=vTower;vTower=function(){var h=_vt.apply(this,arguments);if(!C.on)return h;
   try{var bar='<button type="button" class="dg287bar" data-dg287="open"><span class="dg287bt">'+JETI+'<b>'+nf(tok())+'</b><small>jetons</small></span><em>Boutique des donjons ›</em></button>';
     h=h.replace('<div class="twg">',bar+'<div class="twg">');
-    var f=twFloor,ts=TS(twSel),g=twGain(f,f>ts.best),add=(g.t?'<span>'+JETI+' '+g.t+' jetons</span>':'')+(g.k?'<span>'+GEM+' '+g.k*10+' gemmes</span>':'')+(f%25===0&&f>ts.best?'<span>'+(window.TSSI306||'')+' 1 ticket SS</span>':'');
+    var f=twFloor,ts=TS(twSel),g=twGain(f,f>ts.best),add=(g.t?'<span>'+JETI+' '+g.t+' jetons</span>':'')+(g.k?'<span>'+GEM+' '+g.k*10+' gemmes</span>':'')+(f%25===0&&f>ts.best?'<span>'+(window.TSSI306||'')+' 3 tickets SS</span>':'');
     if(add)h=h.replace(' fragments</span>',' fragments</span>'+add)}catch(e){}
   return h}}catch(e){}
 /* ---------- boutique des donjons ---------- */
@@ -32823,6 +32823,14 @@ var _r=render;render=function(){var m=null,v='',t=0,hh=0;try{if(C.on){m=document
     if(t>0&&Math.abs(m2.scrollTop-t)>1){var mx=m2.scrollHeight-m2.clientHeight;m2.scrollTop=Math.min(t,Math.max(0,mx))}}}}catch(e){}
   return r};
 }catch(e){try{console.error('e362',e)}catch(_){}}})();
+/* e363 (9 déc, Jordan 19 h 00 : « mets 3 tous les 25 étages de donjons élémentaires ») : 3 tickets SS (au lieu de 1) tous les 25 étages de
+   chaque donjon élémentaire. Les paliers déjà payés 1 ticket reçoivent les 2 manquants, une seule fois (S.tk363). */
+(function(){try{window.__c363={on:1};try{if(window.__c357)window.__c357.n=3}catch(e){}
+var n=0,iv=setInterval(function(){try{if(++n>150){clearInterval(iv);return}if(typeof S==='undefined'||!S||!S.heroes)return;clearInterval(iv);
+  if(S.tk363)return;var k=S.tk357||{},t=0;['feu','eau','nature','ether'].forEach(function(e){t+=(k[e]|0)});S.tk363=1;
+  if(t>0){S.tss=(S.tss||0)+t*2;try{if(!window.BOT)toast('Donjons élémentaires : +'+(t*2)+' tickets SS')}catch(e){}}
+  try{save()}catch(e){}try{render()}catch(e){}}catch(e){}},900);
+}catch(e){try{console.error('e363',e)}catch(_){}}})();
 
 
 
