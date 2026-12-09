@@ -16167,7 +16167,7 @@ var _sb=startBattle;startBattle=function(){
 var _rp=renderPrep;renderPrep=function(){
   var r=_rp.apply(this,arguments);
   try{var tm=S.team.filter(Boolean),act=active(tm),el=document.querySelector('#prep .psyn');
-    if(el&&act.length)el.insertAdjacentHTML('afterbegin',act.map(function(a){return '<button class="sy b43" data-act="bond42" data-id="">'+HEART+'<span>'+a.g.n+'</span><b>'+a.c+'/4</b></button>'}).join(''));
+    if(el&&act.length)el.insertAdjacentHTML('afterbegin',act.map(function(a){return '<button class="sy b43" data-act="bond347" data-id="">'+HEART+'<span>'+a.g.n+'</span><b>'+a.c+'/4</b></button>'}).join(''));
     else if(el&&!act.length){var any=G().some(function(g){return g.m.some(function(i){return tm.indexOf(i)>-1})});
       if(any)el.insertAdjacentHTML('beforeend','<button class="sy b43 hint" data-act="bond42" data-id="">'+HEART+'<span>Un lien d’amitié est possible : réunis 2 héros d’un groupe</span></button>')}}catch(e){}
   return r};
@@ -32304,6 +32304,59 @@ var J={"hades": "a/x_ac99a19b4b805a.webp", "poseidon": "a/x_02d65cf2fe49e3.webp"
 Object.keys(J).forEach(function(k){try{window.__vp343.img[k]=J[k];window.__vd336.bg[k]=J[k]}catch(e){}});
 try{if(window.__fix336)window.__fix336()}catch(e){}
 }catch(e){try{console.error('e346',e)}catch(_){}}})();
+/* e347 (9 déc, Jordan 12 h 14 : « quand il y a des liens actifs dans le menu de pré-combat, je veux qu'on puisse cliquer dessus et que ça affiche
+   une petite fenêtre transparente pour dire ce que ça fait en détail et qui est concerné par le lien ») :
+   écran d'équipe : un appui sur une pastille de lien ou de synergie ouvre la mini fenêtre (style de e321) : bonus actif, paliers, héros concernés
+   (dans l'équipe / possédé / pas encore obtenu). Le lien « Tout voir » ouvre l'ancienne grande fenêtre. Préfixe mi347. */
+(function(){try{
+var st=document.createElement('style');st.id='e347';st.textContent=
+ '#mi321 .mi347m{display:flex;gap:6px;margin:7px 0 6px;flex-wrap:wrap}'+
+ '#mi321 .mi347h{flex:1 1 0;min-width:52px;max-width:74px;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 10px/1.1 var(--ui,system-ui);color:#dfe4ff;text-align:center}'+
+ '#mi321 .mi347h u{display:block;width:40px;height:40px;border-radius:50%;overflow:hidden;border:2px solid #7d86b8;background:#232a66;text-decoration:none}'+
+ '#mi321 .mi347h u svg{width:100%;height:100%;display:block}'+
+ '#mi321 .mi347h.in u{border-color:#8dffab;box-shadow:0 0 6px rgba(141,255,171,.7)}#mi321 .mi347h.in{color:#8dffab}'+
+ '#mi321 .mi347h.no u{filter:grayscale(1) brightness(.55)}#mi321 .mi347h.no{color:#8c93bd}'+
+ '#mi321 .mi347h small{font:600 9px var(--ui,system-ui);opacity:.85}'+
+ '#mi321 .mi347t{display:flex;gap:7px;align-items:baseline;margin:2px 0 0;padding:3px 7px;border-radius:8px;color:#aab2dc;font-weight:600}'+
+ '#mi321 .mi347t i{flex:none;font-style:normal;font-weight:800;min-width:54px}'+
+ '#mi321 .mi347t.on{background:rgba(141,255,171,.16);color:#fff}#mi321 .mi347t.on i{color:#8dffab}'+
+ '#mi321 .mi347a{display:block;width:100%;margin-top:7px;padding:5px;border:0;background:none;color:#ffe27a;text-decoration:underline;font:700 12px var(--ui,system-ui);cursor:pointer}';
+document.head.appendChild(st);
+var T=0,pass=0;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hide(){clearTimeout(T);var e=document.getElementById('mi321');if(e)e.remove()}
+function show(anchor,html){hide();var e=document.createElement('div');e.id='mi321';e.innerHTML=html;document.body.appendChild(e);
+  var r=anchor.getBoundingClientRect(),W=window.innerWidth,w=e.offsetWidth,h=e.offsetHeight,cx=r.left+r.width/2;
+  var x=Math.max(10,Math.min(W-w-10,cx-w/2)),y=r.top-h-11;if(y<8){y=r.bottom+11;e.classList.add('dn321')}
+  e.style.left=x+'px';e.style.top=y+'px';e.style.setProperty('--ax321',Math.max(16,Math.min(w-16,cx-x))+'px');
+  requestAnimationFrame(function(){e.classList.add('on')});T=setTimeout(hide,12000);return e}
+function hero(id){var inT=S.team.indexOf(id)>=0,own=!!(S.heroes&&S.heroes[id]),p='';try{p=portrait(id,1)}catch(e){}
+  return '<span class="mi347h '+(inT?'in':own?'':'no')+'"><u>'+p+'</u>'+esc(H[id]?H[id].n:id)+'<small>'+(inT?'dans l’équipe':own?'possédé':'pas obtenu')+'</small></span>'}
+function bond(name){var K=window.__bond43;if(!K)return '';var g=K.GROUPS.filter(function(x){return x.n===name})[0];if(!g)return '';
+  var c=g.m.filter(function(id){return S.team.indexOf(id)>=0}).length,h='<h5>'+esc(g.n)+'<small>'+c+' / '+g.m.length+'</small></h5>';
+  h+='<p class="mi321d">Lien d’amitié : le bonus s’applique aux héros du lien présents dans l’équipe.</p><div class="mi347m">'+g.m.map(hero).join('')+'</div>';
+  var act=0;[2,3,4].forEach(function(n){if(g.b[n]&&c>=n)act=n});
+  [2,3,4].forEach(function(n){if(!g.b[n])return;h+='<div class="mi347t'+(n===act?' on':'')+'"><i>'+n+' héros</i><span>'+esc(K.bTxt(g.b[n]))+(n===act?' · actif':'')+'</span></div>'});
+  if(!act)h+='<p class="mi321r">Pas encore actif : il faut 2 héros du lien dans l’équipe.</p>';
+  return h}
+var ELN={feu:'Feu',eau:'Eau',nature:'Nature',ether:'Éther',lumiere:'Lumière'};
+function teamEl(el){return S.team.filter(function(id){return id&&H[id]&&H[id].el===el})}
+function syn(txt){var k,h='';
+  for(k in SYN_SAME){var y=SYN_SAME[k];if(txt.indexOf(y.n)===0){var ids=teamEl(k),n=ids.length;
+    h='<h5>'+esc(y.n)+'<small>'+n+' '+ELN[k]+'</small></h5><p class="mi321d">Synergie d’élément : le bonus s’applique à <b>toute l’équipe</b>.</p><div class="mi347m">'+ids.map(hero).join('')+'</div>';
+    y.v.forEach(function(v,i){var need=i+2;h+='<div class="mi347t'+(n===need||(i===y.v.length-1&&n>need)?' on':'')+'"><i>'+need+' héros</i><span>'+y.t+' +'+Math.round(v*100)+' %'+((n===need||(i===y.v.length-1&&n>need))?' · actif':'')+'</span></div>'});
+    return h}}
+  for(var i=0;i<SYN_X.length;i++){var x=SYN_X[i];if(txt.indexOf(x.n)===0){var ids2=[];x.el.forEach(function(e){if(e==='*')return;teamEl(e).forEach(function(id){if(ids2.indexOf(id)<0)ids2.push(id)})});
+    return '<h5>'+esc(x.n)+'</h5><p class="mi321d">Combinaison d’éléments : '+x.el.map(function(e){return e==='*'?'un autre élément':ELN[e]}).join(' + ')+'. Le bonus s’applique à <b>toute l’équipe</b>.</p><div class="mi347m">'+ids2.map(hero).join('')+'</div><div class="mi347t on"><i>Actif</i><span>'+esc(x.d)+'</span></div>'}}
+  return ''}
+window.addEventListener('click',function(ev){try{
+  var more=ev.target.closest&&ev.target.closest('#mi321 .mi347a');
+  if(more){ev.stopImmediatePropagation();ev.preventDefault();var b=more._b;hide();if(b&&b.isConnected){if(b.classList.contains('b43')){try{window.__en333.open('b')}catch(x){}}else{pass=1;try{b.click()}finally{pass=0}}}return}
+  if(pass)return;var b2=ev.target.closest&&ev.target.closest('#prep .psyn .sy');if(!b2)return;
+  var isB=b2.classList.contains('b43'),h=isB?bond(((b2.querySelector('span')||{}).textContent||'').trim()):syn((b2.textContent||'').trim());
+  if(!h)return;ev.stopImmediatePropagation();ev.preventDefault();
+  var e=show(b2,h+'<button type="button" class="mi347a">'+(isB?'Voir tous les liens':'Voir toutes les synergies')+'</button>');e.querySelector('.mi347a')._b=b2}catch(e){}},true);
+}catch(e){try{console.error('e347',e)}catch(_){}}})();
 
 
 
