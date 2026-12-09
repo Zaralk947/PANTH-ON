@@ -13164,7 +13164,7 @@ try{var _fd=fragDrop;fragDrop=function(){var r=_fd.apply(this,arguments);if(r&&H
 var _co=chOpen19;
 chOpen19=function(r,all){window.__evB=r==='SS'?1:0;try{_co.apply(this,arguments)}finally{window.__evB=0}};
 /* ---------- invocation d'événement ---------- */
-var EVP=49,EVSP=10;
+var EVP=77,EVSP=10;
 function evP(){return S.evp||(S.evp={s:0,sp:0,ss:0})}
 function evRoll(){
   var p=evP(),r,x;
@@ -13198,7 +13198,7 @@ rvAgain=function(){if(rvS&&rvS.ev){var n=rvS.n;rvClose();doPullEv(n)}else _ra.ap
 /* onglets : divine · élémentaire · (événement) */
 octTabs19=function(mid){var ev=evActive(),cur=SMEL19.ev&&ev?'ev':SMEL19.on?'el':'div';
   function b(id,cl,t){return '<button class="oct'+cl+(cur===id?' on':'')+'" data-act="smtab" data-id="'+id+'"><span>'+t+'</span></button>'}
-  return '<div class="smtabs'+(mid?' mid':'')+(ev?' t3':'')+'">'+b('div','','Invocation<br>divine')+b('el',' el','Portail<br>des liens')+(ev?b('ev',' ev','Invocation<br>d’événement'):'')+'</div>'};
+  return '<div class="smtabs'+(mid?' mid':'')+(ev?' t3':'')+'">'+b('div','','Invocation<br>divine')+(ev?b('ev',' ev','Invocation<br>d’événement'):'')+'</div>'};
 document.addEventListener('click',function(ev){var t=ev.target&&ev.target.closest&&ev.target.closest('[data-act="smtab"]');if(!t)return;
   var id=t.getAttribute('data-id');
   if(id==='ev'){ev.stopImmediatePropagation();SMEL19.ev=evActive()?1:0;SMEL19.on=0;render();return}
@@ -29665,14 +29665,14 @@ function bonds(){var w=wk();if(C._bw===w&&C._b)return C._b;var L=[];
 function pool(){var m={};bonds().forEach(function(g){g.m.forEach(function(x){m[x]=1})});return Object.keys(m)}
 C.bonds=bonds;C.pool=pool;
 /* ---------- clés, jetons, anciens sceaux ---------- */
-function mig(){try{if(S&&!S.lk287m){S.lk287m=1;var t=0;if(S.sc)EL4.forEach(function(e){t+=S.sc[e]|0;S.sc[e]=0});S.lk287=(S.lk287|0)+t}}catch(e){}}
+function mig(){try{if(S&&S.lk287m&&(S.lk287|0)>0){S.gems=(S.gems|0)+(S.lk287|0)*10;S.lk287=0}}catch(e){}try{if(S&&!S.lk287m){S.lk287m=1;var t=0;if(S.sc)EL4.forEach(function(e){t+=S.sc[e]|0;S.sc[e]=0});S.lk287=(S.lk287|0)+t}}catch(e){}}
 function keys(){mig();return S.lk287|0}
-function addK(n){mig();S.lk287=Math.max(0,(S.lk287|0)+n)}
+function addK(n){mig();if(n>0){S.gems=(S.gems|0)+n*10;return}S.lk287=Math.max(0,(S.lk287|0)+n)}
 function tok(){return S.tk287|0}
 C.keys=keys;C.addK=addK;C.mig=mig;
-try{scAdd19=function(e,k){mig();if(k>0)addK(k)};scN19=function(){return keys()};scIcon19=function(){return KEYI}}catch(e){}
+try{scAdd19=function(e,k){mig();if(k>0)addK(k)};scN19=function(){return 0};scIcon19=function(){return GEM}}catch(e){}
 try{var _rt=rwTxt;rwTxt=function(rw){var h=_rt.apply(this,arguments);try{var n=0;EL4.forEach(function(e){n+=(rw&&rw['sc_'+e])||0});
-  if(n){h=h.replace(/ ?<span class="cost"><(?:svg|img) class="cur lk287i"[\s\S]*?(?:<\/svg>|>)\d+<\/span>/g,'');h+=' <span class="cost">'+KEYI+n+'</span>'}}catch(e){}return h}}catch(e){}
+  if(n){h=h.replace(/ ?<span class="cost"><(?:svg|img) class="cur lk287i"[\s\S]*?(?:<\/svg>|>)\d+<\/span>/g,'');h+=' <span class="cost">'+GEM+(n*10)+'</span>'}}catch(e){}return h}}catch(e){}
 /* ---------- tirages ---------- */
 function st(){if(!S.lp287)S.lp287={s:0,sp:0,g:0};return S.lp287}
 function rollR(){var P=st(),x=Math.random()*100,r;
@@ -29728,13 +29728,13 @@ try{var _eb=endBattle;endBattle=function(win){var tw=null,b0=0;try{if(C.on&&B&&!
   var r=_eb.apply(this,arguments);
   try{if(tw&&win){var first=tw.floor>b0,g=twGain(tw.floor,first);if(!first){var d=dd();if(g.t)d.n++;if(g.k)d.k++}
     if(g.t)S.tk287=(S.tk287|0)+g.t;if(g.k)addK(g.k);
-    if(g.t||g.k){save();var tx=(g.t?'+'+g.t+' jetons des donjons':'')+(g.t&&g.k?' · ':'')+(g.k?'+'+g.k+' clé'+(g.k>1?'s':'')+' des liens':'');
-      var tries=0;(function put(){try{var w=document.querySelector('#battle .result .rew');if(w&&!w.querySelector('.dg287s')){w.insertAdjacentHTML('beforeend',(g.t?'<span class="dg287s">'+JETI+'+'+g.t+'</span>':'')+(g.k?'<span class="dg287s">'+KEYI+'+'+g.k+'</span>':''));return}if(!w&&++tries<30){setTimeout(put,100);return}if(!w)toast(tx)}catch(e){}})()}}}catch(e){}
+    if(g.t||g.k){save();var tx=(g.t?'+'+g.t+' jetons des donjons':'')+(g.t&&g.k?' · ':'')+(g.k?'+'+g.k*10+' gemmes':'');
+      var tries=0;(function put(){try{var w=document.querySelector('#battle .result .rew');if(w&&!w.querySelector('.dg287s')){w.insertAdjacentHTML('beforeend',(g.t?'<span class="dg287s">'+JETI+'+'+g.t+'</span>':'')+(g.k?'<span class="dg287s">'+GEM+'+'+g.k*10+'</span>':''));return}if(!w&&++tries<30){setTimeout(put,100);return}if(!w)toast(tx)}catch(e){}})()}}}catch(e){}
   return r}}catch(e){}
 try{var _vt=vTower;vTower=function(){var h=_vt.apply(this,arguments);if(!C.on)return h;
-  try{var bar='<button type="button" class="dg287bar" data-dg287="open"><span class="dg287bt">'+JETI+'<b>'+nf(tok())+'</b><small>jetons</small></span><span class="dg287bt">'+KEYI+'<b>'+nf(keys())+'</b><small>clés</small></span><em>Boutique des donjons ›</em></button>';
+  try{var bar='<button type="button" class="dg287bar" data-dg287="open"><span class="dg287bt">'+JETI+'<b>'+nf(tok())+'</b><small>jetons</small></span><em>Boutique des donjons ›</em></button>';
     h=h.replace('<div class="twg">',bar+'<div class="twg">');
-    var f=twFloor,ts=TS(twSel),g=twGain(f,f>ts.best),add=(g.t?'<span>'+JETI+' '+g.t+' jetons</span>':'')+(g.k?'<span>'+KEYI+' '+g.k+' clé'+(g.k>1?'s':'')+'</span>':'');
+    var f=twFloor,ts=TS(twSel),g=twGain(f,f>ts.best),add=(g.t?'<span>'+JETI+' '+g.t+' jetons</span>':'')+(g.k?'<span>'+GEM+' '+g.k*10+' gemmes</span>':'');
     if(add)h=h.replace(' fragments</span>',' fragments</span>'+add)}catch(e){}
   return h}}catch(e){}
 /* ---------- boutique des donjons ---------- */
@@ -29746,7 +29746,7 @@ function row(k,ic,t,sub,p,l){var u=used(k),ok=u<l,can=ok&&tok()>=p;
     '<button type="button" class="pa284btn '+(can?'kg284':'kd284')+' ks284" data-dg287="buy" data-k="'+k+'"'+(ok?'':' disabled')+'>'+(ok?JETI+nf(p):'Épuisé')+'</button></div>'}
 function shop(){var h='<div class="dg287"><div class="pa284h"><button type="button" class="pa284x" data-dg287="close" aria-label="Retour">‹</button><h2>Boutique des donjons</h2><span class="pa284cn">'+JETI+'<b>'+nf(tok())+'</b></span></div>'+
   '<div class="pa284b"><p class="dg287n">Les jetons se gagnent dans les Donjons élémentaires : '+C.T1+' par nouvel étage, '+C.TB+' pour un gardien, '+C.TR+' par victoire rejouée ('+C.TRN+' par jour). Le stock revient chaque lundi (dans '+left()+').</p>';
-  h+='<div class="pa284sec"><b>Clés des liens</b><small>Tu en as '+nf(keys())+'</small></div>'+row('key',KEYI,'1 clé des liens','1 invocation au Portail des liens',C.SH.key.p,C.SH.key.l);
+  mig();
   h+='<div class="pa284sec"><b>Fragments des liens</b><small>Héros des 3 liens de la semaine</small></div>';
   pool().sort(function(a,b){var o={SP:0,S:1,R:2};return o[H[a].r]-o[H[b].r]||H[a].n.localeCompare(H[b].n)}).forEach(function(id){var hh=H[id],f=(S.frag&&S.frag[id])|0;
     h+=row('f_'+id,'<u class="dg287pt" style="--rc:'+RC[hh.r]+'">'+portrait(id,true)+'</u>',C.SH.frag.n+' fragments de '+hh.n,lab(hh.r)+' · '+f+' / '+NEED+' pour une copie',C.SH.frag.p[hh.r]||80,C.SH.frag.l)});
@@ -31887,7 +31887,7 @@ setInterval(function(){try{if(!C.on)return;var m=document.getElementById('modal'
    troisième offre du Pass de l'Olympe, le « Pass SS » (19,99 €, achat en argent réel : pas encore ouvert, gratuit sur la version Test comme les deux autres).
    10 tickets SS sur la saison : 1 aux niveaux 4, 8, 12… 40 du Pass. État : S.ps.ss (acheté), S.ps.cs (niveaux récupérés). Réglages : window.__ss334. */
 (function(){try{
-var C=window.__ss334={on:1,price:'19,99 €',lv:[4,8,12,16,20,24,28,32,36,40],n:1};
+var C=window.__ss334={on:1,price:'14,99 €',lv:[4,8,12,16,20,24,28,32,36,40],n:1};
 var st=document.createElement('style');st.id='e334';st.textContent=
  '.ss334{position:relative;margin:0 0 10px;padding:11px 10px 10px;border-radius:16px;border:2px solid #ffd56a;background:linear-gradient(#2c2f93,#171a5c);color:#eef1ff;box-shadow:0 3px 0 rgba(0,0,0,.2),0 0 14px rgba(255,205,90,.3)}'+
  '.ss334.on{border-color:#8dffab}'+
@@ -32078,7 +32078,7 @@ document.head.appendChild(st);
 function ic(){try{return window.TSSI306||''}catch(e){return ''}}
 function wk(){var d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate());t.setDate(t.getDate()-((t.getDay()+6)%7));return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()}
 function T(){var w=wk();if(!S.tk338||S.tk338.w!==w)S.tk338={w:w,b:{}};return S.tk338}
-function html(){try{if(!C.on)return '';var t=T(),h='<div class="tk338h">Tickets SS</div><p class="tk338n">Un ticket paie une invocation ultime : SS garanti toutes les 49 invocations (7 invocations ×7). Un achat de chaque pack par semaine.</p><div class="tk338g">';
+function html(){try{if(!C.on)return '';var t=T(),h='<div class="tk338h">Tickets SS</div><p class="tk338n">Un ticket paie une invocation ultime : SS garanti toutes les 77 invocations (11 invocations ×7). Un achat de chaque pack par semaine.</p><div class="tk338g">';
   C.pk.forEach(function(p){var g=!!t.b[p.id];
     h+='<div class="tk338c'+(g?' got':'')+'">'+(p.tag&&!g?'<span class="tk338t">'+p.tag+'</span>':'')+'<span class="tk338i">'+ic()+'</span><b>× '+p.n+'</b><small>'+(g?'Revient lundi':'ticket'+(p.n>1?'s':'')+' SS')+'</small>'+
        '<button type="button" data-tk338="'+p.id+'"'+(g?' disabled':'')+'>'+(g?'Acheté':p.p+' €')+'</button></div>'});
@@ -32604,6 +32604,16 @@ window.addEventListener('click',function(ev){try{var r=ev.target.closest&&ev.tar
   var L=g==='d'?K.MD:g==='w'?K.MW:K.TK;(L||[]).forEach(function(m){if(m&&m[0]===id)k=m[2]});if(!k)return;
   if(go355(k)){ev.stopImmediatePropagation();ev.preventDefault()}}catch(e){}},true);
 }catch(e){try{console.error('e355',e)}catch(_){}}})();
+/* e356 (9 déc, Jordan 15 h 57 et 15 h 58) :
+   (1) « les clés de liens, le Portail des liens, on va enlever ça » : l'onglet du Portail des liens disparaît de l'écran d'invocation.
+       Les clés n'existent plus : partout où l'on en gagnait (Donjons élémentaires, essences, VIP, Labyrinthe, Odyssée…), on reçoit
+       10 gemmes par clé (étage 10, gardien 30, 10 par victoire rejouée, 2 fois par jour). Les clés déjà en poche sont changées en gemmes
+       (10 par clé). La boutique des donjons garde les fragments des liens et l'équipement. Retouches faites par mk356 dans e287.
+   (2) « le SS, toutes les 77 invocations » : garantie de l'invocation ultime à 77 (EVP).
+   (3) « le pack SS, c'est 15 balles et 10 tickets » : Pass SS à 14,99 € (10 tickets, inchangé). */
+(function(){try{window.__c356={on:1};
+var n=0,iv=setInterval(function(){try{if(++n>120){clearInterval(iv);return}if(typeof S!=='undefined'&&S&&S.heroes&&window.__c287&&window.__c287.mig){var g=S.gems|0;window.__c287.mig();window.__c287.mig();if(typeof SMEL19!=='undefined'&&SMEL19.on&&!SMEL19.ev)SMEL19.on=0;if((S.gems|0)!==g){try{save()}catch(e){}try{render()}catch(e){}}clearInterval(iv)}}catch(e){}},500);
+}catch(e){try{console.error('e356',e)}catch(_){}}})();
 
 
 
