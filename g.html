@@ -16978,7 +16978,7 @@ function applyH(){drRaf=0;if(!dr)return;setTray(drNh)}
 try{var _op57=openPrep;openPrep=function(){trayH57=0;return _op57.apply(this,arguments)}}catch(e){}
 try{var _rp57=renderPrep;renderPrep=function(){var r=_rp57.apply(this,arguments);try{if(trayH57)setTray(trayH57)}catch(e){}return r}}catch(e){}
 window.addEventListener('pointerdown',function(e){
-  var h=e.target.closest&&e.target.closest('.hd38');if(!h)return;var tr=document.querySelector('#prep .ptray');if(!tr)return;
+  var h=e.target.closest&&(e.target.closest('.hd38')||(e.target.closest('#prep .ptray')&&!e.target.closest('button,[data-act],[data-id],.card,.pc,.hc,input')&&e.target.closest('#prep .ptray')));if(!h)return;var tr=document.querySelector('#prep .ptray');if(!tr)return;
   dr={y:e.clientY,h:tr.getBoundingClientRect().height,id:e.pointerId};drMoved=0;drV=0;drLy=e.clientY;drLt=performance.now();try{h.setPointerCapture(e.pointerId)}catch(x){}},true);
 window.addEventListener('pointermove',function(e){
   if(!dr)return;var dy=dr.y-e.clientY;if(Math.abs(dy)>5&&!drMoved){drMoved=1;var pe=document.getElementById('prep');if(pe)pe.classList.add('drag94');}
@@ -16988,7 +16988,7 @@ window.addEventListener('pointermove',function(e){
   if(!drRaf)drRaf=requestAnimationFrame(applyH);e.preventDefault()},true);
 function drEnd(){
   if(dr&&drMoved){var pe=document.getElementById('prep');
-    var proj=drNh+drV*140,D=detents(),best=D[0],bd=1e9;D.forEach(function(d){var k=Math.abs(d-proj);if(k<bd){bd=k;best=d}});
+    var proj=drNh+drV*140,D=detents(),best=D[0],bd=1e9;best=Math.max(D[0],Math.min(Math.round(vh()*.66),Math.round(drNh+drV*60)));
     if(pe){pe.classList.remove('drag94');pe.classList.toggle('ex38',best>D[0])}
     trayH57=best;requestAnimationFrame(function(){setTray(best)});
     var sp=document.querySelector('#prep .hd38 span');if(sp)sp.textContent=best>D[0]?'▼ Réduire':'▲ Voir mes héros'}
@@ -32682,6 +32682,28 @@ C.due=due;C.check=check;
 try{var _eb=endBattle;endBattle=function(){var tw=0;try{tw=!!(B&&B.tower)}catch(e){}var r=_eb.apply(this,arguments);if(tw)setTimeout(function(){check(1)},400);return r}}catch(e){}
 var n=0,iv=setInterval(function(){try{if(++n>120){clearInterval(iv);return}if(typeof S!=='undefined'&&S&&S.heroes){clearInterval(iv);check()}}catch(e){}},700);
 }catch(e){try{console.error('e357',e)}catch(_){}}})();
+/* e358 (9 déc, Jordan 16 h 15) :
+   (1) Avant-combat : « augmente de 10 % la taille de mes persos, sans que ça se chevauche » : mes héros du terrain sont 10 % plus grands (pas les ennemis).
+   (2) « Au lieu de cliquer sur "Voir mes héros", qu'on puisse lever et redescendre comme on veut » : le volet des héros se tire au doigt et reste
+       là où on le lâche (plus d'aimant sur 3 hauteurs) ; poignée plus haute, et on peut aussi tirer depuis le fond du volet. Retouches faites par mk358.
+   (3) « Précharge bien tous les menus qu'on a changés » : sur le site, les images des menus (fichiers à part) sont chargées en avance, petit à petit,
+       quelques secondes après l'arrivée dans le jeu. Réglages : window.__c358. */
+(function(){try{
+var C=window.__c358={on:1,sc:1.1,pre:1,par:3,wait:5000};
+var st=document.createElement('style');st.id='e358';st.textContent=
+ 'html body #prep#prep#prep .pp .pfield .u.a .uf{scale:'+C.sc+'!important;transform-origin:50% 100%!important}'+
+ 'html body #prep#prep .hd38{height:34px!important;margin:-6px 0 0!important;font-size:13px!important}'+
+ 'html body #prep#prep .hd38 i{display:block!important;position:absolute;left:50%;top:4px;translate:-50% 0;background:rgba(255,226,122,.75)}'+
+ 'html body #prep#prep .hd38 span{translate:0 5px}'+
+ 'html body #prep#prep .ptray{touch-action:pan-x}';
+document.head.appendChild(st);
+/* préchargement des images de menus (site seulement : dans l'artefact elles sont déjà dans la page) */
+function urls(){var o={},L=[];try{[].forEach.call(document.querySelectorAll('style'),function(s){var t=s.textContent||'',re=/url\(["']?(a\/[^"')]+\.(?:webp|png|jpg))["']?\)/g,m;while((m=re.exec(t)))if(!o[m[1]]){o[m[1]]=1;L.push(m[1])}})}catch(e){}return L}
+function run(){try{if(!C.pre||C.done)return;C.done=1;var L=urls(),i=0,act=0;C.n=L.length;
+  function next(){while(act<C.par&&i<L.length){(function(u){act++;var im=new Image();im.decoding='async';im.onload=im.onerror=function(){act--;C.ok=(C.ok|0)+1;setTimeout(next,30)};im.src=u})(L[i++])}}
+  next()}catch(e){}}
+var n=0,iv=setInterval(function(){try{if(++n>200){clearInterval(iv);return}if(typeof S!=='undefined'&&S&&S.heroes&&window.__ent166){clearInterval(iv);setTimeout(run,C.wait)}}catch(e){}},600);
+}catch(e){try{console.error('e358',e)}catch(_){}}})();
 
 
 
