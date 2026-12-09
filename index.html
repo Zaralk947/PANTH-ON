@@ -30,7 +30,7 @@ fit();window.addEventListener('resize',fit);window.addEventListener('orientation
 try{new ResizeObserver(fit).observe(bx)}catch(e){setInterval(fit,700)}
 /* le jeu prévient dès que son fichier commence à être lu */
 window.__pg253=function(){F.ok=1;try{ms.remove()}catch(e){}};
-var G='g.html?v=b1c38f8f82';
+var G='g.html?v=d8ed3ae991';
 function direct(){if(F.ok||F.mode==='direct')return;F.mode='direct';fetch(G).then(function(r){return r.text()}).then(function(t){if(F.ok)return;window.__direct253=1;document.open();document.write(t);document.close()}).catch(function(){try{ms.textContent='Le jeu ne se charge pas. Vérifie ta connexion puis recharge la page.'}catch(e){}})}
 function viaText(){if(F.ok||F.mode!=='src')return;F.mode='srcdoc';fetch(G).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){if(F.ok)return;fr.removeAttribute('src');fr.srcdoc=t;setTimeout(direct,9000)}).catch(direct)}
 /* e313 (8 déc) : (1) navigateur intégré d'une appli (Snapchat, Instagram, TikTok, Messenger…) : il a peu de mémoire et plante souvent, on propose d'ouvrir dans le vrai navigateur ;

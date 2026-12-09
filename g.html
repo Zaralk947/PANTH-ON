@@ -28932,7 +28932,7 @@ function tasks(w){var L=[],lv=Math.min(250,15*w+10),lv5=Math.min(240,12*w+5),hn=
     else if(c===2){var af=5*(w-3);L.push(['ab','Atteindre l’étage '+af+' de l’Abîme','Abîme','home',abyss(),af,{gems:30+5*w}])}
     else{var wn=2*(w-2);L.push(['wb','Attaquer '+wn+' fois le Boss mondial','Boss','odys',evn('wb'),wn,{gold:gd(w)}])}}
   return L.map(function(a){return {k:'w'+w+a[0],t:a[1],tag:a[2],go:a[3],cur:Math.max(0,Math.min(a[5],Math.floor(a[4]||0))),max:a[5],rw:a[6]}})}
-function big(w){var b=big0_311(w);b.tss=w>=11?2:1;return b}function big0_311(w){if(w%2===1)return {k:'ecl',n:w>=11?14:7};if(w%4===2)return {k:'frag',n:50};return {k:'divin',n:1,ham:5}}
+function big(w){var b=big0_311(w);b.tss=(window.__c339&&window.__c339.on&&window.__c339.tss)||(w>=11?2:1);return b}function big0_311(w){if(w%2===1)return {k:'ecl',n:w>=11?14:7};if(w%4===2)return {k:'frag',n:50};return {k:'divin',n:1,ham:5}}
 function vedette(){try{return (S.sumSP&&H[S.sumSP])?S.sumSP:bnId()}catch(e){try{return POOL.SP[0]}catch(x){return ''}}}
 function cur(){var o=st(),w;for(w=1;w<=C.NW;w++)if(!o.w[w])return w;return C.NW+1}
 function done(t){return t.cur>=t.max}
@@ -28949,7 +28949,7 @@ var NM={ecl:'éclair',gems:'gemme',gold:'pièce',exp:'EXP',stone:'pierre de dép
 function giveT(r){try{give(r)}catch(e){}if(r.trn)S.trn=(S.trn||0)+r.trn}
 function bigName(b){return bigName0_311(b)+(b.tss?' + '+b.tss+' ticket'+(b.tss>1?'s':'')+' SS':'')}function bigName0_311(b){if(b.k==='ecl')return 'Invocation ×'+b.n+' offerte';if(b.k==='frag'){var id=vedette();return b.n+' fragments de '+((H[id]&&H[id].n)||'ton S+ en vedette')}return 'Éclat divin + '+b.ham+' marteaux'}
 function bigSub(b){if(b.k==='ecl')return b.n+' éclairs d’invocation';if(b.k==='frag')return 'De quoi créer une copie de ton héros S+ en vedette';return 'L’éclat divin remplace une copie ★5 (étoiles rouges)'}
-function bigArt(b){var a=bigArt0_311(b);try{if(a&&b.tss&&window.TSSI306)a=a.replace(/<\/span>$/,'<i class="ch311t">'+ic(window.TSSI306)+'×'+b.tss+'</i></span>')}catch(e){}return a}function bigArt0_311(b){try{if(b.k==='ecl')return '<span class="ch277ai e">'+ic(ECLI)+'<b>×'+b.n+'</b></span>';
+function bigArt(b){var a=bigArt0_311(b);try{if(a&&b.tss&&window.TSSI306)a=(window.__ba339&&window.__ba339(b,a,ic))||a.replace(/<\/span>$/,'<i class="ch311t">'+ic(window.TSSI306)+'×'+b.tss+'</i></span>')}catch(e){}return a}function bigArt0_311(b){try{if(b.k==='ecl')return '<span class="ch277ai e">'+ic(ECLI)+'<b>×'+b.n+'</b></span>';
   if(b.k==='frag'){var id=vedette();return '<span class="ch277ai h"><svg viewBox="0 0 560 750" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><use href="#a-'+id+'"/></svg><b>×'+b.n+'</b></span>'}
   return '<span class="ch277ai d">'+DIV+'<b>+ '+ic(window.HAMI||'')+'×'+b.ham+'</b></span>'}catch(e){return ''}}
 function giveBig(b){var t=giveBig0_311(b);if(b.tss){S.tss=(S.tss||0)+b.tss;t+=' + '+b.tss+' ticket'+(b.tss>1?'s':'')+' SS'}return t}function giveBig0_311(b){if(b.k==='ecl'){S.ecl=(S.ecl||0)+b.n;return b.n+' éclairs'}
@@ -32091,6 +32091,24 @@ window.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.
   try{toast('Test : +'+p.n+' ticket'+(p.n>1?'s':'')+' SS')}catch(e){}
   try{var g=document.querySelector('#modal .tk338g'),sh=document.querySelector('#modal .sheet'),y=sh?sh.scrollTop:0;if(g){var d=document.createElement('div');d.innerHTML=html();var hh=g.previousElementSibling,h0=hh&&hh.previousElementSibling;if(h0&&h0.classList.contains('tk338h'))h0.remove();if(hh)hh.remove();g.outerHTML=d.innerHTML;if(sh)sh.scrollTop=y}}catch(e){}},true);
 }catch(e){try{console.error('e338',e)}catch(_){}}})();
+/* e339 (9 déc, Jordan 9 h 04 : « dans la récompense du Chemin du héros mets 3 tickets SS, et en plus grand, là il est en tout petit :
+   à chaque fois il faut que ça occupe tout le carré ou presque ») :
+   la grosse récompense de chaque défi du Chemin du héros donne 3 tickets SS (au lieu de 1, puis 2 à partir du défi 11) ;
+   le ticket remplit l'alcôve, « ×3 » sur le socle, et l'autre récompense du défi passe en petite étiquette. Réglages : window.__c339. */
+(function(){try{
+var C=window.__c339={on:1,tss:3};
+var P='html.ch280 body #modal#modal#modal#modal#modal .ch277ai.t339';
+var st=document.createElement('style');st.id='e339';st.textContent=
+ P+'>img.k339{left:17%!important;top:25%!important;width:66%!important;height:52%!important;object-fit:contain!important;border-radius:0!important;overflow:visible!important;filter:drop-shadow(0 0 8px rgba(255,220,120,.8)) drop-shadow(0 2px 2px rgba(0,0,0,.5))!important}'+
+ P+'>i.ch339o{left:auto!important;right:-4%!important;top:3%!important;width:auto!important;height:auto!important;display:flex!important;align-items:center;gap:2px;padding:2px 6px 2px 4px!important;border-radius:10px!important;border:1px solid rgba(255,224,138,.8);background:rgba(20,10,50,.9);color:#fff;font:800 11px/1.1 var(--ui,system-ui);font-style:normal;white-space:nowrap;z-index:2;overflow:visible!important}'+
+ P+'>i.ch339o .cur,'+P+'>i.ch339o svg,'+P+'>i.ch339o img{position:static!important;width:15px!important;height:15px!important;margin:0!important;flex:none}'+
+ '.ch277ai.t339>img.k339{width:72px;height:72px;object-fit:contain}.ch277ai.t339>i.ch339o{position:absolute;top:3px;right:3px}';
+document.head.appendChild(st);
+window.__ba339=function(b,a,ic){try{if(!C.on||!b||!b.tss||!window.TSSI306)return null;
+  var src=(/src="([^"]+)"/.exec(window.TSSI306)||[])[1];if(!src)return null;
+  var o=b.k==='ecl'?'+ '+(/<svg[\s\S]*?<\/svg>|<img[^>]*>/.exec(a)||[''])[0]+'×'+b.n:b.k==='frag'?'+ '+b.n+' frag.':'+ éclat divin';
+  return '<span class="ch277ai t339"><img class="k339" alt="Ticket SS" src="'+src+'"><b>×'+b.tss+'</b><i class="ch339o">'+o+'</i></span>'}catch(e){return null}};
+}catch(e){try{console.error('e339',e)}catch(_){}}})();
 
 
 
