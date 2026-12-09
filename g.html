@@ -29734,7 +29734,7 @@ try{var _eb=endBattle;endBattle=function(win){var tw=null,b0=0;try{if(C.on&&B&&!
 try{var _vt=vTower;vTower=function(){var h=_vt.apply(this,arguments);if(!C.on)return h;
   try{var bar='<button type="button" class="dg287bar" data-dg287="open"><span class="dg287bt">'+JETI+'<b>'+nf(tok())+'</b><small>jetons</small></span><em>Boutique des donjons ›</em></button>';
     h=h.replace('<div class="twg">',bar+'<div class="twg">');
-    var f=twFloor,ts=TS(twSel),g=twGain(f,f>ts.best),add=(g.t?'<span>'+JETI+' '+g.t+' jetons</span>':'')+(g.k?'<span>'+GEM+' '+g.k*10+' gemmes</span>':'');
+    var f=twFloor,ts=TS(twSel),g=twGain(f,f>ts.best),add=(g.t?'<span>'+JETI+' '+g.t+' jetons</span>':'')+(g.k?'<span>'+GEM+' '+g.k*10+' gemmes</span>':'')+(f%25===0&&f>ts.best?'<span>'+(window.TSSI306||'')+' 1 ticket SS</span>':'');
     if(add)h=h.replace(' fragments</span>',' fragments</span>'+add)}catch(e){}
   return h}}catch(e){}
 /* ---------- boutique des donjons ---------- */
@@ -32614,6 +32614,74 @@ window.addEventListener('click',function(ev){try{var r=ev.target.closest&&ev.tar
 (function(){try{window.__c356={on:1};
 var n=0,iv=setInterval(function(){try{if(++n>120){clearInterval(iv);return}if(typeof S!=='undefined'&&S&&S.heroes&&window.__c287&&window.__c287.mig){var g=S.gems|0;window.__c287.mig();window.__c287.mig();if(typeof SMEL19!=='undefined'&&SMEL19.on&&!SMEL19.ev)SMEL19.on=0;if((S.gems|0)!==g){try{save()}catch(e){}try{render()}catch(e){}}clearInterval(iv)}}catch(e){}},500);
 }catch(e){try{console.error('e356',e)}catch(_){}}})();
+/* e357 (9 déc, Jordan 16 h 11 à 16 h 13) :
+   (1) Forge des dieux refaite avec ses 5 images : décor de fond, enseigne du titre, panneau des offrandes, boutons « Forger ×1 » (or) et
+       « Forger ×5 » (rouge), plaques des équipements forgés (une par rareté) et enclume au-dessus du résultat. Préfixe fg357.
+       Les lignes de défis (image 47 pas reçue) sont seulement assombries pour aller avec le décor.
+   (2) « Tous les 25 levels de chaque donjon [élémentaire], tu mets un ticket SS » : 1 ticket SS aux étages 25, 50, 75… de chacun des
+       4 donjons, une seule fois, y compris pour les étages déjà passés (S.tk357). Réglages : window.__c357. */
+(function(){try{
+var J={"bg": "a/x_bbb43260aa992a.webp", "bg_s": [786, 1397], "ens": "a/x_f35731280eb093.webp", "ens_s": [760, 247], "pan": "a/x_58e6a09c510e85.webp", "pan_s": [740, 247], "b1": "a/x_570832d928db0c.webp", "b1_s": [740, 180], "b5": "a/x_8d5875592b866b.webp", "b5_s": [740, 210], "p0": "a/x_cf2e0a8938acf7.webp", "p0_s": [560, 105], "p1": "a/x_6c753353b8aa83.webp", "p1_s": [560, 106], "p2": "a/x_6e2cb34a31f81d.webp", "p2_s": [560, 113], "p3": "a/x_d6050e0d6f525d.webp", "p3_s": [560, 112], "p4": "a/x_037f3e4194cda0.webp", "p4_s": [560, 137], "anv": "a/x_48a65ab98cb42b.webp", "anv_s": [560, 587]};
+var C=window.__c357={on:1,every:25,n:1};
+var M='html body #modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357',P=M+' .sheet ';
+var st=document.createElement('style');st.id='e357';st.textContent=
+ M+'::before{background:#170b08 url('+J.bg+') 50% 0/cover no-repeat!important;opacity:1!important;filter:none!important}'+
+ M+'::after{background:linear-gradient(rgba(12,6,6,.08),rgba(12,6,6,.3) 30%,rgba(12,6,6,.3) 72%,rgba(12,6,6,.1))!important}'+
+ M+' .jz10,'+P+'{background:transparent!important}'+
+ P+'.fgb{height:auto!important;aspect-ratio:760/247!important;margin:44px 6px 8px!important;padding:0!important;position:relative!important;top:auto!important;display:block!important;border:0!important;box-shadow:none!important;filter:drop-shadow(0 6px 9px rgba(0,0,0,.6))}'+
+ P+'.fgb::before{content:""!important;display:block!important;position:absolute!important;inset:0!important;background:url('+J.ens+') center/contain no-repeat!important}'+
+ M+' .sheet::before{display:none!important}'+
+ P+'.fgb>*{display:none!important}'+
+ P+'.fgo{position:relative!important;top:auto!important;box-sizing:border-box;height:auto!important;aspect-ratio:740/253!important;margin:0 8px 10px!important;padding:0 8% 0 39%!important;display:flex!important;align-items:center!important;background:url('+J.pan+') center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}'+
+ P+'.fgo>img,'+P+'.fgo>svg{display:none!important}'+
+ P+'.fgo b{font:400 34px/1 var(--game,Georgia,serif)!important;color:#ffe9a8!important;text-shadow:0 2px 0 #3a1503,0 0 10px rgba(255,170,60,.6)!important}'+
+ P+'.fgo small{display:block;margin-top:5px;font:700 11.5px/1.25 var(--ui,system-ui)!important;color:#f3dfc0!important;text-shadow:0 1px 2px #000!important}'+
+ P+'.fgp{gap:8px!important;margin:0 8px 8px!important}'+
+ P+'.fgp .btn{box-sizing:border-box;min-height:0!important;height:auto!important;aspect-ratio:740/236!important;padding:0 6% 0 33%!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:url('+J.b1+') center/100% 100% no-repeat!important;color:#4a2400!important;text-shadow:0 1px 0 rgba(255,240,180,.8)!important;font-size:15px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}'+
+ P+'.fgp .btn::before,'+P+'.fgp .btn::after{display:none!important}'+
+ P+'.fgp .btn small{color:#3a1a00!important;text-shadow:0 1px 0 rgba(255,235,170,.7)!important;font-size:10.5px!important;font-weight:800!important;margin-top:1px}'+
+ P+'.fgp .btn+.btn{background-image:url('+J.b5+')!important;color:#fff3d0!important;text-shadow:0 2px 0 #4a0d00,0 0 8px rgba(0,0,0,.6)!important}'+
+ P+'.fgp .btn+.btn small{color:#ffd9a0!important}'+
+ P+'.fgp .btn[disabled]{filter:grayscale(.75) brightness(.7)!important;opacity:1!important}'+
+ P+'.note{color:#f0dcc0!important;text-shadow:0 1px 2px #000!important}'+
+ P+'.fgh{color:#ffd98a!important;text-shadow:0 1px 2px #000!important;border-color:rgba(255,190,90,.35)!important}'+
+ P+'.fgm{background:linear-gradient(rgba(38,20,14,.86),rgba(22,11,9,.9))!important;border:1.5px solid #b98338!important;box-shadow:inset 0 0 0 1px rgba(255,220,140,.12),0 3px 6px rgba(0,0,0,.45)!important}'+
+ P+'.fgm b{color:#fff1d6!important}'+P+'.fgm small{color:#e2c9a2!important}'+
+ /* résultat */
+ P+'.fgr{display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;gap:5px!important;margin:0 8px 10px!important}'+
+ P+'.fgr::before{content:"";display:block;width:138px;aspect-ratio:560/587;background:url('+J.anv+') center/contain no-repeat;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6));animation:fg357a .5s cubic-bezier(.2,1.5,.4,1) both}'+
+ '@keyframes fg357a{from{transform:scale(.5) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}'+
+ '@keyframes fg357b{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}'+
+ P+'.fgr .grw{position:relative;box-sizing:border-box;width:min(300px,88%)!important;height:auto!important;aspect-ratio:560/112!important;margin:0!important;padding:0 7% 0 27%!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:url('+J.p1+') center/100% 100% no-repeat!important;animation:fg357b .35s both}'+
+ P+'.fgr .grw:nth-child(2){animation-delay:.08s}'+P+'.fgr .grw:nth-child(3){animation-delay:.16s}'+P+'.fgr .grw:nth-child(4){animation-delay:.24s}'+P+'.fgr .grw:nth-child(5){animation-delay:.32s}'+
+ P+'.fgr .grw.gq1{background-image:url('+J.p2+')!important}'+P+'.fgr .grw.gq2{background-image:url('+J.p3+')!important}'+
+ P+'.fgr .grw.gq3{background-image:url('+J.p4+')!important;aspect-ratio:560/137!important}'+
+ P+'.fgr .grw.gq4{background-image:url('+J.p4+')!important;aspect-ratio:560/137!important}'+
+ P+'.fgr .grw.gq5{background-image:url('+J.p0+')!important}'+
+ P+'.fgr .grw .gi{position:absolute!important;left:8.2%!important;top:50%!important;width:13.5%!important;height:auto!important;aspect-ratio:1!important;translate:0 -50%;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;display:block!important}'+
+ P+'.fgr .grw.gq3 .gi,'+P+'.fgr .grw.gq4 .gi{left:9.5%!important;translate:0 -44%}'+
+ P+'.fgr .grw .gi img,'+P+'.fgr .grw .gi svg{width:100%!important;height:100%!important;display:block}'+
+ P+'.fgr .grw em{font:800 13.5px/1.15 var(--ui,system-ui)!important;color:#fff!important;text-shadow:0 1px 0 #000,0 0 6px rgba(0,0,0,.8)!important;text-align:left!important;font-style:normal!important}'+
+ P+'.fgr .grw.gq3 em,'+P+'.fgr .grw.gq4 em{translate:0 3px}';
+document.head.appendChild(st);
+setInterval(function(){try{var m=document.getElementById('modal');if(!m)return;var b=m.querySelector('.sheet .fgb'),on=!!(C.on&&b&&!m.hidden&&/Forge des dieux/.test(b.textContent||''));if(m.classList.contains('fg357')!==on)m.classList.toggle('fg357',on)}catch(e){}},200);
+/* (3) fenêtre « Obtenu » : l'image des ailes a un fond noir, fondu par mélange ; sur le voile sombre ça laissait une bande noire.
+   Le noir de l'image est rendu transparent une fois pour toutes (Jordan 16 h 15 : « des fois il y a un fond noir »). */
+function wings(){try{if(C.wg)return;var d=document.createElement('div');d.id='ob173';d.style.cssText='display:none!important';d.innerHTML='<div class="ob173h"></div>';document.body.appendChild(d);
+  var u=(/url\(["']?([^"')]+)["']?\)/.exec(getComputedStyle(d.firstChild,'::before').backgroundImage)||[])[1];d.remove();if(!u)return;C.wg=1;
+  var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext('2d');x.drawImage(im,0,0);var D=x.getImageData(0,0,c.width,c.height),p=D.data,i,a;
+    for(i=0;i<p.length;i+=4){a=Math.max(p[i],p[i+1],p[i+2]);if(a<255&&a>0){p[i]=Math.min(255,p[i]*255/a);p[i+1]=Math.min(255,p[i+1]*255/a);p[i+2]=Math.min(255,p[i+2]*255/a)}p[i+3]=Math.min(p[i+3],a)}
+    x.putImageData(D,0,0);c.toBlob(function(b){try{if(!b)return;var s2=document.createElement('style');s2.id='e357w';s2.textContent='html body #ob173#ob173 .ob173h.ob173h::before{background-image:url('+URL.createObjectURL(b)+')!important;mix-blend-mode:normal!important}';document.head.appendChild(s2)}catch(e){}},'image/png')}catch(e){C.wg=0}};im.onerror=function(){C.wg=0};im.src=u}catch(e){}}
+var wn=0,wi=setInterval(function(){if(++wn>40||C.wg){clearInterval(wi);return}wings()},1500);
+/* tickets SS des donjons élémentaires */
+var EL=['feu','eau','nature','ether'];
+function due(){var k=S.tk357||{},n=0,o={};EL.forEach(function(e){var b=0;try{b=(S.tower&&S.tower[e]&&S.tower[e].best)|0}catch(_){}var t=Math.floor(b/C.every);o[e]=Math.max(t,k[e]|0);if(t>(k[e]|0))n+=(t-(k[e]|0))*C.n});return{n:n,o:o}}
+function check(quiet){try{if(!C.on||typeof S==='undefined'||!S||!S.heroes)return 0;var d=due();if(!d.n)return 0;S.tk357=d.o;S.tss=(S.tss||0)+d.n;try{save()}catch(e){}
+  try{if(!window.BOT)toast('Donjons élémentaires : +'+d.n+' ticket'+(d.n>1?'s':'')+' SS')}catch(e){}try{if(!quiet&&!(typeof B!=='undefined'&&B&&!B.over))render()}catch(e){}return d.n}catch(e){return 0}}
+C.due=due;C.check=check;
+try{var _eb=endBattle;endBattle=function(){var tw=0;try{tw=!!(B&&B.tower)}catch(e){}var r=_eb.apply(this,arguments);if(tw)setTimeout(function(){check(1)},400);return r}}catch(e){}
+var n=0,iv=setInterval(function(){try{if(++n>120){clearInterval(iv);return}if(typeof S!=='undefined'&&S&&S.heroes){clearInterval(iv);check()}}catch(e){}},700);
+}catch(e){try{console.error('e357',e)}catch(_){}}})();
 
 
 
