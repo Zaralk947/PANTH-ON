@@ -11714,7 +11714,7 @@ function kHtml(msg){
   k.opp.forEach(function(o,ix){var v=kOpp(o),cls=v.st===2?'hard':v.st===0?'easy':'mid',lab=v.st===2?'Redoutable':v.st===0?'À ta portée':'Coriace';
     h+='<div class="kopp k'+cls+(o.d?' kdone':'')+'"><span class="kav">'+portrait(v.lead,1)+'</span><span class="kin"><b>'+v.n+'</b><small>Rang '+v.rank+' · '+v.p+' pts · '+v.el.map(function(e){return elIcon(e)}).join('')+'</small><small>'+lab+' · '+fmt(v.pw)+' puiss.</small></span><span class="kpt">+'+kPts(v.st)+'</span>'+(o.d?'<span class="kok">✔</span>':'<button class="btn small gold" data-act="kolfight" data-id="'+ix+'"'+(tk?'':' disabled')+'>Défier</button>')+'</div>'});
   h+='</div>';
-  h+='<div class="krow">'+(dn?'<button class="btn kref" data-act="kolrefresh">Nouveaux adversaires <small>'+(k.rf!==today()?'gratuit':GEM+KREF)+'</small></button>':'<p class="note rtn2 knote">Bats les 5 adversaires pour actualiser la liste (1re actualisation du jour gratuite).</p>')+'<button class="btn kbuy" data-act="kolbuy">+1 ticket <small>'+GEM+KTKC+'</small></button></div>';
+  h+='<div class="krow">'+('<button class="btn kref" data-act="kolrefresh">5 nouveaux adversaires <small>'+(window.__kr368?window.__kr368.lab(k):(k.rf!==today()?'gratuit':GEM+KREF))+'</small></button>')+'<button class="btn kbuy" data-act="kolbuy">+1 ticket <small>'+GEM+KTKC+'</small></button></div>';
   h+='<p class="note rtn2">Victoire : +20 pts (+30 contre un adversaire plus fort), plus pièces et EXP. Défaite : −'+KLOSS+' pts. '+KFREE+' tickets gratuits par jour, d’autres à gagner en succès, quêtes et paliers, ou en boutique.</p>';
   h+='<div class="qhead"><span>Paliers de la saison</span></div><div class="kmil">'+KMIL.map(function(m,ix){var ok=k.pts>=m[0],got=k.cl[ix],r=m[1]();
     return '<div class="kmr'+(ok?' ok':'')+(got?' got':'')+'"><b>'+m[0]+' pts</b><span>'+rwX(r)+'</span>'+(got?'<em>✔</em>':ok?'<button class="qbt qgreen" data-act="kolmil" data-id="'+ix+'">Récupérer</button>':'<em>encore '+(m[0]-k.pts)+'</em>')+'</div>'}).join('')+'</div>';
@@ -11776,9 +11776,9 @@ document.addEventListener('click',function(ev){var t=ev.target.closest('[data-ac
   if(a==='kolbuy'){var ix=-1,it;SHOP.forEach(function(x,n){if(x.rw&&x.rw.kt)ix=n});if(ix<0)return;it=SHOP[ix];
     if(S.gems<it.cost){toast('Pas assez de gemmes');return}var dd=today();if(!S.sl||S.sl.d!==dd)S.sl={d:dd,n:{}};if((S.sl.n[ix]||0)>=it.lim){toast('Limite du jour atteinte ('+it.lim+')');return}
     S.sl.n[ix]=(S.sl.n[ix]||0)+1;S.gems-=it.cost;give(it.rw);save();render();toast('+1 ticket Kolizeum');modalKeep(kOpen);return}
-  if(a==='kolrefresh'){var K=kGet();if(!K.opp.every(function(o){return o.d}))return;var free=K.rf!==today();
-    if(!free){if(S.gems<KREF){toast('Pas assez de gemmes');return}S.gems-=KREF}else K.rf=today();
-    K.seq++;K.opp=kPick().map(function(o){o.q=K.seq;return o});save();render();modalKeep(kOpen);return}
+  if(a==='kolrefresh'){var K=kGet();var free=K.rf!==today();
+    if(window.__kr368){if(!window.__kr368.pay(K))return}else if(!free){if(S.gems<KREF){toast('Pas assez de gemmes');return}S.gems-=KREF}else K.rf=today();
+    K.seq++;K.opp=(window.__kr368&&window.__kr368.pick?window.__kr368.pick(K,kRiv()):kPick()).map(function(o){o.q=K.seq;return o});save();render();modalKeep(kOpen);return}
   if(a==='kolmil'){var K2=kGet(),m=KMIL[+id];if(!m||K2.pts<m[0]||K2.cl[+id])return;K2.cl[+id]=1;giveX(m[1]());try{sfx('reward');vib(40)}catch(e){}save();render();modalKeep(kOpen);return}
   if(a==='kolclaim'){var K3=kGet();if(!K3.prev||K3.prev.got)return;K3.prev.got=1;giveX(kRwd(K3.prev.rank));try{sfx('reward');vib(40)}catch(e){}save();render();modalKeep(kOpen);return}
   if(a==='kolback'){closeBattle();kOpen();return}});
@@ -32940,6 +32940,35 @@ function tick(){try{if(!C.on||typeof S==='undefined'||!S||!S.heroes)return;if(ty
   if(add>0){try{save()}catch(e){}try{if(!window.BOT)toast('+'+add+' pioche'+(add>1?'s':'')+' pour la Forge d’Héphaïstos')}catch(e){}}}catch(e){}}
 C.tick=tick;setInterval(tick,2500);
 }catch(e){try{console.error('e367',e)}catch(_){}}})();
+/* e368 (9 déc, Jordan 19 h 32 et 19 h 33) :
+   (1) Kolizeum : « des tours de rafraîchissement […] ça met 5 nouveaux ennemis, 1 gratuit par jour puis 25 gemmes, puis 50, puis 100, etc. » :
+       le bouton « 5 nouveaux adversaires » est toujours là (plus besoin de battre les 5). 1re actualisation du jour gratuite ; ensuite on
+       dépense un JETON D'ACTUALISATION si on en a, sinon des gemmes : 25, 50, 100, 200… (le prix double à chaque fois, remis à zéro chaque jour).
+       Jetons (S.krf), rares pour un joueur gratuit : 1 dans le dernier coffre des quêtes de la semaine, 2 dans celui du mois,
+       1 par jour au Marché (120 gemmes). Retouches mk368 dans le Kolizeum.
+   (2) « Baisse de 15 % la hauteur du bandeau des Donjons élémentaires » : bandeau du titre réduit de 15 %.
+   (3) Forge d'Héphaïstos : sur les commandes (Flamme, Barre…), le niveau de l'objet est centré.
+   Réglages : window.__kr368. */
+(function(){try{
+var C=window.__kr368={on:1,base:25,shop:120,w:1,m:2};
+var IC='<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:2px" aria-label="Jeton d’actualisation"><path d="M12 4a8 8 0 0 1 7.4 5H16l5 4 1-6-2.1 1.3A9.9 9.9 0 0 0 12 2 10 10 0 0 0 2.5 9l2 .6A8 8 0 0 1 12 4zm0 16a8 8 0 0 1-7.4-5H8l-5-4-1 6 2.1-1.3A9.9 9.9 0 0 0 12 22a10 10 0 0 0 9.5-7l-2-.6A8 8 0 0 1 12 20z" fill="#ffd76a" stroke="#7a4a05" stroke-width=".8"/></svg>';
+function st(K){var t=today();if(!K.rn||K.rn.d!==t)K.rn={d:t,n:0};return K.rn}
+C.cost=function(K){return C.base*Math.pow(2,st(K).n)};
+C.lab=function(K){try{if(K.rf!==today())return 'gratuit';if((S.krf|0)>0)return IC+'1 jeton (tu en as '+(S.krf|0)+')';return GEM+C.cost(K)}catch(e){return ''}};
+C.pay=function(K){try{if(K.rf!==today()){K.rf=today();st(K);return true}if((S.krf|0)>0){S.krf--;return true}var c=C.cost(K);if((S.gems|0)<c){toast('Il faut '+c+' gemmes');return false}S.gems-=c;st(K).n++;return true}catch(e){return false}};
+/* 5 adversaires vraiment nouveaux : tirés au hasard parmi ceux qui t'entourent au classement (7 au-dessus, 6 en dessous), sans reprendre les 5 actuels */
+C.pick=function(K,L){try{var m=L.filter(function(r){return r.p>K.pts}).length,a=Math.max(0,m-7),b=Math.min(L.length,m+6),cur={},c=[],i;(K.opp||[]).forEach(function(o){cur[o.i]=1});
+  for(i=a;i<b;i++)if(!cur[L[i].i])c.push(i);if(c.length<5)for(i=a;i<b&&c.length<5;i++)if(c.indexOf(i)<0)c.push(i);
+  for(i=c.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=c[i];c[i]=c[j];c[j]=t}
+  return c.slice(0,5).sort(function(x,y){return x-y}).map(function(ix){return{i:L[ix].i,d:0}})}catch(e){return null}};
+/* le jeton comme récompense : give({krf:n}) et son affichage */
+try{var _gv=give;give=function(rw){var r=_gv.apply(this,arguments);try{if(rw&&rw.krf)S.krf=(S.krf|0)+rw.krf}catch(e){}return r}}catch(e){}
+try{var _rt=rwTxt;rwTxt=function(rw){var h=_rt.apply(this,arguments);try{if(rw&&rw.krf)h='<span class="cost" title="Jeton d’actualisation du Kolizeum">'+IC+rw.krf+'</span> '+h}catch(e){}return h}}catch(e){}
+try{QCT.w[QCT.w.length-1].krf=C.w;QCT.m[QCT.m.length-1].krf=C.m}catch(e){}
+try{var _qc=qChest;qChest=function(p,i){var r=_qc.apply(this,arguments);try{var c=QCT[p]&&QCT[p][i];if(r&&c&&c.krf){S.krf=(S.krf|0)+c.krf;r+=' <span class="cost" title="Jeton d’actualisation du Kolizeum">'+IC+c.krf+'</span>';save()}}catch(e){}return r}}catch(e){}
+try{if(!SHOP.some(function(i){return i&&i.rw&&i.rw.krf}))SHOP.push({t:'Jeton d’actualisation (Kolizeum)',cost:C.shop,rw:{krf:1},lim:1})}catch(e){}
+var s2=document.createElement('style');s2.id='e368';s2.textContent='#ag.ag-fg .fg-o .fg-oi{position:relative!important}#ag.ag-fg .fg-o .fg-oi i{left:50%!important;right:auto!important;translate:-50% 0!important}#ag.ag-fg .fg-o .fg-ot,#ag.ag-fg .fg-o .fg-ot b,#ag.ag-fg .fg-o .fg-ot small{text-align:center!important}html body #main[data-v="tower"] .hd .bt191i.bt191i.bt191i{scale:.765;margin-top:-10px!important;margin-bottom:-12px!important}';document.head.appendChild(s2);
+}catch(e){try{console.error('e368',e)}catch(_){}}})();
 
 
 
