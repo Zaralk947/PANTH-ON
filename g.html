@@ -8267,7 +8267,7 @@ function hit(a,t,m,o){o=o||{};var cx17=CX17||BASE17(a);
   if(t.hp<=0)return 0;
   if(ef(t,'dodge')>0){var dg=null;t.fx.forEach(function(e){if(e.k==='dodge')dg=e});dg.v-=1;if(dg.v<=0)t.fx=t.fx.filter(function(e){return e!==dg});later(function(){fx(t,'Esquive','eff')},VD);return 0}
   var em=elMult(a.el,t.el),d=atkOf(a)*m*(1000/(1000+defOf(t)*(1-(o.pierce||0))))*rnd(.9,1.1)*em*a.mult;
-  var crit=Math.random()<((a.side==='a'?B.crit:.1)+ef(a,'crit'));if(crit)d*=1.5;
+  var crit=Math.random()<((a.side==='a'?B.crit:.1)+ef(a,'crit')+((a._g370&&a._g370.crit)||0));if(crit)d*=1.5;
   d*=Math.max(.25,1+ef(t,'vuln')-ef(t,'dmgRed'));
   if(a.curse&&t.stun>0)d*=1.25;if(a.exec&&t.hp<t.max*.5)d*=1.25;if(ef(t,'spdD')>0){if(a.tri)d*=1.15;if(a._bs)d*=1+a._bs}if(a._lw&&t.hp<t.max*.5)d*=1+a._lw
   d=Math.max(1,Math.round(d));
@@ -8277,7 +8277,7 @@ function hit(a,t,m,o){o=o||{};var cx17=CX17||BASE17(a);
   if(died&&t.side==='a'){var rv=B.units.filter(function(x){return x.side==='a'&&x.hp>0&&x.rev>0})[0];if(rv){rv.rev=0;t.hp=Math.round(t.max*.3);died=false;later(function(){fx(t,'Ressuscité','h')},VD+300)}}
   if(died){if(a.stalk&&a.hp>0&&t.side!==a.side)a.en=Math.min(100,a.en+20);t.stun=0;if(t.side==='a')B.fallen++;B.units.forEach(function(x){if(x.obole&&x.hp>0&&t.side==='e')x.en=Math.min(100,x.en+20)})}
   if(a.side==='a')comboHit();
-  later(function(){if(real>0)fx(t,Math.round(real).toLocaleString('fr-FR'),crit?'c':'d');if(ab>0)fx(t,'Bouclier −'+Math.round(ab).toLocaleString('fr-FR'),'eff');if(em>1)fx(t,'Efficace !','eff');else if(em<1)fx(t,'Résisté','eff');
+  later(function(){if(real>0){fx(t,Math.round(real).toLocaleString('fr-FR'),crit?'c':'d');if(crit)fx(t,'Critique !','cr381')}if(ab>0)fx(t,'Bouclier −'+Math.round(ab).toLocaleString('fr-FR'),'eff');if(em>1)fx(t,'Efficace !','eff');else if(em<1)fx(t,'Résisté','eff');
     flash(t,'hit',250);burst(t,a.el,crit||o.big,a,cx17);if(crit){shake(9);hold(110)}else if(o.big)shake(5);if(died)koFx(t)},VD);
   return real}
 
@@ -14220,7 +14220,7 @@ function psCan2(){var p=psGet(),l=psLv(),n=0;for(var i=1;i<=l;i++){if(p.cf.index
 psCan=psCan2;
 /* valeur d'une piste en éclairs d'invocation (1 éclair = 150 gemmes) */
 var GE={gems:1,ecl:150,stone:300,cR:120,cS:300,cSP:800,tk:20,trn:5,gold:.0667,exp:.0667};
-function trackEcl(fn){var t=0;for(var i=1;i<=PSL;i++){var r=fn(i);for(var k in r)t+=(GE[k]||0)*r[k]}return Math.round(t/150/5)*5}
+function trackEcl(fn){var t=0;for(var i=1;i<=PSL;i++){var r=fn(i);for(var k in r)if(typeof r[k]==='number')t+=(GE[k]||0)*r[k]}return Math.round(t/150/5)*5}
 psHtml=function(){
   var p=psGet(),l=psLv(),xp=p.xp-l*PSX,t=new Date(),left=new Date(t.getFullYear(),t.getMonth()+1,1)-t,can=psCan(),i,h='',AGT=!!window.__AGT;
   var v1=trackEcl(psPrem),v2=trackEcl(psExtra);
@@ -14645,8 +14645,8 @@ function spawnNum(u,t,c){
   var m=/^([+−-]?)([\d\s  ]+)$/.exec(t),m2=/^Soin \+([\d\s  ]+)$/.exec(t),isNum=(c==='d'||c==='c'||c==='h')&&(m||m2);
   R.nc=(R.nc||0)+1;var o={t0:performance.now(),dur:1050,x:R.ur[0]+R.ur[2]*.5+[-30,26,-4,-18,16][R.nc%5]+(Math.random()-.5)*8,y:R.ur[1]+10-(R.nc%3)*13,c:c,big:c==='c'?1.45:1};
   if(isNum){o.dg=(m2?m2[1]:m[2]).replace(/\D/g,'');o.pre=m2?'+':(m&&m[1]&&m[1]!=='−'&&m[1]!=='-'?m[1]:'');o.col=c==='c'?[1,.74,.2]:c==='h'?[.55,1,.62]:[1,1,1]}
-  else{o.txt=t;o.col=c==='buf'||c==='ps'?'#8dff9a':c==='deb'||c==='bn'?'#ff9a6a':c==='m'?'#cfcfcf':'#ffe27a';o.small=1;o.dur=1100}
-  NUM.push(o);while(NUM.length>7)NUM.shift()}
+  else if(c==='cr381'||c==='dg381'||c==='bk381'){o.txt=t;o.col=c==='cr381'?'#ffb52e':c==='dg381'?'#a6f2ff':'#e8eeff';o.pri=1;o.dur=1350;o.fs=c==='cr381'?27:23;o.y=Math.max(64,o.y-(c==='cr381'?30:c==='bk381'?-22:4))}else{o.txt=t;o.col=c==='buf'||c==='ps'?'#8dff9a':c==='deb'||c==='bn'?'#ff9a6a':c==='m'?'#cfcfcf':'#ffe27a';o.small=1;o.dur=1100}
+  NUM.push(o);while(NUM.length>7){var _i381=0;while(_i381<NUM.length-1&&NUM[_i381].pri)_i381++;NUM.splice(_i381,1)}}
 function drawNum(o,now){
   var t=(now-o.t0)/(o.dur/(bb()&&bb().speed>1?1.3:1));if(t>=1)return 1;
   var pop=t<.12?1.5-.5*(t/.12):1,al=t>.7?1-(t-.7)/.3:1,rise=48*(1-Math.pow(1-t,2)),y=o.y-rise,X=o.x;
@@ -14654,7 +14654,7 @@ function drawNum(o,now){
     for(i=0;i<o.dg.length;i++){im=digTex(o.dg[i]);tx=im&&im.complete&&im.naturalWidth?tex(im):null;var w=tx?tx.w/tx.h*hh:hh*.6;ws.push([tx,w]);tw+=w-2}
     var x=X-tw/2;for(i=0;i<ws.length;i++){if(ws[i][0]){quad(ws[i][0],x+1.4,y+1.6,ws[i][1],hh,0,1,0,0,0,1,1,false,0,0,0,al*.75,1,1,0,0,0);quad(ws[i][0],x,y,ws[i][1],hh,0,1,0,0,0,1,1,false,o.col[0],o.col[1],o.col[2],al,1,1,0,0,0)}x+=ws[i][1]-2}
     if(o.pre){var p=ttex(o.pre,'#8dff9a',18);quad(tex(p.c),X-tw/2-p.w*.7,y,p.w,p.h,0,1,0,0,0,1,1,false,1,1,1,al,1,1,0,0,0)}}
-  else{var q=ttex(o.txt,o.col,o.small?15:20);quad(tex(q.c),X,y,q.w*pop,q.h*pop,.5,1,0,0,0,1,1,false,1,1,1,al,1,1,0,0,0)}
+  else{var q=ttex(o.txt,o.col,o.fs||(o.small?15:20));quad(tex(q.c),X,y,q.w*pop,q.h*pop,.5,1,0,0,0,1,1,false,1,1,1,al,1,1,0,0,0)}
   return 0}
 function addFx(o){o.t0=performance.now()+(o.delay||0);FX.push(o);if(FX.length>70)FX.shift()}
 function drawFx(o,now){
@@ -26864,7 +26864,7 @@ var raf=0,PR=['position','top','bottom','z-index','left','right','margin','isola
 function pf(v){return parseFloat(v)||0}
 function flow(k){if(k.nodeType!==1||k.classList.contains('i236'))return 0;var cs=getComputedStyle(k);return cs.display!=='none'&&cs.position!=='absolute'&&cs.position!=='fixed'&&k.offsetHeight>1}
 function kids(c){var o=[],l=c.children,i;for(i=0;i<l.length;i++)if(flow(l[i]))o.push(l[i]);return o}
-function key(R){try{if(R.tagName==='MAIN')return 'v_'+S.view;if(R.querySelector&&R.querySelector('.vpkg'))return 'u_vpk';var x=window.__i236&&window.__i236.ctx&&window.__i236.ctx();return x&&x[0]||''}catch(e){return ''}}
+function key(R){try{if(R.tagName==='MAIN')return 'v_'+S.view;if(R.querySelector&&R.querySelector('.vpkg'))return 'u_vpk';if(R.querySelector&&R.querySelector('.sk350h'))return 'u_sk381';var x=window.__i236&&window.__i236.ctx&&window.__i236.ctx();return x&&x[0]||''}catch(e){return ''}}
 function box(R){var c=R,n=0,k;while(n++<3){k=kids(c);if(k.length!==1||kids(k[0]).length<2||getComputedStyle(k[0]).overflowY!=='visible')break;c=k[0]}return c}
 function rep(k,n){return !!(k.className&&n&&n.className===k.className&&k.tagName===n.tagName)}
 function foot(k,H){if(k.offsetHeight>H*.14)return 0;if(k.tagName==='BUTTON'||k.classList.contains('btn')||k.classList.contains('close'))return 1;if(k.tagName==='P'||k.tagName==='SMALL')return k.offsetHeight<50;
@@ -32239,7 +32239,7 @@ try{Object.keys(J).forEach(function(k){if(k.indexOf('vd_')===0)window.__vd336.bg
    Héros vedette : quand un héros a son illustration panoramique (out343.json, clé = id du héros), elle remplit le panneau
    et la carte du milieu est retirée (le héros est déjà dans l'image). Les autres héros gardent leur carte. Réglages : window.__vp343. */
 (function(){try{
-var J={"achille": "a/x_005527b12742f5.webp"};
+var J={"achille": "a/x_3b417e10cb113b.webp"};
 var C=window.__vp343={on:1,img:J};
 var V='html body #app#app .vit';
 var st=document.createElement('style');st.id='e343';st.textContent=
@@ -32299,7 +32299,7 @@ setInterval(tick,300);try{(window.__now257=window.__now257||[]).push(tick)}catch
    (Hadès, Poséidon, Zeus, Athéna, Héraclès, Icare, Jason, Méduse, Orion, Ulysse, Actéon, Antigone, Apollon, Artémis, Chiron, Iris, Léonidas, Narcisse).
    Même affichage qu'Achille (e343). Images : out346.json. */
 (function(){try{
-var J={"hades": "a/x_ac99a19b4b805a.webp", "poseidon": "a/x_02d65cf2fe49e3.webp", "zeus": "a/x_2ccdff9094ca2e.webp", "athena": "a/x_57a8737cd90379.webp", "heracles": "a/x_881131eeaf7ce4.webp", "icare": "a/x_36e0b89fb54d0d.webp", "jason": "a/x_aa08ce0373d98e.webp", "meduse": "a/x_6376d895cb7fad.webp", "orion": "a/x_977402c2c3f76e.webp", "ulysse": "a/x_7ad49004baff66.webp", "acteon": "a/x_13ed40d7b7cdb6.webp", "antigone": "a/x_03bd19eefcbb55.webp", "apollon": "a/x_84801234ffab81.webp", "artemis": "a/x_c32d1e1d1e9e51.webp", "chiron": "a/x_158e6d27edfd2d.webp", "iris": "a/x_096508f0e8014d.webp", "leonidas": "a/x_febffaa8f29918.webp", "narcisse": "a/x_5936994cf6305e.webp"};
+var J={"hades": "a/x_ac99a19b4b805a.webp", "poseidon": "a/x_02d65cf2fe49e3.webp", "zeus": "a/x_2ccdff9094ca2e.webp", "athena": "a/x_dcecf7fb2b5351.webp", "heracles": "a/x_b96237e0678b85.webp", "icare": "a/x_1ba9f49138f024.webp", "jason": "a/x_aa08ce0373d98e.webp", "meduse": "a/x_6376d895cb7fad.webp", "orion": "a/x_3bf697bc495b19.webp", "ulysse": "a/x_db2c8b918a50a3.webp", "acteon": "a/x_6637d827f1b468.webp", "antigone": "a/x_03bd19eefcbb55.webp", "apollon": "a/x_84801234ffab81.webp", "artemis": "a/x_c32d1e1d1e9e51.webp", "chiron": "a/x_0befccff0a1a36.webp", "iris": "a/x_096508f0e8014d.webp", "leonidas": "a/x_37af04aeb84f22.webp", "narcisse": "a/x_5936994cf6305e.webp"};
 Object.keys(J).forEach(function(k){try{window.__vp343.img[k]=J[k];window.__vd336.bg[k]=J[k]}catch(e){}});
 try{if(window.__fix336)window.__fix336()}catch(e){}
 }catch(e){try{console.error('e346',e)}catch(_){}}})();
@@ -32359,7 +32359,7 @@ window.addEventListener('click',function(ev){try{
 /* e348 (9 déc, Jordan 12 h 36 : 16 illustrations) : héros vedette, 12 héros de plus (Triton, Atalante, Cassandre, Charon, Dédale, Hippolyte,
    Machaon, Orphée, Pan, Persée, Polyphème, Thésée) et Panthéon selon sa forme (R, S, S+, SS ; forme lue avec window.__pf164). Images : out348.json. */
 (function(){try{
-var J={"triton": "a/x_b9623230c71f9b.webp", "atalante": "a/x_f424bb63b868d6.webp", "cassandre": "a/x_ff9c6db6cbd0ac.webp", "charon": "a/x_39be3a2d6b4b76.webp", "dedale": "a/x_1f853cea5148b9.webp", "hippolyte": "a/x_bc058f4ae3f058.webp", "machaon": "a/x_5f967d3be60b90.webp", "orphee": "a/x_538a81a79d1aaa.webp", "pan": "a/x_ab775796a97288.webp", "persee": "a/x_7efadf6d53ea39.webp", "polypheme": "a/x_da0eb22a8d50ac.webp", "thesee": "a/x_bf7e20d621d55b.webp", "pantheon_r": "a/x_5d47e2d634aa9b.webp", "pantheon_s": "a/x_f6fdfb7f87b2f4.webp", "pantheon_sp": "a/x_23d25b43bb9022.webp", "pantheon_ss": "a/x_5eca039fdf94ab.webp"};
+var J={"triton": "a/x_f2a268c8be3411.webp", "atalante": "a/x_cf4e55c8103ffe.webp", "cassandre": "a/x_86a095bbb9a325.webp", "charon": "a/x_5bb42138e7e39e.webp", "dedale": "a/x_a15370ce2e436f.webp", "hippolyte": "a/x_e7eed297d28d7c.webp", "machaon": "a/x_e337de5dce1b91.webp", "orphee": "a/x_538a81a79d1aaa.webp", "pan": "a/x_ab775796a97288.webp", "persee": "a/x_b9337bb2d61c79.webp", "polypheme": "a/x_2fe98370e6a701.webp", "thesee": "a/x_72fbb5ea8fe153.webp", "pantheon_r": "a/x_5d47e2d634aa9b.webp", "pantheon_s": "a/x_f6fdfb7f87b2f4.webp", "pantheon_sp": "a/x_23d25b43bb9022.webp", "pantheon_ss": "a/x_5eca039fdf94ab.webp"};
 Object.keys(J).forEach(function(k){if(k.indexOf('pantheon_')===0)return;try{window.__vp343.img[k]=J[k];window.__vd336.bg[k]=J[k]}catch(e){}});
 var cur='';
 function pf(){var f='';try{f=window.__pf164?window.__pf164():''}catch(e){}if(!J[f]){try{f='pantheon_'+String((H.pantheon&&H.pantheon.r)||'R').toLowerCase()}catch(e){f='pantheon_r'}}return J[f]?f:'pantheon_r'}
@@ -32368,7 +32368,7 @@ tick();setInterval(tick,1500);window.__pf348=pf;
 }catch(e){try{console.error('e348',e)}catch(_){}}})();
 /* e349 (9 déc, Jordan 12 h 52) : héros vedette, illustration d'Héra : les 33 héros ont maintenant la leur. Image : out349.json. */
 (function(){try{
-var J={"hera": "a/x_044be383da62c4.webp"};
+var J={"hera": "a/x_2cbf98a0f30fe7.webp"};
 Object.keys(J).forEach(function(k){try{window.__vp343.img[k]=J[k];window.__vd336.bg[k]=J[k]}catch(e){}});
 try{if(window.__fix336)window.__fix336()}catch(e){}
 }catch(e){try{console.error('e349',e)}catch(_){}}})();
@@ -32485,7 +32485,7 @@ st.textContent+='html body #modal#modal .fstage.fb351 .fbg{inset:0!important;bac
  'html body #modal#modal .fstage.fb351 .fbg::before,html body #modal#modal .fstage.fb351 .fbg::after,html body #modal#modal .fstage.fb351::before,html body #modal#modal .fstage.fb351 .motes::before,html body #modal#modal .fstage.fb351 .motes::after{display:none!important;content:none!important}'+
  'html body #modal#modal .fstage.fb351::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(transparent,rgba(8,6,30,.55));pointer-events:none;z-index:0}';
 try{var _sh=showHero;showHero=function(id){F.cur=id;return _sh.apply(this,arguments)}}catch(e){}
-function fb(){try{var fs=document.querySelector('#modal .fstage');if(!fs)return;var im=F.on&&F.cur&&window.__vp343&&window.__vp343.img[F.cur],bg=fs.querySelector('.fbg');if(!bg)return;
+function fb(){try{var fs=document.querySelector('#modal .fstage');if(!fs)return;var im=F.on&&F.cur&&((window.__hg381&&window.__hg381(F.cur))||(window.__vp343&&window.__vp343.img[F.cur])),bg=fs.querySelector('.fbg');if(!bg)return;
   if(!im){if(fs.classList.contains('fb351')){fs.classList.remove('fb351');bg.style.backgroundImage=''}return}
   if(fs._fb351!==im){fs._fb351=im;bg.style.setProperty('background-image','url("'+im+'")','important');fs.classList.add('fb351')}}catch(e){}}
 setInterval(fb,200);try{(window.__now257=window.__now257||[]).push(fb)}catch(e){}
@@ -32497,7 +32497,7 @@ setInterval(fb,200);try{(window.__now257=window.__now257||[]).push(fb)}catch(e){
    Images : out352.json (cut352.py). Réglages : window.__c352. */
 (function(){try{
 var J={"pan": "a/x_5bfb9ad56ca38a.webp", "pan_s": [900, 303], "atbg": "a/x_be4e1e7c9b9fb9.webp", "atbg_s": [900, 450], "atic": "a/x_3950d475c2f6a1.webp", "atic_s": [150, 152], "toast": "a/x_c64dcbf77c0065.webp", "toast_s": [640, 176], "bub": "a/x_a14551d2457e25.webp", "bub_s": [640, 186], "quest": "a/x_212591893a0d22.webp", "quest_s": [760, 230], "miss": "a/x_de58f6342751ce.webp", "miss_s": [760, 234]};
-var C=window.__c352={on:1,ban:1,ms:3600};
+var C=window.__c352={on:1,ban:1,ms:3600};C.J=J;
 var M='html body #modal#modal ';
 var st=document.createElement('style');st.id='e352';st.textContent=
  'html body #toast#toast{background:none!important;border-style:solid!important;border-color:transparent!important;border-width:13px 22px!important;border-image:url('+J.toast+') 24% 10% fill / 13px 22px stretch!important;border-radius:0!important;box-shadow:none!important;padding:1px 4px!important;color:#fff!important;text-shadow:0 1px 2px #000!important;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5));min-width:150px;text-align:center}'+
@@ -33077,9 +33077,9 @@ D.of=function(id,team){var o=gearX(id),r=(H[id]&&H[id].role)||'',k;
 function prep(u){if(u._g370)return u._g370;var o=z();try{if(u.side==='a'&&u.id&&H[u.id]){var team=B.units.filter(function(x){return x.side==='a'&&x.id}).map(function(x){return x.id});o=D.of(u.id,team)}}catch(e){}u._g370=o;return o}
 function say(t,tx,c){try{later(function(){fx(t,tx,c||'eff')},typeof VD==='number'?VD:0)}catch(e){try{fx(t,tx,c||'eff')}catch(_){}}}
 try{var _h=hit;hit=function(a,t,m,o){try{if(D.on&&a&&t&&B&&a.side!==t.side&&t.hp>0){var T=prep(t),A=prep(a),lk=o&&o._lk;
-    if(!lk&&T.dg>0&&Math.random()<T.dg){say(t,'Esquive');return 0}
-    if(!lk&&T.blk>0&&Math.random()<T.blk){m=m*D.bk;say(t,'Bloqué')}
-    if(A.crit>0&&Math.random()<A.crit){m=m*D.cm;say(t,'Coup critique')}
+    if(!lk&&T.dg>0&&Math.random()<T.dg){say(t,'Esquive !','dg381');return 0}
+    if(!lk&&T.blk>0&&Math.random()<T.blk){m=m*D.bk;say(t,'Bloqué','bk381')}
+    
     if(o&&o.big&&A.ult>0)m=m*(1+A.ult);
     if(A.rg>0&&a.hp>0&&a.hp<a.max){var now=Date.now(),gap=2400/((B&&B.speed)||1);if(!a._rg370||now-a._rg370>gap){a._rg370=now;var hp=Math.round(a.max*A.rg);a.hp=Math.min(a.max,a.hp+hp);if(!B.skip)say(a,'+'+hp.toLocaleString('fr-FR'),'h')}}}}catch(e){}
   return _h.call(this,a,t,m,o)}}catch(e){}
@@ -33155,7 +33155,7 @@ W.ico=function(t,r,cl){return '<i class="wi371'+(cl?' '+cl:'')+'" style="backgro
 try{var _gi=gIco;gIco=function(g){return g&&g.s===4?W.ico(g.m|0,g.r):_gi.apply(this,arguments)}}catch(e){}
 W.cell=function(hid){try{if(!W.on)return '';var g=gOn(hid,4);if(g)return gCell(g,'gslot',hid,4);
   return '<button class="gc e we371" data-act="gslot" data-id="'+hid+'" data-n="4" aria-label="Arme vide">'+W.ico(melee(hid)?0:1,0,'gh')+'<em>+</em></button>'}catch(e){return ''}};
-try{var _gp=gearPicker;gearPicker=function(hid,sl){if(sl!==4)return _gp.apply(this,arguments);S._gh=hid;
+try{var _gp=gearPicker;gearPicker=function(hid,sl){if(sl!==4||W.gp381)return _gp.apply(this,arguments);S._gh=hid;
   var a=gearList().filter(function(g){return g.s===4&&g.on!==hid&&W.can(g,hid)}).sort(gSort);
   var h='<button class="gx" data-act="gclose" aria-label="Fermer">×</button><h3 class="gtt">Arme · '+H[hid].n+'</h3><p class="gnote">'+(melee(hid)?'Ce héros manie l’épée ou le trident.':'Ce héros manie l’arc ou le trident.')+'</p>';
   if(!a.length)h+='<p class="gnote">Aucune arme disponible. On en trouve parfois à la place d’une pièce d’équipement (combats, coffres, invocation), au Marché et chez le marchand du Labyrinthe.</p>';
@@ -33378,7 +33378,7 @@ function tick(){try{if(!C.on)return;var fs=document.querySelector('#modal .fstag
   if(ok[k]===-1&&pk===2&&pkU[k])ok[k]=1;
   if(ok[k]===1){fs._hg374=k;bg.style.setProperty('background-image','url("'+u+'")','important');return}
   if(ok[k]===undefined){ok[k]=0;var im=new Image();im.onload=function(){ok[k]=1;tick()};im.onerror=function(){ok[k]=-1;pack()};im.src=u}}catch(e){}}
-setInterval(tick,120);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
+C.ok=ok;C.pkU=pkU;C.pack=pack;C.key=key;C.tick=tick;setInterval(tick,120);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
 var st=document.createElement('style');st.id='e374';st.textContent='html body #modal#modal#modal#modal#modal .fstage.fb351 .fbg{background-size:cover!important;background-position:50% 40%!important;filter:none!important;inset:0!important}';document.head.appendChild(st);
 }catch(e){try{console.error('e374',e)}catch(_){}}})();
 /* e375 (10 déc, Jordan 12 h 24 : « fluidifie le jeu au max ») : pendant un combat, les réglages d'affichage de l'ACCUEIL (placement de la Cité,
@@ -33652,6 +33652,185 @@ try{var _sb2=startBattle;startBattle=function(n,opt){var r=_sb2.apply(this,argum
 /* Abîme : l'étage 1 vaut la puissance ennemie du niveau 121 de l'Histoire (le premier où il est ouvert) au lieu de 660 000 */
 try{window.__tar.base=1760000}catch(e){}
 }catch(e){try{console.error('e380',e)}catch(_){}}})();
+/* e381 (10 déc, Jordan 15 h 07 → 15 h 30) :
+   (1) Fiche du héros : plus d'ancien visuel puis de « transition ». e351 posait d'abord l'ancienne illustration vedette (1000 × 400, le héros
+       dedans), puis e374 la remplaçait par le fond recadré a/hg_<héros>.webp une fois chargé ; et rien ne se faisait avant 200 ms (le #modal
+       n'était pas surveillé). Désormais : fond définitif posé tout de suite (mk381 : e351 demande d'abord window.__hg381), passage immédiat
+       des retouches quand la fenêtre change, et préchargement de toutes les images du jeu au repos (fonds de fiche d'abord).
+   (2) Combat : critique, esquive et blocage. Ils agissaient déjà (e370), mais le critique de la sous-stat était un second tirage à part et
+       les mots se perdaient parmi les autres. Désormais UN seul tirage de critique = chance affichée sur la fiche (10 % + rôle + équipement
+       + synergies) ; « Critique ! », « Esquive ! », « Bloqué » en gros, colorés, jamais chassés par les autres textes.
+   (3) Armes : toucher la case Arme d'un héros ouvre le même choix que pour les pièces (arme portée, Retirer, Améliorer).
+   (4) Atelier d'Arachné : décor dans la fenêtre elle-même, bandeau remonté, plus d'en-tête collant.
+   (5) Fiche du héros : bouton « tenue » en bas à droite du héros (si une tenue existe) → choix entre la tenue d'origine et la tenue.
+   (6) Coche verte (pastille e371) partout où le jeu écrivait ✓ ; cadenas à la place de 🔒.
+   (7) Fin de combat : l'écran occupe tout l'écran.
+   (8) Pass de l'Olympe : « comment monter de niveau » clair, piste Divin plus riche en éclairs, quantités sous les icônes, plus de « NaN ».
+   (9) Avant combat : plus d'Édit des dieux, de conseil d'élément ni d'écart de niveau ; les objectifs des 3 étoiles à leur place, plus gros.
+   Réglages : window.__c381. */
+(function(){try{
+var C=window.__c381={on:1,pre:1};
+try{if(window.__c374)window.__c374.v=4}catch(e){}  /* fonds de fiche retouchés (étoile effacée) : nouvelle adresse pour ne pas garder l'ancien en cache */
+var css='';
+/* ================= (1) fiche du héros ================= */
+window.__hg381=function(id){try{var K=window.__c374;if(!C.on||!K||!K.on||!K.key)return '';var k=K.key();if(!k)return '';return (K.pkU&&K.pkU[k])||('a/hg_'+k+'.webp?v='+K.v)}catch(e){return ''}};
+function flush(){try{if(window.__c257&&window.__c257.flush){window.__c257.flush();return}}catch(e){}try{(window.__now257||[]).forEach(function(f){try{f()}catch(_){}})}catch(e){}}
+(function(){var arm=function(){var m=document.getElementById('modal');if(!m)return false;new MutationObserver(function(){if(C.on)flush()}).observe(m,{childList:true});return true};if(!arm()){var n=0,iv=setInterval(function(){if(arm()||++n>80)clearInterval(iv)},250)}})();
+/* préchargement : fonds de fiche des héros possédés, puis toutes les images du jeu (dans le cache du navigateur, sans les décoder) */
+var FL=["04b532e9fb.webp","0868ed3795.webp","14f5a5217d.webp","1b69a10f7d.webp","1bbd1b42ba.webp","1f9de72f7f.webp","2268b839da.webp","2fb16646d5.webp","3c886646a3.webp","3e76beaa79.webp","3f1312853d.webp","4848983e8c.webp","49c5b47e19.webp","4a645b4b3f.webp","4f23c96208.webp","53e0dd12ac.webp","55e10d4226.webp","562076bb82.webp","5683a91e2e.webp","588386e558.webp","5fceec89b5.webp","60bbb76c24.webp","642d22332d.webp","644ed4f8e3.webp","661db45e48.webp","6628c21550.webp","6c71e80288.webp","6c958f5cb2.webp","6d8767c461.webp","726681e9df.webp","77de527be3.webp","7b9e172f1a.webp","7c5e33affa.webp","81e4f7268f.webp","8b033c7507.webp","8d165d2342.webp","8dae75857a.webp","8dbc377a9e.webp","917a5382b5.webp","95e9098037.webp","9780529c45.webp","9fd96bd3d2.webp","F_R_eau.webp","F_R_ether.webp","F_R_feu.webp","F_R_lumiere.webp","F_R_nature.webp","F_SP_eau.webp","F_SP_ether.webp","F_SP_feu.webp","F_SP_lumiere.webp","F_SP_nature.webp","F_SS_eau.webp","F_SS_ether.webp","F_SS_feu.webp","F_SS_lumiere.webp","F_SS_nature.webp","F_S_eau.webp","F_S_ether.webp","F_S_feu.webp","F_S_lumiere.webp","F_S_nature.webp","a67927df20.webp","ac3f47fda7.webp","af2.webp","af3.webp","ag6_c3.webp","ag6_panel.webp","ag_ar.webp","ag_fg.webp","ag_hub.webp","ag_lb.webp","b2d3af6bb6.webp","b2f5d158b2.webp","b8e4f6e076.webp","bc41ba70d1.webp","bg_boss.webp","bg_camp.webp","bg_forge.webp","bg_home49.webp","bg_legion.webp","bg_olympe2.webp","bg_oracle.webp","bg_teau.webp","bg_temple.webp","bg_tether.webp","bg_tfeu.webp","bg_titre.webp","bg_tnature.webp","bg_troie.webp","bg_voyage.webp","bgn_h1.webp","bgn_h10.webp","bgn_h2.webp","bgn_h3.webp","bgn_h4.webp","bgn_h5.webp","bgn_h6.webp","bgn_h7.webp","bgn_h8.webp","bgn_h9.webp","bgw_abime.webp","bgw_c0.webp","bgw_deau.webp","bgw_dether.webp","bgw_dfeu.webp","bgw_dnature.webp","bgw_e1.webp","bgw_h1.webp","bgw_h3.webp","bgw_h6.webp","bgw_h7.webp","bgw_h8.webp","bgw_t3.webp","bgw_t4.webp","bn235.webp","bn242.webp","bn_agora.webp","bn_bag.webp","bn_boss.webp","bn_events.webp","bn_forge.webp","bn_kol.webp","bn_mail.webp","bn_marche.webp","bn_oracle.webp","bn_pass.webp","bn_pos.webp","bn_quests.webp","bn_sett.webp","bn_sev.webp","bn_shop.webp","bn_tresor.webp","bt_atlas1.webp","bt_atlas2.webp","bt_quests.webp","c0c5999f9c.webp","cardback.webp","cbddb548c3.webp","ce4978c5ca.webp","ceff3d6a7e.webp","cf251.webp","cf_dayo.webp","ch280.webp","ch280_bg.webp","ch_gold.webp","ch_rose.webp","ch_silver.webp","cp_jar.webp","d384dfd731.webp","d3e73761d2.webp","d562edd297.webp","d7cb8cf789.webp","d9ecb2ae1e.webp","d9fffdfbea.webp","dbc5742bb9.webp","dj_bn_eau.webp","dj_bn_ether.webp","dj_bn_feu.webp","dj_bn_nature.webp","dj_tx_nature.webp","e2b187c3b4.webp","e9aa68aa98.webp","ess_ether.webp","ess_lumiere.webp","f33b21c902.webp","fd235a.webp","fd235b.webp","fd235c.webp","fd235d.webp","fd242a.webp","fd242b.webp","fd242c.webp","fd242e.webp","fd242f.webp","fd242s.webp","fdd94cc166.webp","fg_heph.webp","fgi_ord.webp","fh_card_b.webp","fh_card_g.webp","fh_card_o.webp","fh_ev.webp","fh_fr.webp","fh_lv.webp","fh_plate.webp","fh_sl_gold.webp","fh_tile.webp","fh_wp.webp","fx_portal.webp","fx_portal_R.webp","fx_portal_S.webp","fx_portal_SS.webp","fxa.webp","h_achille.webp","h_acteon.webp","h_antigone.webp","h_apollon.webp","h_artemis.webp","h_atalante.webp","h_athena.webp","h_cassandre.webp","h_charon.webp","h_chiron.webp","h_dedale.webp","h_hades.webp","h_hera.webp","h_heracles.webp","h_hippolyte.webp","h_icare.webp","h_iris.webp","h_jason.webp","h_leonidas.webp","h_machaon.webp","h_meduse.webp","h_narcisse.webp","h_orion.webp","h_orphee.webp","h_pan.webp","h_pantheon_r.webp","h_pantheon_s.webp","h_pantheon_sp.webp","h_pantheon_ss.webp","h_persee.webp","h_polypheme.webp","h_poseidon.webp","h_thesee.webp","h_triton.webp","h_ulysse.webp","h_zeus.webp","hg_achille.webp","hg_acteon.webp","hg_antigone.webp","hg_apollon.webp","hg_artemis.webp","hg_atalante.webp","hg_athena.webp","hg_cassandre.webp","hg_charon.webp","hg_chiron.webp","hg_dedale.webp","hg_hades.webp","hg_hera.webp","hg_heracles.webp","hg_hippolyte.webp","hg_icare.webp","hg_iris.webp","hg_jason.webp","hg_leonidas.webp","hg_machaon.webp","hg_meduse.webp","hg_narcisse.webp","hg_orion.webp","hg_orphee.webp","hg_pan.webp","hg_pantheon_r.webp","hg_pantheon_s.webp","hg_pantheon_sp.webp","hg_pantheon_ss.webp","hg_persee.webp","hg_polypheme.webp","hg_poseidon.webp","hg_sk_artemis.webp","hg_sk_leonidas.webp","hg_sk_meduse.webp","hg_sk_polypheme.webp","hg_sk_thesee.webp","hg_thesee.webp","hg_triton.webp","hg_ulysse.webp","hg_zeus.webp","ic_atlas1.webp","jx213.webp","lb_bg.webp","lb_chest.webp","lb_d_altar.webp","lb_d_boss.webp","lb_d_chest.webp","lb_d_elite.webp","lb_d_fight.webp","lb_d_rest.webp","lb_d_shop.webp","logo.webp","m_aigle.webp","m_ares.webp","m_atropos.webp","m_cerbere.webp","m_charon.webp","m_charybde.webp","m_chimere.webp","m_cyclope.webp","m_divsol.webp","m_dodone.webp","m_griffon.webp","m_harpie.webp","m_hera.webp","m_hoplite.webp","m_hydre.webp","m_lion.webp","m_maxe.webp","m_mclub.webp","m_minotaur.webp","m_minwar.webp","m_msling.webp","m_mspear.webp","m_pegase.webp","m_pyros.webp","m_python.webp","m_s_divsol.webp","m_s_hoplite.webp","m_s_mclub.webp","m_s_minwar.webp","m_s_msling.webp","m_s_mspear.webp","m_s_shade.webp","m_s_tarcher.webp","m_s_tspear.webp","m_s_tsword.webp","m_scylla.webp","m_shade.webp","m_sphinx.webp","m_talos.webp","m_tarcher.webp","m_trochamp.webp","m_tskirm.webp","m_tspear.webp","m_tsword.webp","mn_agenda.webp","mn_album.webp","mn_bapteme.webp","mn_compte.webp","mn_conseil.webp","mn_defi.webp","mn_joueurs.webp","mn_kol.webp","mn_pass.webp","mn_rapport.webp","nv_invoque.webp","nv_odys.webp","nv_voyage.webp","od_map.webp","pa235.webp","pb235.webp","pk_e1.webp","pk_e2.webp","pk_e3.webp","pk_e4.webp","pk_h_achille.webp","pose_achille.webp","pose_acteon.webp","pose_antigone.webp","pose_apollon.webp","pose_artemis.webp","pose_atalante.webp","pose_athena.webp","pose_cassandre.webp","pose_charon.webp","pose_chiron.webp","pose_dedale.webp","pose_hades.webp","pose_hera.webp","pose_heracles.webp","pose_hippolyte.webp","pose_icare.webp","pose_iris.webp","pose_jason.webp","pose_leonidas.webp","pose_machaon.webp","pose_meduse.webp","pose_narcisse.webp","pose_orion.webp","pose_orphee.webp","pose_pan.webp","pose_pantheon.webp","pose_persee.webp","pose_polypheme.webp","pose_poseidon.webp","pose_thesee.webp","pose_triton.webp","pose_ulysse.webp","pose_zeus.webp","ps_div.webp","ps_prem.webp","pw_epees.webp","q268.webp","rd_enf1.webp","rd_enf2.webp","rd_enf3.webp","rd_enf4.webp","rd_enf5.webp","rd_h1.webp","rd_h10.webp","rd_h2.webp","rd_h3.webp","rd_h4.webp","rd_h5.webp","rd_h6.webp","rd_h7.webp","rd_h8.webp","rd_h9.webp","rd_z11.webp","rd_z12.webp","rd_z13.webp","rd_z14.webp","rd_z15.webp","rd_z16.webp","rd_z17.webp","rd_z18.webp","rd_z19.webp","rd_z20.webp","rl_bn0.webp","rl_bn1.webp","rl_bn2.webp","rl_bn3.webp","ro_wheel.webp","s_buff.webp","s_burn.webp","s_ice.webp","s_poison.webp","s_shield.webp","s_stun.webp","sm_classique.webp","sm_eau.webp","sm_feu.webp","sm_nature.webp","sm_rare.webp","sp_achille_idl12.webp","sp_e_ares.webp","sp_e_hachille.webp","sp_e_hacteon.webp","sp_e_hantigone.webp","sp_e_hapollon.webp","sp_e_hartemis.webp","sp_e_hatalante.webp","sp_e_hathena.webp","sp_e_hcassandre.webp","sp_e_hcharon.webp","sp_e_hchiron.webp","sp_e_hdedale.webp","sp_e_hhades.webp","sp_e_hhera.webp","sp_e_hheracles.webp","sp_e_hhippolyte.webp","sp_e_hicare.webp","sp_e_hiris.webp","sp_e_hjason.webp","sp_e_hleonidas.webp","sp_e_hmachaon.webp","sp_e_hmeduse.webp","sp_e_hnarcisse.webp","sp_e_horion.webp","sp_e_horphee.webp","sp_e_hpan.webp","sp_e_hpantheon_r.webp","sp_e_hpantheon_s.webp","sp_e_hpantheon_sp.webp","sp_e_hpantheon_ss.webp","sp_e_hpersee.webp","sp_e_hpolypheme.webp","sp_e_hposeidon.webp","sp_e_hthesee.webp","sp_e_htriton.webp","sp_e_hulysse.webp","sp_e_hzeus.webp","st_achille.webp","st_acteon.webp","st_ado.webp","st_adulte.webp","st_antigone.webp","st_aphrodite.webp","st_apollon.webp","st_ares.webp","st_arion.webp","st_artemis.webp","st_atalante.webp","st_athena.webp","st_cassandre.webp","st_charon.webp","st_chiron.webp","st_contremaitre.webp","st_dedale.webp","st_dionysos.webp","st_enfant.webp","st_hades.webp","st_hera.webp","st_heracles.webp","st_hermes.webp","st_hippolyte.webp","st_icare.webp","st_iris.webp","st_jason.webp","st_legionnaire.webp","st_leonidas.webp","st_machaon.webp","st_marchand.webp","st_meduse.webp","st_narcisse.webp","st_orion.webp","st_orphee.webp","st_pan.webp","st_pan_r.webp","st_pan_s.webp","st_pan_sp.webp","st_pan_ss.webp","st_persee.webp","st_polypheme.webp","st_poseidon.webp","st_recruteur.webp","st_soldat.webp","st_thesee.webp","st_triton.webp","st_ulysse.webp","st_vieil.webp","st_zeus.webp","tdp5.webp","tx_kol.webp","tx_lb.webp","tx_pass.webp","tx_pos.webp","tx_sett.webp","tx_shop.webp","u_beam.webp","u_blast.webp","u_flare.webp","u_rise.webp","u_rune.webp","u_swirl.webp","ui213.webp","ui217.webp","ui_top.webp","v_eau.webp","v_ether.webp","v_feu.webp","v_nature.webp","v_rock.webp","v_shock.webp","vc01.webp","vc02.webp","vc03.webp","vc04.webp","vc05.webp","vc06.webp","vc07.webp","vc08.webp","vc09.webp","vc10.webp"];
+var PQ=[],pRun=0,pDone=0;C.pq=PQ;C.pdone=function(){return pDone};
+function pNext(){if(!C.pre||pRun>=2)return;var u=PQ.shift();if(!u)return;pRun++;
+  var end=function(){pRun--;pDone++;setTimeout(pNext,40)};
+  try{fetch(u,{cache:'force-cache'}).then(function(r){return r.ok?r.blob():null}).then(end,end)}catch(e){end()}}
+function preload(){try{var K=window.__c374,seen={},add=function(u){if(u&&!seen[u]){seen[u]=1;PQ.push(u)}};
+  if(K&&K.key){var ids=[];try{ids=(S.team||[]).filter(Boolean).concat(Object.keys(S.heroes||{}))}catch(e){}
+    ids.forEach(function(id){var k=id==='pantheon'?'pantheon_r':id;try{if(S.sk350&&S.sk350.e&&S.sk350.e[id])k='sk_'+id}catch(e){}
+      var u=(K.pkU&&K.pkU[k])?null:'a/hg_'+k+'.webp?v='+K.v;if(u){add(u);var im=new Image();im.onload=function(){try{K.ok[k]=1}catch(e){}};im.onerror=function(){try{K.ok[k]=-1;K.pack()}catch(e){}};im.decoding='async';im.src=u}})}
+  FL.forEach(function(n){var u='a/'+n;try{if(window.__pkrw&&window.__pkrw(u)!==u)return}catch(e){}add(/^hg_/.test(n)&&K?u+'?v='+K.v:u)});
+  pNext();pNext()}catch(e){}}
+var pT=setInterval(function(){try{if(typeof S!=='undefined'&&S&&S.heroes&&Object.keys(S.heroes).length&&document.getElementById('main')){clearInterval(pT);setTimeout(preload,4000)}}catch(e){}},1000);
+
+/* ================= (2) critique / esquive / blocage bien visibles ================= */
+css+='#battle .fl.cr381{color:#ffb52e!important;font:900 21px/1 var(--game,Georgia,serif)!important;text-shadow:0 2px 0 #6a2a00,0 0 8px rgba(255,140,0,.75)!important;z-index:6!important;margin-top:-22px}'+
+ '#battle .fl.dg381{color:#a6f2ff!important;font:900 18px/1 var(--game,Georgia,serif)!important;text-shadow:0 2px 0 #0b3550,0 0 8px rgba(80,200,255,.7)!important;z-index:6!important}'+
+ '#battle .fl.bk381{color:#e8eeff!important;font:900 18px/1 var(--game,Georgia,serif)!important;text-shadow:0 2px 0 #23285c,0 0 8px rgba(150,170,255,.7)!important;z-index:6!important;margin-top:-12px}';
+
+/* ================= (3) armes : même fenêtre que les pièces ================= */
+try{var W=window.__w371;if(W){W.gp381=1;
+  var _gl=gearList;gearList=function(){var a=_gl.apply(this,arguments);try{var f=W.f381;if(f&&a&&a.filter)a=a.filter(function(g){return g.s!==4||g.on===f||W.can(g,f)})}catch(e){}return a};
+  var _gp=gearPicker;gearPicker=function(hid,sl){if(sl===4&&C.on){W.f381=hid;try{return _gp.apply(this,arguments)}finally{W.f381=null}}return _gp.apply(this,arguments)}}}catch(e){}
+
+/* ================= (4) Atelier d'Arachné ================= */
+try{if(window.__sc241)window.__sc241.cf.u_sk381={off:1}}catch(e){}
+try{var AJ=window.__c352&&window.__c352.J;if(AJ&&AJ.atbg){
+  var MM='html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal#modal';
+  css+=MM+'.at352::before,'+MM+'.at352::after{background:none!important}'+
+   MM+' .sheet.sk350s.sk350s.sk350s{background:url('+AJ.atbg+') 50% 0/100% auto no-repeat local,linear-gradient(rgba(28,16,64,0) 0,rgba(28,16,64,0) 34vw,#1c1040 52vw,#150f3e)!important;background-color:#1c1040!important;padding-top:0!important}'+
+   MM+' .sheet.sk350s .sk350h.sk350h{margin:21% 2px 4px!important;position:relative}'+
+   MM+' .sheet.sk350s .sk350h small{margin-top:-2px!important}'}}catch(e){}
+
+/* ================= (5) bouton de tenue sur l'illustration de la fiche ================= */
+css+='.tn381{position:absolute;right:10px;z-index:8;width:46px;height:46px;border-radius:50%;border:2px solid #ffe08a;background:radial-gradient(circle at 50% 35%,#7a3cc8,#2a1468);box-shadow:0 3px 8px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.15);display:grid;place-items:center;padding:0;cursor:pointer}'+
+ '.tn381 svg{width:26px;height:26px}'+
+ '.tn381 u{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:50%;background:var(--j371pk) center/contain no-repeat;text-decoration:none}'+
+ '.tp381{position:absolute;right:8px;z-index:9;width:min(300px,calc(100% - 16px));padding:10px;border-radius:16px;background:linear-gradient(#2b1a5e,#16103e);border:2px solid #e3b95c;box-shadow:0 8px 20px rgba(0,0,0,.6);color:#fff}'+
+ '.tp381 h5{margin:0 0 8px;text-align:center;font:400 16px var(--game,Georgia,serif);color:#ffe27a}'+
+ '.tp381 .tl{display:grid;grid-template-columns:1fr 1fr;gap:8px}'+
+ '.tp381 button.to{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px 7px;border-radius:12px;border:2px solid rgba(255,224,138,.45);background:rgba(10,8,34,.7);color:#fff;font:700 11.5px/1.2 var(--ui,system-ui);cursor:pointer}'+
+ '.tp381 button.to.on{border-color:#8dffab;box-shadow:0 0 0 2px rgba(141,255,171,.35)}'+
+ '.tp381 button.to i{display:block;width:100%;aspect-ratio:560/600;border-radius:9px;background:#0d0a26 50% 8%/cover no-repeat}'+
+ '.tp381 button.to em{position:absolute;right:4px;top:4px;width:26px;height:26px;background:var(--j371pk) center/contain no-repeat}'+
+ '.tp381 button.to s{text-decoration:none;color:#ffd76a;font-size:10.5px}'+
+ '.tp381 .x{position:absolute;right:6px;top:4px;width:28px;height:28px;border:0;background:none;color:#ffe27a;font:800 20px var(--ui,system-ui);cursor:pointer}';
+var SVGT='<svg viewBox="0 0 24 24"><path fill="#ffe27a" stroke="#5a2c00" stroke-width=".8" d="M9 2 5 4 2 9l3 2 2-2v13h10V9l2 2 3-2-3-5-4-2c-.4 1.6-1.6 2.6-3 2.6S9.4 3.6 9 2Z"/></svg>';
+function tnSk(){return window.__sk350&&window.__sk350.sk||{}}
+function tnTick(){try{if(!C.on)return;var m=document.getElementById('modal');if(!m||m.hidden)return;var fs=m.querySelector('.fstage');if(!fs)return;var id=window.__fb351&&window.__fb351.cur,SK=tnSk();
+  var b=fs.querySelector('.tn381');if(!id||!SK[id]){if(b)b.remove();return}
+  if(!b||b.getAttribute('data-id')!==id){if(b)b.remove();b=document.createElement('button');b.type='button';b.className='tn381';b.setAttribute('data-id',id);b.setAttribute('aria-label','Changer de tenue');fs.appendChild(b)}
+  var on=!!(S.sk350&&S.sk350.e&&S.sk350.e[id]&&S.sk350.o&&S.sk350.o[id])||!!(S.sk350&&S.sk350.e&&S.sk350.e[id]&&window.__sk350.own(id)),h=SVGT+(on?'<u></u>':'');if(b._h!==h){b._h=h;b.innerHTML=h}
+  var pl=fs.querySelector('.fplate'),fr=fs.getBoundingClientRect(),y=fr.height-56;if(pl){var pr=pl.getBoundingClientRect();if(pr.height)y=pr.top-fr.top-52}
+  y=Math.max(60,Math.round(y));if(b._y!==y){b._y=y;b.style.top=y+'px';var p=fs.querySelector('.tp381');if(p)p.style.bottom=(fr.height-y+8)+'px'}}catch(e){}}
+setInterval(tnTick,300);try{(window.__now257=window.__now257||[]).push(tnTick)}catch(e){}
+function tnOpen(fs,id){var old=fs.querySelector('.tp381');if(old){old.remove();return}
+  var K=window.__sk350,SK=tnSk(),own=K.own(id),worn=!!(S.sk350&&S.sk350.e&&S.sk350.e[id])&&own,J=K.J||{};
+  var org='a/h_'+(id==='pantheon'?'pantheon_r':id)+'.webp';try{var im=document.getElementById('a-'+id),h=im&&im.getAttribute('href');if(h&&h!==J['c_'+id])org=h}catch(e){}
+  try{if(window.__pkrw)org=window.__pkrw(org)}catch(e){}
+  var p=document.createElement('div');p.className='tp381';var b=fs.querySelector('.tn381');p.style.bottom=(fs.getBoundingClientRect().height-(b?b._y:200)+8)+'px';
+  p.innerHTML='<button type="button" class="x" data-t381="x" aria-label="Fermer">×</button><h5>Tenue de '+H[id].n+'</h5><div class="tl">'+
+   '<button type="button" class="to'+(worn?'':' on')+'" data-t381="org"><i style="background-image:url(&quot;'+org+'&quot;)"></i>Tenue d’origine'+(worn?'':'<em></em>')+'</button>'+
+   '<button type="button" class="to'+(worn?' on':'')+'" data-t381="sk"><i style="background-image:url(&quot;'+(J['c_'+id]||'')+'&quot;)"></i>'+SK[id].n+(own?'':'<s>À obtenir</s>')+(worn?'<em></em>':'')+'</button></div>';
+  fs.appendChild(p)}
+window.addEventListener('click',function(ev){try{if(!C.on)return;var t=ev.target;
+  var b=t.closest&&t.closest('.tn381');if(b){ev.stopImmediatePropagation();ev.preventDefault();var fs=b.closest('.fstage');if(fs)tnOpen(fs,b.getAttribute('data-id'));return}
+  var x=t.closest&&t.closest('[data-t381]');if(!x)return;ev.stopImmediatePropagation();ev.preventDefault();
+  var fs2=x.closest('.fstage'),id=window.__fb351&&window.__fb351.cur,a=x.getAttribute('data-t381'),p=x.closest('.tp381');
+  if(a==='x'){if(p)p.remove();return}
+  if(!id)return;if(!S.sk350||!S.sk350.o)S.sk350={o:{},e:{}};if(!S.sk350.e)S.sk350.e={};
+  if(a==='sk'){if(!window.__sk350.own(id)){if(p)p.remove();window.__sk350.open(id);return}if(!S.sk350.o[id])S.sk350.o[id]=1;S.sk350.e[id]=1}
+  else delete S.sk350.e[id];
+  try{save()}catch(e){}flush();try{render()}catch(e){}try{showHero(id)}catch(e){}flush();toast(a==='sk'?'Tenue portée : '+window.__sk350.sk[id].n:'Tenue d’origine')}catch(e){}},true);
+
+/* ================= (6) coche verte et cadenas partout ================= */
+css+='i.ck381{display:inline-block;width:1.45em;height:1.45em;vertical-align:-.38em;background:var(--j371pk) center/contain no-repeat;font-style:normal;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}'+
+ 'i.lk381{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.36em;background:var(--j371pl) center/contain no-repeat;font-style:normal;flex:none}'+
+ '.ck381h{background:none!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;color:transparent!important;-webkit-text-fill-color:initial;overflow:visible!important}'+
+ '.ck381h>i.ck381{width:100%;height:100%;min-width:1.5em;min-height:1.5em;vertical-align:middle}'+
+ '.ck381h::before,.ck381h::after{display:none!important}'+
+ '#bn352 .ic352 i.ck381,#bn352 .ic352 i.lk381{width:100%;height:100%;vertical-align:top}'+
+ '#bn352.m .ic352{font-size:0!important;color:transparent!important;background:var(--j371pk) 50% 50%/92% no-repeat!important}'+
+ '.pcl svg{opacity:0!important}.pcl{background:var(--j371pl) center/contain no-repeat!important}'+
+ 'html body .vhc.vhc.on::after,html body .rc159.rc159::after,html body .so160.rs160.so160 p.on::after,html body .lm136-n.lm136-n.done::after{content:""!important;background:var(--j371pk) center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;min-width:20px;min-height:20px;aspect-ratio:1}';
+css+='html body main .rzn.kd.done.done.done{background:var(--j371pk) center/contain no-repeat!important;border-color:transparent!important;box-shadow:0 3px 6px rgba(0,0,0,.35)!important}'+
+ 'html body main .rzn.kd.done.done.done::after,html body main .rzn.kl.lock.lock.lock::after{display:none!important;content:none!important}'+
+ 'html body main .rzn.kl.lock.lock.lock{background:var(--j371pl) center/contain no-repeat!important;border-color:transparent!important;box-shadow:0 3px 6px rgba(0,0,0,.35)!important}';
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,svg:1,SVG:1,TITLE:1};
+function fixText(n){var v=n.nodeValue;if(!v||(v.indexOf('✓')<0&&v.indexOf('✔')<0&&v.indexOf('🔒')<0))return;var p=n.parentNode;if(!p||SKIP[p.nodeName]||p.closest&&p.closest('svg'))return;
+  var only=v.replace(/[\s✓✔️🔒]/g,'')==='',parts=v.split(/(✓|✔️?|🔒)/),f=document.createDocumentFragment();
+  parts.forEach(function(x){if(!x)return;if(x==='🔒'){var l=document.createElement('i');l.className='lk381';l.setAttribute('aria-label','Verrouillé');f.appendChild(l)}else if(x[0]==='✓'||x[0]==='✔'){var c=document.createElement('i');c.className='ck381';c.setAttribute('aria-label','Fait');f.appendChild(c)}else f.appendChild(document.createTextNode(x))});
+  p.replaceChild(f,n);
+  try{if(only&&p.childNodes.length===1&&p.firstChild.className==='ck381'&&!/^(BUTTON|BODY|MAIN)$/.test(p.nodeName)&&p.offsetWidth<=60)p.classList.add('ck381h')}catch(e){}}
+function scan(root){try{if(!root)return;if(root.nodeType===3){fixText(root);return}if(root.nodeType!==1||SKIP[root.nodeName])return;var t=root.textContent;if(!t||(t.indexOf('✓')<0&&t.indexOf('✔')<0&&t.indexOf('🔒')<0))return;
+  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),a=[],x;while((x=w.nextNode()))a.push(x);a.forEach(fixText)}catch(e){}}
+try{new MutationObserver(function(ms){if(!C.on)return;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')scan(m.target);else for(var j=0;j<m.addedNodes.length;j++)scan(m.addedNodes[j])}}).observe(document.body,{childList:true,subtree:true,characterData:true});scan(document.body)}catch(e){}
+
+/* ================= (7) fin de combat en plein écran ================= */
+var RB='html body #battle#battle#battle .result.result.r341';
+css+=RB+'{position:fixed!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;max-height:none!important;max-width:none!important;margin:0!important;border-radius:0!important;transform:none!important;'+
+ 'box-sizing:border-box!important;padding:calc(var(--sat253,var(--sat253,env(safe-area-inset-top,0px))) + 10px) 14px calc(var(--sab253,var(--sab253,env(safe-area-inset-bottom,0px))) + 10px)!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;z-index:60!important;background-size:cover!important;background-position:50% 50%!important}'+
+ RB+'>*{flex:none}'+RB+'>:first-child{margin-top:auto!important}'+RB+'>.rbtns{margin-bottom:auto!important}';
+
+/* ================= (8) Pass de l'Olympe ================= */
+try{var _px=window.__px197x;window.__px197x=function(r,l){var o=_px?_px(r,l):r;try{if(!C.on)return o;o=Object.assign({},o);
+  if(l%10===0){if(o.gems)delete o.gems;o.ecl=(o.ecl||0)+3}
+  else if(o.ecl)o.ecl+=1;else{if(o.tk&&Object.keys(o).length>=3)delete o.tk;else if(o.cR&&Object.keys(o).length>=3)delete o.cR;o.ecl=1}}catch(e){}return o}}catch(e){}
+css+='html body #modal .prow .pc .pcr{display:flex!important;flex-wrap:nowrap!important;justify-content:center;align-items:flex-start;gap:2px!important;max-width:100%}'+
+ 'html body #modal .prow .pc .pcr .cost+.cost{margin-left:0!important}html body #modal .prow .pc .pcr .cost:nth-last-child(n+3),html body #modal .prow .pc .pcr .cost:nth-last-child(n+3)~.cost{max-width:31%!important}'+
+ 'html body #modal .prow .pc .pcr .cost:nth-last-child(n+3) img.cur,html body #modal .prow .pc .pcr .cost:nth-last-child(n+3)~.cost img.cur{max-width:100%!important;height:auto!important}'+
+ 'html body #modal .prow .pc .pcr .cost:nth-last-child(n+3) .pq,html body #modal .prow .pc .pcr .cost:nth-last-child(n+3)~.cost .pq{font-size:10px!important;padding:1px 4px!important}'+
+ 'html body #modal .prow .pc .pcr .cost{display:inline-flex!important;flex-direction:column!important;align-items:center!important;gap:0!important;position:relative!important;margin:0!important;overflow:visible!important;flex:none!important;width:auto!important;min-width:0!important;height:auto!important;max-height:none!important}'+
+ 'html body #modal .prow .pc .pcr .cost .pq{position:relative!important;z-index:40!important;display:block!important;transform:none!important;margin:-7px 0 0!important;padding:1px 6px!important;border-radius:999px!important;background:rgba(18,10,52,.86)!important;border:1px solid rgba(255,224,138,.7)!important;color:#fff!important;font:800 11px/1.25 var(--ui,system-ui)!important;-webkit-text-stroke:0!important;text-shadow:none!important;white-space:nowrap;z-index:2;inset:auto!important;width:auto!important;height:auto!important}'+
+ 'html body #modal .prow .pc .pcr .cost .pq .c308t{position:static!important;top:auto!important;display:inline!important;font:inherit!important;color:inherit!important;-webkit-text-stroke:0!important;text-shadow:none!important}'+
+ '.ps381{margin:2px 0 10px;padding:9px 12px 8px;border-radius:14px;background:rgba(16,10,46,.82);border:1.5px solid rgba(255,214,120,.6);color:#f1ecff;font:600 12.5px/1.35 var(--ui,system-ui);text-align:left}'+
+ '.ps381 b{display:block;text-align:center;font:400 15px var(--game,Georgia,serif);color:#ffe27a;margin-bottom:5px}'+
+ '.ps381 ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr auto;gap:3px 10px}.ps381 li{display:contents}.ps381 li span:last-child{color:#8dffab;font-weight:800;text-align:right;white-space:nowrap}'+
+ '.ps381 small{display:block;margin-top:5px;color:#c9c2f0;font-size:11.5px;text-align:center}';
+function psTick(){try{var m=document.getElementById('modal');if(!m||m.hidden)return;var mt=m.querySelector('.psmeter');if(!mt)return;
+  var n=mt.parentNode.querySelector(':scope>p.note');if(n&&!n.classList.contains('ps381o')&&/Gagne des points/.test(n.textContent)){n.classList.add('ps381o');n.style.display='none'}
+  if(m.querySelector('.ps381'))return;var d=document.createElement('div');d.className='ps381';
+  d.innerHTML='<b>Comment monter de niveau ?</b><ul>'+
+   '<li><span>Chaque quête du jour terminée</span><span>+12 points</span></li>'+
+   '<li><span>Chaque quête de la semaine</span><span>+30 points</span></li>'+
+   '<li><span>Chaque quête du mois</span><span>+60 points</span></li>'+
+   '<li><span>Coffres des quêtes (jour / semaine / mois)</span><span>+15 / +40 / +80</span></li>'+
+   '<li><span>Coffre du Pass (juste au-dessus), chaque jour</span><span>points en plus</span></li></ul>'+
+   '<small>100 points = 1 niveau. Les quêtes sont dans le menu Quêtes de la Cité.</small>';
+  mt.parentNode.insertBefore(d,mt.nextSibling)}catch(e){}}
+setInterval(psTick,300);try{(window.__now257=window.__now257||[]).push(psTick)}catch(e){}
+
+/* ================= (9) avant combat : moins de bandeaux ================= */
+css+='html body #prep#prep .ed59,html body #prep#prep .adv116p,html body #prep#prep .gap208{display:none!important}'+
+ 'html body #prep#prep .pbar .pl160{display:none!important}'+
+ '.pl381{display:flex;flex-direction:column;gap:3px;margin:6px 10px 4px;padding:8px 12px;border-radius:14px;background:rgba(14,10,46,.78);border:1.5px solid rgba(255,214,120,.55);font:700 14px/1.25 var(--ui,system-ui);color:#e6e1ff}'+
+ '.pl381 span{display:flex;align-items:center;gap:7px}.pl381 i{font-style:normal;font-size:18px;line-height:1;color:rgba(255,255,255,.3)}.pl381 .on{color:#fff}.pl381 .on i{color:#ffd24a;text-shadow:0 0 6px rgba(255,200,60,.7)}';
+function plTick(){try{var P=document.getElementById('prep');if(!P||P.hidden)return;var src=P.querySelector('.pbar .pl160');var cur=P.querySelector('.pl381');
+  if(!src){if(cur)cur.remove();return}
+  var h='<span class="on"><i>★</i>Gagner le combat</span>'+src.innerHTML;if(cur&&cur._h===h)return;
+  if(!cur){cur=document.createElement('div');cur.className='pl381';var at=P.querySelector('.ed59')||P.querySelector('.adv116p')||P.querySelector('.gap208');
+    if(at&&at.parentNode)at.parentNode.insertBefore(cur,at);else{var pp=P.querySelector('.pp');var sy=pp&&pp.querySelector('.sy');var row=sy&&sy.parentNode;if(row&&row.parentNode===pp)pp.insertBefore(cur,row.nextSibling);else if(pp)pp.appendChild(cur);else return}}
+  cur._h=h;cur.innerHTML=h}catch(e){}}
+setInterval(plTick,300);try{(window.__now257=window.__now257||[]).push(plTick)}catch(e){}
+
+/* ================= (10) bandeaux : Donjons élémentaires −15 %, tous les autres −10 % (en plus des réductions déjà faites) ================= */
+C.bn=.9;C.bnd=.85;
+css+='html body .bt191i.bt191i.bt191i.bt191i.bt191i{scale:'+(.81*C.bn)+'!important}'+
+ 'html body #main[data-v="tower"] .hd .bt191i.bt191i.bt191i.bt191i.bt191i.bt191i{scale:'+(.69*C.bnd)+'!important}'+
+ 'html body main .zn .bn{scale:'+C.bn+'}html body main .zn[data-id="tower"] .bn{scale:'+C.bnd+'}'+
+ 'html body main .odmap .ttl{scale:'+C.bn+';transform-origin:0 50%}'+
+ 'html body #modal .bd227>h2,html body #modal .sheet.pg180>h2,html body #modal .sheet>.ptitle,html body #modal .sheet>h2.mt{scale:'+C.bn+'}'+
+ 'html body #modal#modal#modal#modal .sheet.sk350s .sk350h b{scale:'+(.9*C.bn)+'!important}'+
+ 'html body #bn352#bn352{width:min(84.6vw,360px)!important}';
+var st=document.createElement('style');st.id='e381';st.textContent=css;document.head.appendChild(st);
+}catch(e){try{console.error('e381',e)}catch(_){}}})();
 
 
 
