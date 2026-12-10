@@ -7645,7 +7645,7 @@ function gDrop(n,bk,d){var pr=bk===3?1:bk===2?.55:.22;if(Math.random()>pr)return
 function trnDrop(bk){var m=S.pp===4?1:1.3;if(bk===3)return Math.round((6+Math.floor(Math.random()*3))*m);if(bk===2)return Math.round((3+Math.floor(Math.random()*2))*m);return Math.random()<.75?Math.round((1+Math.floor(Math.random()*2))*m):0}
 function gSt(g){return Math.ceil((g.lv+1)/5)+(g.r>=4?1:0)}
 function gGold(g){var n=g.lv+1;return Math.round(60*n*(1+n/12)*(1+.25*g.r))}
-function gChance(g){var n=g.lv+1,p=Math.max(.2,1-.8*(n-1)/19);if(window.__eq369&&window.__eq369.gate(g))return 1;return Math.min(1,p+Math.min(.25,.05*(g.f||0)))}
+function gChance(g){var n=g.lv+1,p=Math.max(.2,1-.2*Math.floor(g.lv/10));if(window.__eq369&&window.__eq369.gate(g))return 1;return Math.min(1,p+Math.min(.25,.05*(g.f||0)))}
 function gUp(g){if(g.lv>=GMAXLV)return null;var st=gSt(g),gd=gGold(g);if(window.__eq369&&window.__eq369.gate(g)&&(S.anv|0)<1){toast('Il faut une enclume pour dépasser le niveau +'+g.lv);return null}
   if((S.trn||0)<st){toast('Pas assez d’éclats de forge');return null}if(S.gold<gd){toast('Pas assez de pièces');return null}
   S.trn-=st;S.gold-=gd;var ok=Math.random()<gChance(g),bi=-1;
@@ -32968,7 +32968,7 @@ var s2=document.createElement('style');s2.id='e368';s2.textContent='#ag.ag-fg .f
 /* e369 (10 déc, Jordan : « vas-y go, lance tout, intègre tous les nouveaux items dans le jeu et maintiens une économie globale logique ») :
    (1) ÉQUIPEMENT : 50 niveaux (au lieu de 20). Tous les 10 niveaux (+10, +20, +30, +40, +50) la pièce gagne une STAT BONUS au hasard
        (PV +3 %, ATQ +3 %, DÉF +3 % ou Vitesse +2). Pour dépasser +10, +20, +30 et +40 il faut 1 ENCLUME (S.anv) : ce passage réussit
-       toujours. Au-delà de +20 la chance de réussite reste à 20 % (plus la série d'échecs). Retouches mk369 dans le module d'équipement.
+       toujours. Chance de réussite : 100 % jusqu'à +10, puis 80, 60, 40 et 20 % par tranche de 10 (e379). Retouches mk369 dans le module d'équipement.
    (2) ENCLUMES, rares : 2 offertes au départ ; Donjons élémentaires 1 tous les 10 étages nouveaux ; dernier coffre des quêtes de la semaine 1,
        du mois 2 ; Marché 1 par jour (250 gemmes) ; marchand du Labyrinthe.
    (3) TICKETS DU LABYRINTHE (S.lbt) : la monnaie des « trésors du marchand » : dans chaque boutique du Labyrinthe, 3 objets au hasard
@@ -33270,7 +33270,7 @@ document.head.appendChild(st);
    Réglages : window.__mz372. */
 (function(){try{
 var G={"w":1086,"h":1448,"n":[[695,70],[384,84],[688,111],[867,130],[473,141],[407,163],[426,163],[818,180],[625,186],[345,187],[737,197],[43,248],[851,259],[335,275],[107,277],[65,280],[887,330],[266,335],[737,351],[336,355],[884,376],[952,376],[818,398],[137,405],[483,408],[274,409],[545,421],[702,427],[712,471],[757,471],[419,491],[818,530],[764,542],[1022,570],[543,580],[209,599],[278,612],[711,619],[958,658],[898,676],[502,717],[542,717],[472,721],[616,723],[271,747],[216,750],[748,783],[335,797],[403,797],[894,831],[110,837],[535,850],[411,872],[67,887],[676,932],[623,934],[810,939],[435,982],[336,995],[811,1014],[745,1024],[551,1051],[65,1062],[391,1075],[885,1086],[1036,1124],[612,1126],[997,1130],[390,1143],[612,1179],[768,1180],[294,1219],[388,1231],[817,1235],[959,1235],[858,1242],[478,1264],[707,1266],[929,1282],[319,1286],[373,1291],[843,1316],[540,1326]],"e":[[0,4,[[695,70],[695,60],[481,59],[474,66],[473,141]]],[0,2,[[695,70],[688,111]]],[1,17,[[384,84],[349,113],[254,126],[255,160],[266,171],[266,335]]],[1,5,[[384,84],[403,101],[407,163]]],[3,7,[[867,130],[833,122],[819,132],[818,180]]],[4,6,[[473,141],[441,149],[426,163]]],[4,6,[[473,141],[480,176],[473,183],[446,183],[426,163]]],[5,6,[[407,163],[426,163]]],[5,9,[[407,163],[386,183],[345,187]]],[7,10,[[818,180],[810,189],[737,197]]],[8,19,[[625,186],[626,137],[615,126],[555,126],[546,135],[546,232],[536,242],[406,246],[404,336],[395,345],[348,345],[336,355]]],[8,24,[[625,186],[618,274],[626,282],[606,303],[489,303],[474,317],[474,387],[483,408]]],[8,10,[[625,186],[633,194],[737,197]]],[9,13,[[345,187],[336,197],[335,275]]],[10,18,[[737,197],[737,351]]],[11,15,[[43,248],[43,263],[65,280]]],[12,16,[[851,259],[821,260],[811,270],[811,315],[821,325],[887,330]]],[14,15,[[107,277],[65,280]]],[15,23,[[65,280],[66,418],[73,425],[121,422],[137,405]]],[16,21,[[887,330],[947,325],[952,376]]],[16,20,[[887,330],[884,376]]],[17,23,[[266,335],[149,342],[138,353],[137,405]]],[17,19,[[266,335],[276,345],[325,346],[336,355]]],[18,26,[[737,351],[725,361],[554,362],[546,370],[545,421]]],[18,22,[[737,351],[765,398],[818,398]]],[19,30,[[336,355],[336,467],[327,476],[279,483],[279,536],[380,543],[391,534],[399,495],[419,491]]],[20,22,[[884,376],[841,377],[818,398]]],[20,33,[[884,376],[895,465],[1022,470],[1022,570]]],[22,31,[[818,398],[818,530]]],[25,35,[[274,409],[211,415],[209,599]]],[27,28,[[702,427],[712,471]]],[28,37,[[712,471],[698,503],[704,612],[711,619]]],[28,29,[[712,471],[757,471]]],[31,38,[[818,530],[955,537],[958,658]]],[31,32,[[818,530],[764,542]]],[32,37,[[764,542],[764,617],[711,619]]],[34,41,[[543,580],[542,717]]],[35,45,[[209,599],[141,606],[134,613],[134,670],[213,674],[216,750]]],[35,36,[[209,599],[278,612]]],[36,47,[[278,612],[278,673],[331,681],[335,797]]],[36,42,[[278,612],[378,609],[400,713],[410,723],[472,721]]],[37,43,[[711,619],[702,639],[685,640],[685,661],[669,677],[680,719],[616,723]]],[38,39,[[958,658],[898,676]]],[39,46,[[898,676],[894,608],[834,604],[831,687],[758,691],[748,699],[748,783]]],[39,56,[[898,676],[898,751],[891,758],[830,758],[821,766],[822,853],[751,866],[752,922],[810,939]]],[40,41,[[502,717],[542,717]]],[40,42,[[502,717],[472,721]]],[41,55,[[542,717],[541,787],[486,788],[474,797],[474,917],[486,926],[610,925],[623,934]]],[43,51,[[616,723],[605,734],[606,849],[597,857],[541,857],[535,850]]],[44,45,[[271,747],[216,750]]],[45,53,[[216,750],[216,805],[171,816],[166,893],[82,900],[67,887]]],[46,54,[[748,783],[678,796],[676,932]]],[47,48,[[335,797],[403,797]]],[47,58,[[335,797],[289,826],[289,860],[277,872],[245,885],[245,948],[232,960],[150,959],[138,971],[138,1007],[152,1021],[237,1021],[247,1031],[252,1085],[313,1085],[319,1012],[336,995]]],[49,56,[[894,831],[893,918],[875,927],[822,928],[810,939]]],[50,53,[[110,837],[77,838],[68,847],[67,887]]],[52,58,[[411,872],[359,884],[358,942],[336,965],[336,995]]],[53,62,[[67,887],[65,1062]]],[54,55,[[676,932],[623,934]]],[55,61,[[623,934],[623,1039],[611,1051],[551,1051]]],[56,59,[[810,939],[811,1014]]],[57,61,[[435,982],[450,996],[547,997],[551,1051]]],[58,63,[[336,995],[353,1012],[374,1014],[375,1060],[391,1075]]],[59,67,[[811,1014],[826,1027],[872,1027],[888,1010],[902,1023],[985,1024],[997,1035],[997,1130]]],[60,66,[[745,1024],[735,1014],[699,1014],[696,1103],[685,1113],[625,1113],[612,1126]]],[61,66,[[551,1051],[551,1104],[612,1126]]],[63,68,[[391,1075],[390,1143]]],[63,82,[[391,1075],[402,1066],[471,1066],[479,1073],[471,1172],[483,1184],[537,1188],[540,1326]]],[64,70,[[885,1086],[770,1096],[768,1180]]],[65,67,[[1036,1124],[997,1130]]],[66,69,[[612,1126],[612,1179]]],[67,74,[[997,1130],[994,1188],[959,1235]]],[68,79,[[390,1143],[377,1153],[249,1152],[228,1166],[228,1276],[239,1287],[319,1286]]],[68,72,[[390,1143],[392,1164],[406,1168],[406,1212],[388,1231]]],[70,77,[[768,1180],[704,1180],[692,1191],[692,1222],[708,1241],[707,1266]]],[70,73,[[768,1180],[769,1230],[817,1235]]],[71,72,[[294,1219],[374,1218],[388,1231]]],[72,76,[[388,1231],[408,1250],[469,1250],[478,1264]]],[72,80,[[388,1231],[376,1253],[373,1291]]],[73,75,[[817,1235],[858,1242]]],[74,75,[[959,1235],[923,1228],[909,1245],[858,1242]]],[74,78,[[959,1235],[954,1265],[929,1282]]],[75,81,[[858,1242],[843,1316]]]],"s":82,"g":34,"sol":[67,62,53,39,40,46,45,36]};var IMG="a/x_d8b22c09145905.webp";
-var M=window.__mz372={on:1,sp:560,G:G};
+var M=window.__mz372={on:1,sp:760,G:G,img:IMG};
 var N=G.n,E=G.e,ADJ={};
 E.forEach(function(e,k){(ADJ[e[0]]=ADJ[e[0]]||[]).push(k);(ADJ[e[1]]=ADJ[e[1]]||[]).push(k)});
 function other(k,n){return E[k][0]===n?E[k][1]:E[k][0]}
@@ -33299,9 +33299,9 @@ var NM={fight:'Combat',elite:'Combat d’élite',chest:'Coffre',shop:'Marchand',
 function svg(z){var h='<svg viewBox="0 0 '+G.w+' '+G.h+'" class="mzs" aria-hidden="true">';
   z.tr.forEach(function(k){h+='<polyline class="mzt" points="'+E[k][2].map(function(p){return p[0]+','+p[1]}).join(' ')+'"/>'});
   Object.keys(z.ev).forEach(function(n){var e=z.ev[n];if(e.done)return;var c=IC[e.t],p=N[n],big=e.t==='boss';
-    h+='<g class="mze'+(big?' bs':'')+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(big?46:25)+'" fill="'+c[1]+'"/><text x="'+p[0]+'" y="'+(p[1]+(big?18:12))+'" font-size="'+(big?50:32)+'">'+c[0]+'</text></g>'});
+    var I8=(window.__i378||{})[e.t],hz=big?66:36;if(I8)h+='<image class="mzi'+(big?' bs':'')+'" href="'+I8+'" x="'+(p[0]-hz)+'" y="'+(p[1]-hz)+'" width="'+2*hz+'" height="'+2*hz+'"/>';else h+='<g class="mze'+(big?' bs':'')+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(big?46:25)+'" fill="'+c[1]+'"/><text x="'+p[0]+'" y="'+(p[1]+(big?18:12))+'" font-size="'+(big?50:32)+'">'+c[0]+'</text></g>'});
   var d=dirs(z.at),p0=N[z.at];Object.keys(d).forEach(function(q){var pt=pat(poly(d[q],z.at),64);h+='<circle class="mzo" cx="'+pt[0]+'" cy="'+pt[1]+'" r="11"/>'});
-  h+='<g id="mz372a" transform="translate('+p0[0]+' '+p0[1]+') rotate('+(z.a*180/Math.PI+90)+')"><path d="M0 -30 L21 20 L0 9 L-21 20 Z"/></g></svg>';return h}
+  h+='<g id="mz372a" transform="translate('+p0[0]+' '+p0[1]+') rotate('+(z.a*180/Math.PI+90)+')">'+((window.__i378||{}).arrow?'<image href="'+window.__i378.arrow+'" x="-30" y="-46" width="60" height="80"/>':'<path d="M0 -30 L21 20 L0 9 L-21 20 Z"/>')+'</g></svg>';return h}
 function pad(z){var d=dirs(z.at),L=['Haut','Droite','Bas','Gauche'],A=['▲','▶','▼','◀'],h='<div class="mzp">';
   [3,0,2,1].forEach(function(q){var k=d[q],to=k!=null?other(k,z.at):-1,back=k!=null&&z.tr.indexOf(k)>=0;
     h+='<button type="button" class="mzb d'+q+(back?' bk':'')+'" data-mz372="'+(k!=null?k:'')+'"'+(k==null?' disabled':'')+' aria-label="'+L[q]+'"><b>'+A[q]+'</b></button>'});
@@ -33309,10 +33309,10 @@ function pad(z){var d=dirs(z.at),L=['Haut','Droite','Bas','Gauche'],A=['▲','�
 M.html=function(r){try{var z=st(r),l=LBS(),tot=N.length,sn=Object.keys(z.seen).length,left=Object.keys(z.ev).filter(function(n){return !z.ev[n].done&&z.ev[n].t!=='boss'}).length;
   return '<div class="mz372"><div class="mzh"><b>Labyrinthe du Minotaure'+(z.lap>1?' · tour '+z.lap:'')+'</b><small>Rejoins le Minotaure au centre. Les impasses cachent des salles : '+left+' à trouver.</small>'+
     '<span>Chercheur niv. '+lvl(l&&l.xp)+' · '+sn+' / '+tot+' carrefours</span></div>'+
-    '<div class="mzm" style="background-image:url('+IMG+')">'+svg(z)+'</div>'+pad(z)+
-    '<div class="mzl">'+['fight','elite','chest','shop','altar','rest'].map(function(t){return '<span><i style="background:'+IC[t][1]+'">'+IC[t][0]+'</i>'+NM[t]+'</span>'}).join('')+'</div>'+
+    '<div class="mzm">'+svg(z)+'</div>'+pad(z)+
+    '<div class="mzl">'+['fight','elite','chest','shop','altar','rest'].map(function(t){return '<span><i class="lg378 lg378'+t+'" style="background:'+IC[t][1]+'">'+IC[t][0]+'</i>'+NM[t]+'</span>'}).join('')+'</div>'+
     '<button type="button" hidden id="mz372go" data-ag="lbdoor" data-v="0"></button></div>'}catch(e){try{console.error('e372 html',e)}catch(_){}return ''}};
-function redraw(r){var box=document.querySelector('#ag .mz372');if(!box)return;var d=document.createElement('div');d.innerHTML=M.html(r);box.parentNode.replaceChild(d.firstChild,box)}
+function redraw(r){var box=document.querySelector('#ag .mz372');if(!box)return;var d=document.createElement('div');d.innerHTML=M.html(r);var n=d.firstChild;['.mzh','.mzs','.mzp'].forEach(function(q){var a=box.querySelector(q),b=n.querySelector(q);if(a&&b)a.parentNode.replaceChild(b,a)})}
 function arrive(r,z){var e=z.ev[z.at];try{save()}catch(_){}redraw(r);if(!e||e.done)return;
   M.busy=1;setTimeout(function(){M.busy=0;try{var rr=LBS().run;if(!rr||rr!==r||rr.ph!=='doors')return;e.done=1;if(e.t==='boss'){z.bs=1;rr.d=Math.max(rr.d,5*z.lap-1)}
     rr.doors=[{t:e.t,el:e.el}];try{toast(NM[e.t])}catch(_){}var b=document.getElementById('mz372go');if(b)b.click()}catch(_){}},420)}
@@ -33437,6 +33437,96 @@ try{if(typeof QD==='object'&&QD&&!QD.seek)QD.seek={t:function(n){return 'Gagner 
 function lvl(x){return Math.floor(Math.sqrt((x|0)/12))+1}
 setInterval(function(){try{if(typeof S==='undefined'||!S||!S.ag||!S.ag.lb)return;var l=S.ag.lb,L=lvl(l.xp);if(l.lq377==null){l.lq377=L;return}if(L>l.lq377){var d=L-l.lq377;l.lq377=L;try{qEv('seek',d)}catch(e){}}}catch(e){}},1700);
 }catch(e){try{console.error('e377',e)}catch(_){}}})();
+/* e378 (10 déc, Jordan 14 h 01 – 14 h 02) :
+   (1) « Fais-en un truc fluide et bien » : le vrai Labyrinthe (déplacement libre) est gardé et rendu plus fluide.
+       - on peut GLISSER le doigt sur la carte (haut, bas, gauche, droite) ou TOUCHER un couloir pour y aller ; les 4 boutons restent ;
+       - un geste fait pendant que la flèche avance est retenu et joué à l'arrivée (on enchaîne sans attendre) ;
+       - la flèche va plus vite (760 au lieu de 560), flèches du clavier sur ordinateur ;
+       - mk378 : la carte n'est plus redessinée à chaque pas (seuls le trait, la flèche et les boutons changent).
+   (2) « Pour les sous-stats dans les équipements, faut que tout apparaisse sur une seule page » : fiche d'équipement compacte.
+       Lignes de stat sur 2 colonnes, en-tête, jauge, bouton et rangée du bas resserrés, notes longues retirées ;
+       le rappel « Bonus de set » passe derrière un bouton « i ». Plus besoin de faire défiler. Réglages : window.__c378. */
+(function(){try{
+var C=window.__c378={on:1};var M=window.__mz372;
+var J={"fight": "a/x_1fba411f49ec5b.webp", "elite": "a/x_7b71cfdbcb78e8.webp", "chest": "a/x_edc721aaac3b3e.webp", "shop": "a/x_ef23f3844fdf76.webp", "altar": "a/x_1d7d1db31e472d.webp", "rest": "a/x_134a19ace2c419.webp", "boss": "a/x_c2ecc40195f24d.webp", "arrow": "a/x_9737f9d47c9d3f.webp", "b3": "a/x_7764cf39640edd.webp", "b0": "a/x_1dc53d729b5c15.webp", "b2": "a/x_07db78d36d8e6f.webp", "b1": "a/x_373a6164958c0f.webp", "s_crit": "a/x_3c96819bb8a950.webp", "s_blk": "a/x_315bfccb13b6a2.webp", "s_dg": "a/x_7992457c014e82.webp", "s_rg": "a/x_6eb5c429b2eb72.webp", "s_ult": "a/x_aac4354088449a.webp", "wv": "a/x_3418b9557a7557.webp", "w0": "a/x_696f9a64060392.webp", "w1": "a/x_b48586ab4999dd.webp", "w2": "a/x_d9637b52175f60.webp", "lan": "a/x_8b234e0e70f9af.webp", "fp0": "a/x_3aa3bf82e822fd.webp", "fp4": "a/x_037f3e4194cda0.webp"};
+/* images 58 et 59 : adresses courtes (blob) pour les poser plusieurs fois sur la carte sans alourdir la page */
+var I=window.__i378={};
+try{Object.keys(J).forEach(function(k){try{var d=J[k],bin=atob(d.slice(d.indexOf(',')+1)),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);I[k]=URL.createObjectURL(new Blob([u],{type:'image/webp'}))}catch(e){I[k]=J[k]}})}catch(e){}
+/* icônes des sous-stats sur la fiche d'équipement */
+try{var Q=window.__eq369,D=window.__dg370;if(Q){var icS=function(k){if(I['s_'+k])return '<img alt="" src="'+I['s_'+k]+'">';try{if(GSTL[k])return nimg(GSTL[k][1],'sic')}catch(e){}return ''};
+  var nm=function(k){return (D&&D.N[k])||(GSTL[k]&&GSTL[k][0])||k},fm=function(k,v){return k==='spd'?'+'+v:'+'+pctTxt(v)};
+  Q.lines=function(g){try{if(!g.X||!g.X.length)return '';var n=0;return g.X.map(function(x){if(!x.w)n++;return '<li class="bx369'+(x.w?' wx371':'')+'"><i class="ic">'+icS(x.k)+'</i><span>'+nm(x.k)+' <small>'+(x.w?'propre à l’arme':'bonus du palier +'+(n*10))+'</small></span><b>'+fm(x.k,x.v)+'</b></li>'}).join('')}catch(e){return ''}}}}catch(e){}
+/* ---------- (1) Labyrinthe : gestes ---------- */
+function btn(q){return document.querySelector('#ag .mz372 .mzb.d'+q+':not([disabled])')}
+function act(q){try{if(!M||!document.querySelector('#ag .mz372'))return;if(M.busy){M.q=q;return}var b=btn(q);if(b){M.q=null;b.click()}}catch(e){}}
+setInterval(function(){try{if(!M||M.q==null||M.busy)return;var q=M.q;M.q=null;if(!document.querySelector('#ag .mz372'))return;var b=btn(q);if(b)b.click()}catch(e){}},50);
+var P0=null;
+window.addEventListener('pointerdown',function(e){try{var t=e.target;if(!t.closest)return;var b=t.closest('.mz372 .mzb');if(b){if(M&&M.busy&&!b.disabled){var m=/\bd([0-3])\b/.exec(b.className);if(m)M.q=+m[1]}return}
+  var z=t.closest('.mz372 .mzm');P0=z?{x:e.clientX,y:e.clientY,z:z}:null}catch(_){}},true);
+window.addEventListener('pointerup',function(e){try{if(!P0)return;var p=P0;P0=null;var dx=e.clientX-p.x,dy=e.clientY-p.y;
+  if(Math.hypot(dx,dy)<22){var a=document.getElementById('mz372a');if(!a)return;var r=a.getBoundingClientRect();dx=e.clientX-(r.left+r.width/2);dy=e.clientY-(r.top+r.height/2);if(Math.hypot(dx,dy)<14)return}
+  /* direction la plus proche parmi celles qui sont ouvertes */
+  var V=[[0,-1],[1,0],[0,1],[-1,0]],best=-1,bs=.35,n=Math.hypot(dx,dy)||1;for(var q=0;q<4;q++){if(!btn(q)&&!(M&&M.busy))continue;var s=(dx*V[q][0]+dy*V[q][1])/n;if(s>bs){bs=s;best=q}}
+  if(best>=0)act(best)}catch(_){}},true);
+window.addEventListener('keydown',function(e){try{if(!document.querySelector('#ag .mz372'))return;var q={ArrowUp:0,ArrowRight:1,ArrowDown:2,ArrowLeft:3}[e.key];if(q==null)return;e.preventDefault();act(q)}catch(_){}});
+/* ---------- (2) fiche d'équipement : aide derrière un bouton ---------- */
+function deco(){try{var sh=document.querySelector('#gm .gsheet');if(!sh||sh._c378)return;var h=sh.querySelector('.eq172i');if(!h)return;sh._c378=1;sh.classList.add('c378');
+  var b=document.createElement('button');b.type='button';b.className='hb378';b.setAttribute('aria-label','Aide : bonus de set');b.textContent='i';b.onclick=function(ev){ev.stopPropagation();sh.classList.toggle('h378');if(sh.classList.contains('h378'))setTimeout(function(){try{h.scrollIntoView({block:'end'})}catch(e){}},30)};sh.insertBefore(b,sh.firstChild)}catch(e){}}
+try{var _gs=gearSheet;gearSheet=function(){var r=_gs.apply(this,arguments);deco();setTimeout(deco,60);return r}}catch(e){}
+setInterval(function(){try{var m=document.getElementById('modal');if(!m||m.hidden||!m.classList.contains('fg357'))return;[].forEach.call(m.querySelectorAll('.fgm'),function(r){var b=r.querySelector('button'),t=b?b.textContent:'',c=/Reçu|Récupéré/.test(t)?'f378ok':(b&&!b.disabled)?'f378go':'f378no';if(!r.classList.contains(c)){r.classList.remove('f378ok','f378go','f378no');r.classList.add(c)}})}catch(e){}},300);
+try{if(window.__sc241&&window.__sc241.cf)window.__sc241.cf.forge={off:1}}catch(e){}
+var G='#gm .gsheet.c378';
+var st=document.createElement('style');st.id='e378';st.textContent=
+ (M&&M.img?'.mz372 .mzm{background-image:url('+M.img+')}':'')+
+ /* 58 : boutons de direction, légende, lanterne du chercheur */
+ '.mz372 .mzb{background:center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;height:auto!important;aspect-ratio:260/174;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}.mz372 .mzb b{display:none}'+
+ '.mz372 .mzb.d0{background-image:url('+I.b0+')!important}.mz372 .mzb.d1{background-image:url('+I.b1+')!important}.mz372 .mzb.d2{background-image:url('+I.b2+')!important}.mz372 .mzb.d3{background-image:url('+I.b3+')!important}'+
+ '.mz372 .mzb.bk{filter:saturate(.45) brightness(.92) drop-shadow(0 3px 3px rgba(0,0,0,.5))}.mz372 .mzb[disabled]{opacity:.3!important;filter:grayscale(1)!important}.mz372 .mzb:active{transform:translateY(2px) scale(.98)}'+
+ '.mz372 .mzp{gap:6px!important}'+
+ '.mz372 .mzl i.lg378{width:22px!important;height:22px!important;border:0!important;border-radius:0!important;background:center/contain no-repeat!important;font-size:0!important}'+
+ ['fight','elite','chest','shop','altar','rest'].map(function(t){return '.mz372 .mzl i.lg378'+t+'{background-image:url('+I[t]+')!important}'}).join('')+
+ '.mz372 .mzh span::before{content:"";display:inline-block;width:20px;height:18px;margin-right:4px;vertical-align:-4px;background:url('+I.lan+') center/contain no-repeat}'+
+ '.mz372 .mzi{filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}.mz372 .mzi.bs{animation:mz378b 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes mz378b{50%{transform:scale(1.08)}}'+
+ '.mz372 #mz372a image{filter:drop-shadow(0 0 5px #fff)}'+
+ /* 59 : case d'arme vide */
+ 'html body #modal#modal .eqrow .gc.e.we371{background:url('+I.wv+') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important}'+
+ 'html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgm{background:url('+I.fp0+') center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;position:relative;min-height:0!important;aspect-ratio:560/105;padding:0 5% 0 25%!important;align-items:center}'+'html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgm.f378go{background-image:url('+I.fp4+')!important;aspect-ratio:560/137;padding-left:28%!important}'+'html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgm::before{content:"";position:absolute;left:5.2%;top:6%;height:80%;aspect-ratio:1;background:var(--j371pl) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}'+'html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgm.f378ok::before{background-image:var(--j371pk)}html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgm.f378go::before{background-image:var(--j371pc);left:4.6%;top:14%;height:72%}html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgm.f378ok{filter:saturate(.75)}'+'html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgm b{font-size:13.5px!important}html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgm small{font-size:11px!important}html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet .fgm .btn{min-height:32px!important;padding:3px 10px!important}'+'.gc.e.we371 .wi371{display:none!important}.gc.e.we371 em{color:#ffe9a8!important;text-shadow:0 1px 2px #000}'+
+ '#gm .gsheet .gln li.bx369 .ic img{filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}'+'.mz372 .mzm{touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}'+
+ G+'{max-height:97%!important;border-width:48px 30px 34px 30px!important;border-image-width:48px 30px 34px 30px!important}'+
+ G+' .hb378{position:absolute;left:-2px;top:0;width:28px;height:28px;border-radius:50%;border:2px solid #c9953a;background:linear-gradient(#fff3cf,#f0cf8a);color:#5a2e08;font:italic 800 15px/1 Georgia,serif;cursor:pointer;z-index:2;padding:0}'+
+ G+' .gh{gap:9px!important;margin:0 34px 0 30px!important;align-items:center!important}'+G+' .gh .gc{width:58px!important;height:58px!important;flex:none}'+
+ G+' .gt h3{font-size:17px!important;line-height:1.1!important;margin:0!important}'+G+' .gt small{font-size:10.5px!important}'+G+' .gt .glv{font-size:14px!important;margin:1px 0 0!important}'+
+ G+' .gbar.gb371{margin:4px -4px 15px!important}'+
+ G+' .gln{display:grid!important;grid-template-columns:1fr 1fr;gap:3px 4px!important;margin:0 0 3px!important}'+
+ G+' .gln li{min-height:31px!important;padding:2px 7% 2px 3%!important;font-size:11.5px!important;line-height:1.1!important;gap:0!important}'+
+ G+' .gln li.mn{grid-column:1/-1;min-height:35px!important;padding:2px 5% 2px 1.6%!important;font-size:13px!important}'+
+ G+' .gln li .ic{width:15%!important;margin-right:6%!important}'+G+' .gln li.mn .ic{width:7.5%!important;margin-right:3%!important}'+
+ G+' .gln li .ic img,'+G+' .gln li .ic svg{width:17px!important;height:17px!important}'+
+ G+' .gln li small{display:none!important}'+G+' .gln li b{font-size:12.5px!important}'+G+' .gln li.mn b{font-size:14px!important}'+
+ G+' .gln li:last-child:nth-child(even){grid-column:1/-1;padding:2px 5% 2px 1.6%!important}'+G+' .gln li:last-child:nth-child(even) .ic{width:7.5%!important;margin-right:3%!important}'+
+ G+'>.gnote{font-size:10.5px!important;line-height:1.2!important;margin:2px 0!important}'+
+ G+' .gup{padding:5px 8px!important;margin:3px 0!important}'+G+' .gup .gch{font-size:12px!important;margin:0!important}'+G+' .gup .gcb{margin:3px 0!important}'+
+ G+' .gup p.gnote:not(.an369){display:none!important}'+G+' .gup p.gnote.an369{font-size:10.5px!important;line-height:1.2!important;margin:3px 0 0!important}'+
+ G+' .btn.gbt[data-act="gup"]{aspect-ratio:auto!important;height:52px!important;margin:4px 0 0!important}'+
+ G+' .btn.gbt.ham17{min-height:32px!important;margin:4px 0 0!important;font-size:11.5px!important}'+
+ G+' .grow{margin:4px 0 0!important;gap:5px!important}'+G+' .grow .btn{min-height:38px!important;height:38px!important;padding:2px 4px!important;font-size:12px!important}'+
+ G+' .gln li.mn span{flex:none!important;overflow:visible!important}'+G+' .gln li.mn,'+G+' .gln li:last-child:nth-child(even){padding-left:4%!important}'+G+' .gln li.mn .ic,'+G+' .gln li:last-child:nth-child(even) .ic{width:12%!important;margin-right:5%!important}'+
+ G+' .btn.gbt[data-act="gup"]{padding:0 3% 0 24%!important;font-size:12px!important;white-space:nowrap}'+
+ '@media (max-height:700px){'+G+'>.gnote{display:none!important}'+G+' .gln li{min-height:27px!important}'+G+' .gln li.mn{min-height:31px!important}'+G+' .gup .gcb{display:none!important}'+G+' .gup p.gnote.an369{display:none!important}'+
+   G+' .gh .gc{width:48px!important;height:48px!important}'+G+' .btn.gbt[data-act="gup"]{height:44px!important}'+G+' .grow .btn{min-height:34px!important;height:34px!important}'+G+' .btn.gbt.ham17{min-height:28px!important}}'+
+ /* carte entière à l'écran, boutons compris */
+ '.mz372 .mzm{width:min(100%,calc((100vh - 335px)*.75))!important;max-width:430px}.mz372 .mzp{width:min(100%,430px)}'+
+ '@media (max-height:700px){.mz372 .mzh small{display:none}.mz372 .mzm{width:min(100%,calc((100vh - 290px)*.75))!important}.mz372 .mzb{aspect-ratio:260/130!important}}'+
+ '.gc.e.we371>img,.gc.e.we371>span,.gc.e.we371>i{display:none!important}'+
+ G+' .eq172i{display:none!important}'+G+'.h378 .eq172i{display:block!important}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e378',e)}catch(_){}}})();
+/* e379 (10 déc, Jordan 14 h 24 : « tous les 10 paliers d'amélioration d'équipement, le pourcentage de réussite baisse de 20 % : après 10 on est
+   à 80, après 20 à 60, après 30 à 40, après 40 à 20 ») : chance de réussite par tranche (mk379, gChance) :
+   +0 à +9 : 100 % ; +10 à +19 : 80 % ; +20 à +29 : 60 % ; +30 à +39 : 40 % ; +40 à +49 : 20 %.
+   Inchangé : le passage avec enclume (+10, +20, +30, +40) réussit toujours ; la série d'échecs ajoute 5 % par échec (25 % au plus) ;
+   le marteau d'Héphaïstos réussit toujours. */
+(function(){try{window.__c379={v:379}}catch(e){try{console.error('e379',e)}catch(_){}}})();
 
 
 
