@@ -7546,7 +7546,7 @@ function gOn(hid,sl){var a=gearList(),i;for(i=0;i<a.length;i++)if(a[i].on===hid&
 function gLine(g,i){var l=g.L[i],v=l.b*(1+.35*(l.u||0));if(i===0)v*=1+.05*g.lv;return l.k==='spd'?Math.round(v):v}
 function pctTxt(v){return (Math.round(v*1000)/10).toString().replace('.',',')+' %'}
 function gFmt(g,i){var v=gLine(g,i);return g.L[i].k==='spd'?'+'+v:'+'+pctTxt(v)}
-function gearBonus(id){var b={hp:0,atk:0,def:0,spd:0},a=gearList(),i,j,g;for(i=0;i<a.length;i++){g=a[i];if(g.on!==id)continue;for(j=0;j<g.L.length;j++)b[g.L[j].k]+=gLine(g,j);if(g.X)for(j=0;j<g.X.length;j++)b[g.X[j].k]+=g.X[j].v}if(H[id]&&RELL[H[id].el]){var rb=relBonus(H[id].el);b.hp+=rb.hp;b.atk+=rb.atk;b.def+=rb.def;b.spd+=rb.spd;var sb=setBonusOf(setCalc(gWorn(id)));b.hp+=sb.hp;b.atk+=sb.atk;b.def+=sb.def}return b}
+function gearBonus(id){var b={hp:0,atk:0,def:0,spd:0},a=gearList(),i,j,g;for(i=0;i<a.length;i++){g=a[i];if(g.on!==id)continue;for(j=0;j<g.L.length;j++)b[g.L[j].k]+=gLine(g,j);if(g.X)for(j=0;j<g.X.length;j++)if(g.X[j].k in b)b[g.X[j].k]+=g.X[j].v}if(H[id]&&RELL[H[id].el]){var rb=relBonus(H[id].el);b.hp+=rb.hp;b.atk+=rb.atk;b.def+=rb.def;b.spd+=rb.spd;var sb=setBonusOf(setCalc(gWorn(id)));b.hp+=sb.hp;b.atk+=sb.atk;b.def+=sb.def}return b}
 
 /* ---------- Set élémentaire (4 pièces par élément) ---------- */
 var ELK=['feu','eau','nature','ether'],RT=[2,3,4,5],TN=['Violet','Or','Rouge','Blanc'],RELM=[.03,.06,.10,.15],RELC=[8,16,32],
@@ -12641,7 +12641,7 @@ function fgDraw(pop){
   const selv=fgSel!=null?f.b[fgSel]:0;
   paint('ag-fg','<div class="fg-glow"></div><div class="fg-em"><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
    '<div class="fg-hud"><button class="ag-x" data-ag="hub" aria-label="Retour">‹</button><div class="lb-ttl"><small>Fusion</small><b>Forge d’Héphaïstos</b></div><div class="fg-en"><b id="fg-e">'+en+'</b><small class="pio367">pioche'+(en>1?'s':'')+'</small></div></div>'+
-   '<div class="fg-sub"><span>Pioches : on en gagne un peu partout</span>'+(f.eb<3?'<button class="fg-buy" data-ag="fgbuy">+8 <i>'+GEM+'</i>'+(AGTEST?'0':'60')+'</button>':'')+'</div>'+
+   '<div class="fg-sub"><span>Pioches : on en gagne un peu partout</span>'+(f.eb<3?'<button class="fg-buy" data-ag="fgbuy">+8 <i>'+GEM+'</i>'+(AGTEST?'0':'40')+'</button>':'')+'</div>'+
    '<div class="fg-ords">'+ords+'</div>'+
    '<div class="fg-board" id="fgb">'+cells+'</div>'+
    '<div class="fg-gens"><button class="fg-g m" data-ag="fgsp" data-v="1"><span>'+fgSvg(1,1)+'</span><b>Minerai</b><em>1 pioche</em></button><button class="fg-g f" data-ag="fgsp" data-v="2"><span>'+fgSvg(2,1)+'</span><b>Braise</b><em>1 pioche</em></button><button class="fg-g r" data-ag="fgrec"'+(selv?'':' disabled')+'><b>Recycler</b><em>'+(selv?'objet choisi':'choisis un objet')+'</em></button></div>'+
@@ -12656,7 +12656,7 @@ G.fg.click=function(a,v){
    case 'fgdel':{const o=f.o[+v];if(!o)return true;const code=fgCode(o.c,o.t),i=f.b.indexOf(code);if(i<0){toast('Il te manque cet objet');return true}
      f.b[i]=0;giveX(o.rw);f.oc++;f.o[+v]=fgOrder(f);if(fgSel===i)fgSel=null;sv();try{render()}catch(e){}toast('Commande livrée');fgDraw();return true}
    case 'fgrec':{if(fgSel==null||!f.b[fgSel])return true;const val=Math.pow(2,fgT(f.b[fgSel])-1);giveX({gold:bdG(.02*val)});f.b[fgSel]=0;fgSel=null;sv();try{render()}catch(e){}fgDraw();return true}
-   case 'fgbuy':{if(f.eb>=3)return true;if(!AGTEST&&S.gems<60){toast('Pas assez de gemmes');return true}if(!AGTEST)S.gems-=60;f.eb++;f.e+=8;sv();try{render()}catch(e){}fgDraw();return true}
+   case 'fgbuy':{if(f.eb>=3)return true;if(!AGTEST&&S.gems<40){toast('Pas assez de gemmes');return true}if(!AGTEST)S.gems-=40;f.eb++;f.e+=8;sv();try{render()}catch(e){}fgDraw();return true}
    case 'fgtest':f.e=FGMAX;f.t=Date.now();sv();fgDraw();return true;
   }
   return false};
@@ -33043,6 +33043,78 @@ window.addEventListener('click',function(e){try{var t=e.target.closest&&e.target
   var it=M.pool[o.i];if((S.lbt|0)<it.p){toast('Il te manque des tickets du Labyrinthe');return}S.lbt-=it.p;o.s=1;it.f();try{save()}catch(_){}try{toast('Acheté : '+it.n)}catch(_){}
   var box=t.closest('.lm369');if(box){var d=document.createElement('div');d.innerHTML=M.html(r);box.parentNode.replaceChild(d.firstChild,box)}}catch(_){}},true);
 }catch(e){try{console.error('e369',e)}catch(_){}}})();
+/* e370 (10 déc, Jordan 9 h 52 à 10 h 00) : SOUS-STATS de combat, une par stat de base.
+   ATTAQUE → coup CRITIQUE (dégâts ×1,5) · DÉFENSE → BLOCAGE (le coup passe mais à 45 %) · VITESSE → ESQUIVE (le coup est évité)
+   · POINTS DE VIE → RÉGÉNÉRATION (soin à chaque action). Plus les DÉGÂTS D'ULTIME.
+   (1) Kits de base, selon le rôle : critique Assassin +10 %, Distance +8 %, Mêlée +5 %, autres +2 % (en plus des 10 % de tous) ;
+       blocage Tank 15 %, Mêlée 8 %, Soutien 5 %, autres 3 % ; esquive Assassin 8 %, Distance 5 %, autres 2 % ; régénération Tank et
+       Soutien 1,2 % des PV par action, autres 0,5 %. Kits particuliers : Iris +12 % d'esquive et +4 % à l'équipe, Atalante +12 %,
+       Icare +10 %, Orphée +3 % à l'équipe.
+   (2) Équipement : la stat bonus de chaque palier de 10 peut être n'importe quelle stat ou sous-stat (PV, ATQ, DÉF +3 %, Vitesse +2,
+       critique +2 %, blocage +2 %, esquive +1,5 %, régénération +0,3 %, dégâts d'ultime +2 %).
+   (3) Fiche du héros : chaque tuile affiche la valeur « avec la sous-stat » (ATQ × critique, DÉF ÷ blocage, VIT × esquive, PV × régénération)
+       et sa sous-stat dessous ; toucher une tuile détaille le calcul.
+   (4) Plus de matériaux d'amélioration : donjons 3 éclats de forge par étage (au lieu de 1), courrier du jour +5 éclats, enclumes : 2 par
+       semaine (quêtes) et 2 par jour au Marché. Pioches : 8 pour 40 gemmes (5 la pioche). Tickets du Labyrinthe en vente au Marché
+       (40 gemmes, 3 par jour) : tout s'achète quelque part.
+   Plafonds : esquive 35 %, blocage 50 %, critique 60 %, régénération 3 %. Réglages : window.__dg370. */
+(function(){try{
+var D=window.__dg370={on:1,cap:{dg:.35,blk:.5,crit:.5,rg:.03,ult:1},bk:.45,cm:1.5,c0:.10,
+  role:{crit:{Assassin:.10,Distance:.08,'Mêlée':.05,_:.02},blk:{Tank:.15,'Mêlée':.08,Soutien:.05,_:.03},dg:{Assassin:.08,Distance:.05,_:.02},rg:{Tank:.012,Soutien:.012,_:.005}},
+  self:{iris:{dg:.12},atalante:{dg:.12},icare:{dg:.10}},team:{iris:{dg:.04},orphee:{dg:.03}},
+  N:{ult:'Dégâts d’ultime',dg:'Esquive',crit:'Critique',blk:'Blocage',rg:'Régénération'}};
+var KS=['ult','dg','crit','blk','rg'];
+var Q=window.__eq369;
+function nm(k){return D.N[k]||(GSTL[k]&&GSTL[k][0])||k}
+function fm(k,v){return k==='spd'?'+'+v:'+'+pctTxt(v)}
+if(Q){Q.pool=[['hp',.03],['atk',.03],['def',.03],['spd',2],['ult',.02],['dg',.015],['crit',.02],['blk',.02],['rg',.003]];
+  var ic=function(k){try{if(GSTL[k])return nimg(GSTL[k][1],'sic')}catch(e){}var P={ult:'M13 2 4 14h6l-1 8 9-12h-6z',dg:'M4 12c4-6 12-6 16 0-4 6-12 6-16 0zm8-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',crit:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',blk:'M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5z',rg:'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z'};return '<svg viewBox="0 0 24 24" width="22" height="22"><path d="'+P[k]+'" fill="#2a9d55" stroke="#0f5a2c" stroke-width="1"/></svg>'};
+  Q.lines=function(g){try{if(!g.X||!g.X.length)return '';return g.X.map(function(x,i){return '<li class="bx369"><i class="ic">'+ic(x.k)+'</i><span>'+nm(x.k)+' <small>bonus du palier +'+((i+1)*10)+'</small></span><b>'+fm(x.k,x.v)+'</b></li>'}).join('')}catch(e){return ''}};
+  Q.bonus=function(g){if(!Q.on||g.lv%10!==0)return;var p=Q.pool[Math.floor(Math.random()*Q.pool.length)];(g.X||(g.X=[])).push({k:p[0],v:p[1]});try{setTimeout(function(){toast('Palier +'+g.lv+' : stat bonus '+nm(p[0])+' '+fm(p[0],p[1]))},700)}catch(e){}}}
+function z(){return{ult:0,dg:0,crit:0,blk:0,rg:0}}
+function gearX(id){var o=z();try{gearList().forEach(function(g){if(g.on===id&&g.X)g.X.forEach(function(x){if(x.k in o)o[x.k]+=x.v})})}catch(e){}return o}
+D.of=function(id,team){var o=gearX(id),r=(H[id]&&H[id].role)||'',k;
+  ['crit','blk','dg','rg'].forEach(function(k){var t=D.role[k];o[k]+=(t[r]!=null?t[r]:t._)});
+  if(D.self[id])for(k in D.self[id])o[k]+=D.self[id][k];
+  (team||[]).forEach(function(t){if(D.team[t])for(var q in D.team[t])o[q]+=D.team[t][q]});
+  KS.forEach(function(k){o[k]=Math.min(D.cap[k],o[k])});return o};
+function prep(u){if(u._g370)return u._g370;var o=z();try{if(u.side==='a'&&u.id&&H[u.id]){var team=B.units.filter(function(x){return x.side==='a'&&x.id}).map(function(x){return x.id});o=D.of(u.id,team)}}catch(e){}u._g370=o;return o}
+function say(t,tx,c){try{later(function(){fx(t,tx,c||'eff')},typeof VD==='number'?VD:0)}catch(e){try{fx(t,tx,c||'eff')}catch(_){}}}
+try{var _h=hit;hit=function(a,t,m,o){try{if(D.on&&a&&t&&B&&a.side!==t.side&&t.hp>0){var T=prep(t),A=prep(a),lk=o&&o._lk;
+    if(!lk&&T.dg>0&&Math.random()<T.dg){say(t,'Esquive');return 0}
+    if(!lk&&T.blk>0&&Math.random()<T.blk){m=m*D.bk;say(t,'Bloqué')}
+    if(A.crit>0&&Math.random()<A.crit){m=m*D.cm;say(t,'Coup critique')}
+    if(o&&o.big&&A.ult>0)m=m*(1+A.ult);
+    if(A.rg>0&&a.hp>0&&a.hp<a.max){var now=Date.now(),gap=2400/((B&&B.speed)||1);if(!a._rg370||now-a._rg370>gap){a._rg370=now;var hp=Math.round(a.max*A.rg);a.hp=Math.min(a.max,a.hp+hp);if(!B.skip)say(a,'+'+hp.toLocaleString('fr-FR'),'h')}}}}catch(e){}
+  return _h.call(this,a,t,m,o)}}catch(e){}
+/* fiche du héros : valeurs avec sous-stats, sous-ligne et détail au toucher */
+var st=document.createElement('style');st.id='e370';st.textContent=
+ '#sb300 .ss370r{display:block;margin-top:3px;color:#ffe9a8!important;font-size:11.5px!important;line-height:1.25}#sb300 .ss370r b{color:#ffe27a}'+
+ '';
+document.head.appendChild(st);
+var MAP=[['hp','rg','Points de vie','Régénération'],['atk','crit','Attaque','Critique'],['def','blk','Défense','Blocage'],['spd','dg','Vitesse','Esquive']];
+function calc(id){var s=stats(id),o=D.of(id,(S.team||[]).filter(Boolean)),cr=D.c0+o.crit;
+  return{raw:s,o:o,cr:cr,eff:{hp:s.hp*(1+10*o.rg),atk:s.atk*(1+(D.cm-1)*cr),def:s.def/(1-(1-D.bk)*o.blk),spd:s.spd*(1+o.dg)},sub:{rg:o.rg,crit:cr,blk:o.blk,dg:o.dg}}}
+D.calc=calc;
+var AB=['PV · régén. ','ATQ · crit. ','DÉF · bloc. ','VIT · esq. '];
+function deco(id){try{var L=document.querySelectorAll('#modal .fst .fht');if(L.length!==4)return;var c=calc(id);
+  MAP.forEach(function(m,i){var t=L[i],b=t.querySelector('b'),sm=t.querySelector('small');
+    if(b)b.textContent=m[0]==='spd'?Math.round(c.eff.spd):fmt(Math.round(c.eff[m[0]]));
+    if(sm){sm.textContent=AB[i]+pctTxt(c.sub[m[1]]);sm.style.textTransform='none';sm.style.letterSpacing='0'}})}catch(e){}}
+try{var _sh=showHero;showHero=function(id){var r=_sh.apply(this,arguments);deco(id);setTimeout(function(){deco(id)},60);return r}}catch(e){}
+/* la fenêtre « statistiques » existante (toucher une tuile) reçoit une ligne par sous-stat */
+setInterval(function(){try{var w=document.getElementById('sb300');if(!w||w.getAttribute('data-ss370'))return;w.setAttribute('data-ss370','1');var id=S._gh;if(!id||!H[id])return;var c=calc(id),R=w.querySelectorAll('.sb300r');
+  var why=['soin à chaque action','dégâts ×'+String(D.cm).replace('.',',')+' (dont '+pctTxt(D.c0)+' pour tous)','le coup ne fait que '+Math.round(D.bk*100)+' %','le coup est évité'];
+  MAP.forEach(function(m,i){var r=R[i];if(!r)return;var x=r.querySelector('.sb300x');if(!x)return;var d=document.createElement('small');d.className='ss370r';
+    d.innerHTML='<b>'+m[3]+' '+pctTxt(c.sub[m[1]])+'</b> : '+why[i]+' → compte comme <b>'+(m[0]==='spd'?Math.round(c.eff.spd):nf(Math.round(c.eff[m[0]])))+'</b>'+(m[0]==='atk'&&c.o.ult>0?' · ultime +'+pctTxt(c.o.ult):'');x.appendChild(d)});
+  var f=w.querySelector('.sb300f');if(f){var p=document.createElement('p');p.className='sb300f';p.innerHTML='Les <b style="color:#ffe27a">sous-stats</b> viennent du rôle du héros, de son kit et des paliers d’équipement (+10, +20…). Le chiffre de la tuile les compte déjà.';f.parentNode.insertBefore(p,f.nextSibling)}}catch(e){}},250);
+/* (4) matériaux et achats */
+try{if(window.__c360)window.__c360.dg.trn=3}catch(e){}
+try{if(window.__c360&&window.__c360.mail)window.__c360.mail.trn=5}catch(e){}
+try{var _gv=give;give=function(rw){var r=_gv.apply(this,arguments);try{if(rw&&rw.trn&&rw===((window.__c360||{}).mail))S.trn=(S.trn||0)+rw.trn}catch(e){}return r}}catch(e){}
+try{QCT.w[QCT.w.length-1].anv=2}catch(e){}
+try{SHOP.forEach(function(i){if(i&&i.rw&&i.rw.anv)i.lim=2});if(!SHOP.some(function(i){return i&&i.rw&&i.rw.lbt}))SHOP.push({t:'Ticket du Labyrinthe',cost:40,rw:{lbt:1},lim:3})}catch(e){}
+}catch(e){try{console.error('e370',e)}catch(_){}}})();
 
 
 
