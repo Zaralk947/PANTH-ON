@@ -16335,7 +16335,7 @@ var _rp=renderPrep;renderPrep=function(){
   var r=_rp.apply(this,arguments);
   try{var e=document.getElementById('prep');if(e){var t=!!(prep&&prep.opt&&prep.opt.team);e.classList.toggle('tm44',t);
     if(t){var go=e.querySelector('[data-act="pgo"]');if(go){go.setAttribute('data-act','tm44clear');go.className='btn small';go.textContent='Vider'}
-      var s=e.querySelector('.pt small');if(s)s.textContent='Mode test';
+      var s=e.querySelector('.pt small');if(s)s.textContent='Composition';
       var b=e.querySelector('.pt b');if(b)b.textContent='Mon équipe'}}}catch(x){}
   return r};
 window.addEventListener('click',function(ev){var t=ev.target.closest&&ev.target.closest('[data-act="tm44clear"]');if(!t)return;
@@ -19799,7 +19799,7 @@ document.addEventListener('click',function(e){
 
 (function(){try{
 /* e111 : menu avant combat fluide — vignettes légères (au lieu de 36 grosses images SVG) + plus de re-création de la grille à chaque tap */
-var TH={},Q=[],QS={},run=0,THM=0,FW=200,UW=200,UH=268;
+var TH={},Q=[],QS={},run=0,THM=0,FW=200,UW=480,UH=643;
 var css='.th110{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-select:none}'
 +'.mt .mi .th110{object-fit:cover}'
 +'.u .uf .th110{object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 4px 4px rgba(0,0,0,0.18))}'
@@ -31015,14 +31015,14 @@ function met(pcs){var k=pcs.fontStyle+'|'+pcs.fontWeight+'|'+pcs.fontSize+'|'+pc
 var SEL='button,[data-act],[role=tab],.cost,.qn,.avatar b,.smecl i,.smecl b,.chip,.tab';
 function bgish(cs){return cs.backgroundImage!=='none'||(cs.backgroundColor&&cs.backgroundColor!=='rgba(0, 0, 0, 0)'&&cs.backgroundColor!=='transparent')||parseFloat(cs.borderTopWidth)>0||cs.borderImageSource!=='none'}
 function xtra(e){for(var i=0;i<C.extra.length;i++){try{if(e.matches(C.extra[i][0]))return C.extra[i][1]}catch(_){}}return 0}
-function fix(e){
+function fix(e,Q){
   if(e.closest('svg,canvas,input,textarea,select,#battle .bhud'))return;
   var r=e.getBoundingClientRect();if(r.width<14||r.height<14||r.height>64||r.bottom<0||r.top>innerHeight)return;
   var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return;
   /* un seul nœud texte visible, sur une seule ligne */
   var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),n,tn=null,cnt=0;
   while(n=w.nextNode()){if(!n.nodeValue.trim())continue;cnt++;tn=n;if(cnt>1)return}
-  if(!tn)return;var holder=tn.parentElement;if(!holder)return;
+  if(!tn)return;if(Q){if(Q.has(tn))return;Q.add(tn)}var holder=tn.parentElement;if(!holder)return;
   if(holder!==e&&holder.closest('[data-act],button')!==e&&holder.parentElement!==e&&!e.contains(holder))return;
   var hcs=getComputedStyle(holder);if(hcs.display==='none')return;
   var rg=document.createRange();rg.selectNodeContents(tn);var rs=rg.getClientRects();if(rs.length!==1)return;var tr=rs[0];if(tr.height<6)return;
@@ -31037,12 +31037,11 @@ function fix(e){
   var d=inkc-bc,want=Math.round((cur-d)*2)/2;
   if(Math.abs(want)>C.max)return;
   if(Math.abs(want-cur)<C.min&&!(span&&Math.abs(want)<C.min&&cur!==0))return;
-  if(!span){if(Math.abs(want)<C.min)return;
-    if(holder===e||holder.children.length||holder.matches(SEL)){span=document.createElement('span');span.className='c308t';tn.parentNode.insertBefore(span,tn);span.appendChild(tn)}
-    else if(hcs.position==='static'&&hcs.display.indexOf('inline')===0){span=holder;span.classList.add('c308t')}
-    else{span=document.createElement('span');span.className='c308t';tn.parentNode.insertBefore(span,tn);span.appendChild(tn)}}
-  span.style.top=(Math.abs(want)<C.min?0:want)+'px';C.n++}
-function run(root){try{if(!C.on)return;var L=(root||document).querySelectorAll(SEL);for(var i=0;i<L.length;i++){try{fix(L[i])}catch(_){}}}catch(e){}}
+  if(!span&&Math.abs(want)<C.min)return;
+  var wrap=!span&&!!(holder===e||holder.children.length||holder.matches(SEL)),inl=!span&&!wrap&&hcs.position==='static'&&hcs.display.indexOf('inline')===0;
+  return function(){if(!span){if(wrap||!inl){span=document.createElement('span');span.className='c308t';tn.parentNode.insertBefore(span,tn);span.appendChild(tn)}else{span=holder;span.classList.add('c308t')}}
+  span.style.top=(Math.abs(want)<C.min?0:want)+'px';C.n++}}
+function run(root){try{if(!C.on)return;var L=(root||document).querySelectorAll(SEL),Q=new Set(),W=[];for(var i=0;i<L.length;i++){try{var f=fix(L[i],Q);if(f)W.push(f)}catch(_){}}for(var j=0;j<W.length;j++){try{W[j]()}catch(_){}}}catch(e){}}
 C.run=run;
 var pend=0,last=0;function busy(){var b=document.getElementById('battle');return b&&!b.hidden&&getComputedStyle(b).display!=='none'}
 function sch(){if(pend)return;pend=1;var wait=Math.max(120,400-(Date.now()-last));setTimeout(function(){pend=0;if(busy())return;requestAnimationFrame(function(){last=Date.now();run(document)})},wait)}
@@ -33772,14 +33771,15 @@ css+='html body main .rzn.kd.done.done.done{background:var(--j371pk) center/cont
  'html body main .rzn.kd.done.done.done::after,html body main .rzn.kl.lock.lock.lock::after{display:none!important;content:none!important}'+
  'html body main .rzn.kl.lock.lock.lock{background:var(--j371pl) center/contain no-repeat!important;border-color:transparent!important;box-shadow:0 3px 6px rgba(0,0,0,.35)!important}';
 var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,svg:1,SVG:1,TITLE:1};
+var PW381=[];function flushW381(){try{var L=PW381.splice(0);if(!L.length)return;var ws=L.map(function(p){return p.isConnected?p.offsetWidth:999});L.forEach(function(p,i){if(ws[i]<=60)p.classList.add('ck381h')})}catch(e){}}
 function fixText(n){var v=n.nodeValue;if(!v||(v.indexOf('✓')<0&&v.indexOf('✔')<0&&v.indexOf('🔒')<0))return;var p=n.parentNode;if(!p||SKIP[p.nodeName]||p.closest&&p.closest('svg'))return;
   var only=v.replace(/[\s✓✔️🔒]/g,'')==='',parts=v.split(/(✓|✔️?|🔒)/),f=document.createDocumentFragment();
   parts.forEach(function(x){if(!x)return;if(x==='🔒'){var l=document.createElement('i');l.className='lk381';l.setAttribute('aria-label','Verrouillé');f.appendChild(l)}else if(x[0]==='✓'||x[0]==='✔'){var c=document.createElement('i');c.className='ck381';c.setAttribute('aria-label','Fait');f.appendChild(c)}else f.appendChild(document.createTextNode(x))});
   p.replaceChild(f,n);
-  try{if(only&&p.childNodes.length===1&&p.firstChild.className==='ck381'&&!/^(BUTTON|BODY|MAIN)$/.test(p.nodeName)&&p.offsetWidth<=60)p.classList.add('ck381h')}catch(e){}}
+  try{if(only&&p.childNodes.length===1&&p.firstChild.className==='ck381'&&!/^(BUTTON|BODY|MAIN)$/.test(p.nodeName))PW381.push(p)}catch(e){}}
 function scan(root){try{if(!root)return;if(root.nodeType===3){fixText(root);return}if(root.nodeType!==1||SKIP[root.nodeName])return;var t=root.textContent;if(!t||(t.indexOf('✓')<0&&t.indexOf('✔')<0&&t.indexOf('🔒')<0))return;
   var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),a=[],x;while((x=w.nextNode()))a.push(x);a.forEach(fixText)}catch(e){}}
-try{new MutationObserver(function(ms){if(!C.on)return;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')scan(m.target);else for(var j=0;j<m.addedNodes.length;j++)scan(m.addedNodes[j])}}).observe(document.body,{childList:true,subtree:true,characterData:true});scan(document.body)}catch(e){}
+try{new MutationObserver(function(ms){if(!C.on)return;for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='characterData')scan(m.target);else for(var j=0;j<m.addedNodes.length;j++)scan(m.addedNodes[j])}flushW381()}).observe(document.body,{childList:true,subtree:true,characterData:true});scan(document.body);flushW381()}catch(e){}
 
 /* ================= (7) fin de combat en plein écran ================= */
 var RB='html body #battle#battle#battle .result.result.r341';
@@ -34095,6 +34095,27 @@ function same(ev){try{if(!C.on||!C.re)return;var b=ev.target&&ev.target.closest&
   if(ev.type==='pointerdown'){C.n++;var m=document.getElementById('main');try{if(m&&m.scrollTop>0)m.scrollTo({top:0,behavior:'smooth'})}catch(e){if(m)m.scrollTop=0}try{var se=document.scrollingElement;if(se&&se.scrollTop>0)se.scrollTo({top:0,behavior:'smooth'})}catch(e){}}}catch(e){}}
 ['pointerdown','mousedown','touchstart','click'].forEach(function(t){window.addEventListener(t,same,{capture:true,passive:false})});
 }catch(e){try{console.error('e385',e)}catch(_){}}})();
+/* e386 (10 déc, 19 h 31, Jordan : « refais un tour de tout le jeu … que tout soit en bonne qualité et bien mis au bon endroit »).
+   Tour complet de la version Main (73 écrans, iPhone 393 × 852) ; corrigé :
+   (1) Donjons élémentaires : la carte « Mutation de la semaine » passait 12 px sous l'en-tête fixe ; elle commence maintenant dessous ;
+   (2) journal « Histoire de Panthéon » : les 20 chapitres avaient une vignette vide ; chacun prend le décor de sa zone
+       (Troie, Crète, Enfers, Olympe ; Thermopyles : temple ; Érèbe : nuit) ;
+   Fait dans le code du jeu par mk386.py :
+   (3) écran Équipe et avant-combat : les héros sont redessinés en 480 × 643 au lieu de 200 × 268 (nets sur iPhone) ;
+   (4) écran Équipe : le petit titre « Mode test » devient « Composition ».
+   Réglages : window.__c386. */
+(function(){try{
+var C=window.__c386={on:1};
+var Z=['troie','troie','crete','crete','enfers','enfers','olympe','olympe','troie','troie','crete','crete','olympe','olympe','temple','temple','enfers','enfers','nuit','nuit'];
+function jr(){try{if(!C.on)return;var j=document.getElementById('jr16');if(!j)return;
+  [].forEach.call(j.querySelectorAll('button.jr[data-ch238]'),function(b){if(b.style.getPropertyValue('--sbg'))return;var c=+b.getAttribute('data-ch238');var k=Z[c-1];if(k)b.style.setProperty('--sbg','var(--bg-'+k+')')})}catch(e){}}
+C.jr=jr;
+try{new MutationObserver(function(ms){if(document.getElementById('jr16'))jr()}).observe(document.body,{childList:true,subtree:false})}catch(e){}
+try{var j0=null;setInterval(function(){var j=document.getElementById('jr16');if(j&&j!==j0){j0=j;try{new MutationObserver(jr).observe(j,{childList:true,subtree:true})}catch(e){}jr()}},400)}catch(e){}
+var st=document.createElement('style');st.id='e386';st.textContent=
+ 'html body main#main[data-v="tower"] .mut42{margin-top:20px!important}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e386',e)}catch(_){}}})();
 
 
 
