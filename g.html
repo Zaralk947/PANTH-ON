@@ -7701,7 +7701,7 @@ function gCell(g,act,id,n){return '<button class="gc gq'+g.r+'" style="--rc:'+GR
 function gEmpty(hid,sl){return '<button class="gc e" data-act="gslot" data-id="'+hid+'" data-n="'+sl+'" aria-label="'+GSL[sl]+' vide">'+gIcon(sl,0,1)+'<em>+</em></button>'}
 function gBonusTxt(hid){var b=gearBonus(hid),o=[];if(b.hp)o.push('PV +'+pctTxt(b.hp));if(b.atk)o.push('ATQ +'+pctTxt(b.atk));if(b.def)o.push('DEF +'+pctTxt(b.def));if(b.spd)o.push('VIT +'+b.spd);return o.length?o.join(' · '):'Aucun bonus d’équipement'}
 function gearPanel(hid){var h='<div class="eqp"><div class="eqrow">',sl;for(sl=0;sl<4;sl++){var g=gOn(hid,sl);h+=g?gCell(g,'gslot',hid,sl):gEmpty(hid,sl)}
-  return h+'</div><p class="eqs">'+gBonusTxt(hid)+'</p><p class="eqs eqset">'+gSetTxt(hid)+'</p>'+relBlock(hid)+'<div class="eqbt"><button class="btn small" data-act="gall" data-id="'+hid+'">Retirer</button><button class="btn small gold" data-act="gbest" data-id="'+hid+'">Équiper tout</button></div></div>'}
+  h+=(window.__w371?window.__w371.cell(hid):'');return h+'</div><p class="eqs">'+gBonusTxt(hid)+'</p><p class="eqs eqset">'+gSetTxt(hid)+'</p>'+(window.__w371&&window.__w371.on?'':relBlock(hid))+'<div class="eqbt"><button class="btn small" data-act="gall" data-id="'+hid+'">Retirer</button><button class="btn small gold" data-act="gbest" data-id="'+hid+'">Équiper tout</button></div></div>'}
 function gmOpen(html){var m=document.getElementById('gm');if(!m){m=document.createElement('div');m.id='gm';document.body.appendChild(m)}m.innerHTML='<div class="gsheet">'+html+'</div>';m.hidden=false}
 function gmClose(){var m=document.getElementById('gm');if(m){m.hidden=true;m.innerHTML=''}}
 function gHeroRefresh(){var m=$('#modal');if(m&&!m.hidden&&m.classList.contains('full')&&S._gh&&H[S._gh]){var p=m.querySelector('.fpanel'),st=p?p.scrollTop:0;showHero(S._gh);var q=m.querySelector('.fpanel');if(q)q.scrollTop=st}}
@@ -11260,7 +11260,7 @@ new MutationObserver(function(){norm(rv)}).observe(rv,{childList:true,subtree:tr
       {k:'exp',n:'EXP',i:EXPI,v:S.exp||0,src:'Combats, balayage, coffres, récolte hors ligne.',use:'Monter les héros de niveau.'},
       {k:'stone',n:'Pierres de dépassement',i:STNI,v:S.stone||0,src:'Surtout dans les boutiques : Marché, Boutiques de portail, Comptoir du Kolizeum, Autel de l’Abîme, événements. Un peu dans l’Histoire (gros boss), les Donjons élémentaires et les derniers coffres des quêtes de la semaine et du mois.',use:'Dépasser le palier de 25 niveaux d’un héros.'},{k:'stl',n:'Pierres de dépassement Lumière',i:(window.STLI300||STNI),v:S.stl||0,src:'Marché (cher, 1 par jour) et Pass Panthéon (gratuit, Premium, Double) seulement.',use:'Dépasser le palier de 25 niveaux de Panthéon : lui seul en a besoin.'},{k:'egt',n:'Parchemins d’invocation d’équipement',i:(window.EGTI300||''),v:S.egt||0,src:'Coffres des quêtes et des chemins.',use:'Une invocation d’équipement ×1 gratuite (Invocation d’équipement).'},
       {k:'trn',n:'Éclats de forge',i:TRNI,v:S.trn||0,src:'Combats, coffres, quêtes, démontage de pièces, Boutiques de portail.',use:'Améliorer l’équipement de +1 à +20 (chaque essai peut échouer).'},
-      {k:'ham',n:'Marteaux d’Héphaïstos',i:HAMI,v:S.ham||0,src:'Coffres, quêtes de la semaine et du mois, Boutiques de portail.',use:'Faire monter une pièce d’équipement de +1 niveau, réussite garantie et sans éclats ni pièces.'},
+      {k:'ham',n:'Marteaux d’Héphaïstos',i:HAMI,v:S.ham||0,src:'Coffres, quêtes de la semaine et du mois, Boutiques de portail.',use:'Faire monter une pièce d’équipement de +1 niveau, réussite garantie et sans éclats ni pièces.'},{k:'anv',n:'Enclumes',i:(window.__i371||{}).anv||'',v:S.anv|0,src:'Donjons élémentaires (tous les 10 étages), quêtes de la semaine et du mois, Marché, marchand du Labyrinthe.',use:'Faire passer une pièce d’équipement au-delà de +10, +20, +30 et +40.'},{k:'pio',n:'Pioches',i:(window.__i371||{}).pio||'',v:(S.ag&&S.ag.fg&&S.ag.fg.e)|0,src:'Courrier du jour, bonus de connexion, petits coffres, Roue, Oracle, Épreuve du jour, Périple ; en vente dans la Forge d’Héphaïstos.',use:'Créer un minerai ou une braise dans la Forge d’Héphaïstos (Agora).'},{k:'lbt',n:'Tickets du Labyrinthe',i:(window.__i371||{}).lbt||'',v:S.lbt|0,src:'Courrier du jour, Épreuve du jour, Roue, Périple, quêtes de la semaine, Marché.',use:'Acheter les trésors du marchand dans le Labyrinthe.'},{k:'krf',n:'Jetons d’actualisation',i:(window.__i371||{}).krf||'',v:S.krf|0,src:'Quêtes de la semaine et du mois, Marché, marchand du Labyrinthe.',use:'Faire venir 5 nouveaux adversaires au Kolizeum.'},
       {k:'ecl',n:'Éclairs d’invocation',i:ECLI,v:S.ecl||0,src:'Quêtes, calendrier, Boutique, événements, Boutiques de portail.',use:'Invoquer des héros (utilisés avant les gemmes).'},
       {k:'tk',n:'Ordres de balayage',i:TKI,v:S.tk||0,src:'6 par jour, 1 toutes les 4 h hors ligne, quêtes, calendrier.',use:'Balayer sans combattre un niveau réussi en 3 étoiles.'}];
     MKS.forEach(function(m,k){var mt=matBy(m);r.push({k:'m'+m,n:mt.n,i:MATI[m],v:(S.mat&&S.mat[m])||0,shop:k,src:'Combats du portail '+PNN[k]+', coffres, balayage, quêtes.',use:'Acheter dans la Boutique '+PNS[k]+' : essences, éclats de forge, marteaux, fragments, équipement, coffres.'})});
@@ -11697,7 +11697,7 @@ function kOpp(o){var L=kRiv(),rv=L.filter(function(x){return x.i===o.i})[0],j=L.
   return{n:rv?rv.n:'Rival',rank:j+1,p:rv?rv.p:0,ids:ids,foes:foes,pw:pw,ra:ra,lead:lead,el:el,st:ra>1.02?2:ra<.98?0:1}}
 function kPts(st){return st===2?30:20}
 /* icônes */
-var KTI='<svg class="cur" viewBox="0 0 48 48" aria-label="Ticket"><path d="M5 14h38v7a3.5 3.5 0 0 0 0 7v6H5v-6a3.5 3.5 0 0 0 0-7z" fill="#ffd96a" stroke="#bf7505" stroke-width="2.6" stroke-linejoin="round"/><path d="M31 15v18" stroke="#bf7505" stroke-width="2.2" stroke-dasharray="2.6 2.6"/><path d="M15 24l3 2 5-6" fill="none" stroke="#dd6060" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var KTI='<i class="cur ic371 i371kt" role="img" aria-label="Ticket du Kolizeum"></i>';
 function kColi(){var a='',i,x;
   for(i=0;i<5;i++){x=8+i*7.4;a+='<path d="M'+x+' 38v-5.5a3.7 3.7 0 0 1 7.4 0V38z" fill="#af582a"/>';if(i<4)a+='';}
   var t='';for(i=0;i<6;i++){x=7+i*6.2;t+='<path d="M'+x+' 27.5v-4a2.6 2.6 0 0 1 5.2 0v4z" fill="#af582a"/>'}
@@ -23410,7 +23410,7 @@ function setInfo(g){var h='<div class="eq172i"><h4>Bonus de set</h4><ul>';
   try{if(g.on&&H[g.on]){var t=gSetTxt(g.on),on=/actif/.test(t);h+='<li class="'+(on?'ok':'')+'"><b>'+H[g.on].n+'</b> : '+t.replace(/<[^>]+>/g,'')+'</li><li>Total de son équipement : '+gBonusTxt(g.on)+'</li>'}
     else h+='<li>Cette pièce n’est portée par personne.</li>'}catch(e){}
   h+='<li><b>Set classique</b> : 4 pièces de la <b>même couleur</b> sur un héros donnent un bonus de PV, ATQ et DEF. Plus la couleur est rare, plus le bonus est fort.</li>'+
-     '<li><b>Set élémentaire</b> : à part, un par élément. Il s’améliore avec les essences et sert à tous les héros de cet élément.</li>'+
+     
      '<li><b>Où en trouver</b> : combats et Raid de l’Histoire et butin AFK (qualité modeste), boss des portails, coffres, boutiques de portail et invocation d’équipement.</li></ul></div>';
   return h}
 if(typeof gearSheet==='function'){var _gs=gearSheet;gearSheet=function(gid){var r=_gs.apply(this,arguments);try{var g=gById(gid),sh=document.querySelector('#gm .gsheet');
@@ -32133,7 +32133,7 @@ window.__t340=function(w){try{return C.no.indexOf(+w)>=0?0:C.tss}catch(e){return
    Images : out341.json (cut341.py). Réglages : window.__c341. */
 (function(){try{
 var J={"ssbg": "a/x_bf00828cb8fe71.webp", "ssic": "a/x_d271565e64cda6.webp", "ssc0": "a/x_71e4cef845deaa.webp", "ssc1": "a/x_dc24fb8d796d37.webp", "ssc2": "a/x_dcae0bdf3ecd15.webp", "enban": "a/x_dc946724fd332f.webp", "enic": "a/x_d7bd05718f5a92.webp", "ensc": "a/x_558e9a7e1f4dfc.webp", "v0": "a/x_f102ed22e57cc9.webp", "v1": "a/x_24904dc8c252c7.webp", "v2": "a/x_01b183db9bcc3c.webp", "v3": "a/x_285bdcdc8665c5.webp", "d0": "a/x_2060d66d59f58b.webp", "d1": "a/x_0768e64100d4c0.webp", "d2": "a/x_e6d74599eed93e.webp", "bgv": "a/x_1f567965ae151a.webp", "bgd": "a/x_99483442a5bf26.webp"};
-var C=window.__c341={on:1,res:1,ss:1,en:1};
+var C=window.__c341={on:1,res:1,ss:1,en:1};C.J=J;
 var P='html body #battle#battle#battle ';
 var st=document.createElement('style');st.id='e341';st.textContent=
  P+'.result.r341 h2{display:none!important}'+
@@ -32951,7 +32951,7 @@ C.tick=tick;setInterval(tick,2500);
    Réglages : window.__kr368. */
 (function(){try{
 var C=window.__kr368={on:1,base:25,shop:120,w:1,m:2};
-var IC='<svg viewBox="0 0 24 24" width="15" height="15" style="vertical-align:-2px;margin-right:2px" aria-label="Jeton d’actualisation"><path d="M12 4a8 8 0 0 1 7.4 5H16l5 4 1-6-2.1 1.3A9.9 9.9 0 0 0 12 2 10 10 0 0 0 2.5 9l2 .6A8 8 0 0 1 12 4zm0 16a8 8 0 0 1-7.4-5H8l-5-4-1 6 2.1-1.3A9.9 9.9 0 0 0 12 22a10 10 0 0 0 9.5-7l-2-.6A8 8 0 0 1 12 20z" fill="#ffd76a" stroke="#7a4a05" stroke-width=".8"/></svg>';
+var IC='<i class="ic371 i371krf" role="img" aria-label="Jeton d’actualisation"></i>';
 function st(K){var t=today();if(!K.rn||K.rn.d!==t)K.rn={d:t,n:0};return K.rn}
 C.cost=function(K){return C.base*Math.pow(2,st(K).n)};
 C.lab=function(K){try{if(K.rf!==today())return 'gratuit';if((S.krf|0)>0)return IC+'1 jeton (tu en as '+(S.krf|0)+')';return GEM+C.cost(K)}catch(e){return ''}};
@@ -32982,8 +32982,8 @@ var s2=document.createElement('style');s2.id='e368';s2.textContent='#ag.ag-fg .f
    Réglages : window.__eq369, window.__lm369. */
 (function(){try{
 var Q=window.__eq369={on:1,pool:[['hp',.03],['atk',.03],['def',.03],['spd',2]],shop:250};
-var ANV='<svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px;margin-right:2px" aria-label="Enclume"><path d="M3 7h13c2 0 4 1 5 3h-6c0 2-1 3-2 4v2h3v3H5v-3h3v-2c-2-1-4-3-5-7z" fill="#e8b64a" stroke="#6a3d05" stroke-width="1"/></svg>';
-var LBT='<svg viewBox="0 0 24 24" width="16" height="16" style="vertical-align:-3px;margin-right:2px" aria-label="Ticket du Labyrinthe"><rect x="3" y="5" width="18" height="14" rx="2.5" fill="#c98a3a" stroke="#5a3206" stroke-width="1"/><path d="M8 9h8v6h-5v-3h2" fill="none" stroke="#fff1c8" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var ANV='<i class="ic371 i371anv" role="img" aria-label="Enclume"></i>';
+var LBT='<i class="ic371 i371lbt" role="img" aria-label="Ticket du Labyrinthe"></i>';
 Q.ANV=ANV;Q.LBT=LBT;
 Q.gate=function(g){return !!(Q.on&&g&&g.lv>0&&g.lv<GMAXLV&&g.lv%10===0)};
 Q.bonus=function(g){if(!Q.on||g.lv%10!==0)return;var p=Q.pool[Math.floor(Math.random()*Q.pool.length)];(g.X||(g.X=[])).push({k:p[0],v:p[1]});try{setTimeout(function(){toast('Palier +'+g.lv+' : stat bonus '+GSTL[p[0]][0]+' '+fmt1(p))},700)}catch(e){}};
@@ -33115,6 +33115,154 @@ try{var _gv=give;give=function(rw){var r=_gv.apply(this,arguments);try{if(rw&&rw
 try{QCT.w[QCT.w.length-1].anv=2}catch(e){}
 try{SHOP.forEach(function(i){if(i&&i.rw&&i.rw.anv)i.lim=2});if(!SHOP.some(function(i){return i&&i.rw&&i.rw.lbt}))SHOP.push({t:'Ticket du Labyrinthe',cost:40,rw:{lbt:1},lim:3})}catch(e){}
 }catch(e){try{console.error('e370',e)}catch(_){}}})();
+/* e371 (10 déc, Jordan 10 h 28 : 6 planches d'images, « vérifie bien que pour les victoires ce soit mis partout », armes, fiche d'amélioration) :
+   (1) ARMES : 5e case d'équipement, à droite des 4 pièces. Épée (Tank, Mêlée, Assassin), arc (Distance, Soutien, Contrôle), trident
+       (tout le monde, seulement en Or, Rouge et Blanc). Mêmes raretés et mêmes améliorations que les pièces. Stat principale ATQ, plus une
+       sous-stat propre : épée = critique, arc = dégâts d'ultime, trident = les deux. Les 4 pièces gardent leur set de couleur ; l'arme n'en fait pas partie.
+       Où : 8 % des pièces qui tombent sont des armes (combats, coffres, invocation d'équipement…), Marché (1 par jour, 350 gemmes),
+       marchand du Labyrinthe (8 tickets). Cadeau unique : 1 épée + 1 arc.
+   (2) SET ÉLÉMENTAIRE retiré « pour l'instant » : plus de bonus, plus de ligne sur la fiche du héros ni dans le sac (les essences restent en stock).
+   (3) FICHE D'AMÉLIORATION illustrée (panneau, lignes de stat, jauge à 5 enclumes, bouton, croix).
+   (4) Images des objets : enclume, pioche, ticket du Labyrinthe, jeton d'actualisation, ticket du Kolizeum ; entrées dans le Sac.
+   (5) Pastille verte « fait » : missions du Pass, défis de la Forge des dieux, adversaires battus et paliers du Kolizeum.
+   (6) Boss mondial : classement du serveur illustré (titre, jauge, podium or / argent / bronze, ligne « moi »), titre « Victoire » sur l'écran de fin.
+   (7) Marchand du Labyrinthe : décor peint.
+   Images : out371.json (cut371.py). Réglages : window.__w371, window.__c371. */
+(function(){try{
+var J={"wt": "a/x_6f0611226c8dea.webp", "wg": "a/x_3762a1b2fc7c43.webp", "w1": "a/x_2a4a96a7fec0b6.webp", "w2": "a/x_98e9bf76a95674.webp", "w3": "a/x_4d4dde0982a142.webp", "wn": "a/x_0fc20da1decb92.webp", "wm": "a/x_8aa7cbfbd85df5.webp", "gp": "a/x_776cb365735d13.webp", "gl": "a/x_5bc385c8dda255.webp", "gb": "a/x_e955b103a730c0.webp", "gj": "a/x_38ad7ed9ca6d47.webp", "gu": "a/x_2544b6d8fa99d8.webp", "gx": "a/x_d845d1b1df5713.webp", "pk": "a/x_5f98c26b748be1.webp", "pc": "a/x_11450079721da5.webp", "pl": "a/x_07251acd844cd5.webp", "anv": "a/x_1b046a937fc566.webp", "krf": "a/x_8a4bb55f9f7520.webp", "pio": "a/x_e1d0d97d833071.webp", "lbt": "a/x_9d981fc9616d3f.webp", "mch": "a/x_2e6c965e779b86.webp", "ep0": "a/x_c1ba61b1bd4879.webp", "ep1": "a/x_c307bb24cb24d3.webp", "ep2": "a/x_4ce74cb1b1a0ab.webp", "ep3": "a/x_c0f0fd055b56a3.webp", "ep4": "a/x_0f6f99338fb874.webp", "ep5": "a/x_b6393f3f3c2d02.webp", "ar0": "a/x_a442db91be6869.webp", "ar1": "a/x_7168cd4ce270d9.webp", "ar2": "a/x_710cbe759b44c5.webp", "ar3": "a/x_af80e3e57e1c9b.webp", "ar4": "a/x_bd9dc6b88638bd.webp", "ar5": "a/x_0eb97aebe7e78c.webp", "tr0": "a/x_63d73b1a3315b7.webp", "tr1": "a/x_f9c6bee3b5ee73.webp", "tr2": "a/x_0ab2235ca498bc.webp", "tr3": "a/x_9078487227e602.webp", "tr4": "a/x_3e7b7d63052e92.webp", "tr5": "a/x_93cf0f2698a83a.webp"};
+var C=window.__c371={on:1};
+var K=['anv','krf','pio','lbt','kt','pk','pc','pl','wt','wg','w1','w2','w3','wn','wm','gp','gl','gb','gj','gu','gx','mch'],k,i;
+['ep','ar','tr'].forEach(function(n){for(var r=0;r<6;r++)K.push(n+r)});
+var root=':root{'+K.map(function(k){return '--j371'+k+':url('+J[k]+')'}).join(';')+'}';
+var I=window.__i371={};
+function ic(k,lab){return '<i class="ic371 i371'+k+'" role="img" aria-label="'+lab+'"></i>'}
+I.anv=ic('anv','Enclume');I.lbt=ic('lbt','Ticket du Labyrinthe');I.krf=ic('krf','Jeton d’actualisation');I.pio=ic('pio','Pioche');I.kt=ic('kt','Ticket du Kolizeum');
+
+/* ================= (1) armes ================= */
+var W=window.__w371={on:1,rate:.08,tri:.25,shop:350,lab:8,
+ crit:[.02,.03,.04,.05,.065,.08],ult:[.03,.045,.06,.08,.10,.13],
+ T:['Épée','Arc','Trident'],F:['ep','ar','tr'],
+ N:[['Glaive de bronze','Xiphos d’hoplite','Lame d’améthyste','Épée de Thésée','Lame d’Arès','Épée ailée de Zeus'],
+    ['Arc de berger','Arc crétois','Arc des Amazones','Arc d’Apollon','Arc d’Héraclès','Arc ailé d’Artémis'],
+    ['Trident de pêcheur','Trident de Triton','Trident de Nérée','Trident de Thétis','Trident d’Amphitrite','Trident de Poséidon']]};
+function melee(hid){var r=(H[hid]&&H[hid].role)||'';return r==='Tank'||r==='Mêlée'||r==='Assassin'}
+W.can=function(g,hid){try{if(!g||g.s!==4)return true;if((g.m|0)===2)return true;return (g.m|0)===0?melee(hid):!melee(hid)}catch(e){return true}};
+W.who=function(t){return t===2?'Tous les héros peuvent le manier.':t===0?'Pour les héros Tank, Mêlée et Assassin.':'Pour les héros Distance, Soutien et Contrôle.'};
+try{GSL[4]='Arme';GMAIN[4]='atk';GMC[4]=3}catch(e){}
+try{var _ng=newGear;newGear=function(sl,r,el){var g=_ng.apply(this,arguments);try{if(sl===4){var t=W._t;W._t=null;if(t==null)t=(r>=3&&Math.random()<W.tri)?2:(Math.random()<.5?0:1);g.m=t;g.X=[];
+  if(t!==1)g.X.push({k:'crit',v:W.crit[r],w:1});if(t!==0)g.X.push({k:'ult',v:W.ult[r],w:1})}}catch(e){}return g}}catch(e){}
+W.make=function(r,t){W._t=t;var g=newGear(4,r);W._t=null;return g};
+W.add=function(r,t){var g=W.make(r,t);return (window.gAddForce288||gAdd)(g)};
+try{var _sp=slotPick;slotPick=function(){if(W.on&&Math.random()<W.rate)return 4;return _sp.apply(this,arguments)}}catch(e){}
+try{var _gn=gName;gName=function(g){return g&&g.s===4?W.N[g.m|0][g.r]:_gn.apply(this,arguments)}}catch(e){}
+W.ico=function(t,r,cl){return '<i class="wi371'+(cl?' '+cl:'')+'" style="background-image:var(--j371'+W.F[t]+r+')"></i>'};
+try{var _gi=gIco;gIco=function(g){return g&&g.s===4?W.ico(g.m|0,g.r):_gi.apply(this,arguments)}}catch(e){}
+W.cell=function(hid){try{if(!W.on)return '';var g=gOn(hid,4);if(g)return gCell(g,'gslot',hid,4);
+  return '<button class="gc e we371" data-act="gslot" data-id="'+hid+'" data-n="4" aria-label="Arme vide">'+W.ico(melee(hid)?0:1,0,'gh')+'<em>+</em></button>'}catch(e){return ''}};
+try{var _gp=gearPicker;gearPicker=function(hid,sl){if(sl!==4)return _gp.apply(this,arguments);S._gh=hid;
+  var a=gearList().filter(function(g){return g.s===4&&g.on!==hid&&W.can(g,hid)}).sort(gSort);
+  var h='<button class="gx" data-act="gclose" aria-label="Fermer">×</button><h3 class="gtt">Arme · '+H[hid].n+'</h3><p class="gnote">'+(melee(hid)?'Ce héros manie l’épée ou le trident.':'Ce héros manie l’arc ou le trident.')+'</p>';
+  if(!a.length)h+='<p class="gnote">Aucune arme disponible. On en trouve parfois à la place d’une pièce d’équipement (combats, coffres, invocation), au Marché et chez le marchand du Labyrinthe.</p>';
+  else h+='<div class="glist">'+a.map(function(g){return '<button class="grw2" data-act="gequip" data-id="'+g.id+'"><span class="gc gq'+g.r+'" style="--rc:'+GRC[g.r]+'">'+gIco(g)+'<b class="gl">+'+g.lv+'</b></span><span class="gm2"><b>'+gName(g)+'</b><small>'+gSum(g)+(g.on&&H[g.on]?' · sur '+H[g.on].n:'')+'</small></span></button>'}).join('')+'</div>';
+  gmOpen(h+'<button class="btn small" data-act="gclose">Fermer</button>')}}catch(e){}
+try{var _gt=gearTo;gearTo=function(gid){var g=gById(gid);if(!g||g.s!==4)return _gt.apply(this,arguments);var ids=owned().filter(function(id){return W.can(g,id)}).sort(function(a,b){return power(b)-power(a)});
+  gmOpen('<button class="gx" data-act="gclose" aria-label="Fermer">×</button><h3 class="gtt">Équiper '+gName(g)+' sur…</h3><p class="gnote">'+W.who(g.m|0)+'</p>'+(ids.length?'<div class="grid">'+ids.map(function(id){return card(id,{act:'gtohero'})}).join('')+'</div>':'<p class="gnote">Aucun de tes héros ne peut manier cette arme.</p>'))}}catch(e){}
+try{var _gb=gBest;gBest=function(hid){var n=_gb.apply(this,arguments);try{if(W.on){var cur=gOn(hid,4),best=cur;gearList().forEach(function(g){if(g.s===4&&(!g.on||g.on===hid)&&W.can(g,hid)&&(!best||gSort(g,best)<0))best=g});if(best&&best!==cur){gEquip(best,hid);n++}}}catch(e){}return n}}catch(e){}
+/* lignes de sous-stat : celles de l'arme d'abord, puis les bonus de palier */
+try{var Q=window.__eq369,D=window.__dg370;if(Q){var icS=function(k){try{if(GSTL[k])return nimg(GSTL[k][1],'sic')}catch(e){}var P={ult:'M13 2 4 14h6l-1 8 9-12h-6z',dg:'M4 12c4-6 12-6 16 0-4 6-12 6-16 0zm8-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',crit:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',blk:'M12 2l8 3v6c0 5-3 9-8 11-5-2-8-6-8-11V5z',rg:'M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z'};return '<svg viewBox="0 0 24 24" width="22" height="22"><path d="'+P[k]+'" fill="#2a9d55" stroke="#0f5a2c" stroke-width="1"/></svg>'};
+  var nm=function(k){return (D&&D.N[k])||(GSTL[k]&&GSTL[k][0])||k},fm=function(k,v){return k==='spd'?'+'+v:'+'+pctTxt(v)};
+  Q.lines=function(g){try{if(!g.X||!g.X.length)return '';var n=0;return g.X.map(function(x){if(!x.w)n++;return '<li class="bx369'+(x.w?' wx371':'')+'"><i class="ic">'+icS(x.k)+'</i><span>'+nm(x.k)+' <small>'+(x.w?'propre à l’arme':'bonus du palier +'+(n*10))+'</small></span><b>'+fm(x.k,x.v)+'</b></li>'}).join('')}catch(e){return ''}}}}catch(e){}
+/* (2) set élémentaire retiré */
+try{relBonus=function(){return{hp:0,atk:0,def:0,spd:0}}}catch(e){}
+/* l'arme comme récompense et comme achat */
+function rollR(){try{return Math.max(1,gRoll(Math.max(10,Math.floor((bestD()-1)/10)*10),2))}catch(e){return 1}}
+try{var _gv=give;give=function(rw){var r=_gv.apply(this,arguments);try{if(rw&&rw.wpn){for(var n=0;n<rw.wpn;n++){var d=W.add(rollR());W.last=d.g}}}catch(e){}return r}}catch(e){}
+try{var _rt=rwTxt;rwTxt=function(rw){var h=_rt.apply(this,arguments);try{if(rw&&rw.wpn)h='<span class="cost" title="Arme">'+W.ico(0,3,'ic371')+rw.wpn+'</span> '+h}catch(e){}return h}}catch(e){}
+try{if(!SHOP.some(function(i){return i&&i.rw&&i.rw.wpn}))SHOP.push({t:'Arme au hasard (épée, arc ou trident)',cost:W.shop,rw:{wpn:1},lim:1})}catch(e){}
+try{var M=window.__lm369;if(M&&!M.pool.some(function(o){return o.wp}))M.pool.push({n:'Arme rare',p:W.lab,w:2,wp:1,f:function(){W.add(Math.random()<.25?3:2)}})}catch(e){}
+/* cadeau unique : 1 épée + 1 arc (rareté selon l'ancien set élémentaire) */
+function gift(){try{if(typeof S==='undefined'||!S||!S.heroes||S.w371g)return;if(typeof B!=='undefined'&&B&&!B.over)return;var t=0;try{ELK.forEach(function(e){t=Math.max(t,relR(e))})}catch(e){}
+  var has=0;try{ELK.forEach(function(e){if(S.rel&&(S.rel[e]|0)>0)has=1})}catch(e){}var r=(S.stage|0)<10&&!has?0:[1,2,3,4][t];
+  S.w371g=1;W.add(r,0);W.add(r,1);try{save()}catch(e){}try{if(!window.BOT)setTimeout(function(){toast('Nouveau : les armes. 1 épée et 1 arc t’attendent dans la fiche de tes héros')},1800)}catch(e){}}catch(e){}}
+setInterval(gift,3100);
+
+/* ================= (3) fiche d'amélioration ================= */
+var KN=[[0,8],[10,13.1],[20,32],[30,50.8],[40,69.7],[50,88.6]];
+function gx(lv){for(var i=1;i<KN.length;i++)if(lv<=KN[i][0]){var a=KN[i-1],b=KN[i];return a[1]+(b[1]-a[1])*(lv-a[0])/(b[0]-a[0])}return 92}
+function deco(){try{var sh=document.querySelector('#gm .gsheet');if(!sh)return;var bar=sh.querySelector('.gbar'),g=gById(S._gg);
+  if(bar&&!bar._d371&&g){bar._d371=1;bar.classList.add('gb371');var f=bar.querySelector(':scope>i');if(f){f.style.width=Math.max(0,gx(g.lv)-8)+'%'}
+    var h='';for(var i=1;i<=5;i++)h+='<em style="left:'+KN[i][1]+'%" class="'+(g.lv>=i*10?'on':'')+'">+'+(i*10)+'</em>';bar.insertAdjacentHTML('beforeend',h)}
+  if(g&&g.s===4){[].forEach.call(sh.querySelectorAll('p.gnote'),function(p){if(/set /.test(p.textContent)&&/même rareté/.test(p.textContent))p.innerHTML='<b>'+W.T[g.m|0]+'</b> · '+W.who(g.m|0)+' L’arme ne compte pas dans le set de couleur.'})}}catch(e){}}
+try{var _gs=gearSheet;gearSheet=function(){var r=_gs.apply(this,arguments);deco();setTimeout(deco,40);return r}}catch(e){}
+
+/* ================= (6) Boss mondial : titre « Victoire » sur l'écran de fin ================= */
+function wbTick(){try{var bt=document.getElementById('battle');if(!bt||bt.hidden)return;var r=bt.querySelector('.result');if(!r||r._w371)return;r._w371=1;
+  if(r.querySelector('.t341'))return;var h=[].filter.call(r.querySelectorAll('h2'),function(x){return /^Boss mondial\s*$/.test(x.textContent||'')})[0];if(!h)return;
+  var src=((window.__c341||{}).J||{}).v1;if(!src)return;var d=document.createElement('div');d.className='t341 tw371';d.innerHTML='<img alt="Victoire" src="'+src+'">';r.insertBefore(d,r.firstChild)}catch(e){}}
+setInterval(wbTick,220);
+
+/* ================= styles ================= */
+var st=document.createElement('style');st.id='e371';st.textContent=root+
+ /* objets */
+ '.ic371{display:inline-block;flex:none;width:1.5em;height:1.5em;vertical-align:-.4em;margin-right:2px;background:center/contain no-repeat}'+
+ '.i371anv{background-image:var(--j371anv)}.i371krf{background-image:var(--j371krf)}.i371pio{background-image:var(--j371pio)}.i371lbt{background-image:var(--j371lbt)}.i371kt{background-image:var(--j371kt)}'+
+ '.cur.ic371{width:1.25em;height:1.25em;vertical-align:-.28em}'+
+ '.fg-en::before{content:"";align-self:center;width:26px;height:26px;margin-right:4px;background:var(--j371pio) center/contain no-repeat}'+
+ /* armes */
+ '.gc .wi371,.gi .wi371{display:block;width:88%;height:88%;background:center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}'+
+ '.gc.e .wi371.gh{opacity:.32;filter:grayscale(1)}.wi371.ic371{display:inline-block;width:1.5em;height:1.5em}'+
+ '.eqrow .gc[data-n="4"] .fhcap:empty::after{content:"Arme"}'+
+ '.grel4,.grelt{display:none!important}'+
+ /*CSS371<*/
+ /* fiche du héros : 5 cases sur toute la largeur, boutons dessous */
+ 'html body #modal .sheet.fs.hs185 .eqp.eqp{grid-template-columns:minmax(0,1fr) 84px!important;gap:5px 6px!important}'+
+ 'html body #modal .sheet.fs .eqp .eqrow.eqrow{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important}'+
+ 'html body #modal .sheet.fs.hs185 .eqp>.eqbt .btn{font-size:10px!important}'+
+ /* (3) fiche d'amélioration */
+ '#gm .gsheet{background:none!important;border-style:solid!important;border-color:transparent!important;border-width:58px 33px 40px 33px!important;border-image:var(--j371gp) 150 86 100 86 fill/58px 33px 40px 33px stretch!important;border-radius:0!important;box-shadow:none!important;padding:0 1px 4px!important;color:#4a2a10!important;max-width:392px!important;scrollbar-width:none}'+
+ '#gm .gsheet .gx{right:-4px!important;top:0!important;width:40px!important;height:34px!important;background:var(--j371gx) center/contain no-repeat!important;border:0!important;box-shadow:none!important;color:transparent!important;font-size:0!important;border-radius:0!important}'+
+ '#gm .gsheet .gt small{color:#8a6a3a!important}#gm .gsheet .gt h3{color:color-mix(in srgb,var(--rc) 32%,#3a2208)!important}#gm .gsheet .glv{color:#7a3f06!important}#gm .gsheet .glv i{color:#9a7b4c!important}#gm .gsheet .gtt{color:#5a2e08!important;margin:4px 40px 8px 12px!important}#gm .gsheet .grw2{background:rgba(255,252,240,.72)!important;border-color:#d8b56e!important;box-shadow:none!important}#gm .gsheet .grw2 .gm2 b{color:#5a2e08!important}#gm .gsheet .grw2 .gm2 small{color:#8a6a3a!important}'+
+ '#gm .gsheet .gnote{color:#6b4a22!important}#gm .gsheet .gnote b{color:#7a3f06}'+
+ '#gm .gsheet .gup{background:rgba(255,252,240,.5)!important;border:1.5px solid #d8b56e!important;box-shadow:none!important}#gm .gsheet .gch span{color:#5a2e08!important}#gm .gsheet .gch b{color:#7a3f06!important}#gm .gsheet .gcb{background:#e4d2ac!important}'+
+ '#gm .gsheet .gln{gap:5px!important}'+
+ '#gm .gsheet .gln li{background:var(--j371gl) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:44px;padding:5px 8.5% 5px 3.6%!important;color:#4a2a10!important}'+
+ '#gm .gsheet .gln li .ic{flex:none;width:12%;display:grid;place-items:center;margin-right:3.5%}#gm .gsheet .gln li .ic img,#gm .gsheet .gln li .ic svg{width:22px;height:22px}'+
+ '#gm .gsheet .gln li small{color:#8a6a3a!important}#gm .gsheet .gln li span,#gm .gsheet .gln li b{white-space:nowrap}#gm .gsheet .gln li.mn small{display:none}#gm .gsheet .gln li b{font-size:15px!important}#gm .gsheet .gln li span{min-width:0;overflow:hidden;text-overflow:ellipsis}#gm .gsheet .gln li b{color:#7a3f06!important}'+
+ '#gm .gsheet .gln li.bx369{background:var(--j371gb) center/100% 100% no-repeat!important}#gm .gsheet .gln li.bx369 span{color:#fff!important;text-shadow:0 1px 2px #06401c}#gm .gsheet .gln li.bx369 small{color:#c9ffd6!important}#gm .gsheet .gln li.bx369 b{color:#fff6a8!important;text-shadow:0 1px 2px #06401c}'+
+ '#gm .gsheet li.bx369.wx371 small{color:#ffe9a8!important}'+
+ '#gm .gsheet .gbar.gb371{height:auto!important;aspect-ratio:640/78;background:var(--j371gj) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;margin:8px -6px 20px!important;position:relative;overflow:visible!important}'+
+ '#gm .gsheet .gbar.gb371>i{position:absolute!important;left:8%;top:53%;height:28%!important;border-radius:5px!important}#gm .gsheet .gbar.gb371 s{display:none!important}'+
+ '#gm .gsheet .gbar.gb371 em{position:absolute;top:100%;margin-top:1px;transform:translateX(-50%);font:800 10px/1 var(--ui,system-ui);font-style:normal;color:#a08a64}#gm .gsheet .gbar.gb371 em.on{color:#b2600a}'+
+ '#gm .gsheet .btn.gbt[data-act="gup"]{background:var(--j371gu) center/100% 100% no-repeat!important;border:0!important;box-shadow:none!important;border-radius:0!important;min-height:0!important;aspect-ratio:640/156;padding:0 4% 0 21.5%!important;font-size:12.5px!important;line-height:1.2!important;color:#4a1c00!important;text-shadow:0 1px 0 rgba(255,240,190,.85)!important;filter:none}'+
+ '#gm .gsheet .btn.gbt[data-act="gup"]::before,#gm .gsheet .btn.gbt[data-act="gup"]::after{display:none!important}#gm .gsheet .btn.gbt[data-act="gup"] .cost{color:#4a1c00!important}#gm .gsheet .btn.gbt[data-act="gup"] .cost.no{color:#a1140a!important}'+
+ /* (5) pastille « fait » */
+ '.pp296mr.ck{font-size:0!important;color:transparent!important;background:var(--j371pk) center/contain no-repeat!important;animation:none!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))!important}'+
+ '.ch277ck::before{background:var(--j371pk) center/contain no-repeat!important;aspect-ratio:1!important;width:44px!important}'+
+ '#modal .kok{font-size:0!important;color:transparent!important;display:block!important;width:40px;height:40px;padding:0!important;margin:0 8px;background:var(--j371pk) center/contain no-repeat;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}'+
+ '#modal .kmr.got em{font-size:0!important;min-width:0!important;width:32px;height:32px;background:var(--j371pk) center/contain no-repeat}#modal .kmr.got{opacity:.8!important}'+
+ /* (6) classement du Boss mondial */
+ '.wb365.wb365{background:none!important;border:0!important;padding:0!important;margin-top:12px!important}'+
+ '.wb365 h4{aspect-ratio:640/139;background:var(--j371wt) center/100% 100% no-repeat;margin:0 -6px 4px!important;padding:5.5% 23% 0 25%;display:flex!important;flex-direction:column;justify-content:center!important;align-items:center!important;text-align:center;font-size:15px!important;line-height:1.05!important;gap:2px;color:#ffe9a8!important}'+
+ '.wb365 h4 small{color:#f3dcae!important;font-size:10.5px!important}'+
+ '.wb365 .wb365bar{aspect-ratio:640/70;height:auto!important;background:var(--j371wg) center/100% 100% no-repeat!important;border-radius:0!important;position:relative;overflow:visible!important;margin:0 0 5px!important}'+
+ '.wb365 .wb365bar i{position:absolute;left:14.5%;top:31%;height:38%!important;border-radius:5px;transform-origin:0 50%;transform:scaleX(.71)}'+
+ '.wb365 p{color:#f0e2c4!important;text-align:center;background:rgba(12,9,32,.66);border-radius:10px;padding:5px 8px!important;margin:0 4px 6px!important}.wb365 .wb365r b{font-weight:800!important;color:inherit!important}.wb365 .wb365r b *{color:inherit!important;opacity:1!important}.wb365 .wb365r{opacity:1!important}'+
+ '.wb365 .wb365r{background:var(--j371wn) center/100% 100% no-repeat!important;border-radius:0!important;min-height:43px;padding:0 6% 0 0!important;margin:4px 0;color:#fff!important;gap:6px!important;text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.5)}'+
+ '.wb365 .wb365r span{width:20.5%!important;flex:none;text-align:center;color:#ffe27a!important;font:400 17px/1 var(--game,Georgia,serif);padding-left:1.5%}'+
+ '.wb365 .wb365r.me{background-image:var(--j371wm)!important;min-height:50px;color:#fff!important}'+
+ '.wb365 .wb365r:not(.wb365r ~ .wb365r){background-image:var(--j371w1)!important;min-height:66px;padding-top:15px!important;color:#fff!important}'+
+ '.wb365 .wb365r:not(.wb365r ~ .wb365r) span{color:#5a3000!important;width:24%!important;padding-left:5%}.wb365 .wb365r:not(.wb365r ~ .wb365r) em{color:#fff!important}'+
+ '.wb365 .wb365r:not(.wb365r ~ .wb365r) + .wb365r{background-image:var(--j371w2)!important;min-height:52px;color:#fff!important}'+
+ '.wb365 .wb365r:not(.wb365r ~ .wb365r) + .wb365r + .wb365r{background-image:var(--j371w3)!important;min-height:52px;color:#fff!important}'+
+ '.wb365 .wb365r:not(.wb365r ~ .wb365r) + .wb365r span,.wb365 .wb365r:not(.wb365r ~ .wb365r) + .wb365r em{color:#fff!important}.wb365 .wb365r:not(.wb365r ~ .wb365r) + .wb365r + .wb365r span,.wb365 .wb365r:not(.wb365r ~ .wb365r) + .wb365r + .wb365r em{color:#fff!important}'+
+ '.wb365 .wb365r:not(.wb365r ~ .wb365r) + .wb365r span,.wb365 .wb365r:not(.wb365r ~ .wb365r) + .wb365r + .wb365r span{width:24%!important;padding-left:4.5%}'+
+ /* (7) marchand du Labyrinthe */
+ '#ag .lb-main:has(.lm369){background:var(--j371mch) top center/100% auto no-repeat,#2c190b;padding-top:74%!important;border-radius:18px;overflow:hidden;margin:0 8px}'+
+ '#ag .lb-main:has(.lm369) .lb-q{position:absolute;left:0;right:0;top:8px;margin:0;font-size:18px;text-shadow:0 2px 0 #3a1a05,0 0 10px #000}'+
+ /*>CSS371*/
+ '.gsheet li.bx369.wx371{background:rgba(255,190,70,.18)!important}.gsheet li.bx369.wx371 b{color:#9a4b00!important}.gsheet li.bx369.wx371 small{color:#a8660f!important}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e371',e)}catch(_){}}})();
 
 
 
