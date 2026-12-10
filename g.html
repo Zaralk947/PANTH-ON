@@ -12376,7 +12376,7 @@ const lbLeft=()=>{const l=LB();return Math.max(0,LBX+l.bx-l.en)};
 function lbMs(){return[[3,{gold:bdG(1),tk:2}],[6,{gems:20,trn:4}],[10,{gems:20,sc_eau:1}],[15,{gems:30,trn:8}],[25,{ecl:1,gems:60}]]}
 function lbPay(d){
   const rw={};if(d>0){rw.gold=bdG(.25*d);rw.exp=bdX(.25*d)}
-  const tk=Math.floor(d/3);if(tk)rw.tk=tk;
+  const tk=Math.floor(d/3);if(tk)rw.tk=tk;const lt=Math.floor(d/4);if(lt)rw.lbt=lt;
   const tr=Math.floor(d/2);if(tr)rw.trn=tr;
   const gm=5*Math.floor(d/8);if(gm)rw.gems=gm;
   for(let i=1;i<=Math.min(1,Math.floor(d/5));i++){const e=pick(EL4);rw['sc_'+e]=(rw['sc_'+e]||0)+1}
@@ -12537,7 +12537,7 @@ G.lb.click=function(a,v){
    case 'lbab':if(!r)return true;if(!r.ab){r.ab=1;lbDraw();setTimeout(()=>{const rr=LB().run;if(rr&&rr.ab){rr.ab=0;if(scr==='lb')lbDraw()}},3000)}else{lbFinish();lbDraw()}return true;
    case 'lbdoor':{if(!r||r.ph!=='doors')return true;const o=r.doors[+v];if(!o)return true;const d=r.d+1;
      if(o.t==='fight'||o.t==='elite'||o.t==='boss'){sv();startBattle(1,{lab:{d:d,t:o.t,el:o.el}});return true}
-     if(o.t==='chest'){S.lbt=(S.lbt|0)+1;r.ph='boon';r.offer=lbOffer(r,3);r.msg='Le coffre contenait 1 ticket du Labyrinthe et une faveur divine.';sv();lbDraw();return true}
+     if(o.t==='chest'){S.lbt=(S.lbt|0)+2;r.ph='boon';r.offer=lbOffer(r,3);r.msg='Le coffre contenait 2 tickets du Labyrinthe et une faveur divine.';sv();lbDraw();return true}
      if(o.t==='rest'){lbHeal(r,.4);toast('Les flammes soignent ton équipe (+40 %)');lbNext();return true}
      if(o.t==='shop'){const dead=lbDead(r).length>0,hb=lbOffer(r,1)[0];
        r.shop=[{k:'heal',n:'Onguent',d:'Soigne 40 % à tous',p:30+4*d},dead?{k:'rev',n:'Souffle d’Asclépios',d:'Ressuscite un héros (50 % PV)',p:60+6*d}:{k:'heal2',n:'Festin',d:'Soigne 70 % à tous',p:55+5*d},{k:'boon',id:hb,p:45+5*d}];
@@ -19901,7 +19901,7 @@ setTimeout(warm,3500);
   if(window.__FIG39)window.__FIG39.calypso={u:'a/st_calypso.webp',s:1.0};
   if(window.POSE36)window.POSE36.calypso=1;
   try{var z=document.getElementById('a-zeus'),par=z&&z.parentNode;
-    if(par&&!document.getElementById('a-calypso')){var im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('id','a-calypso');im.setAttribute('width','560');im.setAttribute('height','750');im.setAttribute('href','a/h_calypso.webp');par.appendChild(im)}
+    if(par&&H.calypso&&!document.getElementById('a-calypso')){var im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('id','a-calypso');im.setAttribute('width','560');im.setAttribute('height','750');im.setAttribute('href','a/h_calypso.webp');par.appendChild(im)}
     FACE.calypso=[.53,.11];if(H.calypso)delete H.calypso.ph}catch(e){}
 }catch(e){try{console.error('e112',e)}catch(_){}}})();
 
@@ -33009,7 +33009,7 @@ try{var _eb=endBattle;endBattle=function(win){var tw=null,b0=0;try{if(Q.on&&B&&!
   try{if(tw&&win&&tw.f>b0&&tw.f%10===0){S.anv=(S.anv|0)+1;try{save()}catch(e){}setTimeout(function(){try{toast('Étage '+tw.f+' : +1 enclume')}catch(e){}},900)}}catch(e){}
   return r}}catch(e){}
 /* tickets du Labyrinthe gagnés dans la journée + cadeau de départ */
-var T={mail:1,trial:1,rw:1,vy:1};
+var T={mail:2,trial:2,rw:2,vy:1};
 function cnt(){var t=today(),o={};try{o.mail=(S.mailc&&S.mailc['dj_'+t])?T.mail:0}catch(e){}try{o.trial=(S.trialDay===t)?T.trial:0}catch(e){}try{o.rw=(S.rw&&S.rw.d===t&&S.rw.r)?T.rw:0}catch(e){}
   try{o.vy=(S.vy&&S.vy.d===t&&S.vy.runs)?Math.min(3,S.vy.runs.length)*T.vy:0}catch(e){}return o}
 function tick(){try{if(!Q.on||typeof S==='undefined'||!S||!S.heroes)return;if(typeof B!=='undefined'&&B&&!B.over)return;var ch=0;
@@ -33527,6 +33527,131 @@ document.head.appendChild(st);
    Inchangé : le passage avec enclume (+10, +20, +30, +40) réussit toujours ; la série d'échecs ajoute 5 % par échec (25 % au plus) ;
    le marteau d'Héphaïstos réussit toujours. */
 (function(){try{window.__c379={v:379}}catch(e){try{console.error('e379',e)}catch(_){}}})();
+/* e380 (10 déc, Jordan 14 h 29 – 14 h 32) :
+   (1) « Je clique sur un des items qu'on va gagner et ça m'affiche rien » : toucher N'IMPORTE QUEL objet d'une récompense (butin AFK, fenêtre
+       « Obtenu », coffres, boutiques, courrier, quêtes…) ouvre sa fiche : nom, quantité possédée, à quoi il sert, où en trouver.
+       Avant, seuls quelques objets étaient reconnus (e38e) : pièces d'or, pièces d'équipement, pioches, enclumes, tickets, poussière… ne
+       donnaient rien. Identification : data-n, alt, aria-label, title, légende de la case, classe de l'icône, puis image comparée au Sac.
+   (2) Tickets du Labyrinthe plus faciles à gagner (mk380 et ci-dessous).
+   (3) Sous-stats des ennemis proportionnelles à l'avancée dans l'Histoire (remplace les valeurs fixes de e376).
+   (4) Niveau 1 d'un portail = difficulté de l'Histoire au moment où il s'ouvre (mk380).
+   Réglages : window.__c380. */
+(function(){try{
+var C=window.__c380={on:1};
+function nf(n){try{return Math.round(+n||0).toLocaleString('fr-FR')}catch(e){return String(n)}}
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`]/g,"'").replace(/\s+/g,' ').trim()}
+function g(f){return function(){try{var v=f();return v==null?null:(+v||0)}catch(e){return null}}}
+function mat(k){return g(function(){return (S.mat||{})[k]})}
+/* [motif du nom, nom affiché, possédé, sert à, où en trouver] */
+var T=[
+ [/^gemmes?$/,'Gemmes',g(function(){return S.gems}),'Invoquer des héros, acheter au Marché et dans les boutiques, payer les actualisations.','Quêtes, Pass, courrier du jour, Roue, Chemin du héros, coffres, événements.'],
+ [/^pieces?( d'or)?$|^or$/,'Pièces d’or',g(function(){return S.gold}),'Monter les héros de niveau, améliorer l’équipement, Boutique divine.','Combats, butin AFK, balayage, coffres, quêtes.'],
+ [/^(exp|experience)$/,'Expérience',g(function(){return S.exp}),'Monter les héros de niveau (avec des pièces d’or).','Combats, butin AFK, balayage, coffres, quêtes.'],
+ [/^eclairs?( d'invocation)?$/,'Éclair d’invocation',g(function(){return S.ecl}),'Invoquer un héros (utilisé avant les gemmes).','Quêtes, Chemin du héros, Pass, Roue, événements.'],
+ [/^tickets? ss$/,'Ticket SS',g(function(){return S.tss}),'Faire une invocation sur la bannière SS.','Donjons élémentaires (tous les 25 étages), Chemin du héros, Pass SS, événements.'],
+ [/^pierres? de depassement lumiere/,'Pierre de dépassement Lumière',g(function(){return S.stl}),'Dépasser le palier de niveau de Panthéon.','Pass Panthéon.'],
+ [/^pierres?( de depassement)?$/,'Pierre de dépassement',g(function(){return S.stone}),'Dépasser le palier de 25 niveaux d’un héros pour continuer à le monter.','Gardiens, coffres, quêtes, Boutiques de portail.'],
+ [/^eclats? de forge/,'Éclats de forge',g(function(){return S.trn}),'Améliorer une pièce d’équipement (avec des pièces d’or).','Donjons élémentaires, butin AFK (pièces démontées), coffres, quêtes, courrier.'],
+ [/^marteaux?( d'hephaistos)?$/,'Marteau d’Héphaïstos',g(function(){return S.ham}),'Faire monter une pièce d’équipement de +1, réussite garantie, sans éclats ni pièces.','Coffres, quêtes de la semaine et du mois, Boutiques de portail, marchand du Labyrinthe.'],
+ [/^enclumes?$/,'Enclume',g(function(){return S.anv}),'Faire passer une pièce d’équipement au-delà de +10, +20, +30 et +40 (passage toujours réussi).','Donjons élémentaires (tous les 10 étages), quêtes, Marché, marchand du Labyrinthe.'],
+ [/^pioches?$/,'Pioche',g(function(){return S.ag&&S.ag.fg&&S.ag.fg.e}),'Créer un minerai ou une braise dans la Forge d’Héphaïstos (Agora).','Courrier du jour, bonus de connexion, Roue, Oracle, Épreuve du jour, Périple, niveau de chercheur.'],
+ [/^tickets? du labyrinthe$/,'Ticket du Labyrinthe',g(function(){return S.lbt}),'Payer le marchand du Labyrinthe : soins, bénédictions et trésors.','Coffres du Labyrinthe, niveau de chercheur, courrier du jour, Épreuve du jour, Roue, Périple, quêtes, Marché.'],
+ [/^jetons? d'actualisation/,'Jeton d’actualisation',g(function(){return S.krf}),'Faire venir 5 nouveaux adversaires au Kolizeum.','Quêtes de la semaine et du mois, Marché, marchand du Labyrinthe.'],
+ [/^(tickets? du kolizeum|tickets? de ligue|jetons? du kolizeum|ticket)$/,'Ticket du Kolizeum',g(function(){try{return kGet().t}catch(e){return S.kt}}),'Lancer un combat au Kolizeum.','Chaque jour, quêtes, Pass, marchand du Labyrinthe.'],
+ [/^ordres? de balayage$/,'Ordre de balayage',g(function(){return S.tk}),'Balayer sans combattre un niveau déjà réussi en 3 étoiles.','6 par jour, 1 toutes les 4 h dans le butin AFK, quêtes.'],
+ [/^poussieres? d'etoile/,'Poussière d’étoile',g(function(){return S.sd}),'Monter les étoiles des héros et les étoiles rouges.','Boutique divine, coffres, quêtes.'],
+ [/^parchemins?( d'invocation)?( d')?equipement/,'Parchemin d’équipement',g(function(){return S.egt}),'Invoquer une pièce d’équipement.','Coffres, quêtes, Pass.'],
+ [/^(bronze de troie|materiau de troie)/,'Bronze de Troie',mat('troie'),'Acheter dans la Boutique du portail de Troie.','Combats et coffres du portail de Troie, quêtes.'],
+ [/^(fil d'ariane|materiau de (la )?crete)/,'Fil d’Ariane',mat('crete'),'Acheter dans la Boutique du portail de Crète.','Combats et coffres du portail de Crète, quêtes.'],
+ [/^(obole de charon|materiau des enfers)/,'Obole de Charon',mat('enfers'),'Acheter dans la Boutique du portail des Enfers.','Combats et coffres du portail des Enfers, quêtes.'],
+ [/^(ambroisie|materiau de l'olympe)/,'Ambroisie',mat('olympe'),'Acheter dans la Boutique du portail de l’Olympe.','Combats et coffres du portail de l’Olympe, quêtes.'],
+ [/^coffres? de fragments/,'Coffre de fragments',null,'L’ouvrir pour obtenir des fragments de héros.','Événements, quêtes, boutiques.'],
+ [/^coffres?/,'Coffre',g(function(){return S.chests}),'L’ouvrir dans le Sac : pièces d’or, EXP, équipement, fragments, parfois un marteau.','Un coffre tous les 10 niveaux de l’Histoire, Boutiques de portail.'],
+ [/^fragments?/,'Fragments de héros',null,'Débloquer un héros ou lui donner des copies (50 fragments = 1 héros).','Quêtes, Chemin du héros, coffres, boutiques, événements.'],
+ [/^(armes?|epee|arc|trident)\b/,'Arme',g(function(){return gearList().filter(function(x){return x.s===4}).length}),'5e case d’équipement : ATQ, plus critique (épée), dégâts d’ultime (arc) ou les deux (trident).','8 % des pièces qui tombent, Marché (1 par jour), marchand du Labyrinthe.'],
+ [/^pieces? d'equipement|^equipements?$|^(casque|plastron|jambieres|sandales)\b/,'Pièce d’équipement',g(function(){return gearList().length}),'S’équipe sur un héros (casque, plastron, jambières, sandales) : PV, ATQ, DÉF ou VIT.','Portails, butin AFK (1 toutes les 1 h 30), coffres, Forge des dieux, invocation d’équipement.'],
+ [/^offrandes?$/,'Offrande',null,'Forger une pièce d’équipement dans la Forge des dieux (1 offrande = 1 pièce).','Offrandes du jour et défis de la semaine de la Forge des dieux.'],
+ [/^tickets? de periple/,'Ticket de périple',g(function(){return S.vt}),'Envoyer une mission de Périple en plus.','Quêtes, Roue, Boutique divine.'],
+ [/^essences? de lumiere/,'Essence de Lumière',g(function(){return (S.ess||{}).lumiere}),'Améliorer l’arme de Panthéon.','Pass Panthéon (Premium et Double).'],
+ [/^braises?$/,'Braises',null,'Points du Pass Panthéon : font monter ses récompenses.','Missions et tâches du Pass Panthéon.'],
+ [/^eclats? divins?/,'Éclat divin',null,'Faire passer un héros au rang divin.','Chemin du héros, événements.'],
+ [/^nectar/,'Nectar',null,'Remplir la jarre du Campement.','Campement.'],
+ [/^niveau de chercheur/,'Niveau de chercheur',null,'Chaque niveau donne des gemmes, des pioches et des tickets du Labyrinthe.','Découvrir des carrefours dans le Labyrinthe.']
+];
+function find(n){var k=norm(n).replace(/^(recompenses?|gain|cadeau|contenu) ?: ?/,'').replace(/\s*\(.*$/,'').replace(/^\+?\s*[\d\s.,]+\s*[kKM]?\s*/,'').replace(/\s*[×x]\s*[\d\s.,kKM]+$/,'').replace(/\s+[\d\s.,]+$/,'').trim();
+  if(!k)return null;for(var i=0;i<T.length;i++)if(T[i][0].test(k))return {n:T[i][1],v:T[i][2],use:T[i][3],src:T[i][4]};return null}
+C.find=find;
+/* images du Sac et monnaies -> nom */
+var SRC=null;
+function srcOf(el){try{if(!el)return '';if(el.tagName==='IMG')return el.getAttribute('src')||'';var im=el.querySelector&&el.querySelector('img,image');if(el.tagName==='image')im=el;
+  if(im)return im.getAttribute('src')||im.getAttribute('href')||'';var bg=getComputedStyle(el).backgroundImage;var m=/url\("?([^")]+)/.exec(bg||'');return m?m[1]:''}catch(e){return ''}}
+function srcMap(){if(SRC)return SRC;SRC={};function add(h,n){var m=/(?:src|href)="([^"]+)"/.exec(h||'');if(m&&!SRC[m[1]])SRC[m[1]]=n}
+  try{bagItems().forEach(function(x){add(x.i,x.n)})}catch(e){}try{add(GEM,'Gemmes');add(COIN,'Pièces d’or');add(TRNI,'Éclats de forge');add(window.HAMI,'Marteau d’Héphaïstos');add(FRG,'Fragments');add(CHI,'Coffre')}catch(e){}
+  setTimeout(function(){SRC=null},30000);return SRC}
+var CLS=[['i371anv','Enclume'],['i371pio','Pioche'],['i371lbt','Ticket du Labyrinthe'],['i371krf','Jeton d’actualisation'],['i371kt','Ticket du Kolizeum'],['k310tk','Ticket du Kolizeum'],['tss306','Ticket SS'],['fu226i','Poussière d’étoile'],['wi371','Arme'],['xp','EXP'],['chi','Coffre']];
+var BAD=/^(reference|icone|image|)$/;
+function nameOf(el){var c=[],x,i;
+  function push(s){s=(s||'').trim();if(s&&!BAD.test(norm(s)))c.push(s)}
+  x=el.closest('[data-n]')||(el.querySelector&&el.querySelector('[data-n]'));if(x)push(x.getAttribute('data-n'));
+  [el].concat([].slice.call(el.querySelectorAll?el.querySelectorAll('img,svg,i'):[])).slice(0,3).forEach(function(e){push(e.getAttribute('aria-label'));push(e.getAttribute('alt'))});
+  x=el.closest('[title]');if(x&&!x.closest('#main>.hd'))push(x.getAttribute('title'));
+  [el.parentElement,el.parentElement&&el.parentElement.parentElement].forEach(function(q){if(q&&q.getAttribute){push(q.getAttribute('aria-label'));push(q.getAttribute('title'))}});
+  x=el.closest('.ob173i');if(x){var sm=x.querySelector('small');if(sm)push(sm.textContent)}
+  var cl=' '+(el.getAttribute('class')||'')+' '+[].map.call(el.querySelectorAll?el.querySelectorAll('[class]'):[],function(e){return e.getAttribute('class')}).join(' ')+' ';
+  for(i=0;i<CLS.length;i++)if(cl.indexOf(CLS[i][0])>-1)push(CLS[i][1]);
+  var s=srcOf(el),M=srcMap();if(s&&M[s])push(M[s]);
+  for(i=0;i<c.length;i++){var f=find(c[i]);if(f)return f}
+  return c.length?{n:c[0].replace(/\s*\(.*$/,''),v:null}:null}
+C.nameOf=nameOf;
+var ICON='img.cur,img.chi,svg.cur,i.ic371,i.fu226i,i.wi371,.ob173i>i,.rew>span,span.cost,[data-n],.rd184g span[title]';
+var NOGO='button,a,[data-act],[data-ag],[data-pa284],[data-bd227],[data-x26],[data-lm369],[data-g366],[data-mz372],input,select,label,#top,#nav,.nav';
+var tm=0;
+function hide(){var p=document.getElementById('ip38');if(p)p.classList.remove('on');clearTimeout(tm)}
+function show(el,it){var p=document.getElementById('ip38');if(!p){p=document.createElement('div');p.id='ip38';document.body.appendChild(p)}
+  var ic=(el.matches('img,svg,i')?el:el.querySelector('img,svg,i'));ic=ic?ic.cloneNode(true):null;
+  var v=null;try{v=typeof it.v==='function'?it.v():it.v}catch(e){}
+  p.innerHTML='<i></i><div><b></b>'+(v!=null?'<span>Possédé : <em></em></span>':'')+(it.use?'<p class="u144"><b>Sert à</b> '+it.use+'</p>':'')+(it.src?'<p class="u144 s"><b>Où en trouver</b> '+it.src+'</p>':'')+'</div>';
+  if(ic){ic.removeAttribute('style');ic.setAttribute('class',(ic.getAttribute('class')||'')+' cur ip380');p.firstChild.appendChild(ic)}
+  p.querySelector('b').textContent=it.n;if(v!=null)p.querySelector('em').textContent=nf(v);
+  p.classList.add('on');
+  var r=el.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight,x=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2)),y=r.top-h-10;if(y<8)y=Math.min(innerHeight-h-8,r.bottom+10);
+  p.style.left=x+'px';p.style.top=y+'px';clearTimeout(tm);tm=setTimeout(hide,6500)}
+C.show=show;
+window.addEventListener('click',function(ev){try{if(!C.on)return;var t=ev.target;if(!t||!t.closest)return;
+  if(t.closest('#ip38')){hide();return}
+  var el=t.closest(ICON);if(!el)return;
+  if(el.closest(NOGO)&&!el.closest('#ob173'))return;
+  if(!el.closest('#modal,#ob173,#gm,#ag,#main,#battle,.sheet'))return;
+  var p=document.getElementById('ip38');if(p&&p.classList.contains('on')&&p.__el===el){hide();ev.stopImmediatePropagation();ev.preventDefault();return}
+  var it=nameOf(el);if(!it)return;
+  ev.stopImmediatePropagation();ev.preventDefault();show(el,it);var q=document.getElementById('ip38');if(q)q.__el=el}catch(e){}},true);
+var st=document.createElement('style');st.id='e380';st.textContent=
+ '#ip38{z-index:100002!important;pointer-events:auto!important}#ip38 i .ip380{width:30px!important;height:30px!important;display:block;margin:0!important;background-size:contain;background-position:center;background-repeat:no-repeat}'+
+ '#ob173 .ob173i>i{cursor:pointer}.rew>span,span.cost{cursor:pointer}';
+document.head.appendChild(st);
+
+/* ---------- (3) sous-stats des ennemis selon l'Histoire ---------- */
+/* au niveau 1 de l'Histoire : presque rien ; au niveau 1000 : les valeurs pleines (normal crit 8 %, bloc 8 %, esquive 5 % ; élite 12/14/6 ; boss 15/20/7, régén. 0,4 %) */
+var FULL={n:{dg:.05,crit:.08,blk:.08,rg:0},e:{dg:.06,crit:.12,blk:.14,rg:0},b:{dg:.07,crit:.15,blk:.20,rg:.004}};
+C.k=function(){try{var n=(typeof bestN==='function'?bestN():S.stage)||1;return Math.max(.1,Math.min(1,.1+.9*(n-1)/999))}catch(e){return .5}};
+function fit(){try{var c=window.__c376;if(!c||!c.foe)return;var k=C.k();['n','e','b'].forEach(function(t){var o=c.foe[t];o.ult=0;for(var q in FULL[t])o[q]=Math.round(FULL[t][q]*k*1e4)/1e4})}catch(e){}}
+fit();setInterval(fit,5000);
+try{var _sb=startBattle;startBattle=function(){fit();return _sb.apply(this,arguments)}}catch(e){}
+
+/* ---------- (2) tickets du Labyrinthe : quelques sources de plus ---------- */
+function lbt(n){S.lbt=(S.lbt|0)+n}
+/* coffres de quêtes : dernier coffre du jour +1, de la semaine 5 (au lieu de 3), du mois 8 ; Marché : 5 par jour (au lieu de 3) */
+try{QCT.d[QCT.d.length-1].lbt=1;QCT.w[QCT.w.length-1].lbt=5;QCT.m[QCT.m.length-1].lbt=8}catch(e){}
+try{SHOP.forEach(function(i){if(i&&i.rw&&i.rw.lbt)i.lim=5})}catch(e){}
+/* combat d'élite et gardien du Labyrinthe : +1 et +2 tickets à la victoire */
+try{var _eb=endBattle;endBattle=function(win){try{if(win&&typeof B!=='undefined'&&B&&B.lab&&!B.__t380){B.__t380=1;var t=B.lab.t;if(t==='elite')lbt(1);else if(t==='boss')lbt(2)}}catch(e){}return _eb.apply(this,arguments)}}catch(e){}
+/* Donjons élémentaires : l'étage f vaut le niveau twEq(f)+1 de l'Histoire (étage 1 = niveau 5, celui du déblocage). Table mesurée le 10 déc
+   (puissance ennemie √(ΣPV×ΣATQ), moyenne des 4 éléments, lissée sur ±6 étages), jamais plus facile qu'avant (≥ 1). */
+var TWK=[1.83,1.89,1.95,2.09,2.24,2.24,2.24,2.58,2.58,2.69,2.7,2.92,2.99,2.99,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2.95,2.97,2.95,2.95,2.95,2.95,2.95,2.95,2.89,2.89,2.85,2.85,2.85,2.85,2.78,2.72,2.72,2.58,2.52,2.42,2.52,2.52,2.52,2.42,2.42,2.41,2.42,2.41,2.36,2.19,2.19,2.22,2.22,2.19,2.16,2.12,2.12,2.12,2.12,2.12,2.12,2.15,2.22,2.15,2.12,2.12,2.12,2.15,2.15,2.15,1.99,2.04,1.99,1.96,1.96,1.96,1.97,1.97,1.97,1.97,1.97,2.04,2.18,2.2,2.29,2.34,2.6,2.65,2.65,2.83,2.86,2.98,3,2.98,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,2.98,2.98,2.98,2.98,2.98,2.84,2.83,2.81,2.77,2.77,2.81,2.81,2.81,2.81,2.85,2.77,2.75,2.68,2.67,2.67,2.48,2.33,1.01,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1.03,1.04,1.04,1.07,1.09,1.1,1.22,1.28,1.39,1.41,1.42,1.42,1.49,1.58,1.59,1.59,1.59,1.65,1.7,1.73,1.75,1.75,1.75,1.77,1.77,1.75,1.75,1.75,1.77,1.77,1.78,1.8,1.8,1.77,1.8,1.82,1.82,1.84,1.84,1.85,1.93,1.96,1.95,1.93,1.93,1.93,1.95,1.95,1.93,1.85,1.88,1.93,1.93,1.95,1.95,1.96,1.96,2.12,2.22,2.12,2.07,2.12,2.17,2.22,2.17,2.12];window.__twk380=TWK;
+try{var _sb2=startBattle;startBattle=function(n,opt){var r=_sb2.apply(this,arguments);try{if(opt&&opt.tower&&typeof B!=='undefined'&&B&&!B.__k380){var f=opt.tower.floor|0,k=TWK[Math.min(TWK.length,Math.max(1,f))-1]||1;B.__k380=k;if(k>1)B.units.forEach(function(u){if(u.side==='e'){u.max=Math.max(1,Math.round(u.max*k));u.hp=u.max;u.atk=Math.max(1,Math.round(u.atk*k))}})}}catch(e){}return r}}catch(e){}
+/* Abîme : l'étage 1 vaut la puissance ennemie du niveau 121 de l'Histoire (le premier où il est ouvert) au lieu de 660 000 */
+try{window.__tar.base=1760000}catch(e){}
+}catch(e){try{console.error('e380',e)}catch(_){}}})();
 
 
 
