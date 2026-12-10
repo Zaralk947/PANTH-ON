@@ -12503,7 +12503,7 @@ function lbDraw(){
   const l=LB(),r=l.run;
   if(!r){lbHome();return}
   let body='';
-  if(r.ph==='doors'){
+  if(r.ph==='doors'&&window.__mz372&&window.__mz372.on){body=window.__mz372.html(r)}else if(r.ph==='doors'){
     body='<div class="lb-q">Choisis une porte</div><div class="lb-doors n'+r.doors.length+'">'+r.doors.map((o,i)=>{const m=LBDOOR[o.t],boss=o.t==='boss';
       return '<button class="lb-door t-'+o.t+'" data-ag="lbdoor" data-v="'+i+'" style="--dc:'+m.c+'"><span class="lb-arch"><i class="lb-ic">'+(boss?ICB:ICN[m.ic])+'</i></span><b>'+m.n+'</b><em>'+m.d+'</em>'+((o.t==='fight'||o.t==='elite'||boss)?'<span class="lb-el" style="--ec:'+ELCOL[o.el]+'">'+elIcon(o.el)+EL[o.el]+'</span>':'')+'</button>'}).join('')+'</div>'}
   else if(r.ph==='boon'){
@@ -33263,6 +33263,100 @@ var st=document.createElement('style');st.id='e371';st.textContent=root+
  '.gsheet li.bx369.wx371{background:rgba(255,190,70,.18)!important}.gsheet li.bx369.wx371 b{color:#9a4b00!important}.gsheet li.bx369.wx371 small{color:#a8660f!important}';
 document.head.appendChild(st);
 }catch(e){try{console.error('e371',e)}catch(_){}}})();
+/* e372 (10 déc, Jordan 11 h 09 à 11 h 12) :
+   (1) LABYRINTHE JOUABLE : la grande carte vue du dessus remplace le choix des 3 portes. Une flèche blanche part de la porte du bas ; à chaque
+       carrefour on choisit sa direction (croix de 4 boutons sous la carte), la flèche avance jusqu'au carrefour suivant et laisse son trait.
+       On se déplace autant qu'on veut, on peut revenir en arrière, rien ne coûte. Les salles (combat, élite, coffre, marchand, autel, repos)
+       sont posées dans les impasses : facultatives. Deux gardiens barrent le bon chemin. Le Minotaure (boss) attend au centre : le battre
+       termine le labyrinthe et on repart pour un nouveau tour, plus dur. « Niveau de chercheur » : monte avec les carrefours découverts.
+       Carte et couloirs : lab372.py (9 murs ouverts dans l'image pour que tout se rejoigne) -> lab372.json. État : S.ag.lb.run.mz, S.ag.lb.xp.
+   (2) « 10 % de taille en moins sur les bandeaux » : bandeaux de titre encore réduits de 10 % (0,9 -> 0,81 ; Donjons 0,765 -> 0,69).
+   Réglages : window.__mz372. */
+(function(){try{
+var G={"w":1086,"h":1448,"n":[[695,70],[384,84],[688,111],[867,130],[473,141],[407,163],[426,163],[818,180],[625,186],[345,187],[737,197],[43,248],[851,259],[335,275],[107,277],[65,280],[887,330],[266,335],[737,351],[336,355],[884,376],[952,376],[818,398],[137,405],[483,408],[274,409],[545,421],[702,427],[712,471],[757,471],[419,491],[818,530],[764,542],[1022,570],[543,580],[209,599],[278,612],[711,619],[958,658],[898,676],[502,717],[542,717],[472,721],[616,723],[271,747],[216,750],[748,783],[335,797],[403,797],[894,831],[110,837],[535,850],[411,872],[67,887],[676,932],[623,934],[810,939],[435,982],[336,995],[811,1014],[745,1024],[551,1051],[65,1062],[391,1075],[885,1086],[1036,1124],[612,1126],[997,1130],[390,1143],[612,1179],[768,1180],[294,1219],[388,1231],[817,1235],[959,1235],[858,1242],[478,1264],[707,1266],[929,1282],[319,1286],[373,1291],[843,1316],[540,1326]],"e":[[0,4,[[695,70],[695,60],[481,59],[474,66],[473,141]]],[0,2,[[695,70],[688,111]]],[1,17,[[384,84],[349,113],[254,126],[255,160],[266,171],[266,335]]],[1,5,[[384,84],[403,101],[407,163]]],[3,7,[[867,130],[833,122],[819,132],[818,180]]],[4,6,[[473,141],[441,149],[426,163]]],[4,6,[[473,141],[480,176],[473,183],[446,183],[426,163]]],[5,6,[[407,163],[426,163]]],[5,9,[[407,163],[386,183],[345,187]]],[7,10,[[818,180],[810,189],[737,197]]],[8,19,[[625,186],[626,137],[615,126],[555,126],[546,135],[546,232],[536,242],[406,246],[404,336],[395,345],[348,345],[336,355]]],[8,24,[[625,186],[618,274],[626,282],[606,303],[489,303],[474,317],[474,387],[483,408]]],[8,10,[[625,186],[633,194],[737,197]]],[9,13,[[345,187],[336,197],[335,275]]],[10,18,[[737,197],[737,351]]],[11,15,[[43,248],[43,263],[65,280]]],[12,16,[[851,259],[821,260],[811,270],[811,315],[821,325],[887,330]]],[14,15,[[107,277],[65,280]]],[15,23,[[65,280],[66,418],[73,425],[121,422],[137,405]]],[16,21,[[887,330],[947,325],[952,376]]],[16,20,[[887,330],[884,376]]],[17,23,[[266,335],[149,342],[138,353],[137,405]]],[17,19,[[266,335],[276,345],[325,346],[336,355]]],[18,26,[[737,351],[725,361],[554,362],[546,370],[545,421]]],[18,22,[[737,351],[765,398],[818,398]]],[19,30,[[336,355],[336,467],[327,476],[279,483],[279,536],[380,543],[391,534],[399,495],[419,491]]],[20,22,[[884,376],[841,377],[818,398]]],[20,33,[[884,376],[895,465],[1022,470],[1022,570]]],[22,31,[[818,398],[818,530]]],[25,35,[[274,409],[211,415],[209,599]]],[27,28,[[702,427],[712,471]]],[28,37,[[712,471],[698,503],[704,612],[711,619]]],[28,29,[[712,471],[757,471]]],[31,38,[[818,530],[955,537],[958,658]]],[31,32,[[818,530],[764,542]]],[32,37,[[764,542],[764,617],[711,619]]],[34,41,[[543,580],[542,717]]],[35,45,[[209,599],[141,606],[134,613],[134,670],[213,674],[216,750]]],[35,36,[[209,599],[278,612]]],[36,47,[[278,612],[278,673],[331,681],[335,797]]],[36,42,[[278,612],[378,609],[400,713],[410,723],[472,721]]],[37,43,[[711,619],[702,639],[685,640],[685,661],[669,677],[680,719],[616,723]]],[38,39,[[958,658],[898,676]]],[39,46,[[898,676],[894,608],[834,604],[831,687],[758,691],[748,699],[748,783]]],[39,56,[[898,676],[898,751],[891,758],[830,758],[821,766],[822,853],[751,866],[752,922],[810,939]]],[40,41,[[502,717],[542,717]]],[40,42,[[502,717],[472,721]]],[41,55,[[542,717],[541,787],[486,788],[474,797],[474,917],[486,926],[610,925],[623,934]]],[43,51,[[616,723],[605,734],[606,849],[597,857],[541,857],[535,850]]],[44,45,[[271,747],[216,750]]],[45,53,[[216,750],[216,805],[171,816],[166,893],[82,900],[67,887]]],[46,54,[[748,783],[678,796],[676,932]]],[47,48,[[335,797],[403,797]]],[47,58,[[335,797],[289,826],[289,860],[277,872],[245,885],[245,948],[232,960],[150,959],[138,971],[138,1007],[152,1021],[237,1021],[247,1031],[252,1085],[313,1085],[319,1012],[336,995]]],[49,56,[[894,831],[893,918],[875,927],[822,928],[810,939]]],[50,53,[[110,837],[77,838],[68,847],[67,887]]],[52,58,[[411,872],[359,884],[358,942],[336,965],[336,995]]],[53,62,[[67,887],[65,1062]]],[54,55,[[676,932],[623,934]]],[55,61,[[623,934],[623,1039],[611,1051],[551,1051]]],[56,59,[[810,939],[811,1014]]],[57,61,[[435,982],[450,996],[547,997],[551,1051]]],[58,63,[[336,995],[353,1012],[374,1014],[375,1060],[391,1075]]],[59,67,[[811,1014],[826,1027],[872,1027],[888,1010],[902,1023],[985,1024],[997,1035],[997,1130]]],[60,66,[[745,1024],[735,1014],[699,1014],[696,1103],[685,1113],[625,1113],[612,1126]]],[61,66,[[551,1051],[551,1104],[612,1126]]],[63,68,[[391,1075],[390,1143]]],[63,82,[[391,1075],[402,1066],[471,1066],[479,1073],[471,1172],[483,1184],[537,1188],[540,1326]]],[64,70,[[885,1086],[770,1096],[768,1180]]],[65,67,[[1036,1124],[997,1130]]],[66,69,[[612,1126],[612,1179]]],[67,74,[[997,1130],[994,1188],[959,1235]]],[68,79,[[390,1143],[377,1153],[249,1152],[228,1166],[228,1276],[239,1287],[319,1286]]],[68,72,[[390,1143],[392,1164],[406,1168],[406,1212],[388,1231]]],[70,77,[[768,1180],[704,1180],[692,1191],[692,1222],[708,1241],[707,1266]]],[70,73,[[768,1180],[769,1230],[817,1235]]],[71,72,[[294,1219],[374,1218],[388,1231]]],[72,76,[[388,1231],[408,1250],[469,1250],[478,1264]]],[72,80,[[388,1231],[376,1253],[373,1291]]],[73,75,[[817,1235],[858,1242]]],[74,75,[[959,1235],[923,1228],[909,1245],[858,1242]]],[74,78,[[959,1235],[954,1265],[929,1282]]],[75,81,[[858,1242],[843,1316]]]],"s":82,"g":34,"sol":[67,62,53,39,40,46,45,36]};var IMG="a/x_29ce5b11294b0c.webp";
+var M=window.__mz372={on:1,sp:560,G:G};
+var N=G.n,E=G.e,ADJ={};
+E.forEach(function(e,k){(ADJ[e[0]]=ADJ[e[0]]||[]).push(k);(ADJ[e[1]]=ADJ[e[1]]||[]).push(k)});
+function other(k,n){return E[k][0]===n?E[k][1]:E[k][0]}
+function poly(k,from){var p=E[k][2];return E[k][0]===from?p:p.slice().reverse()}
+function plen(p){var L=0;for(var i=1;i<p.length;i++)L+=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);return L}
+function pat(p,d){for(var i=1;i<p.length;i++){var s=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(d<=s||i===p.length-1){var t=s?Math.min(1,d/s):0;return[p[i-1][0]+(p[i][0]-p[i-1][0])*t,p[i-1][1]+(p[i][1]-p[i-1][1])*t,Math.atan2(p[i][1]-p[i-1][1],p[i][0]-p[i-1][0])]}d-=s}return[p[0][0],p[0][1],0]}
+/* directions offertes à un carrefour : chaque couloir reçoit la flèche (haut, droite, bas, gauche) la plus proche de son départ */
+var DA=[-Math.PI/2,0,Math.PI/2,Math.PI];
+function dirs(n){var es=(ADJ[n]||[]).map(function(k){var q=pat(poly(k,n),70);return{k:k,a:Math.atan2(q[1]-N[n][1],q[0]-N[n][0])}}),out={},used={};
+  var pairs=[];es.forEach(function(e){DA.forEach(function(a,d){var x=Math.abs(Math.atan2(Math.sin(e.a-a),Math.cos(e.a-a)));pairs.push([x,e.k,d])})});pairs.sort(function(a,b){return a[0]-b[0]});
+  pairs.forEach(function(p){if(used['e'+p[1]]||out[p[2]]!=null)return;out[p[2]]=p[1];used['e'+p[1]]=1});return out}
+function LBS(){try{return S.ag.lb}catch(e){return null}}
+function deg(n){return (ADJ[n]||[]).length}
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(){try{return ELK[Math.floor(Math.random()*ELK.length)]}catch(e){return 'feu'}}
+function gen(lap){var ev={},dead=[],i;for(i=0;i<N.length;i++)if(deg(i)===1&&i!==G.s&&i!==G.g)dead.push(i);shuf(dead);
+  var T=['chest','fight','chest','rest','fight','shop','chest','altar','elite','fight','chest','rest','fight','chest'];
+  dead.slice(0,T.length).forEach(function(n,ix){ev[n]={t:T[ix],el:el()}});
+  var pn=[],cur=G.s;G.sol.forEach(function(k){cur=other(k,cur);pn.push(cur)});pn.pop();
+  if(pn.length>=4){ev[pn[Math.floor(pn.length/3)]]={t:'fight',el:el()};ev[pn[Math.floor(pn.length*2/3)]]={t:lap>1?'elite':'fight',el:el()}}
+  ev[G.g]={t:'boss',el:el()};return ev}
+function st(r){if(!r.mz||r.mz.v!==1){r.mz={v:1,lap:1,at:G.s,a:-Math.PI/2,tr:[],seen:{},ev:gen(1)};r.mz.seen[G.s]=1}return r.mz}
+function lvl(x){return Math.floor(Math.sqrt((x|0)/12))+1}
+var IC={fight:['⚔','#d8402c'],elite:['☠','#8a3fd0'],chest:['◆','#e0a11c'],shop:['$','#1f9a58'],altar:['✦','#2f7be0'],rest:['♥','#e0527c'],boss:['♛','#b3121c']};
+var NM={fight:'Combat',elite:'Combat d’élite',chest:'Coffre',shop:'Marchand',altar:'Autel',rest:'Repos',boss:'Le Minotaure'};
+function svg(z){var h='<svg viewBox="0 0 '+G.w+' '+G.h+'" class="mzs" aria-hidden="true">';
+  z.tr.forEach(function(k){h+='<polyline class="mzt" points="'+E[k][2].map(function(p){return p[0]+','+p[1]}).join(' ')+'"/>'});
+  Object.keys(z.ev).forEach(function(n){var e=z.ev[n];if(e.done)return;var c=IC[e.t],p=N[n],big=e.t==='boss';
+    h+='<g class="mze'+(big?' bs':'')+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+(big?46:25)+'" fill="'+c[1]+'"/><text x="'+p[0]+'" y="'+(p[1]+(big?18:12))+'" font-size="'+(big?50:32)+'">'+c[0]+'</text></g>'});
+  var d=dirs(z.at),p0=N[z.at];Object.keys(d).forEach(function(q){var pt=pat(poly(d[q],z.at),64);h+='<circle class="mzo" cx="'+pt[0]+'" cy="'+pt[1]+'" r="11"/>'});
+  h+='<g id="mz372a" transform="translate('+p0[0]+' '+p0[1]+') rotate('+(z.a*180/Math.PI+90)+')"><path d="M0 -30 L21 20 L0 9 L-21 20 Z"/></g></svg>';return h}
+function pad(z){var d=dirs(z.at),L=['Haut','Droite','Bas','Gauche'],A=['▲','▶','▼','◀'],h='<div class="mzp">';
+  [3,0,2,1].forEach(function(q){var k=d[q],to=k!=null?other(k,z.at):-1,back=k!=null&&z.tr.indexOf(k)>=0;
+    h+='<button type="button" class="mzb d'+q+(back?' bk':'')+'" data-mz372="'+(k!=null?k:'')+'"'+(k==null?' disabled':'')+' aria-label="'+L[q]+'"><b>'+A[q]+'</b></button>'});
+  return h+'</div>'}
+M.html=function(r){try{var z=st(r),l=LBS(),tot=N.length,sn=Object.keys(z.seen).length,left=Object.keys(z.ev).filter(function(n){return !z.ev[n].done&&z.ev[n].t!=='boss'}).length;
+  return '<div class="mz372"><div class="mzh"><b>Labyrinthe du Minotaure'+(z.lap>1?' · tour '+z.lap:'')+'</b><small>Rejoins le Minotaure au centre. Les impasses cachent des salles : '+left+' à trouver.</small>'+
+    '<span>Chercheur niv. '+lvl(l&&l.xp)+' · '+sn+' / '+tot+' carrefours</span></div>'+
+    '<div class="mzm" style="background-image:url('+IMG+')">'+svg(z)+'</div>'+pad(z)+
+    '<div class="mzl">'+['fight','elite','chest','shop','altar','rest'].map(function(t){return '<span><i style="background:'+IC[t][1]+'">'+IC[t][0]+'</i>'+NM[t]+'</span>'}).join('')+'</div>'+
+    '<button type="button" hidden id="mz372go" data-ag="lbdoor" data-v="0"></button></div>'}catch(e){try{console.error('e372 html',e)}catch(_){}return ''}};
+function redraw(r){var box=document.querySelector('#ag .mz372');if(!box)return;var d=document.createElement('div');d.innerHTML=M.html(r);box.parentNode.replaceChild(d.firstChild,box)}
+function arrive(r,z){var e=z.ev[z.at];try{save()}catch(_){}redraw(r);if(!e||e.done)return;
+  M.busy=1;setTimeout(function(){M.busy=0;try{var rr=LBS().run;if(!rr||rr!==r||rr.ph!=='doors')return;e.done=1;if(e.t==='boss'){z.bs=1;rr.d=Math.max(rr.d,5*z.lap-1)}
+    rr.doors=[{t:e.t,el:e.el}];try{toast(NM[e.t])}catch(_){}var b=document.getElementById('mz372go');if(b)b.click()}catch(_){}},420)}
+function go(k){try{var l=LBS(),r=l&&l.run;if(!r||r.ph!=='doors'||M.busy)return;var z=st(r);if((ADJ[z.at]||[]).indexOf(k)<0)return;
+  var p=poly(k,z.at),L=plen(p),to=other(k,z.at),T=Math.max(180,L/M.sp*1000),t0=performance.now(),a=document.getElementById('mz372a'),sv=document.querySelector('#ag .mzs');M.busy=1;
+  var ln=null;if(sv&&z.tr.indexOf(k)<0){ln=document.createElementNS('http://www.w3.org/2000/svg','polyline');ln.setAttribute('class','mzt');sv.insertBefore(ln,sv.firstChild)}
+  [].forEach.call(document.querySelectorAll('#ag .mzo'),function(o){o.remove()});
+  function fin(){M.busy=0;if(z.tr.indexOf(k)<0)z.tr.push(k);z.at=to;z.a=pat(p,L)[2];if(!z.seen[to]){z.seen[to]=1;l.xp=(l.xp|0)+1}arrive(r,z)}
+  function step(now){var u=Math.min(1,(now-t0)/T),q=pat(p,L*u);if(a)a.setAttribute('transform','translate('+q[0]+' '+q[1]+') rotate('+(q[2]*180/Math.PI+90)+')');
+    if(ln){var pts=[],d=0,i;pts.push(p[0]);for(i=1;i<p.length;i++){var s=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);if(d+s<=L*u){pts.push(p[i]);d+=s}else break}pts.push([q[0],q[1]]);ln.setAttribute('points',pts.map(function(x){return x[0]+','+x[1]}).join(' '))}
+    if(u<1&&document.body.contains(a))requestAnimationFrame(step);else fin()}
+  if(window.BOT||!a)fin();else requestAnimationFrame(step)}catch(e){M.busy=0}}
+M.go=go;
+window.addEventListener('click',function(e){try{var t=e.target.closest&&e.target.closest('[data-mz372]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();var k=t.getAttribute('data-mz372');if(k!=='')go(+k)}catch(_){}},true);
+/* nouveau tour après le Minotaure */
+setInterval(function(){try{var l=LBS(),r=l&&l.run;if(!r||!r.mz||!r.mz.bs||r.ph!=='doors')return;var z=r.mz;z.bs=0;z.lap++;z.at=G.s;z.a=-Math.PI/2;z.tr=[];z.seen={};z.seen[G.s]=1;z.ev=gen(z.lap);try{save()}catch(_){}
+  try{toast('Minotaure vaincu : un nouveau labyrinthe s’ouvre, plus dangereux')}catch(_){}redraw(r)}catch(e){}},400);
+var s=document.createElement('style');s.id='e372';s.textContent=
+ '#ag:has(.mz372) .lb-rlm,#ag:has(.mz372) .lb-bo,#ag:has(.mz372) .lm136,#ag:has(.mz372) [class*="lm136"]{display:none!important}'+
+ '#ag:has(.mz372) .lb-main{padding:4px 8px 8px!important}#ag:has(.mz372) .lb-team{margin:2px 0 4px!important}'+
+ '.mz372{display:flex;flex-direction:column;align-items:center;gap:6px}'+
+ '.mz372 .mzh{width:100%;text-align:center;display:grid;gap:1px}.mz372 .mzh b{font:400 18px/1.1 var(--game,Georgia,serif);color:#ffe9b8;text-shadow:0 2px 0 #7a3a12}'+
+ '.mz372 .mzh small{font:600 11.5px/1.25 var(--ui,system-ui);color:#f0e2c4}.mz372 .mzh span{font:800 11px/1.2 var(--ui,system-ui);color:#ffd76a}'+
+ '.mz372 .mzm{position:relative;width:100%;max-width:430px;aspect-ratio:'+G.w+'/'+G.h+';background:#2a180c center/100% 100% no-repeat;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px #c98a3a,0 6px 18px rgba(0,0,0,.6)}'+
+ '.mz372 .mzs{position:absolute;inset:0;width:100%;height:100%;display:block}'+
+ '.mz372 .mzt{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;opacity:.92;filter:drop-shadow(0 0 5px rgba(255,255,255,.8))}'+
+ '.mz372 .mze circle{stroke:#fff6d8;stroke-width:4}.mz372 .mze text{fill:#fff;text-anchor:middle;font-weight:900;font-family:system-ui,sans-serif}'+
+ '.mz372 .mze.bs circle{animation:mz372p 1.3s ease-in-out infinite}@keyframes mz372p{50%{stroke-width:11;stroke:#ffd76a}}'+
+ '.mz372 .mzo{fill:#7dffb0;stroke:#0a5a2c;stroke-width:3;animation:mz372o 1s ease-in-out infinite}@keyframes mz372o{50%{opacity:.35}}'+
+ '.mz372 #mz372a path{fill:#fff;stroke:#1a1208;stroke-width:4;stroke-linejoin:round;filter:drop-shadow(0 0 6px #fff)}'+
+ '.mz372 .mzp{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:430px}'+
+ '.mz372 .mzb{box-sizing:border-box;height:54px;border-radius:14px;border:2px solid #ffd98a;background:linear-gradient(#f6b53c,#c8741a);color:#3a1a02;font:900 22px/1 system-ui,sans-serif;box-shadow:0 3px 0 #7a3f08;cursor:pointer;padding:0}'+
+ '.mz372 .mzb:active{transform:translateY(2px);box-shadow:0 1px 0 #7a3f08}.mz372 .mzb.bk{background:linear-gradient(#d9d2c4,#9b8f7b);border-color:#f3ead8;box-shadow:0 3px 0 #5c5346}'+
+ '.mz372 .mzb[disabled]{opacity:.28;background:#5a4630;border-color:#8a7350;box-shadow:none;cursor:default}'+
+ '.mz372 .mzl{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;font:700 11px/1.2 var(--ui,system-ui);color:#f0e2c4}'+
+ '.mz372 .mzl span{display:inline-flex;align-items:center;gap:4px}.mz372 .mzl i{display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;font:900 10px/1 system-ui,sans-serif;font-style:normal;color:#fff;border:1.5px solid #fff6d8}'+
+ /* (2) bandeaux de titre : encore 10 % plus petits */
+ 'html body .bt191i.bt191i.bt191i.bt191i{scale:.81}html body #main[data-v="tower"] .hd .bt191i.bt191i.bt191i.bt191i.bt191i{scale:.69}';
+document.head.appendChild(s);
+}catch(e){try{console.error('e372',e)}catch(_){}}})();
 
 
 
