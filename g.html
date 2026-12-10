@@ -33882,6 +33882,42 @@ M+' .sheet[data-th=bonus] .cal30 .c3 u{z-index:5!important}'+
 'html body main#main[data-v="fusion"]{padding-bottom:96px!important}';
 var st=document.createElement('style');st.id='e382';st.textContent=css;document.head.appendChild(st);
 }catch(e){try{console.error('e382',e)}catch(_){}}})();
+/* e383 (10 déc, Jordan 17 h 51 : « dans le classement de la semaine, les numéros ne sont pas centrés dans les ronds ») :
+   (1) les lignes illustrées du classement (onglet Boss et onglet Classement du Boss mondial) gardent les proportions de leur image
+       (avant : image écrasée en hauteur, ronds ovales) ;
+   (2) le numéro est dessiné en SVG, centré au pixel sur le centre du rond mesuré dans chaque image (ajustement de cercle sur le bord
+       intérieur : or 12,74 % / 60,66 %, argent 12,57 / 47,44, bronze 12,54 / 46,28, bleu 11,10 / 52,82, violet « Toi » 11,20 / 60,56) ;
+       chiffres d'une police système à chiffres alignés (la police du jeu retombait sur Georgia, dont les chiffres montent et descendent).
+   Réglages : window.__c383. */
+(function(){try{
+var C=window.__c383={on:1};
+/* centre (x %, y %) et diamètre intérieur (% de la largeur) du rond de chaque image ; proportions de l'image */
+var R={w1:[12.74,60.66,12.38,640/145],w2:[12.57,47.44,12.91,640/111],w3:[12.54,46.28,13.01,640/114],wn:[11.10,52.82,10.86,640/87],wm:[11.20,60.56,11.27,640/110]};
+var COL={w1:['#5a3000','#ffe9a0'],w2:['#2b3340','#ffffff'],w3:['#4a2000','#ffe2c4'],wn:['#ffe27a','#1a1440'],wm:['#ffffff','#2a0a50']};
+var VARS=null;
+function vars(){if(VARS)return VARS;var cs=getComputedStyle(document.documentElement),o={};Object.keys(R).forEach(function(k){var v=cs.getPropertyValue('--j371'+k)||'';o[k]=v.replace(/\s/g,'').slice(0,120)});VARS=o;return o}
+function which(el){var bg=(getComputedStyle(el).backgroundImage||'').replace(/\s/g,''),V=vars(),k;for(k in V){if(V[k]&&bg.indexOf(V[k].slice(4,100))>=0)return k}return 'wn'}
+function svg(n,k){var c=COL[k],fs=n>=10?50:58;
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><text x="50" y="'+(50+fs*0.36).toFixed(1)+'" text-anchor="middle" font-size="'+fs+'" font-weight="900" font-style="normal" font-family="-apple-system,BlinkMacSystemFont,\'Helvetica Neue\',Arial,\'Liberation Sans\',sans-serif" fill="'+c[0]+'" stroke="'+c[1]+'" stroke-width="'+(k==='wn'||k==='wm'?7:5)+'" paint-order="stroke" style="font-variant-numeric:lining-nums tabular-nums">'+n+'</text></svg>'}
+function rows(){var m=document.getElementById('modal');if(!m||m.hidden)return [];
+  var a=[].slice.call(m.querySelectorAll('.wb365 .wb365r')),b=[].slice.call(m.querySelectorAll('.sheet.bo188 .li[data-t237="3"]'));return a.concat(b)}
+function tick(){try{if(!C.on)return;rows().forEach(function(r){if(!r.offsetWidth)return;
+  var num=r.querySelector(':scope>span'),n=parseInt((num&&num.textContent)||r.getAttribute('data-n383')||'',10);if(!n)return;
+  var k=which(r),g=R[k],sig=k+':'+n;
+  if(r._k383!==k){r._k383=k;r.style.setProperty('aspect-ratio',String(g[3]),'important');r.style.setProperty('height','auto','important');r.style.setProperty('min-height','0','important')}
+  var o=r.querySelector(':scope>i.rk383');if(!o){o=document.createElement('i');o.className='rk383';r.appendChild(o)}
+  if(o._s!==sig){o._s=sig;o.innerHTML=svg(n,k);o.style.left=g[0]+'%';o.style.top=g[1]+'%';o.style.width=g[2]+'%';r.setAttribute('data-n383',n)}
+  if(num&&!num.classList.contains('nx383'))num.classList.add('nx383')})}catch(e){}}
+setInterval(tick,250);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
+try{var m=document.getElementById('modal');if(m)new MutationObserver(function(){tick()}).observe(m,{childList:true,subtree:true})}catch(e){}
+var M='html body #modal#modal#modal#modal';
+var st=document.createElement('style');st.id='e383';st.textContent=
+ M+' .wb365 .wb365r,'+M+' .sheet.bo188 .li[data-t237="3"]{position:relative!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box}'+
+ M+' .wb365 .wb365r>span.nx383,'+M+' .sheet.bo188 .li[data-t237="3"]>span.nx383{visibility:hidden!important}'+
+ M+' i.rk383{position:absolute;display:block;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;z-index:2}'+
+ M+' i.rk383 svg{display:block;width:100%;height:100%;overflow:visible}'+M+' i.rk383 svg text{font-style:normal!important;letter-spacing:0!important}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e383',e)}catch(_){}}})();
 
 
 
