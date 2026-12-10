@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:var(--sat253,env(safe-area-inset-top,0px));padding-bottom:var(--sab253,env(safe-area-inset-bottom,0px))}html{scroll-padding-top:var(--sat253,env(safe-area-inset-top,0px))}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <script>try{if(window.parent!==window&&window.parent.__pg253){document.documentElement.classList.add('fr253');window.parent.__pg253()}}catch(e){}</script><style>html.fr253{--sat253:0px;--sab253:0px;--sal253:0px;--sar253:0px}</style>
-<title>Panthéon</title>
+<script>(function(){try{var si=window.setInterval,G=window.__G375={on:1,skip:0,n:0};function inB(){var b=document.getElementById('battle');return !!(b&&!b.hidden)}window.setInterval=function(f,d){if(typeof f!=='function'||!(d>=100&&d<=3000))return si.apply(window,arguments);var src='';try{src=Function.prototype.toString.call(f)}catch(e){}if(!/data-v=\\?"home\\?"|S\.view===?'home'/.test(src))return si.apply(window,arguments);G.n++;var a=[].slice.call(arguments,2);return si.call(window,function(){if(G.on&&inB()){G.skip++;return}return f.apply(this,a)},d)}}catch(e){}})();</script><title>Panthéon</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>
 /* e313 : mode sécurité (voir le module e313) */
@@ -33385,6 +33385,11 @@ function tick(){try{if(!C.on)return;var fs=document.querySelector('#modal .fstag
 setInterval(tick,120);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
 var st=document.createElement('style');st.id='e374';st.textContent='html body #modal#modal#modal#modal#modal .fstage.fb351 .fbg{background-size:cover!important;background-position:50% 40%!important;filter:none!important;inset:0!important}';document.head.appendChild(st);
 }catch(e){try{console.error('e374',e)}catch(_){}}})();
+/* e375 (10 déc, Jordan 12 h 24 : « fluidifie le jeu au max ») : pendant un combat, les réglages d'affichage de l'ACCUEIL (placement de la Cité,
+   tuiles, pastilles… une dizaine de minuteries) continuaient à mesurer la page derrière le combat : environ 50 ms de calcul par seconde pour rien.
+   mk375 pose au tout début du jeu un filtre sur setInterval : une minuterie dont le code ne concerne que l'accueil (data-v="home" ou
+   S.view==='home') est mise en pause tant que l'écran de combat est affiché. Rien d'autre ne change. Réglages : window.__G375 (on, skip). */
+(function(){try{if(window.__G375)window.__G375.v=375}catch(e){try{console.error('e375',e)}catch(_){}}})();
 
 
 
