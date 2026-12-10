@@ -7347,10 +7347,6 @@ function bagItems(){return [
  {k:'mcrete',n:MATS[1].n,v:S.mat.crete||0,i:MATI.crete,d:MATS[1].d},
  {k:'molympe',n:MATS[2].n,v:S.mat.olympe||0,i:MATI.olympe,d:MATS[2].d},
  {k:'menfers',n:MATS[3].n,v:S.mat.enfers||0,i:MATI.enfers,d:MATS[3].d},
- {k:'efeu',n:'Essence de Feu',v:relEss('feu'),i:essI('feu'),d:'Tombe dans les coffres. Sert à faire monter en rareté le set élémentaire de Feu (bonus réservé aux héros Feu).'},
- {k:'eeau',n:'Essence de Eau',v:relEss('eau'),i:essI('eau'),d:'Tombe dans les coffres. Sert à faire monter en rareté le set élémentaire de Eau (bonus réservé aux héros Eau).'},
- {k:'enature',n:'Essence de Nature',v:relEss('nature'),i:essI('nature'),d:'Tombe dans les coffres. Sert à faire monter en rareté le set élémentaire de Nature (bonus réservé aux héros Nature).'},
- {k:'eether',n:'Essence de Éther',v:relEss('ether'),i:essI('ether'),d:'Tombe dans les coffres. Sert à faire monter en rareté le set élémentaire de Éther (bonus réservé aux héros Éther).'},
  {k:'chest',n:'Coffre',v:S.chests||0,i:CHSV,d:'Un coffre tombe tous les 10 niveaux : de l’équipement, des éclats, des essences élémentaires et des ressources.'}]}
 function bagTile(o,sel){return '<button class="bgt'+(sel?' sel':'')+(o.v?'':' z')+'" data-act="bagsel" data-id="'+o.k+'" aria-label="'+String(o.n).replace(/"/g,'')+(o.v?' ('+o.v+')':'')+'"><span class="bti">'+o.i+'</span>'+(o.v?'<b>'+(o.v>=100000?Math.floor(o.v/1000)+'K':o.v.toLocaleString('fr-FR'))+'</b>':'')+'</button>'}
 function vBag(){
@@ -7366,7 +7362,7 @@ function vBag(){
     '<div class="bstat"><span>Invocations <b>'+S.pulls+'</b></span><span>Victoires <b>'+S.wins+'</b></span><span>Étoiles <b>'+stars+'</b></span></div>'}
   else if(bagTab==='chest'){
     var n=S.chests||0,tl=[];var cp=chpGet();[4,0,1,2,3].forEach(function(q){for(var k=0;k<Math.min(cp[q],8)&&tl.length<15;k++)tl.push('<button class="bgt ch" data-act="chest" data-id="'+q+'"><span class="bti">'+CHSV+'</span><em class="chs">'+CSRC[q]+'</em></button>')});while(tl.length<10)tl.push('<div class="bgt e"></div>');
-    h+='<div class="bgrid">'+tl.join('')+'</div><div class="bdet"><span class="bdi">'+CHSV+'</span><div><b>Coffres · '+n+'</b><small>Touche un coffre pour l’ouvrir. Un coffre tombe tous les 10 niveaux (aventure et portails). Chacun donne des pièces, de l’EXP, des gemmes, le matériau du chemin, des fragments, 1 pièce d’équipement, des éclats de forge, des essences et 1 objet bonus.</small><button type="button" class="r305btn" data-r305="ch">Contenu et taux</button></div></div>'+
+    h+='<div class="bgrid">'+tl.join('')+'</div><div class="bdet"><span class="bdi">'+CHSV+'</span><div><b>Coffres · '+n+'</b><small>Touche un coffre pour l’ouvrir. Un coffre tombe tous les 10 niveaux (aventure et portails). Chacun donne des pièces, de l’EXP, des gemmes, le matériau du chemin, des fragments, 1 pièce d’équipement, des éclats de forge et 1 objet bonus.</small><button type="button" class="r305btn" data-r305="ch">Contenu et taux</button></div></div>'+
     '<div class="bact"><button class="btn small gold" data-act="chest"'+(n?'':' disabled')+'>Ouvrir 1</button><button class="btn small" data-act="chestall"'+(n?'':' disabled')+'>Tout ouvrir</button></div>'}
   else if(bagTab==='frag'){
     h+=ids.length?'<div class="grid">'+ids.map(function(id){var o=S.heroes[id];return '<div>'+card(id)+'<p class="note" style="text-align:center;margin:4px 0 0">'+FRG+' '+(S.frag[id]||0)+'/'+NEED+' · ×'+o.copies+'</p></div>'}).join('')+'</div>':'<p class="note">Aucun héros pour l’instant.</p>'}
@@ -7616,12 +7612,12 @@ function slotPick(){var P=PL[S.pp]||PL[4],w=[1,1,1,1],i,t,x;if(P.sl>=0)w[P.sl]=3
 function fragDrop(n,bk,pp){var P=PL[pp];if(!P)return null;var ro=(P.he||owned()).filter(function(id){return S.heroes[id]});if(!ro.length)return null;
   var pr=bk===3?1:bk===2?.6:(pp===4?0:.12);if(Math.random()>pr)return null;
   var amt=Math.max(1,Math.round((1+D(n)/60)*(bk===3?3:bk===2?1.6:1)*P.fr)),id=ro[Math.floor(Math.random()*ro.length)];addFrag(id,amt);return{id:id,n:amt}}
-function plChips(pp){var P=PL[pp],c=[];c.push(P.sl>=0?'<span>'+GSL[P.sl]+' '+GSTL[GMAIN[P.sl]][0]+'</span>':'<span>Tous équipements</span>');if(pp<4)c.push('<span>Essences '+EL[WEL[pp]]+'</span>');c.push('<span>'+P.bn[0]+'</span>');return '<button class="rpl" data-act="ploot">'+c.join('')+'<i>Butin ›</i></button>'}
+function plChips(pp){var P=PL[pp],c=[];c.push(P.sl>=0?'<span>'+GSL[P.sl]+' '+GSTL[GMAIN[P.sl]][0]+'</span>':'<span>Tous équipements</span>');c.push('<span>'+P.bn[0]+'</span>');return '<button class="rpl" data-act="ploot">'+c.join('')+'<i>Butin ›</i></button>'}
 function plHtml(){var h='<h2 class="mt">Butin des chemins</h2><p class="tx" style="margin:0 0 10px">Chaque chemin récompense autre chose : choisis celui qui correspond à ce que tu cherches.</p>';
   [0,1,2,3,4].forEach(function(k){var P=PL[k],MK=['troie','crete','enfers','olympe'][k],m=MK?matBy(MK):null;
     h+='<div class="plc'+(k===S.pp?' on':'')+'"><div class="plh"><b>'+(k<4?CHROOM[k].n:'Histoire')+'</b><em>'+P.tx+'</em></div><ul>'+
     '<li><span>Équipement</span>'+(P.sl>=0?'<b>'+GSL[P.sl]+' ('+GSTL[GMAIN[P.sl]][0]+')</b> une fois sur deux':'<b>Toutes les pièces</b> à parts égales')+'</li>'+
-    (k<4?'<li><span>Essences</span><b>'+EL[WEL[k]]+'</b> une fois sur deux</li>':'')+
+    
     '<li><span>Bonus</span><b>'+P.bn.join(' · ')+'</b></li>'+
     (m?'<li><span>Matériau</span><b>'+m.n+'</b></li>':'')+
     '<li><span>Fragments</span><b>'+(P.he?P.he.map(function(id){return H[id].n}).join(', '):'Un de tes héros, sur les gardiens')+'</b></li></ul></div>'});
@@ -7663,7 +7659,7 @@ function gBest(hid){var a=gearList(),n=0,sl,opts=[],cur=gWorn(hid);
   var bo=A,bs=gScore(A,hid);opts.forEach(function(o){var sc=gScore(o,hid);if(sc>bs+1e-9){bs=sc;bo=o}});
   for(sl=0;sl<4;sl++){if(bo[sl]&&bo[sl]!==cur[sl]){gEquip(bo[sl],hid);n++}}return n}
 function gStarter(){if(S.gv)return;S.gv=1;var a=gearList(),sl;for(sl=0;sl<4;sl++)a.push(newGear(sl,0));S.trn=(S.trn||0)+10;save();setTimeout(function(){toast('Équipement de départ reçu : ouvre la fiche d’un héros')},900)}
-function chestGear(n,pp){var k=Math.max(10,Math.floor((bestD()-1)/10)*10),i,c=0,bp=S.pp;S.pp=pp==null?4:pp;for(i=0;i<n;i++){var r=gRoll(k,2);if(r<1)r=1;gAdd(newGear(slotPick(),r));c++}S.pp=bp;S.trn=(S.trn||0)+6*n;var rd=relDrop(n,pp);return c?('+'+c+' équipement, +'+6*n+' éclats, +'+rd.n+' essences · '):''}
+function chestGear(n,pp){var k=Math.max(10,Math.floor((bestD()-1)/10)*10),i,c=0,bp=S.pp;S.pp=pp==null?4:pp;for(i=0;i<n;i++){var r=gRoll(k,2);if(r<1)r=1;gAdd(newGear(slotPick(),r));c++}S.pp=bp;S.trn=(S.trn||0)+6*n;var rd=relDrop(n,pp);return c?('+'+c+' équipement, +'+6*n+' éclats · '):''}
 function gMix(a,b,t){var pa=parseInt(a.slice(1),16),pb=parseInt(b.slice(1),16),r=[16,8,0].map(function(sh){var x=(pa>>sh)&255,y=(pb>>sh)&255;return Math.round(x+(y-x)*t)});return '#'+r.map(function(v){return('0'+v.toString(16)).slice(-2)}).join('')}
 function gIcon(sl,r,ghost){
   var c=GRC[Math.max(0,r)],BD=r===0?['#f0c98a','#b9803c','#a36529']:r===5?['#fff3a8','#f0b43c','#dc891c']:['#f6f9ff','#b4c2dd','#667699'],
@@ -11263,9 +11259,9 @@ new MutationObserver(function(){norm(rv)}).observe(rv,{childList:true,subtree:tr
       {k:'ham',n:'Marteaux d’Héphaïstos',i:HAMI,v:S.ham||0,src:'Coffres, quêtes de la semaine et du mois, Boutiques de portail.',use:'Faire monter une pièce d’équipement de +1 niveau, réussite garantie et sans éclats ni pièces.'},{k:'anv',n:'Enclumes',i:(window.__i371||{}).anv||'',v:S.anv|0,src:'Donjons élémentaires (tous les 10 étages), quêtes de la semaine et du mois, Marché, marchand du Labyrinthe.',use:'Faire passer une pièce d’équipement au-delà de +10, +20, +30 et +40.'},{k:'pio',n:'Pioches',i:(window.__i371||{}).pio||'',v:(S.ag&&S.ag.fg&&S.ag.fg.e)|0,src:'Courrier du jour, bonus de connexion, petits coffres, Roue, Oracle, Épreuve du jour, Périple ; en vente dans la Forge d’Héphaïstos.',use:'Créer un minerai ou une braise dans la Forge d’Héphaïstos (Agora).'},{k:'lbt',n:'Tickets du Labyrinthe',i:(window.__i371||{}).lbt||'',v:S.lbt|0,src:'Courrier du jour, Épreuve du jour, Roue, Périple, quêtes de la semaine, Marché.',use:'Acheter les trésors du marchand dans le Labyrinthe.'},{k:'krf',n:'Jetons d’actualisation',i:(window.__i371||{}).krf||'',v:S.krf|0,src:'Quêtes de la semaine et du mois, Marché, marchand du Labyrinthe.',use:'Faire venir 5 nouveaux adversaires au Kolizeum.'},
       {k:'ecl',n:'Éclairs d’invocation',i:ECLI,v:S.ecl||0,src:'Quêtes, calendrier, Boutique, événements, Boutiques de portail.',use:'Invoquer des héros (utilisés avant les gemmes).'},
       {k:'tk',n:'Ordres de balayage',i:TKI,v:S.tk||0,src:'6 par jour, 1 toutes les 4 h hors ligne, quêtes, calendrier.',use:'Balayer sans combattre un niveau réussi en 3 étoiles.'}];
-    MKS.forEach(function(m,k){var mt=matBy(m);r.push({k:'m'+m,n:mt.n,i:MATI[m],v:(S.mat&&S.mat[m])||0,shop:k,src:'Combats du portail '+PNN[k]+', coffres, balayage, quêtes.',use:'Acheter dans la Boutique '+PNS[k]+' : essences, éclats de forge, marteaux, fragments, équipement, coffres.'})});
-    ELK.forEach(function(e){r.push({k:'e'+e,n:'Essence '+(/^[EÉAIOU]/i.test(EL[e])?'d’':'de ')+EL[e],i:essI(e),v:relEss(e),src:'Coffres (la moitié viennent du portail de cet élément), Boutiques de portail.',use:'Monter en rareté le set élémentaire '+EL[e]+' (bonus des héros '+EL[e]+').'})});
-    r.push({k:'chest',n:'Coffres',i:CHI,v:S.chests||0,src:'Un coffre tous les 10 niveaux, Boutiques de portail.',use:'Ouvrir : pièces, EXP, équipement, essences, fragments, parfois un marteau.'});
+    MKS.forEach(function(m,k){var mt=matBy(m);r.push({k:'m'+m,n:mt.n,i:MATI[m],v:(S.mat&&S.mat[m])||0,shop:k,src:'Combats du portail '+PNN[k]+', coffres, balayage, quêtes.',use:'Acheter dans la Boutique '+PNS[k]+' : éclats de forge, marteaux, fragments, équipement, coffres.'})});
+    [].forEach(function(e){r.push({k:'e'+e,n:'Essence '+(/^[EÉAIOU]/i.test(EL[e])?'d’':'de ')+EL[e],i:essI(e),v:relEss(e),src:'Coffres (la moitié viennent du portail de cet élément), Boutiques de portail.',use:'Monter en rareté le set élémentaire '+EL[e]+' (bonus des héros '+EL[e]+').'})});
+    r.push({k:'chest',n:'Coffres',i:CHI,v:S.chests||0,src:'Un coffre tous les 10 niveaux, Boutiques de portail.',use:'Ouvrir : pièces, EXP, équipement, fragments, parfois un marteau.'});
     return r}
   var _bi=bagItems;bagItems=function(){
     return REG().map(function(o){return {k:o.k,n:o.n,v:o.v,i:o.i,d:'<span class="it17"><b>Où en trouver :</b> '+o.src+'</span><span class="it17"><b>Sert à :</b> '+o.use+'</span>'}})};
@@ -11345,14 +11341,14 @@ new MutationObserver(function(){norm(rv)}).observe(rv,{childList:true,subtree:tr
       it.push({id:'stone',x:1,t:'Pierre de dépassement',i:STNI,X:80,lim:['w',4],d:'',rw:function(){S.stone=(S.stone||0)+1;return '+1 pierre de dépassement'}});
       it.push({id:'gear4',x:1,t:GSL[P.sl]+' Rouge',i:gIcon(P.sl,4),X:240,lim:['w',1],d:'',rw:function(){var g=newGear(P.sl,4);gAdd(g);return gName(g)+' (Rouge)'}});
       it.push({id:'gems',x:1,t:'Gemmes ×100',i:GEM,X:120,lim:['w',3],d:'',rw:function(){S.gems+=100;return '+100 gemmes'}});
-      it.push({id:'ess',t:'Essences '+EL[el]+' ×20',i:essI(el),X:85,lim:['d',1],d:'',rw:function(){if(!S.ess)S.ess={feu:0,eau:0,nature:0,ether:0};S.ess[el]=(S.ess[el]||0)+20;return '+20 essences '+EL[el]}});
+      0&&it.push({id:'ess',t:'Essences '+EL[el]+' ×20',i:essI(el),X:85,lim:['d',1],d:'',rw:function(){if(!S.ess)S.ess={feu:0,eau:0,nature:0,ether:0};S.ess[el]=(S.ess[el]||0)+20;return '+20 essences '+EL[el]}});
       it.push({id:'chest',t:'Coffre Olympe',i:CHI,X:50,lim:['d',2],d:'',rw:function(){S.chests=(S.chests||0)+1;chpAdd(k,1);return '+1 coffre'}});
       return it}
     if(k===0)it.push({id:'ham',x:1,t:'Marteau d’Héphaïstos',i:HAMI,X:40,lim:['w',3],d:'+1 niveau garanti sur une pièce.',rw:function(){S.ham=(S.ham||0)+1;return '+1 marteau d’Héphaïstos'}});
     if(k===1)it.push({id:'tk',x:1,t:'Ordres de balayage ×5',i:TKI,X:40,lim:['d',2],d:'Nettoie les niveaux déjà gagnés.',rw:function(){S.tk=(S.tk||0)+5;return '+5 ordres de balayage'}});
     if(k===2)it.push({id:'ecl',x:1,t:'Éclair d’invocation',i:ECLI,X:200,lim:['w',2],d:'Pour invoquer un héros.',rw:function(){S.ecl=(S.ecl||0)+1;return '+1 éclair d’invocation'}});
     if(k===3)it.push({id:'stone',x:1,t:'Pierre de dépassement',i:STNI,X:80,lim:['w',4],d:'Dépasse un palier de 25 niveaux.',rw:function(){S.stone=(S.stone||0)+1;return '+1 pierre de dépassement'}});
-    it.push({id:'ess',x:1,t:'Essences '+EL[el]+' ×10',i:essI(el),X:45,lim:['d',2],d:'Monte le set élémentaire '+EL[el]+'.',rw:function(){if(!S.ess)S.ess={feu:0,eau:0,nature:0,ether:0};S.ess[el]=(S.ess[el]||0)+10;return '+10 essences '+EL[el]}});
+    0&&it.push({id:'ess',x:1,t:'Essences '+EL[el]+' ×10',i:essI(el),X:45,lim:['d',2],d:'Monte le set élémentaire '+EL[el]+'.',rw:function(){if(!S.ess)S.ess={feu:0,eau:0,nature:0,ether:0};S.ess[el]=(S.ess[el]||0)+10;return '+10 essences '+EL[el]}});
     if(P.sl>=0)it.push({id:'gear',x:1,t:GSL[P.sl]+' Or',i:gIcon(P.sl,3),X:90,lim:['w',2],d:'Équipement de rareté Or garanti.',rw:function(){var g=newGear(P.sl,3);gAdd(g);return gName(g)+' (Or)'}});
     it.push({id:'chest',t:'Coffre '+PNN[k],i:CHI,X:50,lim:['d',3],d:'S’ouvre dans le Sac.',rw:function(){S.chests=(S.chests||0)+1;chpAdd(k,1);return '+1 coffre'}});
     it.push({id:'trn',t:'Éclats de forge ×40',i:TRNI,X:30,lim:['d',4],d:'Pour améliorer l’équipement.',rw:function(){S.trn=(S.trn||0)+40;return '+40 éclats de forge'}});
@@ -12497,7 +12493,7 @@ function lbBoonsHtml(r){
   const k=Object.keys(r.bo);if(!k.length)return'<div class="lb-bo empty">Aucune bénédiction</div>';
   return '<div class="lb-bo">'+k.map(id=>'<span title="'+esc(LBBOON[id].d)+'" style="--ec:'+ELCOL[LBBOON[id].el]+'"><img class="bim" alt="" src="a/b_'+id+'.webp">'+LBBOON[id].n.split(' ').slice(-1)[0]+(r.bo[id]>1?' ×'+r.bo[id]:'')+'</span>').join('')+'</div>'}
 function lbHud(r){
-  return '<div class="lb-hud"><button class="ag-x" data-ag="hub" aria-label="Retour">‹</button><div class="lb-room"><small>Prochaine salle</small><b>'+(r.d+1)+'</b></div><div class="lb-dr">'+COIN+'<b>'+r.dr+'</b><small>drachmes</small></div><button class="lb-ab" data-ag="lbab">'+(r.ab?'Confirmer ?':'Abandonner')+'</button></div>'}
+  return '<div class="lb-hud"><button class="ag-x" data-ag="hub" aria-label="Retour">‹</button><div class="lb-room"><small>Prochaine salle</small><b>'+(r.d+1)+'</b></div><div class="lb-dr">'+((window.__i371||{}).lbt||'')+'<b>'+(S.lbt|0)+'</b><small>tickets</small></div><button class="lb-ab" data-ag="lbab">'+(r.ab?'Confirmer ?':'Abandonner')+'</button></div>'}
 function lbBoonCard(id,price){const b=LBBOON[id];return '<button class="lb-bc" data-ag="'+(price!=null?'lbbuy':'lbpick')+'" data-v="'+id+'" style="--ec:'+ELCOL[b.el]+'"><i><img class="bim" alt="" src="a/b_'+id+'.webp"></i><b>'+b.n+'</b><em>'+b.d+'</em>'+(price!=null?'<span class="lb-pr">'+COIN+price+'</span>':'')+'</button>'}
 function lbDraw(){
   const l=LB(),r=l.run;
@@ -12510,9 +12506,9 @@ function lbDraw(){
     body='<div class="lb-q">'+esc(r.msg||'Choisis une bénédiction')+'</div><div class="lb-bcs">'+r.offer.map(id=>lbBoonCard(id)).join('')+'</div>'}
   else if(r.ph==='shop'){
     body='<div class="lb-q">Le marchand du Labyrinthe</div><div class="lb-shop">'+r.shop.map((o,i)=>{
-      const ok=!o.sold&&r.dr>=o.p;
-      if(o.k==='boon'){return '<div class="lb-so'+(o.sold?' sold':'')+'">'+lbBoonCard(o.id,o.p).replace('data-ag="lbbuy" data-v="'+o.id+'"','data-ag="lbshop" data-v="'+i+'"'+(ok?'':' disabled'))+'</div>'}
-      return '<button class="lb-sb'+(o.sold?' sold':'')+'" data-ag="lbshop" data-v="'+i+'"'+(ok?'':' disabled')+'><b>'+o.n+'</b><em>'+o.d+'</em><span class="lb-pr">'+COIN+o.p+'</span></button>'}).join('')+'</div>'+(window.__lm369?window.__lm369.html(r):'')+'<button class="btn" data-ag="lbleave">Quitter la boutique</button>'}
+      const tp=(o.k==='heal'?1:2),ok=!o.sold&&(S.lbt|0)>=tp;
+      if(o.k==='boon'){return '<div class="lb-so'+(o.sold?' sold':'')+'">'+lbBoonCard(o.id,o.p).replace('<span class="lb-pr">'+COIN+o.p+'</span>','<span class="lb-pr">'+((window.__i371||{}).lbt||'')+tp+'</span>').replace('data-ag="lbbuy" data-v="'+o.id+'"','data-ag="lbshop" data-v="'+i+'"'+(ok?'':' disabled'))+'</div>'}
+      return '<button class="lb-sb'+(o.sold?' sold':'')+'" data-ag="lbshop" data-v="'+i+'"'+(ok?'':' disabled')+'><b>'+o.n+'</b><em>'+o.d+'</em><span class="lb-pr">'+((window.__i371||{}).lbt||'')+tp+'</span></button>'}).join('')+'</div>'+(window.__lm369?window.__lm369.html(r):'')+'<button class="btn" data-ag="lbleave">Quitter la boutique</button>'}
   else if(r.ph==='altar'){
     body='<div class="lb-q">L’Autel de l’Oracle</div><p class="lb-p">Une voix résonne : « Offre-moi ta force, et je te rendrai plus fort. »</p><div class="lb-shop"><button class="lb-sb" data-ag="lbaltar" data-v="a"><b>Offrir ton sang</b><em>Chaque héros perd 25 % de PV (jamais de mort) · une bénédiction</em></button><button class="lb-sb" data-ag="lbaltar" data-v="b"><b>Prier</b><em>Soigne 20 % à tous les héros</em></button><button class="lb-sb" data-ag="lbaltar" data-v="c"><b>Passer ton chemin</b><em>Rien ne se passe</em></button></div>'}
   const RL=lbRlm(r.d+1),rm=lbRoom(r.d+1),ri=lbRI(r.d+1);
@@ -12541,7 +12537,7 @@ G.lb.click=function(a,v){
    case 'lbab':if(!r)return true;if(!r.ab){r.ab=1;lbDraw();setTimeout(()=>{const rr=LB().run;if(rr&&rr.ab){rr.ab=0;if(scr==='lb')lbDraw()}},3000)}else{lbFinish();lbDraw()}return true;
    case 'lbdoor':{if(!r||r.ph!=='doors')return true;const o=r.doors[+v];if(!o)return true;const d=r.d+1;
      if(o.t==='fight'||o.t==='elite'||o.t==='boss'){sv();startBattle(1,{lab:{d:d,t:o.t,el:o.el}});return true}
-     if(o.t==='chest'){const g=20+5*d;r.dr+=g;r.ph='boon';r.offer=lbOffer(r,3);r.msg='Le coffre contenait '+g+' drachmes et une faveur divine.';sv();lbDraw();return true}
+     if(o.t==='chest'){S.lbt=(S.lbt|0)+1;r.ph='boon';r.offer=lbOffer(r,3);r.msg='Le coffre contenait 1 ticket du Labyrinthe et une faveur divine.';sv();lbDraw();return true}
      if(o.t==='rest'){lbHeal(r,.4);toast('Les flammes soignent ton équipe (+40 %)');lbNext();return true}
      if(o.t==='shop'){const dead=lbDead(r).length>0,hb=lbOffer(r,1)[0];
        r.shop=[{k:'heal',n:'Onguent',d:'Soigne 40 % à tous',p:30+4*d},dead?{k:'rev',n:'Souffle d’Asclépios',d:'Ressuscite un héros (50 % PV)',p:60+6*d}:{k:'heal2',n:'Festin',d:'Soigne 70 % à tous',p:55+5*d},{k:'boon',id:hb,p:45+5*d}];
@@ -12549,7 +12545,7 @@ G.lb.click=function(a,v){
      if(o.t==='altar'){r.ph='altar';sv();lbDraw();return true}
      return true}
    case 'lbpick':{if(!r||r.ph!=='boon')return true;lbGain(r,v);if(r.first){r.first=0;r.d=0;r.doors=lbDoors(1);r.ph='doors';r.offer=null;sv();lbDraw()}else lbNext();return true}
-   case 'lbshop':{if(!r||r.ph!=='shop')return true;const o=r.shop[+v];if(!o||o.sold||r.dr<o.p)return true;r.dr-=o.p;o.sold=1;
+   case 'lbshop':{if(!r||r.ph!=='shop')return true;const o=r.shop[+v];if(!o||o.sold)return true;const tp=(o.k==='heal'?1:2);if((S.lbt|0)<tp)return true;S.lbt=(S.lbt|0)-tp;o.sold=1;
      if(o.k==='heal')lbHeal(r,.4);else if(o.k==='heal2')lbHeal(r,.7);else if(o.k==='rev'){const d=lbDead(r)[0];if(d)r.hp[d]=.5}else if(o.k==='boon')lbGain(r,o.id);
      sv();lbDraw();return true}
    case 'lbleave':if(r&&r.ph==='shop')lbNext();return true;
@@ -13482,11 +13478,11 @@ try{
   chestGear=function(n,pp){
     if(pp==null)pp=4;
     var rd;
-    if(pp===4){S.trn=(S.trn||0)+10*n;rd=relDrop(n,pp);return '+'+10*n+' éclats, +'+rd.n+' essences · '}
+    if(pp===4){S.trn=(S.trn||0)+10*n;rd=relDrop(n,pp);return '+'+10*n+' éclats · '}
     var k=Math.max(10,Math.floor((bestD()-1)/10)*10),i,bp=S.pp;S.pp=pp;
     for(i=0;i<n;i++){gAdd(newGear(slotPick(),egRoll(k,2,1)))}
     S.pp=bp;S.trn=(S.trn||0)+6*n;rd=relDrop(n,pp);
-    return '+'+n+' équipement, +'+6*n+' éclats, +'+rd.n+' essences · '};
+    return '+'+n+' équipement, +'+6*n+' éclats · '};
 
   /* ---------- cadeau à chaque nouvelle rareté ---------- */
   function egGiftHtml(r){
@@ -17566,7 +17562,7 @@ window.vOdys=function(){var d=dots(),trialOk=S.trialDay===today(),tries=0,L=[];
   L.push(card('menu','trial',im('mn_obj'),'Épreuve du jour',trialOk?'Réussie aujourd’hui. Reviens demain !':'Une victoire = gemmes bonus.',{dot:d.trial}));
   L.push(card('view','tower','<img alt="" src="'+(ICN.trophy||'')+'">','Donjons élémentaires','Tour de l’Olympe : Feu, Eau, Nature et Éther, étage après étage.'));
   L.push(card('wb','x',im('mn_boss'),'Boss','Affronte le boss du jour avec tes essais gratuits.',{dot:(typeof wbTries==='function'&&wbTries()>0)}));
-  L.push(card('evt','x',im('mn_pos'),'Événement : Poséidon','Défie les eaux et gagne des essences élémentaires.',{dot:(typeof evTries==='function'&&evTries()>0)}));
+  L.push(card('evt','x',im('mn_pos'),'Événement : Poséidon','Défie les eaux et gagne des récompenses.',{dot:(typeof evTries==='function'&&evTries()>0)}));
   L.push(card('kol','x',im('mn_kol'),'Kolizeum','Combats d’arène contre d’autres champions.'));
   return '<div class="odh"><div><h2>Odyssée</h2><p class="sub">Défis, événements et périples</p></div>'+L.join('')+'</div>'}
 
@@ -17950,7 +17946,7 @@ var SEC=[
  {k:'vt',w:10,t:'Ticket de périple',a:function(){return 1}},
  {k:'gold',w:24,t:'Pièces',a:function(){return bdG(18)}},
  {k:'gems',w:10,t:'Gemmes',a:function(){return 50}},
- {k:'ess',w:14,t:'Essence',a:function(){return 5}},
+ {k:'trn',w:14,t:'Éclats de forge',a:function(){return 5}},
  {k:'exp',w:16,t:'EXP',a:function(){return bdX(18)}},
  {k:'ecl',w:3,t:'Éclair',a:function(){return 1}},
  {k:'trn',w:15,t:'Éclats de forge',a:function(){return 12}},
@@ -17969,7 +17965,7 @@ function menu(){var w=W(),done=w.d===today();
   var last=done&&w.r?winHtml(w.r,'Gagné aujourd’hui'):'Un tour gratuit par jour. Que les dieux te sourient !';
   openModal('<h2 class="mt">Roue des dieux</h2><div class="rwh"><div class="rb"></div><div class="rd" id="rwd"></div><div class="rp"></div></div><div class="rwt'+(done&&w.r?' win':'')+'" id="rwt">'+last+'</div>'
    +'<button class="btn gold" style="width:100%" data-act="rwspin"'+(done?' disabled':'')+'>'+(done?'Reviens demain':'Lancer la roue')+'</button>'
-   +'<p class="note" style="text-align:center;margin:8px 0 0">Pièces, EXP, éclats de forge, gemmes, essences, pierres, tickets de périple… et, très rarement, un éclair.</p><button class="close" data-act="closeModal">Fermer</button>');
+   +'<p class="note" style="text-align:center;margin:8px 0 0">Pièces, EXP, éclats de forge, gemmes, pierres, tickets de périple… et, très rarement, un éclair.</p><button class="close" data-act="closeModal">Fermer</button>');
   var d=document.getElementById('rwd');if(d){d.style.transition='none';d.style.transform='rotate('+(rot%360)+'deg)'}}
 function spin(){if(spinning)return;var w=W();if(w.d===today())return;
   var i=pick(),s=SEC[i],r={k:s.k,n:s.a()};if(s.k==='ess')r.el=ELS[Math.floor(Math.random()*4)];
@@ -21680,7 +21676,7 @@ function nOk(){return rows().filter(function(r){return r.st==='ok'}).length}
 function html(){var R=rows(),dn=R.filter(function(r){return r.st==='done'}).length,ok=R.filter(function(r){return r.st==='ok'}).length;
  return '<h3>Coffres de la Tour</h3><p class="ch143sub">Un coffre tous les 10 étages · '+dn+' / '+R.length+' récupérés</p><div class="r305bw"><button type="button" class="r305btn" data-r305="tw">Taux des objets bonus</button></div><div class="ch143bar"><b style="width:'+Math.round(dn/R.length*100)+'%"></b></div>'+
  '<div class="ch143list">'+R.map(function(r){var p=prev(r.f),txt=r.st==='done'?'<small>Récupéré ✔</small>':r.st==='lock'?'<small>Termine l’étage '+r.f+' pour le débloquer</small>':'';
-  return '<div class="ch143r '+r.st+'" data-f="'+r.f+'"><div class="ch143i">'+((typeof CHSV!=='undefined'&&CHSV)||window.CHI||'')+'</div><div class="ch143t"><b>Étage '+r.f+'</b><div>'+rwTxt(p)+'<span class="cost r305t">+ matériau · fragments · 1 pièce d’équipement · éclats · essences · 1 objet bonus</span></div>'+txt+'</div>'+
+  return '<div class="ch143r '+r.st+'" data-f="'+r.f+'"><div class="ch143i">'+((typeof CHSV!=='undefined'&&CHSV)||window.CHI||'')+'</div><div class="ch143t"><b>Étage '+r.f+'</b><div>'+rwTxt(p)+'<span class="cost r305t">+ matériau · fragments · 1 pièce d’équipement · éclats · 1 objet bonus</span></div>'+txt+'</div>'+
    '<button class="ch143b" data-act="ch143c" data-id="'+r.f+'"'+(r.st==='ok'?'':' disabled')+'>'+(r.st==='ok'?'Récupérer':r.st==='done'?'Ouvert':'Verrouillé')+'</button></div>'}).join('')+'</div>'+
  (ok>1?'<button class="ch143b ch143all" data-act="ch143all" data-id="">Tout récupérer ('+ok+')</button>':'')+'<button class="close" data-act="closeModal">Fermer</button>'}
 function show(){openModal('<div class="twm ch143">'+html()+'</div>')}
@@ -21709,7 +21705,7 @@ var T={
  eclair:{use:'Invoquer des héros (utilisés avant les gemmes).',up:'Ta collection : nouveaux héros et copies pour monter les étoiles',src:'Quêtes, calendrier, Boutique, événements.'},
  ordre:{use:'Balayer sans combattre un niveau déjà réussi en 3 étoiles.',up:'Rien : il te fait gagner du temps et des récompenses',src:'6 par jour, 1 toutes les 4 h hors ligne, quêtes.'},
  ticket:{use:'Lancer un combat au Kolizeum (ligue).',up:'Ton classement et tes récompenses de ligue',src:'Chaque jour, quêtes, boutique de la ligue.'},
- coffre:{use:'L’ouvrir : pièces, EXP, équipement, essences, fragments, parfois un marteau.',up:'Niveau des héros et de l’équipement',src:'Un coffre tous les 10 niveaux, Boutiques de portail.'}
+ coffre:{use:'L’ouvrir : pièces, EXP, équipement, fragments, parfois un marteau.',up:'Niveau des héros et de l’équipement',src:'Un coffre tous les 10 niveaux, Boutiques de portail.'}
 };
 function norm(n){return (n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'")}
 function find(n){var k=norm(n),m;
@@ -21719,7 +21715,7 @@ function find(n){var k=norm(n),m;
  if(/^coffre de fragments/.test(k))return {use:'L’ouvrir pour obtenir des fragments de héros.',up:'Tes héros débloqués (50 fragments = 1 héros)',src:'Événements, quêtes, boutique.'};
  if(/^coffre/.test(k))return T.coffre;
  m=/^materiau (?:de l'|de |des )(.+)$/.exec(k);
- if(m)return {use:'Acheter dans la Boutique du portail '+m[1].replace(/^./,function(c){return c.toUpperCase()})+' : essences, éclats de forge, marteaux, fragments, équipement, coffres.',up:'Ton équipement, tes fragments et tes ressources de forge',src:'Combats du portail, coffres, balayage, quêtes.'};
+ if(m)return {use:'Acheter dans la Boutique du portail '+m[1].replace(/^./,function(c){return c.toUpperCase()})+' : éclats de forge, marteaux, fragments, équipement, coffres.',up:'Ton équipement, tes fragments et tes ressources de forge',src:'Combats du portail, coffres, balayage, quêtes.'};
  m=/^essence de (.+)$/.exec(k);
  if(m)return {use:'Monter en rareté le set élémentaire '+m[1].replace(/^./,function(c){return c.toUpperCase()})+'.',up:'Bonus de stats des héros de cet élément',src:'Coffres, Boutiques de portail.'};
  return null}
@@ -26029,7 +26025,7 @@ function fmt(n){try{return n.toLocaleString('fr-FR')}catch(e){return String(n)}}
 function disc(){try{var p=psGet();return p.pl?D.divin:(p.pr?D.prem:1)}catch(e){return 1}}
 function ess(e){return (S.ess&&S.ess[e])|0}
 function item(k){for(var i=0;i<D.items.length;i++)if(D.items[i].k===k)return D.items[i];return null}
-function cost(it){return {gems:Math.max(1,Math.round(it.gems*disc())),gold:it.gold,ess:it.ess}}
+function cost(it){return {gems:Math.max(1,Math.round(it.gems*disc())),gold:it.gold,ess:0}}
 function lack(it){var c=cost(it),i;if((S.gems||0)<c.gems)return 'Pas assez de gemmes';if((S.gold||0)<c.gold)return 'Pas assez d’or';
   for(i=0;i<4;i++)if(ess(E4[i])<c.ess)return 'Pas assez d’essences de '+EL[E4[i]];return ''}
 D.cost=function(k){var it=item(k);return it?cost(it):null};
@@ -26040,9 +26036,9 @@ D.buy=function(k){var it=item(k);if(!D.on||!it)return false;var l=lack(it);if(l)
 function chip(ic,n,ok){return '<span'+(ok?'':' class="bd227x"')+'>'+ic+fmt(n)+'</span>'}
 D.html=function(){var d=disc(),h='<div class="bd227"><h2>Boutique divine</h2><p>Des objets d’exception, sans limite d’achat. Chacun se paie avec plusieurs ressources à la fois.</p>'+
   '<div class="bd227w"><span><i class="fu226i">✦</i><b>'+fmt(S.sd||0)+'</b></span><span><i class="fu226i bd227u">❖</i><b>'+fmt(S.ud||0)+'</b></span><span>'+GEM+fmt(S.gems||0)+'</span><span>'+COIN+fmt(S.gold||0)+'</span>'+
-  E4.map(function(e){return '<span>'+essI(e)+fmt(ess(e))+'</span>'}).join('')+'</div>';
+  ''+'</div>';
   D.items.forEach(function(it){var c=cost(it);h+='<div class="bd227it"><div class="bd227n">'+(it.ud?'<i class="fu226i bd227u">❖</i>':'<i class="fu226i">✦</i>')+it.n+(it.d?'<small>'+it.d+'</small>':'')+'</div><div class="bd227c">'+
-    chip(GEM,c.gems,(S.gems||0)>=c.gems)+chip(COIN,c.gold,(S.gold||0)>=c.gold)+'<span'+(E4.every(function(e){return ess(e)>=c.ess})?'':' class="bd227x"')+'>'+E4.map(essI).join('')+fmt(c.ess)+' de chaque essence</span>'+
+    chip(GEM,c.gems,(S.gems||0)>=c.gems)+chip(COIN,c.gold,(S.gold||0)>=c.gold)+''+
     '</div><button type="button" class="btn tiny gold'+(lack(it)?' bd227l':'')+'" data-bd227="buy:'+it.k+'">Acheter</button></div>'});
   return h+'<small class="bd227s">La poussière d’étoile sert aux étoiles des héros et aux étoiles rouges.'+(d<1?' Réduction du Pass : −'+Math.round((1-d)*100)+' % de gemmes.':'')+'</small>'+
   '<button type="button" class="btn bd227k" data-bd227="back">Retour</button></div>'};
@@ -26116,7 +26112,7 @@ function ess(e){return (S.ess&&S.ess[e])|0}
 function day(){var t=today();if(!S.bdl||S.bdl.d!==t)S.bdl={d:t,n:{}};return S.bdl}
 function left(it){return it.lim?Math.max(0,it.lim-(day().n[it.k]||0)):1e9}
 function item(k){for(var i=0;i<D.items.length;i++)if(D.items[i].k===k)return D.items[i];return null}
-function cost(it){return {gems:it.gems?Math.max(1,Math.round(it.gems*disc())):0,gold:it.gold||0,ess:it.ess||0,trn:it.trn||0}}
+function cost(it){return {gems:it.gems?Math.max(1,Math.round(it.gems*disc())):0,gold:it.gold||0,ess:0||0,trn:it.trn||0}}
 function lack(it){var c=cost(it),i;if(it.lim&&left(it)<=0)return 'Limite du jour atteinte';try{if(it.ok&&!it.ok())return it.no||'Indisponible pour le moment'}catch(e){return 'Indisponible pour le moment'}
   if((S.gems||0)<c.gems)return 'Pas assez de gemmes';if((S.gold||0)<c.gold)return 'Pas assez d’or';if((S.trn||0)<c.trn)return 'Pas assez d’éclats de forge';
   for(i=0;i<4;i++)if(ess(E4[i])<c.ess)return 'Pas assez d’essences de '+EL[E4[i]];return ''}
@@ -26141,11 +26137,11 @@ function chip(ic,n,ok){return '<span'+(ok?'':' class="bd227x"')+'>'+ic+fmt(n)+'<
 function row(it){var c=cost(it),l=lack(it),ic=it.ud?'<i class="fu226i bd227u">❖</i>':(it.g?'<i class="fu226i bd230g">◈</i>':'<i class="fu226i">✦</i>');
   return '<div class="bd227it"><div class="bd227n">'+ic+it.n+(it.lim?'<em class="bd230l">'+(left(it)>0?'Reste '+left(it)+' aujourd’hui':'Épuisé aujourd’hui')+'</em>':'')+(it.d?'<small>'+it.d+'</small>':'')+'</div><div class="bd227c">'+
   (c.gems?chip(GEM,c.gems,(S.gems||0)>=c.gems):'')+(c.gold?chip(COIN,c.gold,(S.gold||0)>=c.gold):'')+(c.trn?chip(TRNI,c.trn,(S.trn||0)>=c.trn):'')+
-  (c.ess?'<span'+(E4.every(function(e){return ess(e)>=c.ess})?'':' class="bd227x"')+'>'+E4.map(essI).join('')+fmt(c.ess)+' de chaque essence</span>':'')+
+  (c.ess?'':'')+
   '</div><button type="button" class="btn tiny gold'+(l?' bd227l':'')+'" data-bd227="buy:'+it.k+'">Acheter</button></div>'}
 D.html=function(){var d=disc(),p=O.price(),h='<div class="bd227"><h2>Boutique divine</h2><p>Des objets d’exception. Chacun se paie avec plusieurs ressources à la fois.</p>'+
   '<div class="bd227w"><span><i class="fu226i">✦</i><b>'+fmt(S.sd||0)+'</b></span><span><i class="fu226i bd227u">❖</i><b>'+fmt(S.ud||0)+'</b></span><span>'+GEM+fmt(S.gems||0)+'</span><span>'+COIN+fmt(S.gold||0)+'</span>'+
-  E4.map(function(e){return '<span>'+essI(e)+fmt(ess(e))+'</span>'}).join('')+'</div>';
+  ''+'</div>';
   h+='<h3 class="bd230h">Objets rares · sans limite</h3>'+D.items.filter(function(it){return !it.g}).map(row).join('');
   h+='<h3 class="bd230h">Contre de l’or · chaque jour</h3>'+D.items.filter(function(it){return it.g}).map(row).join('');
   if(O.on)h+='<h3 class="bd230h">Offrande aux dieux</h3><div class="bd227it"><div class="bd227n"><i class="fu226i bd230g">♆</i>Offrande n° '+((S.of|0)+1)+'<small>Chaque offrande donne +'+(O.k*100).toLocaleString('fr-FR')+' % de PV et d’ATQ à tous tes héros, pour toujours. Bonus actuel : +'+(Math.round(O.bonus()*1000)/10).toLocaleString('fr-FR')+' %.</small></div>'+
@@ -28912,7 +28908,7 @@ function chName(w){try{return window.__ch203.CH[w-1].t}catch(e){return ''}}
 function tasks(w){var L=[],lv=Math.min(250,15*w+10),lv5=Math.min(240,12*w+5),hn=Math.min(NH,[6,8,10,12,14,16,18,20,22,24,25,26,27,28,29,30,31,32,33,33][w-1]||NH),
     gm=Math.min(20,2+2*w),gw=Math.min(20,4*w),gx=Math.min(15,w),g20=(w-8)*2;
   L.push(['ch','Terminer le chapitre '+w+' de l’Histoire','Histoire','battle',chapDone(w),50,{ecl:1+Math.floor(w/7)}]);
-  L.push(['w3','Remporter '+(40*w)+' combats en 3 étoiles','Combats','battle',evn('win3'),40*w,{gold:gd(w)}]);
+  if(w<=3)L.push(['lc','Atteindre le niveau de chercheur '+(w+1)+' au Labyrinthe','Labyrinthe','odys',(window.__mz372&&window.__mz372.lv?window.__mz372.lv():1),w+1,{gems:20+5*w}]);else L.push(['w3','Remporter '+(40*w)+' combats en 3 étoiles','Combats','battle',evn('win3'),40*w,{gold:gd(w)}]);
   L.push(['bo','Vaincre '+(8*w)+' gardiens ou mini-boss','Histoire','battle',evn('boss'),8*w,{gems:20+5*w}]);
   L.push(['hl','Monter un héros au niveau '+lv,'Héros','heroes',maxLv(),lv,{exp:xd(w)}]);
   L.push(['h5','Avoir 5 héros au niveau '+lv5+' ou plus','Héros','heroes',Math.min(lv5,nthLv(5)),lv5,{gems:20+5*w}]);
@@ -29839,7 +29835,7 @@ function page(){var K=window.__c284,p=K.ps(),L=K.lvl(),X=K.PSX||150,PL=K.PSL||30
   h+='<div class="psbuys">'+
     '<div class="psc c1'+(p.pr?' on':'')+'"><b class="pst">Premium</b><span class="psp">'+GEM+nf(K.PREMG||800)+'</span><small>Deux fois plus de braises, des Essences de Lumière pour son arme, des pierres et des éclairs tous les 5 niveaux</small>'+
       (p.pr?'<div class="psok">✓ Actif</div>':'<button type="button" class="btn gold small" data-pa284="buyp">Acheter</button>')+'</div>'+
-    '<div class="psc c2'+(p.db?' on':'')+'"><i class="psrib">Meilleure valeur</i><b class="pst">Double</b><span class="psp">'+esc(K.PRD||'14,99 €')+'</span><small>Premium inclus + piste Double : encore plus de braises, d’Essences, de pierres et d’éclairs, et un gros lot au niveau '+PL+'</small>'+
+    '<div class="psc c2'+(p.db?' on':'')+'"><i class="psrib">Meilleure valeur</i><b class="pst">Double</b><span class="psp">'+esc(K.PRD||'14,99 €')+'</span><small>Premium inclus + piste Double : encore plus de braises, de pierres et d’éclairs, et un gros lot au niveau '+PL+'</small>'+
       (p.db?'<div class="psok">✓ Actif</div>':'<button type="button" class="btn small" data-pa284="buyd">Acheter<small>'+(AGT?'Test : gratuit':'bientôt')+'</small></button>')+'</div></div>';
   function mrow(g,m){var c=Math.min(m[3],K.mcur(g,m)),got=!!p.m[g].got[m[0]],ok=c>=m[3];
     return '<div class="pa284m'+(got?' mgot284':ok?' mok284':'')+'"><div class="pa284mt"><b>'+esc(m[1])+'</b><div class="pa284bar bs284"><i style="width:'+(c/m[3]*100).toFixed(0)+'%"></i><em>'+c+' / '+m[3]+'</em></div></div>'+
@@ -30440,7 +30436,6 @@ function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function sp(ic,n,t){return '<span class="cost"'+(t?' title="'+t+'"':'')+'>'+ic+nf(n)+'</span>'}
 var POOL=[
  {w:3,f:function(t){var n=[1,1,2][t];S.ham=(S.ham||0)+n;return sp(window.HAMI||'',n,'Marteau d’Héphaïstos')}},
- {w:3,f:function(t){var el=rnd(EL4),n=[6,15,30][t];if(!S.ess)S.ess={};S.ess[el]=(S.ess[el]||0)+n;return sp(essI(el),n,'Essences '+(EL[el]||el))}},
  {w:2,f:function(t){var n=[10,25,60][t];S.trn=(S.trn||0)+n;return sp(TRNI,n,'Éclats de forge')}},
  {w:2,f:function(t){var n=[1,1,2][t];S.egt=(S.egt||0)+n;return sp(EGTI,n,'Parchemin d’invocation d’équipement')}},
  {w:2,f:function(t){var g=chestGear(1,Math.floor(Math.random()*4));return g?'<span class="qeq">'+String(g).replace(/ · $/,'')+'</span>':''}},
@@ -30583,7 +30578,7 @@ var RT=[{c:70,r:24,e:5.5,l:.5},{c:45,r:38,e:14,l:3},{c:25,r:42,e:26,l:7}];C.RT=R
 var EL4=['feu','eau','nature','ether'];
 function rnd(a){return a[Math.floor(Math.random()*a.length)]}
 function sp(ic,n,t){return '<span class="cost"'+(t?' title="'+t+'"':'')+'>'+ic+nf(n)+'</span>'}
-function ess(n){var el=rnd(EL4);if(!S.ess)S.ess={};S.ess[el]=(S.ess[el]||0)+n;return sp(essI(el),n,'Essences '+(EL[el]||el))}
+function ess(n){S.trn=(S.trn||0)+n;return sp(TRNI,n,'Éclats de forge')}
 function gear(r){try{var g=newGear(slotPick(),r);gAdd(g);return '<span class="cost" title="Pièce d’équipement '+(GRN[r]||'')+'"><i class="r301g" style="--g:'+(GRC[r]||'#fff')+'"></i>'+(GRN[r]||'Pièce')+'</span>'}catch(e){return ''}}
 var EGTI=function(){return window.EGTI300||''};
 /* objets par rareté : n = quantités pour jour / semaine / mois */
@@ -30591,9 +30586,9 @@ var IT={
  c:[{t:'Éclats de forge',f:function(t){var n=[10,20,40][t];S.trn=(S.trn||0)+n;return sp(TRNI,n,'Éclats de forge')}},
     {t:'Ordres de balayage',f:function(t){var n=[2,3,4][t];give({tk:n});return rwTxt({tk:n})}},
     {t:'Poussière d’étoile',f:function(t){var n=[10,20,40][t];give({sd:n});return rwTxt({sd:n})}},
-    {t:'Essences',f:function(t){return ess([5,10,20][t])}}],
+    {t:'Éclats de forge (lot)',f:function(t){return ess([5,10,20][t])}}],
  r:[{t:'Marteau d’Héphaïstos',f:function(t){S.ham=(S.ham||0)+1;return sp(window.HAMI||'',1,'Marteau d’Héphaïstos')}},
-    {t:'Essences (beaucoup)',f:function(t){return ess([15,30,50][t])}},
+    {t:'Éclats de forge (gros lot)',f:function(t){return ess([15,30,50][t])}},
     {t:'Ticket Kolizeum',f:function(t){give({kt:1});return rwTxt({kt:1})}},
     {t:'Pièce d’équipement bleue',f:function(t){return gear(1)}},
     {t:'Éclats de forge (beaucoup)',f:function(t){var n=[40,80,150][t];S.trn=(S.trn||0)+n;return sp(TRNI,n,'Éclats de forge')}}],
@@ -30757,9 +30752,9 @@ var IT={
  c:[{t:'Éclats de forge',f:function(t){var n=[10,20,40][t];S.trn=(S.trn||0)+n;return {id:'trn',n:n,c:function(n){return cost(TRNI,n)}}}},
     {t:'Ordres de balayage',f:function(t){var n=[2,3,4][t];give({tk:n});return {id:'tk',n:n,c:function(n){return rw({tk:n})}}}},
     {t:'Poussière d’étoile',f:function(t){var n=[10,20,40][t];give({sd:n});return {id:'sd',n:n,c:function(n){return rw({sd:n})}}}},
-    {t:'Essences',f:function(t){return ess([5,10,20][t])}}],
+    {t:'Éclats de forge (lot)',f:function(t){return ess([5,10,20][t])}}],
  r:[{t:'Marteau d’Héphaïstos',f:function(t){S.ham=(S.ham||0)+1;return {id:'ham',n:1,c:function(n){return cost(window.HAMI||'',n)}}}},
-    {t:'Essences (beaucoup)',f:function(t){return ess([15,30,50][t])}},
+    {t:'Éclats de forge (gros lot)',f:function(t){return ess([15,30,50][t])}},
     {t:'Ticket Kolizeum',f:function(t){give({kt:1});return {id:'kt',n:1,c:function(n){return rw({kt:n})}}}},
     {t:'Pièce d’équipement bleue',f:function(t){return gear(1)}},
     {t:'Éclats de forge (beaucoup)',f:function(t){var n=[40,80,150][t];S.trn=(S.trn||0)+n;return {id:'trn',n:n,c:function(n){return cost(TRNI,n)}}}}],
@@ -30773,7 +30768,7 @@ var IT={
     {t:'Pièce d’équipement or',f:function(t){return gear(3)}},
     {t:'4 marteaux',f:function(t){S.ham=(S.ham||0)+4;return {id:'ham',n:4,c:function(n){return cost(window.HAMI||'',n)}}}}]};
 C.IT=IT;
-function ess(n){var el=rnd(EL4);if(!S.ess)S.ess={};S.ess[el]=(S.ess[el]||0)+n;return {id:'ess_'+el,n:n,c:function(n){return '<span class="cost" title="Essences '+(EL[el]||el)+'">'+essI(el)+nf(n)+'</span>'}}}
+function ess(n){S.trn=(S.trn||0)+n;return {id:'trn',n:n,c:function(n){return cost(TRNI,n)}}}
 function gear(r){gAdd(newGear(slotPick(),r));return {id:'g'+r,n:1,c:function(n){return '<span class="cost" title="Pièce d’équipement '+(GRN[r]||'')+'"><i class="r301g" style="--g:'+(GRC[r]||'#fff')+'"></i>'+(GRN[r]||'Pièce')+(n>1?' ×'+n:'')+'</span>'}}}
 function tier(t,min){var R=RT()[Math.max(0,Math.min(2,t))],K=['c','r','e','l'].filter(function(k){return !min||k!=='c'}),tot=0;K.forEach(function(k){tot+=R[k]});
   var x=Math.random()*tot;for(var i=0;i<K.length;i++){x-=R[K[i]];if(x<0)return K[i]}return K[K.length-1]}
@@ -30810,13 +30805,13 @@ C.sim0=sim;
 function pathRow(q){try{var r=sim(q),L=[];
   if(r.g>0)L.push(nf(r.g)+' pièces');if(r.x>0)L.push(nf(r.x)+' EXP');if(r.gm>0)L.push(nf(r.gm)+' gemmes');if(r.st>0)L.push(r.st+' pierre'+(r.st>1?'s':'')+' de dépassement');
   if(r.mat>0)L.push(nf(r.mat)+' '+((typeof matBy==='function'&&matBy(r.mk))?matBy(r.mk).n:'matériaux'));
-  L.push('fragments de héros','1 pièce d’équipement avec des éclats de forge et des essences','1 objet bonus');
+  L.push('fragments de héros','1 pièce d’équipement avec des éclats de forge','1 objet bonus');
   return '<div class="r305c"><b>'+(q<4?(CHROOM[q]?CHROOM[q].n:CSRC[q]):'Histoire')+'</b><small>'+L.join(' · ')+'</small></div>'}catch(e){return ''}}
 function popup(title,intro,body,t,tw){var w=document.createElement('div');w.id='r301p';w.setAttribute('data-r305','1');w.setAttribute('role','dialog');w.setAttribute('aria-label',title);
   w.innerHTML='<div class="r301b"><b class="r301t">'+title+'</b><p>'+intro+'</p>'+body+'<p class="r301n">Objet bonus ('+(tw?TW:TN)[t]+', ton avancée actuelle) :</p>'+rates(t)+'<small class="r301c">Touche pour fermer</small></div>';
   document.body.appendChild(w)}
 function openCh(){var d=1;try{d=bestD()}catch(e){}popup('Contenu des coffres','Chaque coffre ouvert donne tout ceci (pour 1 coffre, selon le chemin d’où il vient ; les quantités montent avec ton avancée) :',[4,0,1,2,3].map(pathRow).join(''),tAt(d))}
-function openTw(){var d=1;try{d=bestD()}catch(e){}popup('Coffres de la Tour','Chaque coffre donne les pièces, l’EXP et les gemmes affichées, plus le matériau de l’Olympe, des fragments, 1 pièce d’équipement avec des éclats de forge et des essences, et 1 objet bonus. La rareté de l’objet bonus dépend de l’étage du coffre.','',tAt(d),1)}
+function openTw(){var d=1;try{d=bestD()}catch(e){}popup('Coffres de la Tour','Chaque coffre donne les pièces, l’EXP et les gemmes affichées, plus le matériau de l’Olympe, des fragments, 1 pièce d’équipement avec des éclats de forge, et 1 objet bonus. La rareté de l’objet bonus dépend de l’étage du coffre.','',tAt(d),1)}
 window.addEventListener('click',function(e){try{var b=e.target.closest&&e.target.closest('.r305btn');if(!b)return;e.stopImmediatePropagation();e.preventDefault();
   if(document.getElementById('r301p'))return;var k=b.getAttribute('data-r305');if(k==='ch')openCh();else if(k==='tw')openTw()}catch(_){}},true);
 /* fermeture de nos fenêtres (e301 ne ferme la sienne que dans les quêtes) */
@@ -30825,7 +30820,7 @@ window.addEventListener('click',function(e){try{var p=document.getElementById('r
 /* (4) quêtes : contenu de chaque coffre dans « Taux des coffres » */
 function qLine(c,i,p){var L=[];if(c.g)L.push('pièces et EXP');if(c.gm)L.push(nf(c.gm)+' gemmes');if(c.st)L.push(c.st+' pierre'+(c.st>1?'s':'')+' de dépassement');
   if(c.tss)L.push(c.tss+' ticket'+(c.tss>1?'s':'')+' SS');if(c.ecl)L.push(c.ecl+' éclair'+(c.ecl>1?'s':'')+' d’invocation');if(c.trn)L.push(nf(c.trn)+' éclats de forge');if(c.ham)L.push(c.ham+' marteau'+(c.ham>1?'x':''));
-  if(c.mat)L.push(nf(c.mat)+' matériaux');if(c.frag)L.push(c.frag+' fragments');if(c.eq)L.push(c.eq+' pièce'+(c.eq>1?'s':'')+' d’équipement (+ éclats et essences)');
+  if(c.mat)L.push(nf(c.mat)+' matériaux');if(c.frag)L.push(c.frag+' fragments');if(c.eq)L.push(c.eq+' pièce'+(c.eq>1?'s':'')+' d’équipement (+ éclats)');
   var t={d:0,w:1,m:2}[p]||0,n=(t===0?1:2)+(i===QCT[p].length-1?1:0);L.push(n+' objet'+(n>1?'s':'')+' bonus'+(i===QCT[p].length-1?' (dont 1 au moins Rare)':''));
   return '<div class="r305c"><b>Coffre '+(i+1)+'</b><small>'+L.join(' · ')+'</small></div>'}
 function qInject(){try{var p=document.getElementById('r301p');if(!p||p.getAttribute('data-r305')||p.querySelector('.r305q'))return;var per='d';try{per=qTab}catch(e){}
@@ -31702,7 +31697,7 @@ var K={
  sd:{t:'Il manque de la poussière d’étoile',n:'poussières',rows:[
    ['Histoire','10 tous les 15 niveaux, 25 de plus à chaque fin de chapitre.','battle'],
    ['Abîme','5 tous les 10 étages, au premier passage.','home'],
-   ['Boutique divine','Contre des gemmes, des pièces et des essences.','fusion']]},
+   ['Boutique divine','Contre des gemmes, et des pièces.','fusion']]},
  star:{t:'Il manque une étoile',n:'',rows:[
    ['Fusion','2 exemplaires du même héros donnent 1 étoile de plus.','fusion'],
    ['Invocation','Pour obtenir d’autres exemplaires.','summon'],
@@ -33291,7 +33286,7 @@ function deg(n){return (ADJ[n]||[]).length}
 function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function el(){try{return ELK[Math.floor(Math.random()*ELK.length)]}catch(e){return 'feu'}}
 function gen(lap){var ev={},dead=[],i;for(i=0;i<N.length;i++)if(deg(i)===1&&i!==G.s&&i!==G.g)dead.push(i);shuf(dead);
-  var T=['chest','fight','chest','rest','fight','shop','chest','altar','elite','fight','chest','rest','fight','chest'];
+  var T=['chest','fight','shop','rest','fight','chest','altar','fight','elite','fight','chest','rest','fight','altar'];
   dead.slice(0,T.length).forEach(function(n,ix){ev[n]={t:T[ix],el:el()}});
   var pn=[],cur=G.s;G.sol.forEach(function(k){cur=other(k,cur);pn.push(cur)});pn.pop();
   if(pn.length>=4){ev[pn[Math.floor(pn.length/3)]]={t:'fight',el:el()};ev[pn[Math.floor(pn.length*2/3)]]={t:lap>1?'elite':'fight',el:el()}}
@@ -33369,10 +33364,10 @@ document.head.appendChild(s);
    a/hg_<héros>.webp sur le site ; dans les artefacts (limite de 512 fichiers) un seul paquet a/hfpack.json (qualité 90).
    Les héros qui portent une tenue gardent l'image de la tenue. mk374 arrête l'ancien réglage de e361. Réglages : window.__c374. */
 (function(){try{
-var C=window.__c374={on:1,v:2};
-var K={};'achille hades poseidon zeus athena heracles icare jason meduse orion ulysse acteon antigone apollon artemis chiron iris leonidas narcisse triton atalante cassandre charon dedale hippolyte machaon orphee pan persee polypheme thesee pantheon_r pantheon_s pantheon_sp pantheon_ss hera'.split(' ').forEach(function(k){K[k]=1});
+var C=window.__c374={on:1,v:3};
+var K={};'achille hades poseidon zeus athena heracles icare jason meduse orion ulysse acteon antigone apollon artemis chiron iris leonidas narcisse triton atalante cassandre charon dedale hippolyte machaon orphee pan persee polypheme thesee pantheon_r pantheon_s pantheon_sp pantheon_ss hera sk_leonidas sk_polypheme sk_artemis sk_meduse sk_thesee'.split(' ').forEach(function(k){K[k]=1});
 var ok={},pk=0,pkU={};
-function key(){try{var id=window.__fb351&&window.__fb351.cur;if(!id)return '';try{if(S.sk350&&S.sk350.e&&S.sk350.e[id])return ''}catch(e){}
+function key(){try{var id=window.__fb351&&window.__fb351.cur;if(!id)return '';try{if(S.sk350&&S.sk350.e&&S.sk350.e[id])return K['sk_'+id]?'sk_'+id:''}catch(e){}
   if(id==='pantheon'){var f='';try{f=window.__pf348?window.__pf348():''}catch(e){}return K[f]?f:'pantheon_r'}return K[id]?id:''}catch(e){return ''}}
 function pack(){if(pk)return;pk=1;try{fetch('a/hfpack.json?v='+C.v).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){for(var k in j)pkU[k]='d'+j[k];pk=2;tick()}).catch(function(){pk=3})}catch(e){pk=3}}
 function tick(){try{if(!C.on)return;var fs=document.querySelector('#modal .fstage.fb351');if(!fs)return;var bg=fs.querySelector('.fbg');if(!bg)return;
@@ -33390,6 +33385,48 @@ var st=document.createElement('style');st.id='e374';st.textContent='html body #m
    mk375 pose au tout début du jeu un filtre sur setInterval : une minuterie dont le code ne concerne que l'accueil (data-v="home" ou
    S.view==='home') est mise en pause tant que l'écran de combat est affiché. Rien d'autre ne change. Réglages : window.__G375 (on, skip). */
 (function(){try{if(window.__G375)window.__G375.v=375}catch(e){try{console.error('e375',e)}catch(_){}}})();
+/* e376 (10 déc, Jordan 13 h 37) :
+   (1) SOUS-STATS : elles comptent dans la puissance affichée (PV avec régénération, ATQ avec critique et dégâts d'ultime, DÉF avec blocage) ;
+       les ennemis en ont aussi (normal : critique 5 %, blocage 5 %, esquive 3 % ; élite : 8 / 10 / 4 ; boss : 10 / 15 / 5 et 0,3 % de régénération ;
+       un héros adverse a celles de son rôle).
+   (2) NIVEAU DE CHERCHEUR du Labyrinthe : chaque niveau gagné donne des gemmes (15 + 5 par niveau, 60 au plus), 3 pioches et, un niveau sur
+       trois, 1 ticket du Labyrinthe. Objectif « niveau de chercheur 2 / 3 / 4 » dans les défis 1, 2, 3 du Chemin du héros (mk376).
+   (3) ESSENCES du set élémentaire retirées du jeu (mk376 : sac, boutiques de portail, roue, coffres, Boutique divine, objets bonus) ; celles
+       en stock ou encore reçues ailleurs deviennent des éclats de forge (1 pour 2).
+   (4) MARCHAND DU LABYRINTHE : tout se paie en tickets du Labyrinthe (onguent 1, festin / résurrection / bénédiction 2) ; un coffre du
+       Labyrinthe donne 1 ticket au lieu de drachmes ; 3 coffres par tour au lieu de 5 (mk376).
+   (5) TENUES : fond de la fiche du héros en pleine définition, héros au centre (mk376 complète e374 ; images cut374.py).
+   (6) Fenêtre « Obtenu » : les pioches, enclumes, tickets et jetons y ont enfin leur image.
+   Réglages : window.__c376. */
+(function(){try{
+var C=window.__c376={on:1,foe:{n:{ult:0,dg:.03,crit:.05,blk:.05,rg:0},e:{ult:0,dg:.04,crit:.08,blk:.10,rg:0},b:{ult:0,dg:.05,crit:.10,blk:.15,rg:.003}},ultW:.3,lv:{g0:15,g1:5,gmax:60,pio:3,tk:3}};
+var D=window.__dg370,M=window.__mz372;
+/* (1) puissance */
+try{if(D&&typeof power==='function'){var _pw=power;power=function(id){try{if(C.on&&D.on&&typeof id==='string'&&H[id]){var c=D.calc(id);return Math.round(c.eff.hp/10+c.eff.atk*(1+C.ultW*c.o.ult)+c.eff.def)}}catch(e){}return _pw.apply(this,arguments)}}}catch(e){}
+/* ennemis */
+function foes(){try{if(!C.on||!D||typeof B==='undefined'||!B||!B.units)return;B.units.forEach(function(u){if(u.side==='a'||u._e376)return;u._e376=1;var o;
+  try{if(u.id&&H[u.id])o=D.of(u.id,[])}catch(e){}if(!o){var f=C.foe[u.boss?'b':u.big?'e':'n'];o={ult:f.ult,dg:f.dg,crit:f.crit,blk:f.blk,rg:f.rg}}u._g370=o})}catch(e){}}
+try{var _sb=startBattle;startBattle=function(){var r=_sb.apply(this,arguments);foes();return r}}catch(e){}
+setInterval(foes,250);
+/* (2) niveau de chercheur */
+function lvl(x){return Math.floor(Math.sqrt((x|0)/12))+1}
+if(M)M.lv=function(){try{return lvl(S.ag.lb.xp)}catch(e){return 1}};
+function seek(){try{if(typeof S==='undefined'||!S||!S.ag||!S.ag.lb)return;var l=S.ag.lb,L=lvl(l.xp),d=l.lr376||1;if(L<=d)return;
+  var g=0,p=0,t=0;for(var k=d+1;k<=L;k++){g+=Math.min(C.lv.gmax,C.lv.g0+C.lv.g1*k);p+=C.lv.pio;if(k%C.lv.tk===0)t++}
+  l.lr376=L;try{give({gems:g})}catch(e){S.gems=(S.gems|0)+g}try{if(S.ag.fg)S.ag.fg.e=(S.ag.fg.e|0)+p}catch(e){}if(t)S.lbt=(S.lbt|0)+t;try{save()}catch(e){}
+  try{toast('Chercheur niveau '+L+' : +'+g+' gemmes, +'+p+' pioches'+(t?', +'+t+' ticket du Labyrinthe':''))}catch(e){}}catch(e){}}
+setInterval(seek,1500);
+/* (3) essences restantes -> éclats de forge */
+function ess(){try{if(typeof S==='undefined'||!S||!S.ess)return;if(typeof B!=='undefined'&&B&&!B.over)return;var n=0;['feu','eau','nature','ether'].forEach(function(e){n+=(S.ess[e]|0)});if(n<1)return;
+  var t=Math.floor(n/2);['feu','eau','nature','ether'].forEach(function(e){S.ess[e]=0});S.trn=(S.trn||0)+t;try{save()}catch(e){}
+  if(!S.es376){S.es376=1;if(t>0)try{toast('Les essences n’existent plus : '+n+' essences changées en '+t+' éclats de forge')}catch(e){}}}catch(e){}}
+setInterval(ess,4000);
+var st=document.createElement('style');st.id='e376';st.textContent=
+ '#ob173 .ob173i i i.ic371{width:50px!important;height:50px!important;display:block!important;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;background:center/contain no-repeat!important;position:static!important}'+
+ '#ob173 .ob173i i i.i371anv{background-image:var(--j371anv)!important}#ob173 .ob173i i i.i371krf{background-image:var(--j371krf)!important}#ob173 .ob173i i i.i371pio{background-image:var(--j371pio)!important}#ob173 .ob173i i i.i371lbt{background-image:var(--j371lbt)!important}#ob173 .ob173i i i.i371kt{background-image:var(--j371kt)!important}'+
+ '#ag .lb-dr .ic371{width:22px;height:22px}#ag .lb-pr .ic371{width:18px;height:18px}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e376',e)}catch(_){}}})();
 
 
 
