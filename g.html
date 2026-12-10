@@ -32800,7 +32800,7 @@ document.head.appendChild(st);
 function key361(v){try{if(!v)return '';var m=/a\/(x_[0-9a-f]{14})\.webp/.exec(v);if(m)return T[m[1]]||'';return T[v.length+':'+v.substr(5000,24)]||''}catch(e){return ''}}
 var ok={},pk=0,pkU={};
 function pack(){if(pk)return;pk=1;try{fetch('a/hfpack.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){for(var k in j)pkU['a/hf_'+k+'.webp']='data:image/webp;base64,'+j[k];pk=2;tick()}).catch(function(){pk=3})}catch(e){pk=3}}
-function tick(){try{if(!C.on)return;var fs=document.querySelector('#modal .fstage.fb351');if(!fs)return;var bg=fs.querySelector('.fbg');if(!bg)return;
+function tick(){try{if(!C.on||window.__c374)return;var fs=document.querySelector('#modal .fstage.fb351');if(!fs)return;var bg=fs.querySelector('.fbg');if(!bg)return;
   if(fs._hf361&&bg.style.backgroundImage.indexOf((pkU[fs._hf361]||fs._hf361).slice(0,60))<0)fs._hf361='';
   var k=key361(fs._fb351);if(!k)return;var u='a/hf_'+k+'.webp';if(fs._hf361===u)return;
   if(ok[u]===-1&&pk===2&&pkU[u])ok[u]=1;
@@ -33361,6 +33361,30 @@ document.head.appendChild(s);
    mk373 recompresse les images intégrées (rc373.py : gain d'au moins 12 %, fidélité contrôlée) et rcf373.py recompresse les fichiers d'images
    (planches d'animation, décors) du dossier a/. window.__c373 = poids relevés à la construction. */
 (function(){try{window.__c373={v:373}}catch(e){try{console.error('e373',e)}catch(_){}}})();
+/* e374 (10 déc, Jordan 12 h 14 : « pour les persos […] tu gardes l'image avec le fond, mais tu mets bien le perso au centre, et en qualité
+   maximale. Pour Panthéon, la qualité est horrible ») : fiche du héros.
+   Cause : l'allègement e373 avait changé les images, et e361 reconnaissait le héros à l'empreinte de son image : il retombait sur la petite
+   image 1000 × 400 agrandie. Désormais le fond est choisi d'après le HÉROS affiché (window.__fb351.cur), plus d'après l'image.
+   Les 36 fonds sont recadrés à la main sur le héros (cut374.py), pleine définition de l'illustration (880 × 793), qualité 95 :
+   a/hg_<héros>.webp sur le site ; dans les artefacts (limite de 512 fichiers) un seul paquet a/hfpack.json (qualité 90).
+   Les héros qui portent une tenue gardent l'image de la tenue. mk374 arrête l'ancien réglage de e361. Réglages : window.__c374. */
+(function(){try{
+var C=window.__c374={on:1,v:2};
+var K={};'achille hades poseidon zeus athena heracles icare jason meduse orion ulysse acteon antigone apollon artemis chiron iris leonidas narcisse triton atalante cassandre charon dedale hippolyte machaon orphee pan persee polypheme thesee pantheon_r pantheon_s pantheon_sp pantheon_ss hera'.split(' ').forEach(function(k){K[k]=1});
+var ok={},pk=0,pkU={};
+function key(){try{var id=window.__fb351&&window.__fb351.cur;if(!id)return '';try{if(S.sk350&&S.sk350.e&&S.sk350.e[id])return ''}catch(e){}
+  if(id==='pantheon'){var f='';try{f=window.__pf348?window.__pf348():''}catch(e){}return K[f]?f:'pantheon_r'}return K[id]?id:''}catch(e){return ''}}
+function pack(){if(pk)return;pk=1;try{fetch('a/hfpack.json?v='+C.v).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){for(var k in j)pkU[k]='d'+j[k];pk=2;tick()}).catch(function(){pk=3})}catch(e){pk=3}}
+function tick(){try{if(!C.on)return;var fs=document.querySelector('#modal .fstage.fb351');if(!fs)return;var bg=fs.querySelector('.fbg');if(!bg)return;
+  var k=key();if(!k){fs._hg374='';return}
+  var u=pkU[k]||('a/hg_'+k+'.webp?v='+C.v);
+  if(fs._hg374===k&&bg.style.backgroundImage.indexOf(u.slice(0,48))>=0)return;
+  if(ok[k]===-1&&pk===2&&pkU[k])ok[k]=1;
+  if(ok[k]===1){fs._hg374=k;bg.style.setProperty('background-image','url("'+u+'")','important');return}
+  if(ok[k]===undefined){ok[k]=0;var im=new Image();im.onload=function(){ok[k]=1;tick()};im.onerror=function(){ok[k]=-1;pack()};im.src=u}}catch(e){}}
+setInterval(tick,120);try{(window.__now257=window.__now257||[]).push(tick)}catch(e){}
+var st=document.createElement('style');st.id='e374';st.textContent='html body #modal#modal#modal#modal#modal .fstage.fb351 .fbg{background-size:cover!important;background-position:50% 40%!important;filter:none!important;inset:0!important}';document.head.appendChild(st);
+}catch(e){try{console.error('e374',e)}catch(_){}}})();
 
 
 
