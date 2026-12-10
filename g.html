@@ -33831,6 +33831,57 @@ css+='html body .bt191i.bt191i.bt191i.bt191i.bt191i{scale:'+(.81*C.bn)+'!importa
  'html body #bn352#bn352{width:min(84.6vw,360px)!important}';
 var st=document.createElement('style');st.id='e381';st.textContent=css;document.head.appendChild(st);
 }catch(e){try{console.error('e381',e)}catch(_){}}})();
+/* e382 (10 déc, Jordan 16 h 52 : « prends en photo tout le jeu, chaque menu […] regarde si c'est bien aligné ») : retouches de la revue complète.
+   (1) Boss mondial, onglet Classement : mêmes lignes illustrées que sous le boss (or, argent, bronze, bleu, violet pour « Toi »), plus la liste grise.
+   (2) Sous-titres des en-têtes (« Renouvelé dans… », « Saison … · fin dans … ») : pastille lisible, plus cachée par le bandeau.
+   (3) Coffre AFK et Défi du jour : la case de droite ne passe plus sous le « i » ni sous le bandeau ; le reste de titre « DU » est masqué.
+   (4) Courrier : la croix ne chevauche plus le bouton « Reçu ».
+   (5) Kolizeum : icônes d'élément côte à côte (plus l'une sur l'autre sur « Rang ») ; récompenses de saison : « 1er », « Top 3 »… ne sont plus recouverts.
+   (6) Bonus de connexion : jour en pastille en haut, quantité en pastille en bas, icône au milieu, coche dans le coin (plus sur toute la case).
+   (7) Fusion : le texte du bas n'est plus caché sous le bouton Invoquer. Réglages : window.__c382. */
+(function(){try{
+var C=window.__c382={on:1};
+var M='html body #modal#modal#modal';
+var css=
+/* (1) classement du Boss */
+M+' .sheet.bo188 .li[data-t237="3"]{display:flex;align-items:center;gap:8px;background:var(--j371wn) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:43px;padding:0 6% 0 0!important;margin:0 0 4px!important;color:#fff!important;font:700 13.5px var(--ui,system-ui)}'+
+M+' .sheet.bo188 .li[data-t237="3"]::before,'+M+' .sheet.bo188 .li[data-t237="3"]::after{display:none!important}'+
+M+' .sheet.bo188 .li[data-t237="3"] .n{width:20.5%!important;flex:none;text-align:center;color:#ffe27a!important;font:400 17px/1 var(--game,Georgia,serif)!important;padding-left:1.5%;background:none!important;border:0!important;box-shadow:none!important;min-width:0!important;height:auto!important}'+
+M+' .sheet.bo188 .li[data-t237="3"]>div{flex:1;min-width:0}'+M+' .sheet.bo188 .li[data-t237="3"]>div b{color:#fff!important;font-weight:800!important}'+
+M+' .sheet.bo188 .li[data-t237="3"] .pw{color:#fff!important;font:700 13px var(--ui,system-ui)!important;background:none!important;border:0!important}'+
+M+' .sheet.bo188 .li[data-t237="3"].me{background-image:var(--j371wm)!important;min-height:50px}'+
+M+' .sheet.bo188 .qhead[data-t237="3"]+.li[data-t237="3"]{background-image:var(--j371w1)!important;min-height:66px;padding-top:15px!important}'+
+M+' .sheet.bo188 .qhead[data-t237="3"]+.li[data-t237="3"] .n{color:#5a3000!important;width:24%!important;padding-left:5%}'+
+M+' .sheet.bo188 .qhead[data-t237="3"]+.li[data-t237="3"]+.li[data-t237="3"]{background-image:var(--j371w2)!important;min-height:52px}'+
+M+' .sheet.bo188 .qhead[data-t237="3"]+.li[data-t237="3"]+.li[data-t237="3"]+.li[data-t237="3"]{background-image:var(--j371w3)!important;min-height:52px}'+
+M+' .sheet.bo188 .qhead[data-t237="3"]+.li[data-t237="3"]+.li[data-t237="3"] .n,'+M+' .sheet.bo188 .qhead[data-t237="3"]+.li[data-t237="3"]+.li[data-t237="3"]+.li[data-t237="3"] .n{color:#fff!important;width:24%!important;padding-left:4.5%}'+
+/* (2) sous-titre des en-têtes */
+M+' .ptitle.bt191p{position:relative;z-index:4;text-align:center}'+
+M+' .ptitle.bt191p small{display:inline-block!important;margin:2px auto 0!important;padding:3px 12px!important;border-radius:999px;background:rgba(14,10,40,.8)!important;border:1px solid rgba(255,214,120,.6);color:#ffe9b0!important;font:700 11px/1.3 var(--ui,system-ui)!important;letter-spacing:.04em;text-shadow:none!important;opacity:1!important;position:relative;top:6px}'+
+/* (3) AFK et Défi du jour */
+M+' .rd184h .rd184k{right:44px!important}'+
+M+' .df187 .rd184t{visibility:hidden!important}'+
+M+' .df187 .rd184h .rd184k{top:8px!important;z-index:6!important}'+
+/* (4) courrier */
+M+' .li>button.md360{position:absolute!important;top:-7px!important;right:-5px!important;width:24px!important;height:24px!important;min-height:0!important;font-size:12px!important;line-height:1!important;z-index:3}'+
+M+' .li:has(>button.md360)>.btn{margin-top:12px!important}'+
+/* (5) Kolizeum */
+M+' .kopp .kin small .k310el{width:auto!important;gap:2px!important;margin-right:4px!important;vertical-align:-2px}'+
+M+' .kopp .kin small .k310el img{width:14px!important;height:14px!important;position:static!important;margin:0!important}'+
+M+' .krr>b{flex:none!important;min-width:62px!important;margin-right:4px!important;white-space:nowrap}'+
+M+' .krr .h36_20{gap:3px!important;min-width:0;overflow:hidden}'+
+/* (6) bonus de connexion */
+M+' .sheet[data-th=bonus] .cal30 .c3{justify-content:center!important;padding:0!important}'+
+M+' .sheet[data-th=bonus] .cal30 .c3 small{position:absolute!important;top:3px!important;left:50%!important;transform:translateX(-50%)!important;z-index:4!important;padding:0 5px!important;border-radius:999px;background:rgba(10,30,20,.78)!important;color:#fff!important;font:800 8.5px/1.45 var(--ui,system-ui)!important;white-space:nowrap}'+
+M+' .sheet[data-th=bonus] .cal30 .c3 .c3i{width:44%!important;height:auto!important;aspect-ratio:1;margin-top:-2px!important}'+
+M+' .sheet[data-th=bonus] .cal30 .c3 .c3i img,'+M+' .sheet[data-th=bonus] .cal30 .c3 .c3i svg{width:100%!important;height:100%!important}'+
+M+' .sheet[data-th=bonus] .cal30 .c3 b{position:absolute!important;bottom:4px!important;left:50%!important;transform:translateX(-50%)!important;z-index:4!important;padding:0 5px!important;border-radius:999px;background:rgba(10,20,40,.82)!important;color:#fff!important;font:800 10px/1.4 var(--ui,system-ui)!important;-webkit-text-stroke:0!important;text-shadow:none!important;white-space:nowrap}'+
+M+' .sheet[data-th=bonus] .cal30 .c3 i.ck.ck381h{inset:auto!important;top:-2px!important;right:-2px!important;left:auto!important;bottom:auto!important;width:22px!important;height:22px!important;z-index:5!important}'+
+M+' .sheet[data-th=bonus] .cal30 .c3 u{z-index:5!important}'+
+/* (7) fusion */
+'html body main#main[data-v="fusion"]{padding-bottom:96px!important}';
+var st=document.createElement('style');st.id='e382';st.textContent=css;document.head.appendChild(st);
+}catch(e){try{console.error('e382',e)}catch(_){}}})();
 
 
 
