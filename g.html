@@ -10448,6 +10448,14 @@ var ST16=(function(){
     ['zeus','Je n’en attendais pas moins.']]}
   };
   var LORE={
+    dedale:['Architecte du Labyrinthe et inventeur de génie. Ce qu’il construit enferme, ce qu’il invente libère.','Chaque mur a une sortie. Il suffit de la dessiner.'],
+    chiron:['Centaure immortel, maître des héros. Il a tout enseigné, sauf l’art de guérir sa propre blessure.','Un bon élève dépasse son maître. J’en ai eu beaucoup.'],
+    hippolyte:['Reine des Amazones, fille d’Arès. Elle offre la paix une fois, la guerre ensuite.','Ma ceinture se gagne. Elle ne se vole pas.'],
+    narcisse:['Fils d’un dieu-fleuve, trop beau pour aimer quiconque. Son reflet le fascine encore.','Ne bouge pas. Tu troubles l’eau.'],
+    antigone:['Fille d’Œdipe, elle a défié le roi de Thèbes pour enterrer son frère. Elle ne plie pas.','Certaines lois ne s’écrivent pas. On les respecte quand même.'],
+    jason:['Chef des Argonautes, conquérant de la Toison d’or. Il réussit toujours… avec l’aide de quelqu’un.','Un bon navire, de bons compagnons : le reste suit.'],
+    orion:['Chasseur géant, fils de Poséidon, il marche sur les vagues. Les étoiles gardent sa ceinture.','Le gibier court. Moi, j’attends.'],
+    pantheon:['Ancien esclave aux chaînes brisées, il s’est choisi le nom de tous les dieux pour n’en servir aucun.','Je me souviens de tout. C’est pour ça que je me bats.'],
     hera:['Reine des dieux et épouse de Zeus. Elle ne se bat pas : elle ordonne, et le champ de bataille obéit.','À genoux. Les rois aussi.'],
     iris:['Messagère des dieux, elle traverse le ciel sur un arc-en-ciel. Là où elle passe, tout le monde va plus vite.','Pas de temps à perdre : les dieux attendent.'],
     acteon:['Chasseur d’Artémis transformé en cerf pour avoir vu ce qu’il ne devait pas voir. Il traque désormais ce qui est déjà blessé.','Je ne cours pas après la proie. Je l’attends.'],
@@ -10517,8 +10525,8 @@ var ST16=(function(){
     var c=cur;if(!c||c.locked)return;clearTimeout(c.at);
     if(c.typing){finishType();return}
     c.i++;if(c.i>=c.sc.l.length){end();return}
-    var ln=c.sc.l[c.i],w=ln[0],hero=(w!==N0&&w!==ME&&H[w])||(w!==N0&&window.__FIG39&&window.__FIG39[w]);
-    var side=c.last;if(hero)side=place(w);
+    var ln=c.sc.l[c.i],w=ln[0],pw=(w===ME&&H.pantheon)?'pantheon':w,hero=(pw!==N0&&pw!==ME&&H[pw])||(pw!==N0&&pw!==ME&&window.__FIG39&&window.__FIG39[pw]);
+    var side=c.last;if(hero)side=place(pw);
     c.r.querySelectorAll('.ssl').forEach(function(s){var k=s.classList.contains('l')?'l':'r';s.classList.toggle('on',hero&&k===side);s.classList.toggle('dim',!(hero&&k===side))});
     var nm=c.r.querySelector('.snm');nm.style.setProperty('--nc',colOf(w));nm.querySelector('span').textContent=nameOf(w);
     c.r.querySelector('.sbox').classList.toggle('narr',w===N0);
@@ -17659,7 +17667,7 @@ hera:[`La reine des dieux`,`Héra est la fille de Cronos et de Rhéa, sœur et �
 iris:[`La messagère de l’arc-en-ciel`,`Iris est la fille du Titan Thaumas et de l’Océanide Électre. Déesse de l’arc-en-ciel, elle relie le ciel à la terre sur ses ailes d’or. Messagère des dieux, elle est surtout la messagère de la reine Héra, tandis qu’Hermès sert Zeus. Elle porte une aiguière d’où elle verse de l’eau du Styx pour les serments sacrés.`,`Elle est rapide comme le vent, et l’Iliade la montre transmettant les ordres de Zeus à Poséidon, dissuadant Hector de combattre, ou courant auprès d’Achille pour lui demander de rendre le corps d’Hector. C’est elle qui aida Léto à accoucher sur Délos, en apportant à Ilithyie un collier d’or de neuf coudées.`,`Elle ne prend jamais parti et ne s’attarde jamais ; le moindre de ses messages doit arriver entier. Son arc-en-ciel est un chemin de lumière que les Grecs voyaient comme le signe d’une volonté divine.`],
 acteon:[`Le chasseur qui vit trop`,`Actéon est un chasseur thébain, petit-fils de Cadmos, le fondateur de Thèbes. Il fut élevé par le centaure Chiron, qui lui enseigna l’art de la chasse, et il avait une meute de cinquante chiens dont les poètes ont conservé les noms.`,`Un jour, épuisé par la chasse, il s’égara dans un vallon sacré où Artémis se baignait avec ses nymphes. Il la vit nue. Humiliée, la déesse l’aspergea d’eau : des bois de cerf lui poussèrent sur le front, sa peau se couvrit de poils, et ses mains devinrent des sabots.`,`Ses propres chiens ne le reconnurent plus et le mirent en pièces, tandis qu’il essayait en vain de crier son nom. La meute chercha ensuite son maître en hurlant jusqu’à ce que Chiron fasse tailler une statue pour les apaiser. Actéon est le rappel que l’on ne regarde pas les dieux sans en payer le prix.`],
 triton:[`Le héraut des mers`,`Triton est le fils de Poséidon et d’Amphitrite. Il est représenté avec un torse d’homme et une queue de poisson, et vit avec ses parents dans le palais d’or au fond des eaux. Héraut de son père, il souffle dans une grande conque, dont le son déchaîne ou apaise les tempêtes.`,`Selon la légende, le son de sa conque fit fuir les Géants dans leur combat contre les dieux, qui crurent entendre un monstre. Il apaisa le déluge envoyé par Zeus à la demande de Poséidon, en rappelant les eaux dans leurs lits. Les Argonautes le rencontrèrent en Libye : il guida leur navire hors d’un lac sans issue et offrit à Euphémos une motte de terre, source d’une future colonie.`,`Des peuples de marins virent en lui le protecteur des ports et des pêcheurs. On lui attribue aussi une descendance de tritons et de tritonnes, créatures mi-humaines des mers calmes.`],
-pantheon:[`Le héros sans dieu`,`Panthéon n’est pas un héros de la tradition : il est né d’une époque où les dieux avaient cessé de répondre. Sa légende raconte un enfant trouvé dans les cendres d’une guerre que l’Olympe avait laissée mourir, et recueilli par des voyageurs qui lui apprirent le maniement de l’épée et la patience des routes.`,`Sa lumière n’obéit à aucun élément : ni le feu, ni l’eau, ni la nature ne la contiennent, et elle dévoile l’Éther, que les dieux préféraient cacher. Il apprit à défier les puissances, non par orgueil, mais pour protéger ceux qui n’avaient plus de protecteur.`,`Il marche aux côtés des héros de légende, qui voient en lui un frère d’armes, et des dieux, qui le surveillent avec méfiance. Son rêve est simple : rassembler tous ceux qui comptent, mortels comme immortels, et rendre à la Grèce un panthéon fait de ceux qui y croient encore.`],
+pantheon:[`Le héros sans dieu`,`Panthéon n’est pas un héros de la tradition : il est né d’une époque où les dieux avaient cessé de répondre. Enfant, il fut tiré des cendres d’un village que l’Olympe avait laissé brûler, puis vendu comme esclave. Il grandit enchaîné, dans les guerres des autres, à porter les armes de ceux qui se battaient pour des dieux muets.`,`Une nuit, ses chaînes tombèrent. Il garda les bracelets brisés à ses poignets et se choisit lui-même un nom : Panthéon, celui de tous les dieux, pour n’appartenir à aucun. Sa lumière n’obéit à aucun élément : ni le feu, ni l’eau, ni la nature ne la contiennent, et elle dévoile l’Éther, que les dieux préféraient cacher.`,`Il marche aux côtés des héros de légende, qui voient en lui un frère d’armes, et des dieux, qui le surveillent avec méfiance. Il a juré d’éteindre les guerres que l’Olympe avait allumées, et de rendre à la Grèce un panthéon fait de ceux qui y croient encore.`],
 n_ajax:[`Le fils d’Oïlée`,`Ajax d’Oïlée, appelé Ajax le Petit pour le distinguer du géant fils de Télamon, est le roi des Locriens. Petit de taille, il est le plus rapide des Grecs après Achille et manie la lance avec adresse. Il conduit quarante navires à Troie et combat souvent aux côtés de l’autre Ajax.`,`Sa gloire est ternie par une faute : la nuit de la chute de Troie, il arracha Cassandre à l’autel d’Athéna, où elle s’était réfugiée, et la profana. Les Grecs voulaient le lapider ; il échappa à la mort en jurant son innocence sur l’autel.`,`Au retour, Athéna le frappa d’un orage et Poséidon brisa son navire sur les rochers de Gyrai. Il s’accrocha à un récif en se vantant d’avoir échappé aux dieux, et Poséidon fendit le rocher d’un coup de trident. Locres envoya ensuite chaque année deux jeunes filles servir au temple d’Athéna, en expiation.`],
 n_peri:[`Le brigand à la massue`,`Périphétès est un brigand d’Épidaure, fils d’Héphaïstos, dieu forgeron. Boiteux, comme son père, il ne pouvait pas combattre en courant, mais il portait une énorme massue de bronze, forgée par son père, qui lui valut le surnom de Corynètes, « le porte-massue ».`,`Il guettait les voyageurs sur la route qui menait de Trézène à Athènes et les assommait d’un seul coup. Sa renommée de terreur était telle que les habitants évitaient la région, jusqu’au jour où un jeune héros choisit exprès cette route dangereuse.`,`Il s’agissait de Thésée, premier de ses exploits sur le chemin d’Athènes. Il tua Périphétès avec sa propre massue et la garda toute sa vie comme arme, un trophée à la manière d’Héraclès avec sa peau de lion. La massue du brigand devint ainsi l’arme du héros d’Athènes.`],
 n_meri:[`L’écuyer du roi de Crète`,`Mérion est un guerrier crétois, fils de Molos et écuyer du roi Idoménée. Il part pour Troie avec les quatre-vingts navires de Crète et se distingue comme lancier et archer. Son casque est garni de dents de sanglier, un trophée ancien qui avait appartenu à Autolycos, grand-père d’Ulysse.`,`Dans l’Iliade, il apparaît souvent aux côtés d’Idoménée, qu’il défend, et lui prête sa lance quand le roi a perdu la sienne. Il blesse Déiphobe, tue plusieurs Troyens et combat pour récupérer le corps de Patrocle. Comme guerrier, il rivalise avec Ares dans la mêlée, sans jamais perdre la tête.`,`Aux jeux funèbres de Patrocle, il remporte le tir à l’arc : sa flèche coupe la corde qui retenait la colombe attachée au mât. Il survécut à la guerre et rentra en Crète avec Idoménée, selon la légende, avant de s’éteindre en paix.`],
@@ -24607,10 +24615,10 @@ var st=document.createElement('style');st.textContent=
 document.head.appendChild(st);
 function scan(){try{var L=document.querySelectorAll('[data-act="room"],[data-act="portal"]'),k,b,i,lk,t;
   for(k=0;k<L.length;k++){b=L[k];i=+b.getAttribute('data-id');lk=locked(i);t=b.querySelector(':scope>.pu195t');
-    if(lk){if(!b.classList.contains('pu195l'))b.classList.add('pu195l');if(!t){t=document.createElement('span');t.className='pu195t';t.textContent='🔒 Histoire '+C.req[i];b.appendChild(t)}}
+    if(lk){if(!b.classList.contains('pu195l'))b.classList.add('pu195l');if(!t){t=document.createElement('span');t.className='pu195t';t.innerHTML='<i class="lk381" aria-label="Verrouillé"></i> Histoire '+C.req[i];b.appendChild(t)}}
     else{if(b.classList.contains('pu195l'))b.classList.remove('pu195l');if(t)t.remove()}}
 }catch(e){}}
-setInterval(scan,200);
+setInterval(scan,200);try{(window.__now257=window.__now257||[]).push(scan)}catch(e){}
 }catch(e){try{console.error('e195',e)}catch(_){}}})();
 
 (function(){try{
@@ -27492,11 +27500,11 @@ var st=document.createElement('style');st.id='e257';st.textContent=
 document.head.appendChild(st);
 function sync(){try{if(D.classList.contains('on257')!==!!C.on)D.classList.toggle('on257',!!C.on)}catch(e){}}
 sync();setInterval(sync,1500);
-/* (2) la classe w257 cache les anciennes icônes ; retirée au bout de 12 s si la planche n'est toujours pas là (mieux vaut l'ancienne icône que rien) */
+/* (2) la classe w257 cache les anciennes icônes ; jamais retirée (e385 : l'ancienne barre ne doit plus pouvoir apparaître) */
 D.classList.add('w257');
 function k257(){try{if(window.__ic201&&window.__ic201('n_home')&&!D.classList.contains('k257'))D.classList.add('k257')}catch(e){}}
 k257();var ivk=setInterval(function(){k257();if(D.classList.contains('k257'))clearInterval(ivk)},150);
-setTimeout(function(){try{if(!(window.__ic201&&window.__ic201('n_home')))D.classList.remove('w257')}catch(e){}},12000);
+
 
 /* ---------- (1) retouches faites tout de suite ---------- */
 var L=window.__now257=window.__now257||[],obs=[],busy=0,win=0,cnt=0;
@@ -33927,7 +33935,7 @@ document.head.appendChild(st);
      « Classement de la semaine » qui s'allonge avec la liste (colonnes répétées de joint à joint). Remplace les numéros de e383 et les lignes de e371.
    Réglages : window.__c384. */
 (function(){try{
-var J={"cad0":"a/x_dd97bf04e244f5.webp","cad1":"a/x_d26aef8b1bc972.webp","cad2":"a/x_b44caf38151bd9.webp","offr":"a/x_0cecda9f727395.webp","bar":"a/x_4c2861ef8f1051.webp","tabon":"a/x_92407edaef70b9.webp","taboff":"a/x_9673c56b44d2ec.webp","btbuy":"a/x_e69f204d266edd.webp","btgris":"a/x_c0b37447b6173e.webp","btoff":"a/x_eb37e0510899f6.webp","coin_pd":"a/x_3b6057efcf1d64.webp","coin_ec":"a/x_6bc10f4fc9bed2.webp","pan":"a/x_bc7291eb3acf15.webp","pod":"a/x_b13325450df466.webp","ico0":"a/x_ac20cd9b3bd812.webp","ico1":"a/x_80e71f63359f28.webp","ico2":"a/x_dddf54b6e77432.webp","ico3":"a/x_3890b7f9a58949.webp","ico4":"a/x_b38a5a807c45c4.webp","ico5":"a/x_40a8a2b374323b.webp","ico6":"a/x_e9a55d5348da94.webp","ico7":"a/x_35784a3738e0ac.webp","med0":"a/x_8d32c5413d1482.webp","med1":"a/x_39b931b35bcf31.webp","med2":"a/x_4ea2e6bfc1d444.webp","med3":"a/x_d7e1f592264313.webp","row0":"a/x_f56f9512752709.webp","row1":"a/x_4d4d3c6052fa63.webp","row2":"a/x_d7a076b9685509.webp","row3":"a/x_00a0a8510776d4.webp","row4":"a/x_375ad37efd7b8d.webp"};
+var J={"cad0":"a/x_50a3fb21bf5341.webp","cad1":"a/x_d26aef8b1bc972.webp","cad2":"a/x_517cda6b348a40.webp","offr":"a/x_67c97d8a04f62e.webp","bar":"a/x_4c5d2210446efb.webp","tabon":"a/x_f83ee02a4a6480.webp","taboff":"a/x_0b81f5f93bbc33.webp","btbuy":"a/x_4d4bab49cecae1.webp","btgris":"a/x_f61ae9e852abf2.webp","btoff":"a/x_eb37e0510899f6.webp","coin_pd":"a/x_3b6057efcf1d64.webp","coin_ec":"a/x_6bc10f4fc9bed2.webp","pan":"a/x_882ee8f51569cb.webp","pod":"a/x_59f536b78128d0.webp","ico0":"a/x_c131917dd6b505.webp","ico1":"a/x_80e71f63359f28.webp","ico2":"a/x_33e52d81370973.webp","ico3":"a/x_3890b7f9a58949.webp","ico4":"a/x_b38a5a807c45c4.webp","ico5":"a/x_40a8a2b374323b.webp","ico6":"a/x_e3ed04595b4df3.webp","ico7":"a/x_2aa9409ab22c7b.webp","med0":"a/x_8d32c5413d1482.webp","med1":"a/x_d6e4f94898491c.webp","med2":"a/x_4ea2e6bfc1d444.webp","med3":"a/x_d7e1f592264313.webp","row0":"a/x_f56f9512752709.webp","row1":"a/x_b86dd8e220768d.webp","row2":"a/x_33c511872cc576.webp","row3":"a/x_00a0a8510776d4.webp","row4":"a/x_375ad37efd7b8d.webp"};
 var C=window.__c384={on:1};
 try{if(window.__c383)window.__c383.on=0}catch(e){}
 /* médailles : centre du disque (% de l'image), diamètre du disque (% de la largeur), proportions */
@@ -34065,6 +34073,28 @@ var css=
 var st=document.createElement('style');st.id='e384';st.textContent=css;document.head.appendChild(st);
 tick();
 }catch(e){try{console.error('e384',e)}catch(_){}}})();
+/* e385 (10 déc, demandes de Jordan de 18 h 58 et 19 h 05) : scènes, histoires, Cité sans ancien affichage.
+   Fait dans le code du jeu par mk385.py :
+   (1) scènes dialoguées (e16h) : quand « Panthéon » (toi) parle, le héros Panthéon s'affiche (avant : personne à l'écran) ;
+   (2) histoire de la fiche héros (e77) : celle de Panthéon suit maintenant le récit du mode Histoire (enfant vendu comme esclave,
+       chaînes brisées, nom choisi) ;
+   (3) légendes courtes de la fiche héros (e16h) : Dédale, Chiron, Hippolyte, Narcisse, Antigone, Jason, Orion et Panthéon n'en avaient pas ;
+   (4) Cité : les cadenas des portails (e195) sont posés avant le premier affichage ;
+   (5) barre du bas : l'ancienne barre ne peut plus revenir (plus de retour aux anciennes icônes au bout de 12 s).
+   Ici : (6) retoucher l'onglet du bas où l'on est déjà (Cité, Héros, Odyssée, Équipe, Sac) ne redessine plus tout l'écran : on remonte
+   simplement en haut. Avant, l'écran était refait en entier (presque une seconde bloquée sur téléphone) et des éléments repassaient
+   un instant à leur ancien état. Si une fenêtre est ouverte, le bouton garde son effet normal.
+   Réglages : window.__c385 (re : 0 rend l'ancien comportement du bouton). */
+(function(){try{
+var C=window.__c385={on:1,v:385,re:1,n:0};
+var V={home:1,heroes:1,odys:1,team:1,bag:1};
+function busy(){return !!document.querySelector('#modal:not([hidden]),#prep:not([hidden]),#ag:not([hidden]),#story16,#jr16,#ob173,.lorev')}
+function same(ev){try{if(!C.on||!C.re)return;var b=ev.target&&ev.target.closest&&ev.target.closest('#nav button[data-act="view"]');if(!b)return;
+  var v=b.getAttribute('data-id');if(!V[v]||typeof S==='undefined'||!S||S.view!==v||busy())return;
+  ev.stopImmediatePropagation();ev.preventDefault();
+  if(ev.type==='pointerdown'){C.n++;var m=document.getElementById('main');try{if(m&&m.scrollTop>0)m.scrollTo({top:0,behavior:'smooth'})}catch(e){if(m)m.scrollTop=0}try{var se=document.scrollingElement;if(se&&se.scrollTop>0)se.scrollTo({top:0,behavior:'smooth'})}catch(e){}}}catch(e){}}
+['pointerdown','mousedown','touchstart','click'].forEach(function(t){window.addEventListener(t,same,{capture:true,passive:false})});
+}catch(e){try{console.error('e385',e)}catch(_){}}})();
 
 
 
