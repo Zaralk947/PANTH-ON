@@ -12637,7 +12637,7 @@ function fgDrop(a,b){
 function fgCell(f,i){
   const v=f.b[i],sel=fgSel===i,tg=fgSel!=null&&!sel&&v&&v===f.b[fgSel]&&fgT(v)<FGC[fgC(v)].max;
   return '<div class="fg-c'+(v?' it':'')+(sel?' sel':'')+(tg?' tg':'')+'" data-i="'+i+'">'+(v?'<span class="fg-it">'+fgSvg(fgC(v),fgT(v))+'</span><i class="fg-n">'+fgT(v)+'</i>':'')+'</div>'}
-function fgDraw(pop){
+function fgDraw(pop){if(drag&&drag.mv&&(!window.__c407||window.__c407.fg)){window.__fgP407=1;return}
   const f=FG(),en=f.e,nx=en>=FGMAX?'':'<span id="fg-nx">prochain dans '+tfmt(f.t+FGREG-Date.now())+'</span>';
   const ords=f.o.map((o,i)=>{const code=fgCode(o.c,o.t),have=f.b.indexOf(code)>-1;
     return '<div class="fg-o'+(have?' rdy':'')+'"><span class="fg-oi">'+fgSvg(o.c,o.t)+'<i>'+o.t+'</i></span><span class="fg-ot"><b>'+FGC[o.c].nm[o.t-1]+'</b><span class="fg-rw">'+rwX(o.rw)+'</span></span><button class="qbt '+(have?'qgreen':'qgrey')+'" data-ag="fgdel" data-v="'+i+'"'+(have?'':' disabled')+'>Livrer</button></div>'}).join('');
@@ -12668,12 +12668,12 @@ G.fg.click=function(a,v){
 document.addEventListener('pointerdown',e=>{
   if(scr!=='fg')return;const c=e.target.closest('.fg-c');if(!c)return;
   const i=+c.dataset.i,f=FG();drag={i:i,x:e.clientX,y:e.clientY,mv:false,has:!!f.b[i],g:null,id:e.pointerId}});
-document.addEventListener('pointermove',e=>{
-  if(!drag||e.pointerId!==drag.id)return;
+window.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;drag.lx=e.clientX;drag.ly=e.clientY;
   if(!drag.mv&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>9&&drag.has){
     drag.mv=true;const src=document.querySelector('.fg-c[data-i="'+drag.i+'"]');
     if(src){src.classList.add('drag');const g=document.createElement('div');g.className='fg-ghost';g.innerHTML=src.querySelector('.fg-it').innerHTML;document.body.appendChild(g);drag.g=g}}
-  if(drag.mv&&drag.g){drag.g.style.transform='translate('+(e.clientX-30)+'px,'+(e.clientY-40)+'px)'}});
+  if(drag.mv&&drag.g){drag.g.style.transform='translate('+(e.clientX-30)+'px,'+(e.clientY-40)+'px)'}},true);
 function endDrag(e,cancel){
   if(!drag||(e&&e.pointerId!==drag.id))return;
   const d=drag;drag=null;if(d.g)d.g.remove();
@@ -12685,8 +12685,9 @@ function endDrag(e,cancel){
   }else if(!cancel){
     const el=document.elementFromPoint(e.clientX,e.clientY),c=el&&el.closest&&el.closest('.fg-c');
     if(c&&+c.dataset.i===d.i)fgTap(d.i)}}
-document.addEventListener('pointerup',e=>endDrag(e,false));
-document.addEventListener('pointercancel',e=>endDrag(e,true));
+function fl407(){setTimeout(()=>{if(window.__fgP407&&!drag){window.__fgP407=0;if(scr==='fg')fgDraw()}},0)}
+window.addEventListener('pointerup',e=>{endDrag(e,false);fl407()},true);
+window.addEventListener('pointercancel',e=>{if(drag&&drag.mv&&drag.lx!=null&&e.pointerId===drag.id&&(!window.__c407||window.__c407.fg))endDrag({pointerId:e.pointerId,clientX:drag.lx,clientY:drag.ly},false);else endDrag(e,true);fl407()},true);
 /* ===== e136 ===== */
 try{
 /* e136 : Agora — Forge plus lisible (étapes + coach + boutons) et Labyrinthe avec carte où le héros avance. Préfixes fg136 / lm136. */
@@ -23617,7 +23618,7 @@ window.__eco177buy=buy;
 
 /* (3) démontage automatique : au-delà de 150 pièces, les pièces non portées et trop faibles sont démontées */
 function tidy(){try{var G=S.gear,CP=(typeof GCAP!=='undefined'?GCAP:150);if(!G||G.length<=CP)return;/* e404 : seulement au-delà de la place du Sac, et seulement les pièces vertes et bleues en trop */
-  var x=G.length-CP,c=G.filter(function(g){return !g.on&&!g.lock&&!g.k&&g.r<=1}).sort(function(p,q){return (p.r-q.r)||((p.lv||0)-(q.lv||0))}).slice(0,x),n=0,v=0,gd=0;if(!c.length)return;
+  var x=G.length-CP,c=G.filter(function(g){return !g.on&&!g.lock&&!g.k&&g.r<=1&&g.s!==4}).sort(function(p,q){return (p.r-q.r)||((p.lv||0)-(q.lv||0))}).slice(0,x),n=0,v=0,gd=0;if(!c.length)return;
   S.gear=G.filter(function(g){if(c.indexOf(g)>-1){n++;v+=gDisVal(g);gd+=gDisGold(g);return false}return true});
   if(n){S.trn=(S.trn||0)+v;S.gold+=gd;try{save()}catch(e){}if(!window.BOT)try{toast('Sac plein : '+n+' pièce'+(n>1?'s':'')+' verte'+(n>1?'s':'')+' ou bleue'+(n>1?'s':'')+' démontée'+(n>1?'s':'')+' en éclats de forge')}catch(e){}}}catch(e){}}
 
@@ -35052,7 +35053,7 @@ function nf(n){try{return Math.round(n).toLocaleString('fr-FR')}catch(e){return 
 function capOf(){try{return GCAP}catch(e){return 300}}
 function estInv(g){var s=0,l;for(l=0;l<(g.lv||0);l++)s+=Math.ceil((l+1)/5)+(g.r>=4?1:0);return s}
 function refund(g){return Math.floor(.5*(g.inv!=null?g.inv:estInv(g)))}
-function ok(g){return !g.on&&!g.k&&!g.lock&&g.r<=3}
+function ok(g){return !g.on&&!g.k&&!g.lock&&g.r<=3&&g.s!==4&&!(window.__c407&&window.__c407.on&&window.__c407.prot&&window.__c407.better&&window.__c407.better(g))}
 function pick(){var a=gearList();return a.filter(function(g){return ok(g)&&SEL[g.r]&&(UP||!(g.lv>0))})}
 function gain(L){var v=0,gd=0,pv=0,po=0;L.forEach(function(g){v+=gDisVal(g)+(g.lv>0?refund(g):0);gd+=gDisGold(g);if(g.r===2)pv++;else if(g.r>=3)po++});var rv=(S.rcv405||0)+pv;return {v:v,gd:gd,h:Math.floor(rv/3)+po,rv:rv%3}}
 function counts(){var a=gearList(),c=[0,0,0,0],u=[0,0,0,0];a.forEach(function(g){if(!ok(g))return;if(g.lv>0)u[g.r]++;else c[g.r]++});return {c:c,u:u}}
@@ -35281,6 +35282,117 @@ var st=document.createElement('style');st.id='e404';st.textContent=
  'html body #modal#modal .lorev button.cl,html body #modal#modal .lorev .cl{animation:none!important;transform:none!important;translate:none!important;z-index:30!important}';
 document.head.appendChild(st);
 }catch(e){try{console.error('e406',e)}catch(_){}}})();
+/* e407 (11 déc 2026, 21 h 45, Jordan) :
+   (1) PASS : « les points ne sont pas bien alignés avec la récompense » (colonne du milieu, le pass classique). Dans les cases à 3 récompenses,
+       chaque case faisait 28 px mais certaines icônes 30 px et certains nombres 31 px : l'icône et son nombre débordaient à droite de leur cadre
+       et chevauchaient la case voisine. Les cases se partagent maintenant la largeur à parts égales, l'icône est centrée et réduite à la case,
+       le nombre est centré sous l'icône et rétréci s'il est trop long.
+   (2) FORGE D'HÉPHAÏSTOS : « des fois ça ne fusionne pas » (objets déjà sur le plateau). Pas reproduit en émulation ; trois causes possibles
+       sur iPhone sont fermées : (a) pendant un glisser, le plateau pouvait être redessiné (minuterie des pioches) : la case touchée disparaissait
+       et l'iPhone n'envoyait plus le lâcher -> le plateau n'est plus redessiné pendant un glisser (redessiné juste après) ; (b) si l'iPhone
+       annule le geste (défilement), le lâcher est fait quand même à la dernière position du doigt ; (c) écouteurs posés sur la fenêtre (ils
+       reçoivent le lâcher même si la case a été remplacée).
+   (3) RECYCLAGE OPTIMISÉ (« regarde comment ça se passe, optimise au max ») :
+       - « Choisir » dans la barre du Sac : on touche les pièces une par une (coche verte), la barre montre le gain, « Recycler » les recycle
+         (violettes ou mieux : confirmer). Pièces portées ou verrouillées : refusées.
+       - Fenêtre Recycler : « Garder les pièces meilleures que celles de ton équipe » (activé) : une pièce qui ferait mieux sur un héros de
+         l'équipe (ou un emplacement vide) n'est jamais recyclée en lot. Les armes ne sont jamais recyclées en lot (elles ont leur système).
+       - Recyclage automatique (au choix : vertes, bleues) : les NOUVELLES pièces de ces raretés sont recyclées toutes seules quelques
+         secondes après les avoir reçues (pas pendant un combat), avec un message ; les pièces déjà dans le Sac ne sont pas touchées.
+       - Une pièce seule (« Démonter » de sa fiche) s'appelle « Recycler » et rapporte aussi les marteaux (or : 1, violette : 1 pour 3).
+   Réglages : window.__c407. Préfixe 407. */
+(function(){try{
+var C=window.__c407={on:1};
+var Q='html body #modal#modal#modal .sheet .prow .pc .pcr';
+var st=document.createElement('style');st.id='e407';st.textContent=
+ Q+'{gap:3px!important;padding:0 1px!important;box-sizing:border-box!important}'+
+ Q+' .cost:nth-last-child(n+2),'+Q+' .cost:nth-last-child(n+2)~.cost{flex:1 1 0!important;max-width:none!important;min-width:0!important;width:auto!important}'+
+ (function(){var M=[Q+' .cost:nth-last-child(n+3)',Q+' .cost:nth-last-child(n+3)~.cost'],o=[];M.forEach(function(m){['img.cur.cur','img.cur.xp','svg.cur.cur','img','svg'].forEach(function(t){o.push(m+' '+t)})});return o.join(',')})()+'{width:22px!important;height:22px!important;max-width:22px!important;aspect-ratio:1!important;object-fit:contain!important;display:block!important;margin:3px auto 1px!important;flex:none!important;padding:0!important;border:0!important;box-sizing:border-box!important;min-width:0!important}'+
+ Q+' .cost .pq{margin:-6px auto 0!important;padding:1px 3px!important;font-size:10px!important;letter-spacing:-.2px;align-self:center!important;text-align:center!important}';
+document.head.appendChild(st);
+function fit(){try{if(!C.on)return;var L=document.querySelectorAll('#modal .prow .pc .pcr .cost .pq');for(var i=0;i<L.length;i++){var q=L[i],c=q.parentElement,w=c.clientWidth+2;if(q.__w407===w+'|'+q.textContent)continue;
+   q.style.removeProperty('font-size');var f=10;while(q.scrollWidth>w&&f>7.5){f-=.5;q.style.setProperty('font-size',f+'px','important')}q.__w407=w+'|'+q.textContent}}catch(e){}}
+setInterval(fit,400);
+
+/* ---------- (2) Forge d'Héphaïstos : glisser fiable -> retouches dans le code de l'Agora (mk407, rep) ; window.__c407.fg=0 les coupe. ---------- */
+C.fg=1;
+
+/* ---------- (3) Recyclage optimisé ---------- */
+C.rc=1;C.prot=1;
+function nf(n){try{return Math.round(n).toLocaleString('fr-FR')}catch(e){return String(n)}}
+function estInv(g){var s=0,l;for(l=0;l<(g.lv||0);l++)s+=Math.ceil((l+1)/5)+(g.r>=4?1:0);return s}
+function refund(g){return Math.floor(.5*(g.inv!=null?g.inv:estInv(g)))}
+function better(g){try{if(g.on)return false;var t=(S.team||[]).filter(Boolean),i;for(i=0;i<t.length;i++){if(!H[t[i]])continue;var cur=gOn(t[i],g.s);if(!cur)return true;if(gScore([g],t[i])>gScore([cur],t[i])+1e-9)return true}}catch(e){}return false}
+C.better=function(g){try{if(!P().p)return false}catch(e){}return better(g)};
+function P(){if(!S.rc407)S.rc407={p:1,ar:{0:0,1:0},id:0};if(S.rc407.p==null)S.rc407.p=1;if(!S.rc407.ar)S.rc407.ar={0:0,1:0};return S.rc407}
+function gain(L){var v=0,gd=0,pv=0,po=0;L.forEach(function(g){v+=gDisVal(g)+(g.lv>0?refund(g):0);gd+=gDisGold(g);if(g.r===2)pv++;else if(g.r>=3)po++});var rv=(S.rcv405||0)+pv;return {v:v,gd:gd,h:Math.floor(rv/3)+po,rv:rv%3}}
+function apply(L,why){if(!L.length)return null;var G=gain(L);S.gear=gearList().filter(function(g){return L.indexOf(g)<0});S.trn=(S.trn||0)+G.v;S.gold=(S.gold||0)+G.gd;if(G.h)S.ham=(S.ham||0)+G.h;S.rcv405=G.rv;
+  try{qEv('gdis',L.length)}catch(e){}return G}
+var HAMI7='<img class="cur" alt="Marteau" src="a/i_hammer.webp">';
+var st3=document.createElement('style');st3.id='e407r';st3.textContent=
+ '.rc405b .rc407c{background:linear-gradient(#e9e2ff,#b9a8f0)!important;color:#2a1a5e!important;box-shadow:0 2px 0 #5b4aa0,0 3px 6px rgba(0,0,0,.4)!important;padding:8px 11px!important}'+
+ '.rc405b.sel407{border-color:#7ee3a0!important;background:linear-gradient(rgba(16,52,30,.92),rgba(10,34,20,.94))!important}'+
+ '.rc405b .rc407x{background:linear-gradient(#d9dbe8,#9ea3bd)!important;color:#1d2036!important;box-shadow:0 2px 0 #50566e!important;padding:8px 10px!important}'+
+ '.rc405b .rc407g.warn{background:linear-gradient(#ff8a6a,#d9402a)!important;color:#fff!important}'+
+ '.rc405b button[disabled]{opacity:.5}'+
+ 'main .ggrid .gc.sel407{outline:3px solid #52e07a;outline-offset:-1px;box-shadow:0 0 12px rgba(82,224,122,.8)!important}'+
+ 'main .ggrid .gc.sel407::after{content:"✓";position:absolute;left:3px;top:2px;width:18px;height:18px;border-radius:50%;background:#2fb85a;color:#fff;font:900 12px/18px system-ui;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.5);z-index:5}'+
+ 'main .ggrid.sel407m .gc:not(.sel407){filter:saturate(.75) brightness(.9)}'+
+ 'main .ggrid.sel407m .gc.no407{opacity:.45}'+
+ '#gm .rc407b{margin:0 0 8px;padding:7px 9px;border-radius:12px;background:rgba(120,70,20,.1);border:1.5px solid rgba(140,84,24,.35)}'+
+ '#gm .rc407b h4{margin:0 0 6px;font:800 12.5px var(--ui,system-ui);color:#4a2808}'+
+ '#gm .rc407b .rc407t{display:flex;gap:6px;flex-wrap:wrap}'+
+ '#gm .rc407b .rc407t button{flex:1 1 0;min-width:0;padding:7px 6px;border-radius:10px;border:2px solid rgba(80,50,20,.35);background:rgba(10,14,40,.5);color:#fff;font:800 12.5px var(--ui,system-ui);cursor:pointer}'+
+ '#gm .rc407b .rc407t button.on{background:linear-gradient(#5fd17f,#2a9c50);border-color:#c9ffd9}'+
+ '#gm .rc407b small{display:block;margin-top:5px;font:600 11px/1.3 var(--ui,system-ui);color:#6a4416}';
+document.head.appendChild(st3);
+/* sélection dans le Sac */
+var SEL=0,PICK={},ARM=0;
+function picked(){var a=gearList(),o=[];for(var i=0;i<a.length;i++)if(PICK[a[i].id])o.push(a[i]);return o}
+function barHtml(){var L=picked(),G=gain(L),hi=L.some(function(g){return g.r>=2});
+  return '<div class="rc405b sel407"><span>'+(L.length?L.length+' choisie'+(L.length>1?'s':''):'Touche les pièces à recycler')+'<small>'+(L.length?'+'+nf(G.v)+' éclats'+(G.h?' · +'+G.h+' marteau'+(G.h>1?'x':''):'')+' · +'+nf(G.gd)+' or':'Pièces portées et verrouillées : impossible')+'</small></span>'+
+   '<button class="rc407x" data-x407="cancel">Annuler</button><button class="rc407g'+(ARM?' warn':'')+'" data-x407="go"'+(L.length?'':' disabled')+'><i>♻</i>'+(ARM?'Confirmer':'Recycler')+'</button></div>'}
+try{var _gb7=gBagHtml;gBagHtml=function(){var h=_gb7.apply(this,arguments);try{if(!C.on||!C.rc)return h;var i=h.indexOf('<div class="rc405b">'),j=i>-1?h.indexOf('</div>',h.indexOf('</button>',i))+6:-1;if(i<0||j<6)return h;
+  var bar=SEL?barHtml():h.slice(i,j).replace('<button data-act="gdisg">','<button class="rc407c" data-x407="sel">Choisir</button><button data-act="gdisg">');
+  h=h.slice(0,i)+bar+h.slice(j);if(SEL)h=h.replace('<div class="ggrid">','<div class="ggrid sel407m">')}catch(e){}return h}}catch(e){}
+function marks(){try{if(!SEL)return;if(S.view!=='bag'){SEL=0;PICK={};ARM=0;return}var L=document.querySelectorAll('main .ggrid .gc[data-act=gdet]');for(var i=0;i<L.length;i++){var b=L[i],id=+b.getAttribute('data-id'),g=gById(id);
+  b.classList.toggle('sel407',!!PICK[id]);b.classList.toggle('no407',!!(g&&(g.on||g.k||g.lock||g.s===4)))}}catch(e){}}
+setInterval(marks,300);
+function bar(){try{var b=document.querySelector('main .rc405b.sel407');if(b){var t=document.createElement('div');t.innerHTML=barHtml();b.replaceWith(t.firstElementChild)}marks()}catch(e){}}
+/* fenêtre Recycler : protection + recyclage automatique */
+function block(){try{var m=document.getElementById('gm');if(!m||m.hidden)return;var r=m.querySelector('.rc405');if(!r||r.querySelector('.rc407b'))return;var p=P(),a=gearList(),np=0;
+  a.forEach(function(g){if(!g.on&&!g.k&&!g.lock&&g.s!==4&&g.r<=3&&better(g))np++});
+  var hb='<div class="rc407b"><h4>Protection</h4><div class="rc407t"><button class="'+(p.p?'on':'')+'" data-x407="prot">'+(p.p?'✓ ':'')+'Garder les pièces meilleures que celles de ton équipe</button></div><small>'+(p.p?np+' pièce'+(np>1?'s':'')+' gardée'+(np>1?'s':'')+(np>1?' (elles amélioreraient':' (elle améliorerait')+' un héros de ton équipe). ':'')+'Les armes ne sont jamais recyclées ici.</small></div>'+
+   '<div class="rc407b"><h4>Recyclage automatique des nouvelles pièces</h4><div class="rc407t"><button class="'+(p.ar[0]?'on':'')+'" data-x407="ar:0">'+(p.ar[0]?'✓ ':'')+'Vertes</button><button class="'+(p.ar[1]?'on':'')+'" data-x407="ar:1">'+(p.ar[1]?'✓ ':'')+'Bleues</button></div><small>Les pièces reçues de ces raretés sont recyclées toutes seules (sauf si elles sont meilleures que celles de ton équipe). Celles déjà dans le Sac ne bougent pas.</small></div>';
+  var f=r.querySelector(':scope>.btn.small[data-act=gclose]');if(f)f.insertAdjacentHTML('beforebegin',hb);else r.insertAdjacentHTML('beforeend',hb)}catch(e){}}
+try{new MutationObserver(function(){block()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+/* recyclage automatique */
+function auto(){try{if(!C.on||!C.rc)return;var p=P();if(!p.ar[0]&&!p.ar[1])return;if(typeof B!=='undefined'&&B)return;if(document.getElementById('ob173'))return;
+  var a=gearList(),mx=p.id||0,L=[];a.forEach(function(g){if(g.id>mx){if(p.ar[g.r]&&!g.on&&!g.k&&!g.lock&&!(g.lv>0)&&g.s!==4&&g.r<=1&&!better(g))L.push(g)}});
+  var top=0;a.forEach(function(g){if(g.id>top)top=g.id});p.id=Math.max(mx,top);
+  if(!L.length)return;var G=apply(L,'auto');try{save();render()}catch(e){}
+  toast('Recyclage auto : '+L.length+' pièce'+(L.length>1?'s':'')+' · +'+nf(G.v)+' éclats de forge')}catch(e){}}
+setInterval(auto,2500);
+/* clics */
+window.addEventListener('click',function(ev){try{if(!C.on||!C.rc)return;var t=ev.target&&ev.target.closest&&ev.target.closest('[data-x407],main .ggrid .gc[data-act=gdet],[data-act=gdis]');if(!t)return;
+  if(t.matches('[data-act=gdis]')){var g=gById(t.getAttribute('data-id'));if(!g||g.on)return;ev.stopImmediatePropagation();ev.preventDefault();
+    if(g.k||g.lock){toast('Pièce verrouillée : déverrouille-la pour la recycler');return}var G=apply([g]);try{gmClose();gAfter()}catch(e){}
+    toast('Recyclée : +'+nf(G.v)+' éclats de forge'+(G.h?', +'+G.h+' marteau'+(G.h>1?'x':''):'')+', +'+nf(G.gd)+' pièces');return}
+  if(t.matches('.gc')){if(!SEL)return;ev.stopImmediatePropagation();ev.preventDefault();var id=+t.getAttribute('data-id'),g2=gById(id);if(!g2)return;
+    if(g2.s===4){toast('Les armes se recyclent à part (depuis leur fiche)');return}if(g2.on){toast('Pièce portée par un héros : retire-la d’abord');return}if(g2.k||g2.lock){toast('Pièce verrouillée');return}
+    if(PICK[id])delete PICK[id];else PICK[id]=1;ARM=0;bar();return}
+  ev.stopImmediatePropagation();ev.preventDefault();var a=t.getAttribute('data-x407');
+  if(a==='sel'){SEL=1;PICK={};ARM=0;render();return}
+  if(a==='cancel'){SEL=0;PICK={};ARM=0;render();return}
+  if(a==='go'){var L=picked();if(!L.length)return;if(L.some(function(g){return g.r>=2})&&!ARM){ARM=1;bar();return}
+    apply(L);SEL=0;PICK={};ARM=0;try{gAfter()}catch(e){try{save();render()}catch(_){}}return}
+  if(a==='prot'){var p=P();p.p=p.p?0:1;try{save()}catch(e){}try{window.__c405.open()}catch(e){}return}
+  if(a.indexOf('ar:')===0){var p2=P(),r=+a.slice(3);p2.ar[r]=p2.ar[r]?0:1;if(p2.ar[r]){var top=0;gearList().forEach(function(g){if(g.id>top)top=g.id});p2.id=top}try{save()}catch(e){}try{window.__c405.open()}catch(e){}return}
+ }catch(e){}},true);
+/* textes : « Démonter » -> « Recycler » */
+function names(){try{var L=document.querySelectorAll('[data-act=gdis]');for(var i=0;i<L.length;i++){var b=L[i];if(b.__n407)continue;b.__n407=1;var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/Démonter/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace('Démonter','Recycler')}}}catch(e){}}
+setInterval(names,500);
+}catch(e){try{console.error('e407',e)}catch(_){}}})();
 
 
 
