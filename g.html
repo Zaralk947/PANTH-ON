@@ -11332,7 +11332,7 @@ new MutationObserver(function(){norm(rv)}).observe(rv,{childList:true,subtree:tr
   /* ---------- garantie de butin d’équipement ---------- */
   var _gd=gDrop;gDrop=function(n,bk,d){
     var r=_gd.apply(this,arguments);
-    try{if(r){S.gpy=0}else{S.gpy=(S.gpy||0)+1;if(S.gpy>=GPY){S.gpy=0;var rr=Math.max(2,gRoll(Math.max(1,Math.min(500,d)),bk||0));r=gAdd(newGear(slotPick(),rr))}}}catch(e){}
+    try{if(r){S.gpy=0}else{S.gpy=(S.gpy||0)+1;if(S.gpy>=GPY){S.gpy=0;var rr=Math.max(Math.min(2,window.__g406?window.__g406():2),gRoll(Math.max(1,Math.min(500,d)),bk||0));r=gAdd(newGear(slotPick(),rr))}}}catch(e){}
     return r};
   /* ---------- coffres : un marteau parfois ---------- */
   var _co=chestOpen;chestOpen=function(q,n){var r=_co.apply(this,arguments);try{var hm=prr(.3*n);if(hm){S.ham=(S.ham||0)+hm;r.h.push('<span class="cost">'+HAMI+hm+'</span>')}}catch(e){}return r};
@@ -17867,7 +17867,7 @@ function menu(){var f=F(),o=S.off||0;
   openModal(h+'<button class="close" data-act="closeModal">Fermer</button>')}
 try{var _sm=showMenu;showMenu=function(k){if(k==='forge'){ensureDay();menu();return}return _sm.apply(this,arguments)}}catch(e){}
 function pull(n){var f=F();if((S.off||0)<n)return;S.off-=n;var out=[];
-  for(var i=0;i<n;i++){f.pit++;var r=gRoll(Math.max(10,Math.min(500,bestD())),2);if(r<1)r=1;if(f.pit%10===0&&r<3)r=3;out.push(gAdd(newGear(slotPick(),r)))}
+  for(var i=0;i<n;i++){f.pit++;var r=gRoll(Math.max(10,Math.min(500,bestD())),2);if(r<1)r=1;var c406=Math.min(3,window.__g406?window.__g406():3);if(f.pit%10===0&&r<c406)r=c406;out.push(gAdd(newGear(slotPick(),r)))}
   save();render();
   out.sort(function(a,b){return b.g.r-a.g.r});
   openModal('<div class="fgb"><b>Forge des dieux</b></div><div class="fgr">'+out.map(gDropHtml).join('')+'</div><div class="row2" style="grid-template-columns:1fr 1fr"><button class="btn gold" data-act="fgpull" data-id="'+n+'"'+(S.off<n?' disabled':'')+'>Encore ×'+n+'</button><button class="btn" data-act="menu" data-id="forge">Retour</button></div><button class="close" data-act="closeModal">Fermer</button>')}
@@ -33088,7 +33088,7 @@ setInterval(tick,2700);
 var M=window.__lm369={on:1};
 M.pool=[
  {n:'100 gemmes',p:4,w:5,f:function(){S.gems=(S.gems|0)+100}},
- {n:'Équipement rare',p:6,w:4,f:function(){gAdd(newGear(Math.floor(Math.random()*4),Math.random()<.25?3:2))}},
+ {n:'Équipement rare',p:6,w:4,f:function(){gAdd(newGear(Math.floor(Math.random()*4),Math.min(Math.random()<.25?3:2,window.__g406?window.__g406():3)))}},
  {n:'10 fragments S',p:8,w:3,f:function(){gx({sfr:10})}},
  {n:'3 marteaux',p:3,w:4,f:function(){S.ham=(S.ham||0)+3}},
  {n:'2 jetons du Kolizeum',p:3,w:4,f:function(){gx({kt:2})}},
@@ -35047,14 +35047,14 @@ cap();C.set=function(n){C.cap=n;try{GCAP=n}catch(e){}};
 (function(){try{
 var C=window.__c405={on:1};
 var SEL={0:1,1:1,2:0,3:0},UP=0,ARM=0;
-var RN=['Vertes','Bleues','Violettes','Or'],RC=['#52d06a','#4aa3ff','#b070ff','#ffb52e'];
+var HAM405='<img class="cur" alt="Marteau" src="a/i_hammer.webp">',RN=['Vertes','Bleues','Violettes','Or'],RC=['#52d06a','#4aa3ff','#b070ff','#ffb52e'];
 function nf(n){try{return Math.round(n).toLocaleString('fr-FR')}catch(e){return String(n)}}
 function capOf(){try{return GCAP}catch(e){return 300}}
 function estInv(g){var s=0,l;for(l=0;l<(g.lv||0);l++)s+=Math.ceil((l+1)/5)+(g.r>=4?1:0);return s}
 function refund(g){return Math.floor(.5*(g.inv!=null?g.inv:estInv(g)))}
 function ok(g){return !g.on&&!g.k&&!g.lock&&g.r<=3}
 function pick(){var a=gearList();return a.filter(function(g){return ok(g)&&SEL[g.r]&&(UP||!(g.lv>0))})}
-function gain(L){var v=0,gd=0;L.forEach(function(g){v+=gDisVal(g)+(g.lv>0?refund(g):0);gd+=gDisGold(g)});return {v:v,gd:gd}}
+function gain(L){var v=0,gd=0,pv=0,po=0;L.forEach(function(g){v+=gDisVal(g)+(g.lv>0?refund(g):0);gd+=gDisGold(g);if(g.r===2)pv++;else if(g.r>=3)po++});var rv=(S.rcv405||0)+pv;return {v:v,gd:gd,h:Math.floor(rv/3)+po,rv:rv%3}}
 function counts(){var a=gearList(),c=[0,0,0,0],u=[0,0,0,0];a.forEach(function(g){if(!ok(g))return;if(g.lv>0)u[g.r]++;else c[g.r]++});return {c:c,u:u}}
 
 var st=document.createElement('style');st.id='e405';st.textContent=
@@ -35079,7 +35079,7 @@ var st=document.createElement('style');st.id='e405';st.textContent=
  '#gm .rc405u small{display:block;font-weight:600;font-size:11px;opacity:.8}'+
  '#gm .rc405{padding:0 12px}#gm .rc405 .rc405k{display:none}@media (max-height:720px){#gm .rc405 .rc405k{display:inline}}#gm .rc405 .gnote{padding:0 4px}'+
  '#gm .rc405s{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(120,70,20,.14);border:1.5px solid rgba(140,84,24,.45);color:#4a2808;font:700 14px/1.35 var(--ui,system-ui);text-align:center}'+
- '#gm .rc405s .cost{color:#3a1e04}'+
+ '#gm .rc405s .cost{color:#3a1e04}#gm .rc405s .rc405i{display:block;margin-top:4px;font:600 11px/1.3 var(--ui,system-ui);color:#6a4416}'+
  '#gm .rc405s .cost{white-space:nowrap}'+
  '@media (max-height:720px){#gm .rc405r{gap:6px;margin:4px 0 8px}#gm .rc405r button{padding:6px 8px 6px 34px}#gm .rc405u{padding:6px 8px;margin-bottom:8px}#gm .rc405s{padding:7px 10px;margin-bottom:8px}#gm .rc405 .gnote{margin:2px 0 6px;font-size:11.5px}#gm .rc405 .gtt{font-size:19px!important;white-space:nowrap}#gm .rc405 .gnote i{display:none}}'+
  '#gm .rc405go{width:100%;margin-bottom:8px}#gm .rc405go.warn{background:linear-gradient(#ff8a6a,#d9402a)!important;color:#fff!important}';
@@ -35093,14 +35093,14 @@ function sheet(){var a=gearList(),N=a.length,K=counts(),L=pick(),G=gain(L),hi=L.
    '<p class="gnote">Sac : <b>'+N+' / '+capOf()+'</b> pièces. <i>Les pièces portées par un héros et les pièces verrouillées</i><b class="rc405k"> Pièces portées et verrouillées :</b> jamais recyclées.</p>'+
    '<div class="rc405r">'+chips+'</div>'+
    '<button class="rc405u'+(UP?' on':'')+'" data-x405="up"><i></i><span>Aussi les pièces améliorées (+1 et plus)<small>'+(nu?nu+' concernée'+(nu>1?'s':'')+' · ':'')+'moitié des éclats investis rendue</small></span></button>'+
-   '<div class="rc405s">'+(L.length?'Tu récupères <span class="cost">'+TRNI+' '+nf(G.v)+'</span> éclats de forge et <span class="cost">'+COIN+' '+nf(G.gd)+'</span> pièces':'Coche au moins une rareté qui a des pièces.')+'</div>'+
+   '<div class="rc405s">'+(L.length?'Tu récupères <span class="cost">'+TRNI+' '+nf(G.v)+'</span> éclats de forge'+(G.h?', <span class="cost">'+HAM405+' '+G.h+'</span> marteau'+(G.h>1?'x':'')+' d’Héphaïstos':'')+' et <span class="cost">'+COIN+' '+nf(G.gd)+'</span> pièces<small class="rc405i">Éclats et marteaux servent à améliorer ton équipement. Marteau : 1 par pièce or, 1 pour 3 violettes.</small>':'Coche au moins une rareté qui a des pièces.')+'</div>'+
    '<button class="btn gold rc405go'+(ARM?' warn':'')+'" data-x405="go"'+(L.length?'':' disabled')+'>'+go+'</button>'+
    (hi&&!ARM&&L.length?'<p class="gnote" style="text-align:center">Des violettes ou des pièces or sont cochées : il faudra confirmer.</p>':'')+
    '<button class="btn small" data-act="gclose">Fermer</button></div>'}
 function open(){ARM=0;gmOpen(sheet())}
 function redraw(){var m=document.getElementById('gm');if(!m||m.hidden||!m.querySelector('.rc405'))return;var s=m.querySelector('.gsheet');if(s)s.innerHTML=sheet()}
 function doIt(){var L=pick();if(!L.length)return;var G=gain(L),n=L.length;
-  S.gear=gearList().filter(function(g){return L.indexOf(g)<0});S.trn=(S.trn||0)+G.v;S.gold=(S.gold||0)+G.gd;
+  S.gear=gearList().filter(function(g){return L.indexOf(g)<0});S.trn=(S.trn||0)+G.v;S.gold=(S.gold||0)+G.gd;if(G.h)S.ham=(S.ham||0)+G.h;S.rcv405=G.rv;
   try{qEv('gdis',n)}catch(e){}ARM=0;try{gAfter()}catch(e){try{save();render()}catch(_){}}
   setTimeout(function(){try{if(!document.getElementById('ob173'))toast('Recyclé : '+n+' pièce'+(n>1?'s':'')+' · +'+nf(G.v)+' éclats de forge, +'+nf(G.gd)+' pièces')}catch(e){}},400);
   redraw()}
@@ -35127,6 +35127,160 @@ function names(){try{var L=document.querySelectorAll('[data-act="gdisg"]');for(v
 setInterval(names,700);
 
 }catch(e){try{console.error('e405',e)}catch(_){}}})();
+/* e406 (11 déc 2026, demandes de 18 h 51 à 19 h 09, reprises à 20 h 45, Jordan) :
+   (1) DÉFI DES 7 JOURS : « on peut cliquer sur toutes les missions ; au 2e jour, les missions du 2e jour ; au 3e jour, celles des jours 1, 2 et 3 ».
+       Le jour du défi suivait le calendrier depuis la première arrivée (un compte vieux de 9 jours avait tout ouvert alors que la page disait
+       « Connexion · 1 / 7 »). Il suit maintenant les jours de connexion (e389) : jour = jours de connexion récupérés + 1 si celui du jour est
+       à récupérer (7 au plus). Les missions des jours suivants restent verrouillées (bouton du jour, récupération, « Récolter » VIP, pastilles,
+       tuile « J n/7 »). Les compteurs des missions tournent tant que le défi est ouvert ; il reste ouvert 3 jours après le 7e jour de connexion
+       (ou jusqu'à ce que tout soit récupéré). Sous le titre : « Jour n sur 7 » au lieu du compte à rebours.
+   Réglages : window.__c406. Préfixe 404 (écrit en e404, publié en e406). */
+(function(){try{
+var C=window.__c406={on:1,sv:1,grace:3};
+function nf(n){try{return Math.round(n).toLocaleString('fr-FR')}catch(e){return String(n)}}
+
+/* ---------- (1) Défi des 7 jours ---------- */
+function L(){try{return S.lg389||{n:0,last:''}}catch(e){return {n:0,last:''}}}
+function td(){try{return today()}catch(e){return new Date().toISOString().slice(0,10)}}
+function pd(){var g=L(),n=Math.max(0,Math.min(7,g.n||0)),c=n<7&&g.last!==td();return Math.max(1,Math.min(7,n+(c?1:0)))}
+function days(a,b){try{return Math.round((Date.parse(b)-Date.parse(a))/864e5)}catch(e){return 0}}
+function open7(){try{var g=L();if((g.n||0)<7)return true;var v=S.sv||{};if(!v.e404)v.e404=g.last||td();
+  var all=typeof SVMS!=='undefined'&&v.ms&&v.ms.length>=SVMS.length;return !all&&days(v.e404,td())<=C.grace}catch(e){return true}}
+C.pd=pd;C.open7=open7;
+/* exécute f avec « le jour du défi » = jour de connexion */
+function wd(f,self,args,dayFn){var _d=svDay;svDay=dayFn||function(){return pd()};try{return f.apply(self,args)}finally{svDay=_d}}
+if(C.sv&&typeof svDay==='function'){
+  if(typeof svHtml==='function'){var _sh=svHtml;svHtml=function(){try{if(C.on&&typeof svSel!=='undefined'&&svSel>pd())svSel=pd()}catch(e){}var h=wd(_sh,this,arguments);try{if(C.on&&typeof h==='string')h=h.replace(/(<b>Défi des 7 jours<\/b><small>)[^<]*(<\/small>)/,'$1Jour '+pd()+' sur 7$2')}catch(e){}return h}}
+  if(typeof svCan==='function'){var _sc=svCan;svCan=function(){return wd(_sc,this,arguments)}}
+  if(typeof svActive==='function'){var _sa=svActive;svActive=function(){try{if(C.on)return open7()}catch(e){}return _sa.apply(this,arguments)}}
+  if(typeof collectAll19==='function'){var _ca=collectAll19;collectAll19=function(){return wd(_ca,this,arguments)}}
+  /* compteurs : comptent tant que le défi est ouvert (avant : 10 jours de calendrier) */
+  if(typeof qEv==='function'){var _qe=qEv;qEv=function(){return wd(_qe,this,arguments,function(){return open7()?1:99})}}
+  /* tuile « 7 jours » de la Cité */
+  if(typeof vHome==='function'){var _vh=vHome;vHome=function(){var h=_vh.apply(this,arguments);try{if(C.on&&typeof h==='string'){var i=h.indexOf('data-act="sev"');if(i>0){var j=h.indexOf('</button>',i);if(j>0)h=h.slice(0,i)+h.slice(i,j).replace(/J\d+\/7/,'J'+pd()+'/7')+h.slice(j)}}}catch(e){}return h}}
+  /* récupération d'une mission d'un jour pas encore ouvert : refusée */
+  document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[data-act="svclaim"],[data-act="svday"]');if(!t||!C.on)return;
+    var a=t.getAttribute('data-act'),id=+t.getAttribute('data-id'),k=a==='svday'?id:(SVM[id]&&SVM[id][0]);
+    if(k>pd()){ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();toast('Le jour '+k+' s’ouvre à ton '+k+'e jour de connexion')}}catch(e){}},true);
+}
+
+/* ---------- (2) Éclairs autour du héros dans sa fiche : un cran plus calmes (Jordan : « des fois ça fait un peu trop »).
+   SS → réglage S+, S+ → S, S → R (avant : jusqu'à 4 éclairs toutes les 55 ms pour un SS). ---------- */
+C.calm={SS:'SP',SP:'S',S:'R',R:'R'};
+function calm(){try{var E=window.__e16;if(!E||!E.pw||E.pw.__404)return;var _pw=E.pw;E.pw=function(cv,box,el,rar,o){try{if(C.on&&cv&&cv.className==='fx16c')rar=C.calm[rar]||'R'}catch(e){}return _pw.call(this,cv,box,el,rar,o)};E.pw.__404=1}catch(e){}}
+calm();setTimeout(calm,1500);
+
+/* ---------- (4) Kolizeum : « 5 nouveaux adversaires » (jeton d'actualisation) et « +1 ticket » étaient rangés au début de l'onglet « Paliers »
+   (e237 coupait la page à .krow) : introuvables. Ils restent sous la liste des adversaires ; l'onglet Paliers commence à « Paliers de la saison ». ---------- */
+function kol(){try{var T=window.__t237;if(T&&T.cf&&T.cf.kol&&T.cf.kol.t&&T.cf.kol.t[1]&&T.cf.kol.t[1][1]==='.krow')T.cf.kol.t[1]=['Paliers','.qhead','Paliers']}catch(e){}}
+kol();setTimeout(kol,1000);
+
+/* ---------- (5) En-têtes des menus : moins de place en hauteur (Jordan 19 h 09 : « ne réduis pas le bandeau où il y a écrit des trucs, réduis le fond,
+   le gros carré que ça prend »). Les bandeaux gardent leur taille ; mais depuis e365/e372/e381/e403 ils étaient rapetissés avec « scale »,
+   qui laissait leur ancienne place vide au-dessus et au-dessous. Cette place vide est rendue au menu (marges négatives calculées pour chaque
+   bandeau) : le contenu remonte d'autant. ---------- */
+C.hd=1;C.hz=1;C.k=.10;C.kz={forge:.30,tower:.25};
+var HSEL=['.bt191i','#modal .sh212>h2','#modal .md211>h2','#modal .lg233>h2','.nga157>h2','#modal .tar213t','#modal .jx213t','#modal .jx213e>h2','#modal .ep240>h2',
+  '.ch277h h2','#modal .en333>h2','#modal .fr282h h2','#modal .bq401 .ptitle','main#main .hd>h2','#modal .bd227>h2','#modal .sheet.pg180>h2','#modal .sheet>.ptitle',
+  '#modal .sheet>h2.mt','#modal .sheet .fgb:not(.or)','#modal .sheet.sk350s .sk350h b','main .odmap .ttl','#modal .sheet>h2','#modal .sheet .fgb.or','#ag .ag-title h2','#ag .ag-title img','#ag .bt191i'].join(',');
+function vis(e){if(!e||e.closest('[hidden]'))return false;var cs=getComputedStyle(e);if(cs.display==='none'||cs.visibility==='hidden')return false;var r=e.getBoundingClientRect();return r.width>8&&r.height>8}
+function mset(e,prop,v){e.style.setProperty(prop,v+'px','important')}
+/* (5a) la place laissée par « scale » autour des bandeaux est rendue (au-dessus et au-dessous, selon le point d'ancrage) */
+function collapse(){try{if(!C.on||!C.hd)return;var L=document.querySelectorAll(HSEL);for(var i=0;i<L.length;i++){var e=L[i];if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')continue;
+   var cs=getComputedStyle(e);if(cs.position==='absolute'||cs.position==='fixed'||cs.display==='none'||cs.display==='inline'||cs.float!=='none')continue;
+   var k=parseFloat(cs.scale),H=e.offsetHeight,up=e.__up404||0;if(!(k>0&&k<.99))k=1;if(!H)continue;
+   var oy=parseFloat((cs.transformOrigin||'').split(' ')[1]);if(!(oy>=0))oy=H/2;
+   var gt=Math.round(oy*(1-k)*10)/10,gb=Math.round((H-oy)*(1-k)*10)/10,key=gt+'|'+gb+'|'+up;if(e.__h404===key)continue;
+   if(e.__mt==null){e.__mt=parseFloat(cs.marginTop)||0;e.__mb=parseFloat(cs.marginBottom)||0}
+   if(k===1&&!up){if(e.__m404){e.style.removeProperty('margin-top');e.style.removeProperty('margin-bottom');e.__m404=0}}
+   else{mset(e,'margin-top',e.__mt-gt-up);mset(e,'margin-bottom',e.__mb-gb);e.__m404=1}e.__h404=key}}catch(x){}}
+/* (5b) le « fond » de l'en-tête (la place entre le haut du menu et son contenu) perd 10 % de sa hauteur (Forge des dieux : 30 %, Donjons : 25 %) :
+   le contenu remonte sous le bandeau, et le bandeau remonte s'il y a de la place au-dessus (rien au-dessus de lui : bouton retour, i, coffre…). */
+function cont(T){return T.closest('#modal .sheet')||T.closest('#ag')||T.closest('#gm')||T.closest('#vy')||T.closest('.nga157')||T.closest('main#main')}
+function flow(e){if(!e||e.hidden||e.nodeType!==1)return false;var cs=getComputedStyle(e);if(cs.display==='none'||cs.position==='absolute'||cs.position==='fixed'||cs.visibility==='hidden')return false;var r=e.getBoundingClientRect();return r.height>2&&r.width>2}
+function nextC(T,K){var rT=T.getBoundingClientRect(),x=T;while(x&&x!==K){var s=x.nextElementSibling;while(s){if(flow(s)&&s.getBoundingClientRect().top>=rT.top+rT.height*.6&&!s.matches('.close,[data-act=closeModal]'))return s;s=s.nextElementSibling}x=x.parentElement}return null}
+function kOf(T){try{if(T.matches('.fgb')&&!T.matches('.or'))return C.kz.forge;if(T.closest('main#main')&&S.view==='tower')return C.kz.tower}catch(e){}return C.k}
+function topBar(K){try{if(K.id!=='main')return 0;var t=document.getElementById('top');if(!t||!vis(t))return 0;return t.getBoundingClientRect().bottom}catch(e){return 0}}
+function roomUp(T,K,zt){var rT=T.getBoundingClientRect(),lim=zt+4,R=K.closest('#modal')||K.closest('#ag')||K,n=0,
+  L=[].slice.call(R.querySelectorAll('button,a,[data-act],.close,.cl,i,img,svg,b,small,span,p,div')).concat([].slice.call(document.querySelectorAll('body>button,body>a,.bk180,.bk232,[class*="bk"][data-act]')));
+  for(var i=0;i<L.length&&n<500;i++){var e=L[i];if(e===T||T.contains(e)||e.contains(T))continue;var r=e.getBoundingClientRect();if(r.width<6||r.height<6||r.top>rT.bottom-4||r.bottom<zt)continue;
+    var m=rT.width*.14;if(r.right<=rT.left+m||r.left>=rT.right-m)continue;if(r.bottom>rT.top+2&&r.top>rT.top+rT.height*.5)continue;n++;if(!vis(e))continue;var cs=getComputedStyle(e);if(+cs.opacity===0)continue;
+    try{var cx=(Math.max(r.left,rT.left+m)+Math.min(r.right,rT.right-m))/2,cy=(Math.max(r.top,zt)+Math.min(r.bottom,rT.top+rT.height*.5))/2,tp=document.elementFromPoint(cx,cy);if(tp&&tp!==e&&!e.contains(tp))continue}catch(x){}
+    if(e.children.length&&cs.backgroundImage==='none'&&(/rgba\(.*,\s*0\)$/.test(cs.backgroundColor)||cs.backgroundColor==='transparent')&&parseFloat(cs.borderTopWidth||0)===0&&!/^(BUTTON|A|IMG|SVG)$/.test(e.tagName))continue;
+    if(r.width>K.getBoundingClientRect().width*.9&&r.height>120)continue;lim=Math.max(lim,r.bottom+4)}
+  return Math.max(0,Math.floor(rT.top-lim))}
+function compact(){try{if(!C.on||!C.hz)return;var L=document.querySelectorAll(HSEL);for(var i=0;i<L.length;i++){var T=L[i];if(T.matches('.bt191p,.bt191z,.bt191h')||!vis(T))continue;if(T.matches('.ptitle')&&T.parentElement&&T.parentElement.querySelector(':scope>.bt191i'))continue;
+   var K=cont(T);if(!K)continue;var rT=T.getBoundingClientRect(),rK=K.getBoundingClientRect();if(rT.top-rK.top>260)continue;
+   var z=T.__hz;
+   if(!z){var Cn=nextC(T,K);if(!Cn)continue;var zt=Math.max(rK.top,topBar(K)),rC=Cn.getBoundingClientRect(),H=rC.top-zt;if(H<40){T.__hzn=(T.__hzn||0)+1;if(T.__hzn>12)T.__hz={d:0};continue}
+     var eb=rT.bottom;try{var Q=K.querySelectorAll('*');for(var qi=0;qi<Q.length&&qi<1500;qi++){var q=Q[qi];if(q===Cn||Cn.contains(q)||q.contains(Cn)||q.contains(T))continue;var rq=q.getBoundingClientRect();
+       if(rq.height<4||rq.height>90||rq.width<20||rq.top<rT.top||rq.top>=rC.top||rq.bottom<=eb)continue;if(!vis(q))continue;eb=rq.bottom}}catch(x){}
+     var d=Math.round(H*kOf(T)),gB=rC.top-eb,dn=Math.max(0,Math.min(d,Math.floor(gB-6))),up=Math.min(roomUp(T,K,zt),d-dn);if(up<0)up=0;
+     z=T.__hz={d:d,dn:dn,up:up,H:Math.round(H)};T.__up404=up;
+     if(up){if(T.__mt==null){var cs=getComputedStyle(T);T.__mt=parseFloat(cs.marginTop)||0;T.__mb=parseFloat(cs.marginBottom)||0}T.__h404='x'}
+     try{if(getComputedStyle(T).position==='sticky'){var tp=parseFloat(getComputedStyle(T).top);if(!isNaN(tp)&&up)mset(T,'top',tp-up);
+       var sb=T.nextElementSibling;while(sb){var cz=getComputedStyle(sb);if(cz.position==='sticky'){var t2=parseFloat(cz.top);if(!isNaN(t2))mset(sb,'top',t2-up-Math.max(0,dn))}sb=sb.nextElementSibling}}}catch(e){}
+     collapse()}
+   if(z.d&&!z.ok){var Cx=nextC(T,K);if(Cx){var a=T.getBoundingClientRect().bottom,c=Cx.getBoundingClientRect().top;z.ok=1;
+     if(c<a-2&&Cx.offsetHeight<34&&!Cx.matches('.bt191p,.ptitle')&&(Cx.textContent||'').trim()){z.dn=(z.dn||0)-Math.ceil(a-c+3);Cx.__hzC=null}}}
+   if(!z.dn)continue;var Cn2=nextC(T,K);if(!Cn2||Cn2.__hzC===z)continue;
+   if(Cn2.__hzC&&Cn2.__hz0!=null)Cn2.style.removeProperty('margin-top');
+   Cn2.__hz0=parseFloat(getComputedStyle(Cn2).marginTop)||0;mset(Cn2,'margin-top',Cn2.__hz0-z.dn);Cn2.__hzC=z}}catch(x){}}
+function tick(){collapse();compact()}
+C.collapse=collapse;C.compact=compact;setInterval(tick,250);
+var _raf4=0;function soon(){if(_raf4)return;_raf4=requestAnimationFrame(function(){_raf4=0;tick()})}
+try{var _om4=openModal;openModal=function(){var r=_om4.apply(this,arguments);soon();return r}}catch(e){}
+try{var _rn4=render;render=function(){var r=_rn4.apply(this,arguments);soon();return r}}catch(e){}
+try{new MutationObserver(function(){soon()}).observe(document.body,{childList:true,subtree:false})}catch(e){}
+
+/* ---------- (6) Forge des dieux (Jordan 19 h 05 : « elle prend la moitié de l'écran, réduis-la d'au moins 30 % » ; « ne marche pas du tout ») :
+   l'enseigne du titre garde sa taille ; le panneau des offrandes est ramené à la moitié de la largeur (le haut du menu perd ~30 %).
+   Les boutons « Forger » grisés (pas assez d'offrandes) ne répondaient pas du tout : ils disent maintenant ce qu'il manque et où en gagner.
+   Forge d'Héphaïstos : la grille ne laisse plus le téléphone transformer un glisser en défilement (le glisser était annulé, rien ne fusionnait). ---------- */
+C.fg=1;
+var FM='html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal.fg357 .sheet ';
+var st6=document.createElement('style');st6.id='e406f';st6.textContent=
+  FM+'.fgb{margin-bottom:0!important}'+
+  FM+'.fgo{width:47%!important;margin:0 auto 6px!important;padding:0 5% 0 37%!important}'+FM+'.fgo>div{display:flex!important;align-items:baseline!important;justify-content:center!important;gap:5px!important;width:100%}'+
+  FM+'.fgo b{font-size:25px!important}'+FM+'.fgo small{font-size:11px!important;margin-top:0!important;white-space:nowrap}'+
+  FM+'.fgp .btn.fg404off{filter:grayscale(.75) brightness(.7)!important}'+
+  'html body #ag .fg-board,html body #ag .fg-board .fg-c{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}';
+document.head.appendChild(st6);
+function fgOff(){try{if(!C.on||!C.fg)return;var L=document.querySelectorAll('#modal [data-act=fgpull][disabled]');for(var i=0;i<L.length;i++){L[i].removeAttribute('disabled');L[i].classList.add('fg404off')}
+  var sm=document.querySelector('#modal.fg357 .fgo small');if(sm&&sm.textContent.indexOf('Offrandes :')===0){var o=0;try{o=S.off||0}catch(e){}sm.textContent=o>1?'offrandes':'offrande'}}catch(e){}}
+window.addEventListener('click',function(ev){try{if(!C.on||!C.fg)return;var b=ev.target&&ev.target.closest&&ev.target.closest('[data-act=fgpull].fg404off');if(!b)return;
+  var n=+b.getAttribute('data-id')||1,o=0;try{o=S.off||0}catch(e){}if(o>=n){b.classList.remove('fg404off');return}
+  ev.stopImmediatePropagation();ev.preventDefault();
+  toast('Il te faut '+n+' offrande'+(n>1?'s':'')+' (tu en as '+o+'). Récupère les offrandes du jour et les défis de la semaine, juste en dessous.')}catch(e){}},true);
+setInterval(fgOff,300);
+try{var _om6=openModal;openModal=function(){var r=_om6.apply(this,arguments);try{fgOff()}catch(e){}return r}}catch(e){}
+
+/* ---------- (7) RARETÉS D'ÉQUIPEMENT PROGRESSIVES (Jordan 18 h 54 : « j'ai débloqué un équipement en or mais pas d'équipement violet, il faut
+   que ce soit progressif »). Les tirages au hasard (butin des combats et des coffres, Forge des dieux, garanties) ne donnent pas plus haut que :
+   la rareté ouverte par l'Histoire (comme l'invocation d'équipement : violet au niveau 100, or au 180…) ET une rareté au-dessus de la meilleure
+   déjà obtenue (la première violette avant la première or). La garantie « or tous les 10 coups » de la Forge des dieux suit la même règle.
+   Les achats d'une rareté choisie et les armes ne changent pas. ---------- */
+C.rar=1;
+function gmx(){var m=0;try{var a=gearList();for(var i=0;i<a.length;i++)if(a[i].s!==4&&a[i].r>m)m=a[i].r;if(S.gmx406==null||m>S.gmx406)S.gmx406=m;return S.gmx406}catch(e){return 5}}
+function gcap(){if(!C.on||!C.rar)return 5;var t=5;try{if(window.__eg&&window.__eg.top)t=window.__eg.top()}catch(e){}return Math.max(1,Math.min(t,gmx()+1))}
+window.__g406=gcap;
+try{if(typeof gRoll==='function'&&!gRoll.__406){var _gr=gRoll;gRoll=function(){var r=_gr.apply(this,arguments);try{var c=gcap();if(r>c)r=c}catch(e){}return r};gRoll.__406=1}}catch(e){}
+function fgNote(){try{var n=document.querySelector('#modal.fg357 .sheet .note, #modal .sheet .fgp+.note');if(!n||n.__r406)return;var c=Math.min(3,gcap());if(c>=3){n.__r406=1;return}
+  var t=n.textContent;if(t.indexOf('Un équipement or ou mieux')<0)return;n.textContent=t.replace('Un équipement or ou mieux','Un équipement '+GRN[c].toLowerCase()+' ou mieux');n.__r406=1}catch(e){}}
+setInterval(fgNote,400);
+
+/* ---------- (8) Thésée dans le menu Héros (Jordan 18 h 55 : « dézoome un tout petit peu pour qu'on le voie en entier, lui et sa tenue Tueur du
+   Minotaure ») : sur la fiche, l'image est un peu plus petite (92 % de la hauteur, posée en bas) ; le haut se fond dans le fond sombre. ---------- */
+var st8=document.createElement('style');st8.id='e406t';st8.textContent=
+ 'html body #modal .fstage .fbg[style*="hg_thesee."],html body #modal .fstage .fbg[style*="hg_sk_thesee."]{background-size:auto 92%!important;background-position:50% 100%!important;background-color:#0d0a26!important;box-shadow:inset 0 70px 38px -34px #0d0a26!important}';
+document.head.appendChild(st8);
+
+/* ---------- (3) Page « Histoire » d'un héros : la croix de fermeture portait la classe .cl, celle des nuages qui dérivent : elle glissait de
+   140 px et le titre passait par-dessus (impossible à toucher). Immobile, au premier plan. ---------- */
+var st=document.createElement('style');st.id='e404';st.textContent=
+ 'html body #modal#modal .lorev button.cl,html body #modal#modal .lorev .cl{animation:none!important;transform:none!important;translate:none!important;z-index:30!important}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e406',e)}catch(_){}}})();
 
 
 
