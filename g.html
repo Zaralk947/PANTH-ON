@@ -35402,7 +35402,7 @@ setInterval(names,500);
    (3) EN-TÊTES DE LA MÊME TAILLE (Jordan 22 h 27 : « que tous les fonds aient à peu près la même taille, sauf certains qui vont avec
        l'univers ») : en plus des 10 % d'e406, le haut de chaque menu (du haut de l'écran jusqu'au contenu) est ramené vers une hauteur commune,
        115 px sur un écran de 393 px de large (proportionnel ailleurs), autant que la place le permet (le bandeau garde sa taille ; en-têtes collants : 10 % seulement, sinon le contenu passait dessous en 360 px). Les menus
-       déjà plus bas ne grandissent pas. Gardent leur grand décor : Pass de l'Olympe, Défi des 7 jours, Boss mondial, Atelier d'Arachné,
+       déjà plus bas ne grandissent pas. Gardent leur grand décor : Pass de l'Olympe, Défi des 7 jours, Boss mondial (Atelier d'Arachné retiré à 23 h 04),
        Agora, Héros (window.__c408.big pour changer la liste).
    Réglages : window.__c408. Préfixe 408. */
 (function(){try{
@@ -35484,7 +35484,7 @@ var st=document.createElement('style');st.id='e408';st.textContent=
 document.head.appendChild(st);
 
 /* ---------- (3) en-têtes de la même taille ---------- */
-C.hstd=115;C.big=['pass','sev','boss','sk350s','agora','heroes'];
+C.hstd=115;C.big=['pass','sev','boss','agora','heroes'];
 C.std=function(T,H){try{if(!C.on)return 1e9;if(getComputedStyle(T).position==='sticky')return 1e9;var sh=T.closest('.sheet'),key=' ';
   if(sh)key+=(sh.getAttribute('data-th')||'')+' '+sh.className+' ';
   if(T.closest('#ag'))key+=' agora ';if(T.closest('main#main'))key+=' '+S.view+' ';
