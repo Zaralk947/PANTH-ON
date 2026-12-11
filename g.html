@@ -23617,7 +23617,7 @@ window.__eco177buy=buy;
 
 /* (3) démontage automatique : au-delà de 150 pièces, les pièces non portées et trop faibles sont démontées */
 function tidy(){try{var G=S.gear,CP=(typeof GCAP!=='undefined'?GCAP:150);if(!G||G.length<=CP)return;/* e404 : seulement au-delà de la place du Sac, et seulement les pièces vertes et bleues en trop */
-  var x=G.length-CP,c=G.filter(function(g){return !g.on&&!g.lock&&g.r<=1}).sort(function(p,q){return (p.r-q.r)||((p.lv||0)-(q.lv||0))}).slice(0,x),n=0,v=0,gd=0;if(!c.length)return;
+  var x=G.length-CP,c=G.filter(function(g){return !g.on&&!g.lock&&!g.k&&g.r<=1}).sort(function(p,q){return (p.r-q.r)||((p.lv||0)-(q.lv||0))}).slice(0,x),n=0,v=0,gd=0;if(!c.length)return;
   S.gear=G.filter(function(g){if(c.indexOf(g)>-1){n++;v+=gDisVal(g);gd+=gDisGold(g);return false}return true});
   if(n){S.trn=(S.trn||0)+v;S.gold+=gd;try{save()}catch(e){}if(!window.BOT)try{toast('Sac plein : '+n+' pièce'+(n>1?'s':'')+' verte'+(n>1?'s':'')+' ou bleue'+(n>1?'s':'')+' démontée'+(n>1?'s':'')+' en éclats de forge')}catch(e){}}}catch(e){}}
 
@@ -35033,6 +35033,100 @@ var C=window.__c404={on:1,cap:300};
 function cap(){try{if(C.on&&typeof GCAP!=='undefined'&&GCAP<C.cap)GCAP=C.cap}catch(e){}}
 cap();C.set=function(n){C.cap=n;try{GCAP=n}catch(e){}};
 }catch(e){try{console.error('e404',e)}catch(_){}}})();
+/* e405 (11 déc 2026, 19 h 56, Jordan : « l'équipement, sinon faut qu'on puisse le recycler ») :
+   RECYCLER L'ÉQUIPEMENT.
+   - Dans le Sac, onglet Équipement : une barre en haut de la grille « n / 300 pièces » avec un bouton « Recycler » (le bouton « Démonter… »
+     d'e17 était tout en bas, sous les 120 à 300 pièces, et ne prenait que les pièces +0).
+   - La fenêtre Recycler : on coche les raretés (vertes, bleues, violettes, or), et si on veut, les pièces déjà améliorées (la moitié des éclats
+     investis est rendue, comme au démontage d'une pièce seule). Elle montre le nombre de pièces et le gain (éclats de forge + pièces d'or)
+     avant de valider. Violettes ou or cochées : il faut toucher deux fois (« Confirmer »).
+   - Jamais recyclées : les pièces portées par un héros et les pièces verrouillées. Rouges et blanches : seulement une par une.
+   - Le même bouton « Recycler » remplace « Démonter… » partout (Sac, invocation d'équipement, boutiques de portail).
+   - Rangement automatique au-delà de 300 (e404) : respecte aussi le verrou d'e17 (g.k).
+   Réglages : window.__c405. Préfixe 405. */
+(function(){try{
+var C=window.__c405={on:1};
+var SEL={0:1,1:1,2:0,3:0},UP=0,ARM=0;
+var RN=['Vertes','Bleues','Violettes','Or'],RC=['#52d06a','#4aa3ff','#b070ff','#ffb52e'];
+function nf(n){try{return Math.round(n).toLocaleString('fr-FR')}catch(e){return String(n)}}
+function capOf(){try{return GCAP}catch(e){return 300}}
+function estInv(g){var s=0,l;for(l=0;l<(g.lv||0);l++)s+=Math.ceil((l+1)/5)+(g.r>=4?1:0);return s}
+function refund(g){return Math.floor(.5*(g.inv!=null?g.inv:estInv(g)))}
+function ok(g){return !g.on&&!g.k&&!g.lock&&g.r<=3}
+function pick(){var a=gearList();return a.filter(function(g){return ok(g)&&SEL[g.r]&&(UP||!(g.lv>0))})}
+function gain(L){var v=0,gd=0;L.forEach(function(g){v+=gDisVal(g)+(g.lv>0?refund(g):0);gd+=gDisGold(g)});return {v:v,gd:gd}}
+function counts(){var a=gearList(),c=[0,0,0,0],u=[0,0,0,0];a.forEach(function(g){if(!ok(g))return;if(g.lv>0)u[g.r]++;else c[g.r]++});return {c:c,u:u}}
+
+var st=document.createElement('style');st.id='e405';st.textContent=
+ '.rc405b{display:flex;align-items:center;gap:8px;margin:2px 10px 8px;padding:7px 8px 7px 12px;border-radius:12px;background:linear-gradient(rgba(52,26,10,.88),rgba(34,16,6,.9));border:1.5px solid #c9913f;box-shadow:inset 0 0 0 1px rgba(255,220,150,.12),0 3px 6px rgba(0,0,0,.35)}'+
+ '.rc405b span{flex:1;min-width:0;color:#fff0d2;font:700 13px/1.2 var(--ui,system-ui);text-shadow:0 1px 2px #000}.rc405b span small{display:block;font-weight:600;font-size:11px;color:#e8cfa4}'+
+ '.rc405b span.full{color:#ffb4a0}'+
+ '.rc405b button{flex:none;display:flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:10px;background:linear-gradient(#ffd66a,#e59a2a);color:#3a1a00;font:800 14px/1 var(--ui,system-ui);box-shadow:0 2px 0 #8a4a10,0 3px 6px rgba(0,0,0,.4);cursor:pointer}'+
+ '.rc405b button:active{transform:translateY(1px)}.rc405b button i{font-style:normal;font-size:16px}'+
+ '#gm .rc405 h3{margin:4px 0 6px}#gm .rc405 .gnote{margin:4px 0 10px}'+
+ '#gm .rc405r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 10px}'+
+ '#gm .rc405r button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:9px 10px 9px 36px;border-radius:12px;border:2px solid rgba(255,255,255,.18);background:rgba(10,14,40,.55);color:#fff;font:800 14px/1.1 var(--ui,system-ui);text-align:left;cursor:pointer}'+
+ '#gm .rc405r button small{font-weight:600;font-size:11px;opacity:.85}'+
+ '#gm .rc405r button::before{content:"";position:absolute;left:10px;top:50%;width:17px;height:17px;margin-top:-9px;border-radius:5px;border:2px solid var(--c);background:transparent}'+
+ '#gm .rc405r button.on{border-color:var(--c);background:linear-gradient(rgba(255,255,255,.1),rgba(255,255,255,.04)),rgba(10,14,40,.7);box-shadow:0 0 0 1px var(--c) inset}'+
+ '#gm .rc405r button.on::before{background:var(--c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}'+
+ '#gm .rc405r button.on::after{content:"✓";position:absolute;left:13px;top:50%;margin-top:-9px;font:900 13px/18px system-ui;color:#10142e}'+
+ '#gm .rc405r button[disabled]{opacity:.45}'+
+ '#gm .rc405u{display:flex;align-items:center;gap:10px;width:100%;margin:0 0 10px;padding:9px 10px;border-radius:12px;border:2px solid rgba(255,255,255,.16);background:rgba(10,14,40,.45);color:#fff;font:700 13px/1.25 var(--ui,system-ui);text-align:left;cursor:pointer}'+
+ '#gm .rc405u i{flex:none;width:38px;height:22px;border-radius:11px;background:rgba(255,255,255,.2);position:relative;transition:background .15s}'+
+ '#gm .rc405u i::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .15s}'+
+ '#gm .rc405u.on i{background:#52c46a}#gm .rc405u.on i::after{left:19px}'+
+ '#gm .rc405u small{display:block;font-weight:600;font-size:11px;opacity:.8}'+
+ '#gm .rc405{padding:0 12px}#gm .rc405 .rc405k{display:none}@media (max-height:720px){#gm .rc405 .rc405k{display:inline}}#gm .rc405 .gnote{padding:0 4px}'+
+ '#gm .rc405s{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:rgba(120,70,20,.14);border:1.5px solid rgba(140,84,24,.45);color:#4a2808;font:700 14px/1.35 var(--ui,system-ui);text-align:center}'+
+ '#gm .rc405s .cost{color:#3a1e04}'+
+ '#gm .rc405s .cost{white-space:nowrap}'+
+ '@media (max-height:720px){#gm .rc405r{gap:6px;margin:4px 0 8px}#gm .rc405r button{padding:6px 8px 6px 34px}#gm .rc405u{padding:6px 8px;margin-bottom:8px}#gm .rc405s{padding:7px 10px;margin-bottom:8px}#gm .rc405 .gnote{margin:2px 0 6px;font-size:11.5px}#gm .rc405 .gtt{font-size:19px!important;white-space:nowrap}#gm .rc405 .gnote i{display:none}}'+
+ '#gm .rc405go{width:100%;margin-bottom:8px}#gm .rc405go.warn{background:linear-gradient(#ff8a6a,#d9402a)!important;color:#fff!important}';
+document.head.appendChild(st);
+
+function sheet(){var a=gearList(),N=a.length,K=counts(),L=pick(),G=gain(L),hi=L.some(function(g){return g.r>=2});
+  var chips=[0,1,2,3].map(function(r){var n=K.c[r]+(UP?K.u[r]:0);return '<button class="'+(SEL[r]?'on':'')+'" style="--c:'+RC[r]+'" data-x405="r:'+r+'">'+RN[r]+'<small>'+n+' pièce'+(n>1?'s':'')+'</small></button>'}).join('');
+  var nu=K.u[0]*SEL[0]+K.u[1]*SEL[1]+K.u[2]*SEL[2]+K.u[3]*SEL[3];
+  var go=L.length?(ARM?'Confirmer : recycler '+L.length+' pièce'+(L.length>1?'s':''):'Recycler '+L.length+' pièce'+(L.length>1?'s':'')):'Aucune pièce à recycler';
+  return '<div class="rc405"><button class="gx" data-act="gclose" aria-label="Fermer">×</button><h3 class="gtt">Recycler l’équipement</h3>'+
+   '<p class="gnote">Sac : <b>'+N+' / '+capOf()+'</b> pièces. <i>Les pièces portées par un héros et les pièces verrouillées</i><b class="rc405k"> Pièces portées et verrouillées :</b> jamais recyclées.</p>'+
+   '<div class="rc405r">'+chips+'</div>'+
+   '<button class="rc405u'+(UP?' on':'')+'" data-x405="up"><i></i><span>Aussi les pièces améliorées (+1 et plus)<small>'+(nu?nu+' concernée'+(nu>1?'s':'')+' · ':'')+'moitié des éclats investis rendue</small></span></button>'+
+   '<div class="rc405s">'+(L.length?'Tu récupères <span class="cost">'+TRNI+' '+nf(G.v)+'</span> éclats de forge et <span class="cost">'+COIN+' '+nf(G.gd)+'</span> pièces':'Coche au moins une rareté qui a des pièces.')+'</div>'+
+   '<button class="btn gold rc405go'+(ARM?' warn':'')+'" data-x405="go"'+(L.length?'':' disabled')+'>'+go+'</button>'+
+   (hi&&!ARM&&L.length?'<p class="gnote" style="text-align:center">Des violettes ou des pièces or sont cochées : il faudra confirmer.</p>':'')+
+   '<button class="btn small" data-act="gclose">Fermer</button></div>'}
+function open(){ARM=0;gmOpen(sheet())}
+function redraw(){var m=document.getElementById('gm');if(!m||m.hidden||!m.querySelector('.rc405'))return;var s=m.querySelector('.gsheet');if(s)s.innerHTML=sheet()}
+function doIt(){var L=pick();if(!L.length)return;var G=gain(L),n=L.length;
+  S.gear=gearList().filter(function(g){return L.indexOf(g)<0});S.trn=(S.trn||0)+G.v;S.gold=(S.gold||0)+G.gd;
+  try{qEv('gdis',n)}catch(e){}ARM=0;try{gAfter()}catch(e){try{save();render()}catch(_){}}
+  setTimeout(function(){try{if(!document.getElementById('ob173'))toast('Recyclé : '+n+' pièce'+(n>1?'s':'')+' · +'+nf(G.v)+' éclats de forge, +'+nf(G.gd)+' pièces')}catch(e){}},400);
+  redraw()}
+C.open=open;C.pick=pick;C.sel=SEL;C.up=function(v){UP=v?1:0};C.doIt=doIt;
+
+/* clics : avant e17 (qui ouvrait « Démonter en masse ») et avant le menu */
+window.addEventListener('click',function(ev){try{if(!C.on)return;var t=ev.target&&ev.target.closest&&ev.target.closest('[data-x405],[data-act="gdisg"]');if(!t)return;
+  ev.stopImmediatePropagation();ev.preventDefault();
+  if(t.getAttribute('data-act')==='gdisg'){open();return}
+  var a=t.getAttribute('data-x405');
+  if(a.indexOf('r:')===0){var r=+a.slice(2);SEL[r]=SEL[r]?0:1;ARM=0;redraw();return}
+  if(a==='up'){UP=UP?0:1;ARM=0;redraw();return}
+  if(a==='go'){var L=pick();if(!L.length)return;var hi=L.some(function(g){return g.r>=2});if(hi&&!ARM){ARM=1;redraw();return}doIt();return}
+ }catch(e){}},true);
+
+/* barre en haut de la grille du Sac */
+function bar(){var a=gearList(),N=a.length,cp=capOf(),full=N>=cp;
+  return '<div class="rc405b"><span class="'+(full?'full':'')+'">'+N+' / '+cp+' pièces'+(full?'<small>Sac plein : recycle des pièces pour faire de la place</small>':'<small>Les pièces en trop rendent des éclats de forge</small>')+'</span><button data-act="gdisg"><i>♻</i>Recycler</button></div>'}
+try{var _gb=gBagHtml;gBagHtml=function(){var h=_gb.apply(this,arguments);try{if(C.on){var i=h.indexOf('<div class="ggrid">');if(i>-1)h=h.slice(0,i)+bar()+h.slice(i);
+  h=h.replace(/>Démonter…<\/button>/g,'>Recycler…</button>').replace(/>Démonter les verts<\/button>/g,'>Recycler…</button>')}}catch(e){}return h}}catch(e){}
+/* ailleurs (invocation d'équipement, boutiques de portail) : même fenêtre, même nom */
+function names(){try{var L=document.querySelectorAll('[data-act="gdisg"]');for(var i=0;i<L.length;i++){var b=L[i];if(b.__n405||b.closest('.rc405b'))continue;b.__n405=1;
+  var t=(b.textContent||'').trim();if(/^Démonter/.test(t))b.textContent=t.replace(/^Démonter mes pièces en trop/,'Recycler mes pièces en trop').replace(/^Démonter…$/,'Recycler…').replace(/^Démonter les verts$/,'Recycler…')}}catch(e){}}
+setInterval(names,700);
+
+}catch(e){try{console.error('e405',e)}catch(_){}}})();
 
 
 
