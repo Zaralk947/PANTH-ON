@@ -34613,6 +34613,65 @@ var st=document.createElement('style');st.id='st391';st.textContent=
  '@media (prefers-reduced-motion:reduce){'+P+'>.lv391p{animation:none}}';
 document.head.appendChild(st);
 }catch(e){try{console.error('e391',e)}catch(_){}}})();
+/* e392 (11 déc, 11 h 19-11 h 20, Jordan) : images reçues pour le menu 7 jours et les scènes ; « que tous soient de la même taille et en HD, dans les histoires ».
+   (1) Menu 7 jours : bandeau « Défi des 7 jours » (texte dans l'image), fond de la page (terrasse de l'Olympe), cases des jours en marbre, case du jour 7
+       pourpre avec le portrait d'Héraclès, illustration d'Héraclès dans son cadre doré (page et grande fenêtre « Cadeau des dieux »).
+   (2) Scènes : la mère de Panthéon (« Sa mère », 10 répliques, flashbacks) et Minos (ah110) ont maintenant leur image, en plus grande définition
+       (1080 × 1350) que les autres (900 × 1125). Même cadrage que les autres personnages, donc même taille à l'écran.
+   (3) Même taille pour tous : six héros (Polyphème, Chiron, Jason, Charon, Orion, Actéon) occupaient 81 à 86 % de la hauteur de leur image au lieu de 98 % :
+       ils paraissaient plus petits. Ils sont agrandis d'autant dans les scènes. Les enfants (L'enfant, Le garçon) gardent leur petite taille.
+   (4) Plus de flou sur le personnage qui ne parle pas (e387) : il est seulement assombri. Images : out392.json (cut392.py). Réglages : window.__c392. */
+(function(){try{
+var C=window.__c392={on:1},D={"art": {"u": "a/x_e5fd14f629f13e.webp", "w": 900, "h": 1125}, "fond": {"u": "a/x_5449bed91d0bd3.webp", "w": 720, "h": 1279}, "ban": {"u": "a/x_23945d394eddce.webp", "w": 1000, "h": 279}, "case": {"u": "a/x_c5d2dfafd44b74.webp", "w": 220, "h": 284}, "case7": {"u": "a/x_3729ec756d14a4.webp", "w": 220, "h": 284, "in": [18.2, 25.2, 18.8, 24.5]}, "cadre": {"u": "a/x_c380145e6054b4.webp", "w": 900, "h": 717, "in": [6.6, 13.84, 6.6, 8.29]}, "mere": {"u": "a/x_33c8e982f9e353.webp", "w": 1080, "h": 1350}, "minos": {"u": "a/x_84b2c987d9054f.webp", "w": 1080, "h": 1350}};
+/* ---------- (2) et (3) personnages des scènes ---------- */
+try{var F=window.__FIG39=window.__FIG39||{};
+ F['Sa mère']=function(){return {u:D.mere.u,s:1.0}};F['Minos']=function(){return {u:D.minos.u,s:1.0}};
+ var K={polypheme:1.21,chiron:1.195,jason:1.195,charon:1.18,orion:1.18,acteon:1.14};
+ Object.keys(K).forEach(function(id){var o=F[id];F[id]=function(){var r=typeof o==='function'?o():o;r=r||{u:'a/st_'+id+'.webp',s:1};return {u:r.u,s:(r.s||1)*K[id]}}});
+ /* préchargement des deux nouvelles images (décodées à l'avance) */
+ ['mere','minos'].forEach(function(k){try{var im=new Image();im.decoding='async';im.src=D[k].u;if(im.decode)im.decode().catch(function(){})}catch(e){}});
+}catch(e){}
+/* ---------- (1) menu 7 jours : illustration d'Héraclès ---------- */
+try{var L=window.__c389;if(L){L.art=D.art.u;L.img=L.img||'a/st_heracles.webp'}}catch(e){}
+var R=document.documentElement.style;R.setProperty('--f392',"url('"+D.cadre.u+"')");R.setProperty('--b392',"url('"+D.ban.u+"')");R.setProperty('--g392',"url('"+D.fond.u+"')");
+R.setProperty('--c392',"url('"+D.case.u+"')");R.setProperty('--k392',"url('"+D.case7.u+"')");
+var I=D.cadre['in'],Q=D.case7['in'],A='html body .lg389a.full',M='html body #modal#modal#modal#modal#modal#modal#modal[data-p180=sev]',M2='html.l242c body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal[data-p180=sev]';
+var st=document.createElement('style');st.id='st392';st.textContent=
+ /* cadre doré autour de l'illustration */
+ A+'{height:auto!important;aspect-ratio:'+D.cadre.w+'/'+D.cadre.h+';background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;border-radius:0!important}'+
+ A+'>.lg389i{position:absolute!important;left:'+I[0]+'%!important;top:'+I[1]+'%!important;right:auto!important;bottom:auto!important;width:'+(100-I[0]-I[2]).toFixed(2)+'%!important;height:'+(100-I[1]-I[3]).toFixed(2)+'%!important;max-width:none!important;transform:none!important;object-fit:cover;object-position:50% 16%;border-radius:7%/9%;filter:none!important}'+
+ A+'::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:var(--f392) center/100% 100% no-repeat}'+
+ A+'::after{inset:'+I[1]+'% '+I[2]+'% '+I[3]+'% '+I[0]+'%!important;height:auto!important;border-radius:0 0 7% 7%/0 0 12% 12%}'+
+ A+'>.lg389t{z-index:4!important;left:calc('+I[0]+'% + 10px)!important;bottom:calc('+I[3]+'% + 8px)!important}'+
+ /* cases des jours */
+ 'html body .lg389d{gap:3px!important}'+
+ 'html body .lg389k{aspect-ratio:'+D.case.w+'/'+D.case.h+';justify-content:center!important;gap:0!important;padding:14% 2% 12%!important;border:0!important;border-radius:0!important;background:var(--c392) center/100% 100% no-repeat!important;box-shadow:none!important;animation:none!important}'+
+ 'html body .lg389k small{font-size:9.5px!important;color:#7a4a0c!important}'+
+ 'html body .lg389k .lg389q{width:22px!important;height:22px!important;margin:1px 0!important}'+
+ 'html body .lg389k em{font-size:10px!important;color:#4a2c0c!important}'+
+ 'html body .lg389k.now{filter:drop-shadow(0 0 4px rgba(255,200,60,.95)) drop-shadow(0 0 8px rgba(255,170,40,.6));animation:k392 1.6s ease-in-out infinite!important}'+
+ '@keyframes k392{50%{filter:drop-shadow(0 0 7px rgba(255,210,80,1)) drop-shadow(0 0 13px rgba(255,170,40,.8))}}'+
+ 'html body .lg389k.got{opacity:.72!important;filter:saturate(.55)}'+
+ 'html body .lg389k.hero{background-image:var(--k392)!important;padding:0!important;justify-content:flex-start!important}'+
+ 'html body .lg389k.hero small{position:absolute;top:3%;left:0;right:0;text-align:center;color:#fff3c4!important;text-shadow:0 1px 2px #3a0a4a,0 0 3px #3a0a4a;z-index:2}'+
+ 'html body .lg389k.hero .lg389f{position:absolute;left:'+Q[0]+'%;top:'+Q[1]+'%;width:'+(100-Q[0]-Q[2]).toFixed(1)+'%!important;height:'+(100-Q[1]-Q[3]).toFixed(1)+'%!important;margin:0!important;border-radius:14%;background:none!important}'+
+ 'html body .lg389k.hero .lg389f img{transform:scale(2.3) translateY(14%)!important}'+
+ /* page : bandeau et fond */
+ M+' .ptitle{background:var(--b392) top center/100% auto no-repeat!important;padding:calc(var(--w392,336px)*'+(D.ban.h/D.ban.w).toFixed(4)+' + 2px) 0 0!important;min-height:0!important;height:auto!important;border:0!important;box-shadow:none!important;width:auto!important;margin-left:6px!important;margin-right:6px!important}'+
+ M+' .ptitle>b{display:none!important}'+
+ M+' .ptitle>small{background:rgba(30,14,6,.78)!important;color:#ffe3a0!important;-webkit-text-fill-color:#ffe3a0!important;padding:2px 10px!important;border-radius:9px!important;opacity:1!important;text-shadow:none!important}'+
+ M+' .qhead{background:rgba(30,14,6,.62)!important;border-radius:10px!important;padding:5px 9px!important;border-bottom:0!important}'+
+ M+' .ptitle>small{display:inline-block!important;margin:0 auto 4px!important}'+
+ M+'{background:#3a2412 var(--g392) center top/cover no-repeat!important}'+M+'::before,'+M+'::after,'+M2+'::before,'+M2+'::after{display:none!important}'+M2+'{background:#3a2412 var(--g392) center top/cover no-repeat!important}'+M+'>.sheet,'+M2+'>.sheet{background:transparent!important;background-image:none!important}'+
+ M+' .lg389 .lg389c[disabled]{background:#e9dcc0!important;background-image:none!important;color:#7a6040!important;-webkit-text-fill-color:#7a6040!important;text-shadow:none!important;border:1.5px solid #cdb58a!important;box-shadow:none!important;filter:none!important}'+M+' .lg389 .lg389c[disabled]::before,'+M+' .lg389 .lg389c[disabled]::after{display:none!important}'+
+ /* (4) personnage qui ne parle pas : assombri, sans flou */
+ 'html body #story16#story16.c387 .ssl:not(.on){filter:brightness(.45) saturate(.65)!important}'+
+ '@media (prefers-reduced-motion:reduce){html body .lg389k.now{animation:none!important}}';
+document.head.appendChild(st);
+/* largeur réelle du bandeau, pour la place réservée au-dessus du sous-titre */
+function w(){try{var t=document.querySelector('#modal[data-p180=sev] .ptitle');if(t){var x=t.getBoundingClientRect().width;if(x>0)R.setProperty('--w392',Math.round(x)+'px')}}catch(e){}}
+try{(window.__now257=window.__now257||[]).push(w)}catch(e){}setInterval(w,500);
+}catch(e){try{console.error('e392',e)}catch(_){}}})();
 
 
 
