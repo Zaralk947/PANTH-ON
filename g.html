@@ -23616,9 +23616,10 @@ function buy(){var s=bs(),p=price();if(s.n>=MAXB||S.gold<p)return false;S.gold-=
 window.__eco177buy=buy;
 
 /* (3) démontage automatique : au-delà de 150 pièces, les pièces non portées et trop faibles sont démontées */
-function tidy(){try{var G=S.gear;if(!G||G.length<=150)return;var best=0;G.forEach(function(g){if(g.on&&g.r>best)best=g.r});var keep=Math.max(0,G.length>300?best:best-1),n=0,v=0,gd=0;
-  S.gear=G.filter(function(g){if(!g.on&&g.r<keep&&!g.lock){n++;v+=gDisVal(g);gd+=gDisGold(g);return false}return true});
-  if(n){S.trn=(S.trn||0)+v;S.gold+=gd;try{save()}catch(e){}if(!window.BOT)try{toast(n+' pièces d’équipement trop faibles démontées automatiquement')}catch(e){}}}catch(e){}}
+function tidy(){try{var G=S.gear,CP=(typeof GCAP!=='undefined'?GCAP:150);if(!G||G.length<=CP)return;/* e404 : seulement au-delà de la place du Sac, et seulement les pièces vertes et bleues en trop */
+  var x=G.length-CP,c=G.filter(function(g){return !g.on&&!g.lock&&g.r<=1}).sort(function(p,q){return (p.r-q.r)||((p.lv||0)-(q.lv||0))}).slice(0,x),n=0,v=0,gd=0;if(!c.length)return;
+  S.gear=G.filter(function(g){if(c.indexOf(g)>-1){n++;v+=gDisVal(g);gd+=gDisGold(g);return false}return true});
+  if(n){S.trn=(S.trn||0)+v;S.gold+=gd;try{save()}catch(e){}if(!window.BOT)try{toast('Sac plein : '+n+' pièce'+(n>1?'s':'')+' verte'+(n>1?'s':'')+' ou bleue'+(n>1?'s':'')+' démontée'+(n>1?'s':'')+' en éclats de forge')}catch(e){}}}catch(e){}}
 
 /* (4) gemmes : −25 % après le niveau 150, −40 % après le niveau 300 (la collection se terminait en deux mois) */
 if(typeof give==='function'){var _gv=give;give=function(rw){try{if(rw&&rw.gems>0&&!rw.__e177&&S&&S.stage>300){var f=S.stage>600?.6:.75;var o={};for(var k in rw)o[k]=rw[k];o.gems=Math.max(1,Math.round(rw.gems*f));o.__e177=1;return _gv.call(this,o)}}catch(e){}return _gv.apply(this,arguments)}}
@@ -35022,6 +35023,16 @@ setInterval(function(){try{var P=window.PIXI;if(!P||!P.Ticker)return;var T=P.Tic
 var PRE={};
 try{if(typeof showHero==='function'){var _sh=showHero;showHero=function(id){try{var u=window.__pp394?window.__pp394(id):'a/pose_'+id+'.webp';if(u&&!PRE[u]){var im=new Image();im.decoding='async';im.src=u;PRE[u]=im;if(im.decode)im.decode().catch(function(){})}}catch(e){}return _sh.apply(this,arguments)}}}catch(e){}
 }catch(e){try{console.error('e403',e)}catch(_){}}})();
+/* e404 (11 déc 2026, 19 h 44, Jordan : « il faut absolument agrandir le sac pour les items, après on fera un autre système ») :
+   le Sac garde maintenant jusqu'à 300 pièces d'équipement (120 avant). Surtout, le rangement automatique d'e177 démontait toutes les pièces
+   non portées plus faibles que la meilleure portée dès 150 pièces (et même les violettes au-delà de 300) : il ne démonte plus que les pièces
+   vertes et bleues en trop au-delà des 300, les plus faibles d'abord (jamais une pièce portée ou verrouillée). Une pièce verte ou bleue reçue
+   Sac plein est démontée en éclats de forge ; violette et mieux entrent toujours. Réglage : window.__c404.cap. */
+(function(){try{
+var C=window.__c404={on:1,cap:300};
+function cap(){try{if(C.on&&typeof GCAP!=='undefined'&&GCAP<C.cap)GCAP=C.cap}catch(e){}}
+cap();C.set=function(n){C.cap=n;try{GCAP=n}catch(e){}};
+}catch(e){try{console.error('e404',e)}catch(_){}}})();
 
 
 
