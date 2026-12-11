@@ -34688,6 +34688,40 @@ var css=document.createElement('style');css.id='e394';css.textContent=
  'text-shadow:'+o.join(',')+'!important}';
 (document.head||document.documentElement).appendChild(css);
 }catch(e){try{console.error('e394',e)}catch(_){}}})();
+/* e395 (11 déc., 14 h 13, Jordan : « je veux que chaque forme ait un ultime différent »).
+   Avant : R et S partageaient « Éclat de Lumière » (une cible), S+ et SS « Aube divine » (tous les ennemis + équipe +15 % ATQ).
+   Maintenant, un ultime par forme (nom, cibles, effet ; la pose d'ultime de chaque forme suit) :
+   - R  « Briseur de chaînes » : un ennemi, 360 % d'ATQ, étourdi 1 tour (type stun).
+   - S  « Estoc de l'aube » : l'ennemi le plus blessé, 420 % d'ATQ, +25 % de dégâts sous 50 % de PV (type hunt).
+   - S+ « Tourbillon écarlate » : ligne avant ennemie, 240 % d'ATQ, brûlure 30 % d'ATQ par tour pendant 2 tours (type aoeFront).
+   - SS « Aube divine » : inchangé (tous les ennemis 190 % d'ATQ, équipe +15 % d'ATQ 3 tours).
+   Les propriétés de Panthéon (ult, um, un, ud) et ULX.pantheon.fx lisent la forme au moment où le combat commence. Réglages : window.__u395. */
+(function(){try{
+var h=(typeof H!=='undefined')&&H.pantheon;if(!h)return;
+function form(){var f=window.__PANFORM;if(f!=null)return Math.max(0,Math.min(3,f|0));try{return Math.max(0,Math.min(3,(S.pan&&S.pan.form)|0))}catch(e){return 0}}
+function pc(x){return Math.round(x*100)+' %'}
+var U=window.__u395=[
+ {k:'stun',um:3.6,n:'Briseur de chaînes',fx:[],d:function(m){return 'Il brise ses chaînes d’un grand coup d’épée en diagonale : '+m+' d’ATQ sur un ennemi, qui est étourdi 1 tour.'}},
+ {k:'hunt',um:4.2,n:'Estoc de l’aube',fx:[],d:function(m){return 'Une fente fulgurante transperce l’ennemi le plus blessé : '+m+' d’ATQ, +25 % de dégâts s’il a moins de 50 % de PV.'}},
+ {k:'aoeFront',um:2.4,n:'Tourbillon écarlate',fx:[{k:'burn',v:.3,t:2}],d:function(m){return 'Il tournoie à travers la ligne avant ennemie : '+m+' d’ATQ, et la foudre rouge brûle chaque cible (30 % d’ATQ par tour pendant 2 tours).'}},
+ {k:'aoe',um:1.9,n:'Aube divine',fx:[{k:'atkU',v:.15,t:3,to:'allies'}],d:function(m){return 'Un halo divin s’abat sur tous les ennemis : '+m+' d’ATQ. La foudre rouge galvanise l’équipe : +15 % d’ATQ pendant 3 tours.'}}];
+function c(){return U[form()]}
+function gp(o,k,g){Object.defineProperty(o,k,{get:g,enumerable:true,configurable:true})}
+gp(h,'ult',function(){return c().k});gp(h,'um',function(){return c().um});gp(h,'un',function(){return c().n});gp(h,'ud',function(){return c().d(pc(c().um))});
+if(typeof ULX!=='undefined'&&ULX.pantheon){gp(ULX.pantheon,'fx',function(){return c().fx});gp(ULX.pantheon,'d',function(){return h.ud})}
+}catch(e){try{console.error('e395',e)}catch(_){}}})();
+/* e396 (11 déc., 14 h 18, Jordan, capture du « Cadeau des dieux » : « le jour 7 en icône, mets la tête d'Héraclès, c'est tout »).
+   La case du jour 7 montrait l'image en pied d'Héraclès agrandie : on n'y voyait que le haut de la peau de lion.
+   Maintenant : la tête d'Héraclès (visage + tête de lion), découpée dans son illustration du menu 7 jours (240 × 240), dans la fenêtre de la case.
+   Fenêtre popup et page « Connexion ». Préfixe 396. */
+(function(){try{
+var U="a/x_64a0d872ffd37d.webp";
+document.documentElement.style.setProperty('--h396',"url('"+U+"')");
+var st=document.createElement('style');st.id='st396';st.textContent=
+ 'html body .lg389k.lg389k.hero .lg389f.lg389f{background:var(--h396) 50% 50%/cover no-repeat!important;overflow:hidden}'+
+ 'html body .lg389k.lg389k.hero .lg389f.lg389f img{opacity:0!important}';
+(document.head||document.documentElement).appendChild(st);
+}catch(e){try{console.error('e396',e)}catch(_){}}})();
 
 
 
