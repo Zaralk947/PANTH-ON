@@ -10525,8 +10525,8 @@ var ST16=(function(){
     var c=cur;if(!c||c.locked)return;clearTimeout(c.at);
     if(c.typing){finishType();return}
     c.i++;if(c.i>=c.sc.l.length){end();return}
-    var ln=c.sc.l[c.i],w=ln[0],pw=(w===ME&&H.pantheon)?'pantheon':w,hero=(pw!==N0&&pw!==ME&&H[pw])||(pw!==N0&&pw!==ME&&window.__FIG39&&window.__FIG39[pw]);
-    var side=c.last;if(hero)side=place(pw);
+    var ln=c.sc.l[c.i],w=ln[0],hero=(w!==N0&&w!==ME&&H[w])||(w!==N0&&window.__FIG39&&window.__FIG39[w]);
+    var side=c.last;if(hero)side=place(w);
     c.r.querySelectorAll('.ssl').forEach(function(s){var k=s.classList.contains('l')?'l':'r';s.classList.toggle('on',hero&&k===side);s.classList.toggle('dim',!(hero&&k===side))});
     var nm=c.r.querySelector('.snm');nm.style.setProperty('--nc',colOf(w));nm.querySelector('span').textContent=nameOf(w);
     c.r.querySelector('.sbox').classList.toggle('narr',w===N0);
@@ -23931,7 +23931,6 @@ function apply(force){try{
   bs[0].disabled=ST.c<=0;bs[1].disabled=ST.c>=T-1;
   p.style.bottom=((parseFloat(rd.style.bottom)||0)+5)+'px';
 }catch(e){}}
-if(typeof polish==='function'){var _po=polish;polish=function(){var r=_po.apply(this,arguments);try{apply()}catch(e){}return r}}
 setInterval(function(){apply()},350);try{(window.__now257=window.__now257||[]).push(function(){apply()})}catch(e){}
 }catch(e){try{console.error('e183',e)}catch(_){}}})();
 
@@ -34116,6 +34115,174 @@ var st=document.createElement('style');st.id='e386';st.textContent=
  'html body main#main[data-v="tower"] .mut42{margin-top:20px!important}';
 document.head.appendChild(st);
 }catch(e){try{console.error('e386',e)}catch(_){}}})();
+/* e387 (11 déc, 9 h 09, Jordan) : cinématiques façon film, souvenirs des 8 héros récents, Équipe, Astuce, bouton de test.
+   (1) Cinématiques (toutes les scènes #story16, sans toucher aux textes) : bandes noires de cinéma qui glissent ; carte de titre en grand,
+       lettres dorées (elle était coupée) ; décor qui avance et glisse lentement ; particules selon le lieu (braises à Troie, brume aux Enfers,
+       embruns en Crète, poussière de lumière sur l'Olympe, poussière ailleurs) ; celui qui parle s'avance et s'éclaire, l'autre recule dans
+       la pénombre ; le récit passe au centre de l'écran, en grand, sur le décor assombri ; flashbacks : grain de pellicule, rayures, bords
+       flous ; fondu au noir en sortie. Rien de tout cela si le téléphone demande moins d'animations.
+   (2) Souvenirs de héros : Dédale, Chiron, Hippolyte, Narcisse, Antigone, Jason, Orion et Panthéon (les 25 autres existaient, e39).
+   (3) Écran Équipe : héros 15 % plus petits (Jordan : « un peu grands à mon goût »), pieds sur le socle.
+   (4) Message « Astuce : … » (une seule fois par joueur) : en bas, au-dessus de la barre, au lieu du milieu de la Cité.
+   (5) Version Main : plus de bouton « Tout débloquer (test) » dans les Chroniques.
+   Fait dans le code du jeu par mk387.py : (6) annule le point (1) de e385 — Panthéon avait déjà son sprite d'histoire qui évolue
+   (st_pan_r/s/sp/ss, __FIG39['S']) ; e385 l'avait remplacé par le portrait du héros ; (7) e183 : apply() ne passe plus deux fois par affichage.
+   Réglages : window.__c387 (fx:0 coupe la mise en scène). */
+(function(){try{
+var C=window.__c387={on:1,fx:1};
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+
+/* ---------- (2) souvenirs ---------- */
+try{var ST=window.__ST39,SC=ST&&ST.SC,N='N',S='S';
+ function add(k,o){if(SC&&!SC[k])SC[k]=o}
+ add('a_s_pantheon',{t:'Souvenir · Les bracelets',hs:'pantheon',bg:'troie',c:['thesee'],st:1,end:1,l:[
+  [N,'Sur la plage du serment, Panthéon regarde les bracelets de fer restés à ses poignets.'],
+  ['thesee','Tu pourrais les faire limer. N’importe quel forgeron s’en chargerait.'],
+  [S,'Je les garde. Le jour où je me prendrai pour un dieu, ils me rappelleront d’où je viens.'],
+  ['thesee','Et si ce jour ne vient jamais ?'],
+  [S,'Alors ils me rappelleront que j’ai eu un frère pour me poser la question.'],
+  [N,'✦ Panthéon porte le nom de tous les dieux. Il n’en sert aucun.']]});
+ add('a_s_jason',{t:'Souvenir · Le prix de la Toison',hs:'jason',bg:'troie',c:['jason'],st:60,end:1,l:[
+  [N,'Sur la proue d’un navire qui n’est pas l’Argo, Jason compte des pièces. Il les compte deux fois.'],
+  ['jason','J’ai eu la Toison d’or, un navire de héros et une magicienne qui m’aimait. Il ne m’en reste que l’habitude de compter.'],
+  ['jason','On me demande pour qui je me bats. Je réponds : pour celui qui paie. C’est la seule réponse qui ne m’a jamais trahi.'],
+  [S,'Je n’ai pas d’or. Mais je ne t’abandonnerai pas au milieu d’une mer.'],
+  ['jason','Tu connais donc mon histoire. …C’est la première offre intéressante depuis des années. J’accepte, à l’essai.'],
+  [N,'✦ Jason rejoint la quête.']]});
+ add('a_s_dedale',{t:'Souvenir · L’architecte et la cage',hs:'dedale',bg:'crete',c:['dedale'],st:110,end:1,l:[
+  [N,'Dans un atelier encombré de plumes et de plans, Dédale taille une pièce de bois qu’il ne finira jamais.'],
+  ['dedale','J’ai bâti le Labyrinthe pour qu’on n’en sorte pas. Minos m’y a enfermé avec mon fils. Mon seul travail parfait.'],
+  ['dedale','Les ailes, c’était pour Icare. J’avais tout calculé : la hauteur, la cire, le vent. Pas son envie de voler.'],
+  [S,'Tu n’as pas raté tes ailes. Tu as élevé un fils qui voulait voler plus haut que toi.'],
+  ['dedale','…Alors donne-moi des murs à franchir. Je n’ai jamais su construire que des sorties.'],
+  [N,'✦ Dédale rejoint la quête.']]});
+ add('a_s_hippolyte',{t:'Souvenir · La ceinture d’or',hs:'hippolyte',bg:'troie',c:['hippolyte'],st:170,end:1,l:[
+  [N,'Au bord du Thermodon, la reine des Amazones serre à sa taille la ceinture d’or offerte par son père, Arès.'],
+  ['hippolyte','Je l’ai offerte une fois, à un héros qui me regardait en face. Une déesse a crié à la trahison, et il m’a frappée avant de comprendre.'],
+  ['hippolyte','Depuis, je juge ceux qui demandent. Pas sur leur force : sur ce qu’ils feraient de la mienne.'],
+  [S,'Je ne te demande rien. Je viens seulement me battre à côté de toi.'],
+  ['hippolyte','Personne ne m’avait dit ça sans rien vouloir en retour. Prends place à ma gauche, Panthéon.'],
+  [N,'✦ Hippolyte rejoint la quête.']]});
+ add('a_s_antigone',{t:'Souvenir · La terre et la loi',hs:'antigone',bg:'temple',c:['antigone'],st:210,end:1,l:[
+  [N,'Hors des murs de Thèbes, Antigone a les mains pleines de terre. Elle ne regarde pas les gardes qui approchent.'],
+  ['antigone','Mon oncle a interdit d’enterrer mon frère. Il dit que c’est la loi. Il y a des lois plus anciennes que les rois.'],
+  ['antigone','J’ai guidé mon père aveugle sur toutes les routes de Grèce. Je sais ce que pèse un devoir. Celui-là ne pèse rien.'],
+  [S,'Ils vont te punir pour une poignée de terre.'],
+  ['antigone','Oui. Et toi, combien de fois t’a-t-on puni pour avoir refusé de te taire ? Viens. D’autres morts attendent qu’on leur rende justice.'],
+  [N,'✦ Antigone rejoint la quête.']]});
+ add('a_s_narcisse',{t:'Souvenir · La source',hs:'narcisse',bg:'olympe',c:['narcisse'],st:230,end:1,l:[
+  [N,'Penché sur une source, Narcisse ne bouge plus depuis longtemps. L’eau, elle, n’a jamais été aussi calme.'],
+  ['narcisse','Ne fais pas de bruit. Chaque fois qu’on parle, le visage tremble, et je dois attendre qu’il revienne.'],
+  ['narcisse','Une nymphe m’a aimé, autrefois. Elle ne savait que répéter mes derniers mots. Je trouvais ça ennuyeux. Aujourd’hui, je donnerais tout pour qu’on me réponde.'],
+  [S,'Le visage dans l’eau ne te répondra jamais. Moi, si.'],
+  ['narcisse','…Il est beau, mais il ne se bat pas. Je viens. Ne te mets pas devant la lumière.'],
+  [N,'✦ Narcisse rejoint la quête.']]});
+ add('a_s_chiron',{t:'Souvenir · Le maître du Pélion',hs:'chiron',bg:'olympe',c:['chiron'],st:300,end:1,l:[
+  [N,'Sur les pentes du Pélion, un centaure grave des étoiles sur une tablette d’argile. Sa blessure ne se referme jamais.'],
+  ['chiron','J’ai appris l’arc à Achille, la médecine à Asclépios, la patience à Jason. Celle-là, il l’a oubliée.'],
+  ['chiron','Une flèche d’Héraclès m’a touché par accident. Je ne peux ni guérir ni mourir. Alors j’enseigne : c’est ce qui fait le moins mal.'],
+  [S,'Personne ne m’a rien appris. J’ai appris en survivant.'],
+  ['chiron','Ça se voit : tu te bats comme quelqu’un qui a toujours eu peur d’arriver trop tard. Viens. Je vais t’apprendre à attendre.'],
+  [N,'✦ Chiron rejoint la quête.']]});
+ add('a_s_orion',{t:'Souvenir · Le chasseur des étoiles',hs:'orion',bg:'crete',c:['orion'],st:520,end:1,l:[
+  [N,'De nuit, Orion marche sur la mer, son chien Sirius sur les talons. Les vagues le portent comme un sol.'],
+  ['orion','Un roi m’a crevé les yeux. J’ai marché vers le soleil levant jusqu’à revoir. Depuis, je n’aime que la chasse et l’aube.'],
+  ['orion','Artémis était la seule à tirer aussi juste que moi. On m’a prédit qu’une flèche me trouverait un jour. Je n’ai jamais demandé laquelle.'],
+  [S,'Alors chasse avec moi. Mon gibier ne court pas dans les forêts : il se cache dans le ciel.'],
+  ['orion','Des dieux ? Enfin une proie à ma taille. Sirius, en route.'],
+  [N,'✦ Orion rejoint la quête.']]});
+}catch(e){}
+
+/* ---------- (1) cinématiques ---------- */
+var ZONE={troie:'feu',agora:'pous',crete:'mer',enfers:'ombre',olympe:'or',temple:'pous',nuit:'ombre',jour:'or'};
+var cur=null,raf=0;
+function zoneOf(r){var m=/--bg-(\w+)/.exec(r.getAttribute('style')||'');return m?m[1]:''}
+function setup(r){if(!C.on||!C.fx||r._387)return;r._387=1;r.classList.add('c387');
+  var t=document.createElement('div');t.className='lb387 t';var b=document.createElement('div');b.className='lb387 b';r.appendChild(t);r.appendChild(b);
+  if(RM)return;
+  var sv=r.querySelector(':scope>.svg');var cv=document.createElement('canvas');cv.className='pt387';if(sv&&sv.nextSibling)r.insertBefore(cv,sv.nextSibling);else r.appendChild(cv);
+  var fb=r.classList.contains('fb263');var mode=fb?'grain':(ZONE[zoneOf(r)]||'pous');
+  start(r,cv,mode)}
+function start(r,cv,mode){stop();var dpr=Math.min(2,window.devicePixelRatio||1),W=0,H=0,ctx=cv.getContext('2d'),P=[],last=0,t0=performance.now();
+  function size(){W=r.clientWidth;H=r.clientHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0)}
+  size();var N=mode==='grain'?0:mode==='ombre'?22:mode==='mer'?34:mode==='feu'?46:mode==='or'?38:30;
+  function spawn(p,init){p.x=Math.random()*W;p.y=init?Math.random()*H:(mode==='feu'||mode==='ombre'||mode==='or'?H+10:Math.random()*H);
+    if(mode==='mer'){p.x=init?Math.random()*W:W+10}
+    p.r=mode==='ombre'?40+Math.random()*70:mode==='feu'?.8+Math.random()*2.2:mode==='mer'?.6+Math.random()*1.8:.7+Math.random()*1.9;
+    p.vx=mode==='mer'?-(18+Math.random()*30):(Math.random()-.5)*(mode==='feu'?18:8);
+    p.vy=mode==='feu'?-(26+Math.random()*44):mode==='ombre'?-(6+Math.random()*8):mode==='or'?-(6+Math.random()*12):mode==='mer'?(Math.random()-.5)*6:-(2+Math.random()*6);
+    p.a=0;p.max=mode==='ombre'?.10+Math.random()*.08:mode==='feu'?.55+Math.random()*.4:.35+Math.random()*.4;p.ph=Math.random()*6.28;p.life=0}
+  for(var i=0;i<N;i++){var p={};spawn(p,true);P.push(p)}
+  var COL={feu:'255,150,60',ombre:'120,230,200',mer:'225,240,255',or:'255,226,150',pous:'255,236,200'}[mode]||'255,236,200';
+  function frame(now){raf=requestAnimationFrame(frame);if(!r.isConnected){stop();return}if(document.hidden)return;
+    if(now-last<33)return;var dt=Math.min(.05,(now-(last||now))/1000);last=now;
+    if(cv.width!==Math.round(r.clientWidth*dpr))size();
+    ctx.clearRect(0,0,W,H);
+    if(mode==='grain'){var n=Math.round(W*H/2600);ctx.globalCompositeOperation='source-over';
+      for(var g=0;g<n;g++){var v=Math.random();ctx.fillStyle=v<.5?'rgba(255,240,210,'+(.05+Math.random()*.08)+')':'rgba(40,25,10,'+(.06+Math.random()*.1)+')';ctx.fillRect(Math.random()*W,Math.random()*H,1+Math.random()*1.4,1+Math.random()*1.4)}
+      if(Math.random()<.12){ctx.fillStyle='rgba(255,240,210,.10)';ctx.fillRect(Math.random()*W,0,1,H)}
+      if(Math.random()<.05){ctx.fillStyle='rgba(30,18,8,.18)';ctx.beginPath();ctx.arc(Math.random()*W,Math.random()*H,1.5+Math.random()*3,0,6.28);ctx.fill()}
+      return}
+    ctx.globalCompositeOperation=mode==='ombre'?'source-over':'lighter';
+    for(var i=0;i<P.length;i++){var p=P[i];p.life+=dt;p.ph+=dt*1.7;
+      p.x+=(p.vx+Math.sin(p.ph)*(mode==='feu'?10:mode==='mer'?3:6))*dt;p.y+=p.vy*dt;
+      p.a=Math.min(p.max,p.a+dt*.6);
+      if(p.y<-80||p.y>H+90||p.x<-90||p.x>W+90){spawn(p,false);continue}
+      var tw=mode==='or'||mode==='pous'?(.6+.4*Math.sin(p.ph*2.3)):1,al=p.a*tw;
+      if(mode==='ombre'){var gr=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);gr.addColorStop(0,'rgba('+COL+','+al+')');gr.addColorStop(1,'rgba('+COL+',0)');ctx.fillStyle=gr;ctx.fillRect(p.x-p.r,p.y-p.r,p.r*2,p.r*2)}
+      else{ctx.fillStyle='rgba('+COL+','+al+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.28);ctx.fill();
+        if(mode==='feu'&&p.r>1.6){ctx.fillStyle='rgba(255,120,40,'+(al*.25)+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r*3,0,6.28);ctx.fill()}}}}
+  cur={r:r};raf=requestAnimationFrame(frame)}
+function stop(){if(raf)cancelAnimationFrame(raf);raf=0;cur=null}
+function out(){if(!C.on||!C.fx)return;var f=document.createElement('div');f.className='fo387';document.body.appendChild(f);setTimeout(function(){try{f.remove()}catch(e){}},700)}
+var had=false;
+try{new MutationObserver(function(){var r=document.getElementById('story16');if(r){had=true;setup(r)}else if(had){had=false;stop();out()}}).observe(document.body,{childList:true})}catch(e){}
+
+/* ---------- (4) Astuce en bas ---------- */
+try{var tE=document.getElementById('toast');if(tE)new MutationObserver(function(){var a=/^Astuce/.test(tE.textContent||'');if(tE.classList.contains('ast387')!==a)tE.classList.toggle('ast387',a)}).observe(tE,{childList:true,characterData:true,subtree:true})}catch(e){}
+
+/* ---------- styles ---------- */
+var P='html body #story16#story16.c387';
+var css=
+ P+' .lb387{position:absolute;left:0;right:0;height:0;background:#000;z-index:3;pointer-events:none;animation:lb387 .8s cubic-bezier(.2,.8,.2,1) .05s forwards}'+
+ P+' .lb387.t{top:0}'+P+' .lb387.b{bottom:0}'+
+ '@keyframes lb387{to{height:7.5vh}}'+
+ P+' .pt387{position:absolute;left:0;top:0;pointer-events:none}'+
+ P+' .sbg{animation:kb387 28s ease-in-out infinite alternate!important;transform-origin:50% 45%;will-change:transform}'+
+ '@keyframes kb387{from{transform:scale(1.04) translate3d(-1.3%,.4%,0)}to{transform:scale(1.13) translate3d(1.3%,-1%,0)}}'+
+ P+' .ssti{display:block!important;top:36%!important;animation:tt387 2.8s ease both!important;z-index:5}'+
+ P+' .ssti small{font-size:12px;letter-spacing:.42em;color:#f0d38a;text-shadow:0 2px 6px #000}'+
+ P+' .ssti h2{font-family:"CinzelD163","Cinzel163",Georgia,serif!important;font-size:30px!important;font-weight:700!important;letter-spacing:.03em;margin:8px 18px 0!important;'+
+   'background:linear-gradient(180deg,#fff6d6 0%,#f1cf72 45%,#b9822a 100%);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 6px rgba(0,0,0,.85)) drop-shadow(0 0 14px rgba(255,200,90,.25));text-shadow:none!important}'+
+ '@keyframes tt387{0%{opacity:0;transform:scale(1.07);filter:blur(4px)}16%{opacity:1;transform:scale(1);filter:blur(0)}76%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.985)}}'+
+ P+' .sbox{animation:bx387 .5s ease .85s both;transition:opacity .25s}'+P+' .sbox:has(.sstx:empty){opacity:0!important}'+
+ '@keyframes bx387{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}'+
+ P+' .ssl{transition:filter .35s ease,scale .35s ease!important;scale:1}'+
+ P+' .ssl:not(.on){filter:brightness(.42) saturate(.6) blur(.3px)!important;scale:.95}'+
+ P+' .ssl.on{filter:drop-shadow(0 0 16px rgba(255,214,140,.22))!important;scale:1.02}'+
+ P+' .sbox.narr{top:41%!important;bottom:auto!important;left:7%!important;right:7%!important;transform:translateY(-50%);height:auto!important;min-height:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;--bf:transparent;--bd:transparent;animation:nr387 .6s ease both}'+
+ P+' .sbox.narr::before,'+P+' .sbox.narr::after{display:none!important}'+
+ P+' .sbox.narr .snm,'+P+' .sbox.narr .sdots{display:none!important}'+
+ P+' .sbox.narr .sstx{min-height:0!important;height:auto!important;margin:0!important;padding:0!important;text-align:center;font:italic 500 19px/1.5 Georgia,"Times New Roman",serif!important;color:#f5ead2!important;text-shadow:0 2px 10px #000,0 0 3px #000!important;text-wrap:balance}'+
+ P+' .sbox.narr .snx{left:50%!important;right:auto!important;bottom:-26px!important;transform:translateX(-50%)}'+
+ '@keyframes nr387{from{opacity:0;transform:translateY(-46%)}to{opacity:1;transform:translateY(-50%)}}'+
+ P+':has(.sbox.narr) .sbg{filter:brightness(.5) saturate(.85)}'+
+ P+'.fb263:has(.sbox.narr) .sbg{filter:sepia(.85) saturate(.55) brightness(.45) contrast(1.05)}'+
+ P+' .sbg{transition:filter .6s ease}'+
+ P+'.fb263 .svg{box-shadow:inset 0 0 90px 40px rgba(40,24,8,.85)}'+
+ P+'.fb263 .sbg{animation:kb387 28s ease-in-out infinite alternate,fl387 3.2s steps(1) infinite!important}'+
+ '@keyframes fl387{0%{opacity:1}31%{opacity:.94}33%{opacity:1}64%{opacity:.97}66%{opacity:1}}'+
+ '.fo387{position:fixed;inset:0;z-index:69;background:#000;pointer-events:none;animation:fo387 .65s ease forwards}'+
+ '@keyframes fo387{from{opacity:1}to{opacity:0}}'+
+ '@media (prefers-reduced-motion: reduce){'+P+' .sbg{animation:none!important}'+P+' .lb387{animation:none;height:7.5vh}}'+
+/* (3) Équipe */
+ 'html body #prep#prep#prep#prep#prep.tm44 .pp .pfield .u.a .uf{scale:.97!important;transform-origin:50% 100%!important}'+
+/* (4) Astuce */
+ 'html body #toast#toast#toast.ast387{top:auto!important;bottom:calc(var(--sab253,env(safe-area-inset-bottom,0px)) + 118px)!important;width:min(86vw,330px)!important;max-width:min(86vw,330px)!important;min-width:0!important;box-sizing:border-box;font-size:13px!important;line-height:1.35!important}'+
+/* (5) bouton de test */
+ (window.__AGT?'':'html body #jr16 [data-act="hs39unl"]{display:none!important}');
+var st=document.createElement('style');st.id='e387';st.textContent=css;document.head.appendChild(st);
+}catch(e){try{console.error('e387',e)}catch(_){}}})();
 
 
 
