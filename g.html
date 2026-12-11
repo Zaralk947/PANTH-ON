@@ -34580,6 +34580,39 @@ var st=document.createElement('style');st.id='st389';st.textContent=
  '@media (prefers-reduced-motion:reduce){'+P+'.lg389r,'+P+'.lg389k.now,'+P+'.lg389m,'+P+'.lg389p{animation:none}}';
 document.head.appendChild(st);
 }catch(e){try{console.error('e389',e)}catch(_){}}})();
+/* e391 (11 déc, 11 h 02, Jordan) : page « Histoire » d'un héros (le livre de sa fiche, e77) : « le perso en bas, dans sa position ultime, avec le même fond
+   que le perso, et au-dessus une petite histoire de quelques lignes ». Sans nouvelle image : le fond est celui de la fiche du héros (son illustration, floutée
+   et assombrie), le héros est sa pose d'ultime (a/pose_<id>.webp, celle du combat ; Panthéon : sa forme actuelle), le texte passe dans un cadre en haut.
+   Les 33 prompts « Histoires des héros » sont retirés de la page de prompts (plus besoin). Réglages : window.__c391. Préfixe lv391. */
+(function(){try{
+var C=window.__c391={on:1};
+function pose(id){try{if(id==='pantheon'){var f=window.__pf164?window.__pf164():'';if(f&&f!=='pantheon_r')return 'a/h_'+f+'.webp'}}catch(e){}return 'a/pose_'+id+'.webp'}
+function deco(v){try{if(!C.on||v.classList.contains('lv391'))return;var sh=v.closest('.sheet')||document.querySelector('#modal .sheet.fs');
+  var b=sh&&sh.querySelector('.lorebtn'),cm=v.querySelector('[data-claim]'),id=(cm&&cm.getAttribute('data-claim'))||(b&&b.getAttribute('data-lore'));if(!id)return;
+  var bg='';try{var fb=sh.querySelector('.fbg');if(fb){var u=getComputedStyle(fb).backgroundImage;if(u&&u!=='none')bg=u}}catch(e){}
+  if(!bg)try{var h=window.__hg381&&window.__hg381(id);if(h)bg='url("'+h+'")'}catch(e){}
+  v.classList.add('lv391');var l=document.createElement('div');l.className='lv391b';if(bg)l.style.backgroundImage=bg;v.insertBefore(l,v.firstChild);
+  var p=document.createElement('img');p.className='lv391p';p.alt='';p.decoding='async';p.src=pose(id);p.onerror=function(){p.remove()};v.insertBefore(p,l.nextSibling)}catch(e){}}
+function scan(){var L=document.querySelectorAll('#modal .lorev:not(.lv391)');for(var i=0;i<L.length;i++)deco(L[i])}
+try{new MutationObserver(scan).observe(document.body,{childList:true,subtree:true})}catch(e){setInterval(scan,300)}
+var P='html body #modal .lorev.lv391';
+var st=document.createElement('style');st.id='st391';st.textContent=
+ P+'{background:#120c08!important;overflow:hidden}'+
+ P+'>.lv391b{position:absolute;inset:-12px;z-index:0;background:#2a1a10 center/cover no-repeat;filter:blur(4px) brightness(.62) saturate(1.1);transform:scale(1.04)}'+
+ P+'::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(8,5,14,.72) 0,rgba(8,5,14,.35) 38%,rgba(8,5,14,0) 55%,rgba(8,5,14,.15) 78%,rgba(8,5,14,.7) 100%)}'+
+ P+'>.lv391p{position:absolute;z-index:1;left:50%;bottom:calc(64px + var(--sab253,env(safe-area-inset-bottom,0px)));height:min(52%,calc(100% - 330px));min-height:240px;width:auto;max-width:none;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 0 16px rgba(255,220,140,.45)) drop-shadow(0 8px 10px rgba(0,0,0,.6));animation:lv391 .5s ease both}'+
+ '@keyframes lv391{from{opacity:0;transform:translateX(-50%) translateY(18px)}}'+
+ P+'>*:not(.lv391b):not(.lv391p){position:relative;z-index:2}'+
+ P+'>.cl{position:absolute!important}'+
+ P+' h2{text-shadow:0 2px 0 rgba(0,0,0,.7),0 0 10px rgba(0,0,0,.6)}'+
+ P+' .ep{color:#ffe7b0!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}'+
+ P+' .tx{flex:0 1 auto!important;max-height:34%;background:rgba(14,9,24,.62)!important;border:1.5px solid rgba(231,192,106,.65)!important;font:14.5px/1.55 var(--ui,system-ui)!important;box-shadow:0 6px 16px rgba(0,0,0,.35)}'+
+ P+' .tx p{color:#f6efe0!important}'+P+' .tx p:last-child{margin-bottom:0}'+
+ P+' .rw{margin-top:auto!important}'+
+ P+' .nt{color:#ffe7b0!important;text-shadow:0 1px 3px #000}'+
+ '@media (prefers-reduced-motion:reduce){'+P+'>.lv391p{animation:none}}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e391',e)}catch(_){}}})();
 
 
 
