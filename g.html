@@ -22503,7 +22503,7 @@ function conclude(){var w=NG.fin.win;
   NG.ending=1;try{var cv7=document.createElement('div');cv7.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgb(13,11,34);pointer-events:none;transition:opacity .35s';document.body.appendChild(cv7);setTimeout(function(){cv7.style.opacity='0';setTimeout(function(){cv7.remove()},400)},120)}catch(e){}teardown(false);try{B.skip=false;paint()}catch(e){}try{endBattle(w)}catch(e){console.error(e)}NG.ending=0}
 function teardown(){
   try{window.__st313&&window.__st313('ok')}catch(e){}NG.on=0;window.__ng157on=0;NG.pending=null;NG.fin=null;NG.ready=0;NG.res157=0;PQ=null;PT0=0;cur=null;Q.length=0;CUR=null;skipAll=0;stopT=0;slowT=0;
-  try{if(app){app.view.removeEventListener('pointerdown',tap);app.ticker.remove(frame);try{var old=app.stage;app.stage=new PIXI.Container();(function tx(c){try{if(c instanceof PIXI.Text){if(c.parent)c.parent.removeChild(c);c.destroy({texture:true,baseTexture:true});return}if(c.children&&!(PIXI.BitmapText&&c instanceof PIXI.BitmapText))c.children.slice().forEach(tx)}catch(e){}})(old);old.destroy({children:true,texture:false,baseTexture:false})}catch(e){}try{if(app.view.parentNode)app.view.parentNode.removeChild(app.view)}catch(e){}}}catch(e){}
+  try{if(app){app.view.removeEventListener('pointerdown',tap);app.ticker.remove(frame);try{app.ticker.stop()}catch(e){}try{var old=app.stage;app.stage=new PIXI.Container();(function tx(c){try{if(c instanceof PIXI.Text){if(c.parent)c.parent.removeChild(c);c.destroy({texture:true,baseTexture:true});return}if(c.children&&!(PIXI.BitmapText&&c instanceof PIXI.BitmapText))c.children.slice().forEach(tx)}catch(e){}})(old);old.destroy({children:true,texture:false,baseTexture:false})}catch(e){}try{if(app.view.parentNode)app.view.parentNode.removeChild(app.view)}catch(e){}}}catch(e){}
   app=NG.app=null;US=[];byI={};texts=[];parts=[];NP=[];WP={};PL=[];ORD=[];POR=[];GEN={};motes=[];cmbT=null;cine=null;
   var be=document.getElementById('battle');if(be){be.classList.remove('ng157');[].slice.call(be.querySelectorAll('.ngk157')).forEach(function(n){n.remove()})}
   try{var P=window.__spr34&&window.__spr34.SPR;if(P)for(var id in P)for(var k in P[id].a)delete P[id].a[k]._ng}catch(e){}
@@ -22511,7 +22511,7 @@ function teardown(){
 /* le moteur graphique est créé une seule fois et gardé entre les combats : les images déjà envoyées à la carte graphique y restent (lancement immédiat) */
 var KA=null;
 function getApp(w,h){try{if(KA&&KA.renderer&&KA.renderer.gl&&KA.renderer.gl.isContextLost()){try{KA.destroy(true,{children:true,texture:false,baseTexture:false})}catch(e){}KA=null}}catch(e){KA=null}
-  if(!KA){KA=new PIXI.Application({width:w,height:h,resolution:Math.min(window.devicePixelRatio||1,(window.__res313||(window.__lite299?2:3))),autoDensity:true,backgroundColor:0x0b0a1c,antialias:false,powerPreference:'high-performance'})}
+  if(!KA){KA=new PIXI.Application({width:w,height:h,resolution:Math.min(window.devicePixelRatio||1,(window.__res313||(window.__lite299?2:3))),autoDensity:true,backgroundColor:0x0b0a1c,antialias:false,powerPreference:'high-performance',autoStart:false})}
   else{try{KA.renderer.resize(w,h)}catch(e){}}
   return KA}
 var UPQ=[],UPT=0;
@@ -25428,7 +25428,7 @@ function tip(){try{if(S.tip210||!C.on)return;if(typeof B!=='undefined'&&B)return
   var g=document.getElementById('game');if(!g||g.hidden)return;var rv=document.getElementById('reveal');if(rv&&!rv.hidden)return;
   if(S.view!=='heroes'&&S.view!=='home')return;var ok=false;for(var id in S.heroes){if(S.heroes[id]&&S.heroes[id].lvl>=C.tipLv){ok=true;break}}if(!ok)return;
   S.tip210=1;S.tip401=1;try{save()}catch(e){}
-  openModal('<h2 class="mt">La règle des étoiles</h2><p style="text-align:left;line-height:1.45">Un héros ne dépasse le <b>niveau 100</b> qu’avec <b>★2</b>, le niveau 140 avec ★3, le niveau 175 avec ★4 et le niveau 215 avec ★5.</p><p style="text-align:left;line-height:1.45">Monte d’abord les héros dont tu as beaucoup d’exemplaires. Les héros rares qui n’ont pas encore leurs étoiles, installe-les au <b>Campement</b> : ils prennent le niveau de tes 5 meilleurs héros.</p><button class="btn gold" data-act="closeModal">Compris</button>')}catch(e){}}
+  openModal('<h2 class="mt">La règle des étoiles</h2><p style="text-align:left;line-height:1.45">Un héros ne dépasse le <b>niveau 100</b> qu’avec <b>★2</b>, le niveau 140 avec ★3, le niveau 175 avec ★4 et le niveau 215 avec ★5.</p><p style="text-align:left;line-height:1.45">Monte d’abord les héros dont tu as beaucoup d’exemplaires. Les héros rares qui n’ont pas encore leurs étoiles, installe-les au <b>Campement</b> (il ouvre au niveau 200 de l’Histoire, ou dès qu’un héros atteint le niveau 100) : ils prennent le niveau de tes 5 meilleurs héros.</p><button class="btn gold" data-act="closeModal">Compris</button>')}catch(e){}}
 C.tip=tip;setInterval(tip,2500);
 }catch(e){try{console.error('e210',e)}catch(_){}}})();
 /* ===== e211 : début de partie moins rapide + médailles des Jeux d'Olympie (27 nov 2026, nuit) =====
@@ -34910,6 +34910,118 @@ var css=document.createElement('style');css.id='e401';css.textContent=
 '.card .aw401b{position:absolute;left:50%;top:2px;translate:-50% 0;z-index:9;padding:1px 6px 2px;border-radius:8px;background:linear-gradient(180deg,#fff6cf,#e7ad2d);border:1px solid #8a5200;color:#4a2600;font:800 8.5px/1.2 var(--ui);font-style:normal;letter-spacing:.03em;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none}';
 document.head.appendChild(css);
 }catch(e){try{console.error('e401',e)}catch(_){}}})();
+/* e402 (11 déc 2026, 17 h 39, Jordan) : le Campement s'ouvre au moment où on en a besoin, c'est-à-dire quand les héros arrivent vers le niveau 100
+   (1er palier d'étoiles depuis e401) : au niveau 200 de l'Histoire (règle du jeu : niveau de héros = Histoire × 0,5), ou dès qu'un héros
+   (hors Campement) atteint le niveau 100 si ça arrive avant (joueur qui monte ses héros plus vite que l'Histoire).
+   Avant : le bouton « Campement » des Héros est grisé avec « Histoire 200 » et dit quand il ouvre. Le nectar gagné remplit déjà la jarre,
+   sans message : à l'ouverture, le joueur a déjà quelques emplacements, et le roulement de l'équipe commence tout de suite.
+   À l'ouverture (pendant une partie) : une fenêtre « Le Campement est ouvert », une seule fois.
+   Comptes existants : ceux qui ont déjà des héros installés gardent leur Campement ; ceux qui ont déjà passé le seuil n'ont pas la fenêtre.
+   Réglages : window.__cp402 = {on, st, lv}. État : S.cp402 (1 = ouvert en jouant, 2 = déjà ouvert avant e402), S.cp402w (fenêtre vue).
+   Préfixe : cp402. */
+(function(){try{
+var C=window.__cp402={on:1,st:200,lv:100};
+var seen=0,wasLocked=0;
+function story(){try{return typeof bestN==='function'?bestN():Math.max(S.best||0,S.stage||1)}catch(e){return 0}}
+function topLv(){var m=0;try{for(var id in S.heroes){var o=S.heroes[id];if(o&&!o.cp&&o.lvl>m)m=o.lvl}}catch(e){}return m}
+function isOpen(){try{if(!C.on||typeof S==='undefined'||!S||!S.heroes)return true;if(S.cp402)return true;
+  var c=S.camp,gf=!!(c&&c.ids&&c.ids.length);
+  if(gf||story()>=C.st||topLv()>=C.lv){S.cp402=(gf||!wasLocked)?2:1;if(S.cp402===2)S.cp402w=1;try{save()}catch(e){}return true}
+  wasLocked=1;return false}catch(e){return true}}
+C.isOpen=isOpen;C.locked=function(){return !isOpen()};
+var MSG='Le Campement ouvre au niveau '+C.st+' de l’Histoire, ou dès qu’un héros atteint le niveau '+C.lv+'.';
+C.msg=function(){return 'Le Campement ouvre au niveau '+C.st+' de l’Histoire, ou dès qu’un héros atteint le niveau '+C.lv+'.'};
+/* (1) accès bloqués tant que c'est fermé */
+window.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[data-cp199="open"]');if(!t||isOpen())return;
+  ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();toast(C.msg())}catch(e){}},true);
+try{var K=window.__camp;if(K){var _o=K.open,_a=K.add;if(_o)K.open=function(){if(!isOpen()){try{toast(C.msg())}catch(e){}return}return _o.apply(this,arguments)};
+  if(_a)K.add=function(){if(!isOpen())return C.msg();return _a.apply(this,arguments)}}}catch(e){}
+/* (2) messages du nectar pendant que c'est fermé : pas d'« emplacement débloqué » pour un Campement qu'on ne voit pas */
+if(typeof toast==='function'){var _t=toast;toast=function(t){try{if(typeof t==='string'&&!isOpen()){
+    if(/^Campement : nouvel emplacement/.test(t))return;
+    if(/^Boss vaincu : \+1 nectar/.test(t))t='Boss vaincu : +1 nectar, gardé pour le Campement';}}catch(e){}var A=[].slice.call(arguments);A[0]=t;return _t.apply(this,A)}}
+/* (3) bouton grisé */
+function btn(){try{if(typeof S==='undefined'||!S||S.view!=='heroes')return;var lk=!isOpen();
+  document.querySelectorAll('[data-cp199="open"]').forEach(function(b){var s=b.querySelector('.cp402s');b.classList.toggle('cp402lk',lk);
+    if(lk&&!s){s=document.createElement('small');s.className='cp402s';s.textContent='Histoire '+C.st;b.appendChild(s)}else if(!lk&&s)s.remove()})}catch(e){}}
+setInterval(btn,400);
+/* (4) fenêtre d'ouverture, une seule fois */
+function hello(){try{if(!C.on||typeof S==='undefined'||!S||S.cp402!==1||S.cp402w)return;if(typeof B!=='undefined'&&B)return;if(typeof prep!=='undefined'&&prep)return;
+  var m=document.getElementById('modal');if(!m||!m.hidden)return;var g=document.getElementById('game');if(!g||g.hidden)return;var rv=document.getElementById('reveal');if(rv&&!rv.hidden)return;
+  if(S.view!=='heroes'&&S.view!=='home')return;S.cp402w=1;try{save()}catch(e){}
+  var c=(window.__camp&&window.__camp.state&&window.__camp.state())||{slots:0},n=c.slots||0;
+  openModal('<h2 class="mt">Le Campement est ouvert</h2>'+
+    '<p style="text-align:left;line-height:1.45">Installe tes héros de réserve sous la tente : ils prennent le niveau de ton 5<sup>e</sup> meilleur héros, sans attendre leurs étoiles. Tu peux faire tourner ton équipe sans tout remonter.</p>'+
+    '<p style="text-align:left;line-height:1.45">'+(n>0?'Le nectar gagné jusqu’ici a déjà rempli la jarre : <b>'+n+' emplacement'+(n>1?'s':'')+'</b> '+(n>1?'sont prêts':'est prêt')+'.':'Remplis la jarre de nectar (boss de l’Histoire, Boss mondial, Épreuve du jour) pour ouvrir des emplacements.')+'</p>'+
+    '<button class="btn gold" data-cp402="go">Voir le Campement</button><button class="btn" data-act="closeModal" style="margin-top:8px">Plus tard</button>')}catch(e){}}
+setInterval(hello,2700);
+document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[data-cp402="go"]');if(!t)return;ev.preventDefault();ev.stopPropagation();
+  try{closeModal()}catch(e){}try{setView('heroes')}catch(e){}setTimeout(function(){try{window.__camp.open()}catch(e){}},250)}catch(e){}},true);
+/* premier passage : un compte qui a déjà passé le seuil n'a pas de fenêtre (isOpen pose S.cp402 = 2) */
+setTimeout(function(){try{isOpen()}catch(e){}},1500);
+var css=document.createElement('style');css.id='e402';css.textContent=
+'[data-cp199="open"].cp402lk{filter:grayscale(.9) brightness(.92);opacity:.85}'+
+'[data-cp199="open"] .cp402s{display:block;font:700 9px/1.1 var(--ui,system-ui);opacity:.9;margin-top:1px;letter-spacing:0}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e402',e)}catch(_){}}})();
+/* e403 (11 déc 2026, 17 h 42, Jordan) : « les bandeaux du haut, où il y a le titre du menu et un petit fond : baisse-les tous de 15 %,
+   sans exception, dans tous les menus ». Tous les bandeaux-titres passent à 85 % de leur taille actuelle (en plus des réductions de e365,
+   e372 et e381) :
+   - planches de bandeaux e191 (.bt191i : Héros, Fusion, Sac, Quêtes, Pass, Bonus, Courrier, Agenda, Marché, Roue, Baptême, Taux, Épreuve,
+     Boss mondial, Événement, Périple, Agora, Oracle, Kolizeum, Légion, Guide, Classement, Album, Équipe…) : 0,729 → 0,620 ;
+     Donjons élémentaires : 0,587 → 0,499 ;
+   - bandeaux peints « bn235 » (Comptoir, Autel de l'Abîme, Boutique des Jeux, Boss et Quêtes de Légion, Panthéon Arène, Boutique divine,
+     Profil), titres de l'Abîme et des Jeux d'Olympie, épreuves des Jeux, Temple, Campement, Chemin du héros, Encyclopédie, Amis,
+     Pass d'événement, Défi des 7 jours, Synergies, Forge des dieux, Atelier d'Arachné, Banquet de l'Olympe ;
+   - étiquettes des zones de l'Odyssée et titre de la carte (rangées avec les bandeaux en e381).
+   Fluidité : hors combat, le moteur Pixi ne dessine plus et sa minuterie « système » est arrêtée (60 images/s pour rien sur la Cité).
+   Aussi : la pose de la page « Histoire » d'un héros a sa place réservée et apparaît en fondu (elle « sautait » à l'ouverture).
+   Aussi : le fond peint des pages de Légion (data-u233) restait derrière les fenêtres ouvertes ensuite ; il part à la fermeture.
+   Réglage : window.__bn403 = {on, k}. Préfixe 403. */
+(function(){try{
+var C=window.__bn403={on:1,k:.85};
+function r(x){return Math.round(x*C.k*10000)/10000}
+var H='html body ',M='html body #modal#modal#modal#modal#modal#modal#modal#modal#modal#modal ';
+var css=
+ H+'.bt191i.bt191i.bt191i.bt191i.bt191i.bt191i.bt191i{scale:'+r(.81*.9)+'!important}'+
+ H+'#main#main[data-v="tower"] .hd .bt191i.bt191i.bt191i.bt191i.bt191i.bt191i.bt191i{scale:'+r(.69*.85)+'!important}'+
+ /* bandeaux peints avec titre écrit (bn235, bn242, ui213, jx213, ch280, en333, fr282) */
+ M+'.sh212>h2,'+M+'.md211>h2,'+M+'.lg233>h2,'+H+'.nga157.nga157>h2,'+M+'.tar213t,'+M+'.jx213t,'+M+'.jx213e>h2,'+
+ M+'.ep240>h2,'+M+'.cp199t,'+H+'.ch277h.ch277h h2,'+M+'.en333>h2,'+M+'.fr282h h2,'+M+'.bq401 .ptitle,'+H+'main#main .hd>h2'+
+ '{scale:'+r(1)+'!important}'+
+ /* déjà à 0,9 (e381) : Boutique divine, Profil, Synergies, Défi des 7 jours, titres de page */
+ M+'.bd227>h2,'+M+'.sheet.pg180>h2,'+M+'.sheet>.ptitle,'+M+'.sheet>h2.mt{scale:'+r(.9)+'!important}'+
+ /* Forge des dieux (e365 : 0,9), Atelier d'Arachné (e381 : 0,81) */
+ M+'.sheet .fgb:not(.or){scale:'+r(.9)+'!important}'+
+ M+'.sheet.sk350s .sk350h b{scale:'+r(.81)+'!important}'+
+ /* Odyssée : étiquettes des zones et titre de la carte */
+ H+'main .zn.zn .bn{scale:'+r(.9)+'!important}'+H+'main .zn.zn[data-id="tower"] .bn{scale:'+r(.85)+'!important}'+
+ H+'main .odmap.odmap .ttl{scale:'+r(.9)+'!important;transform-origin:0 50%}';
+/* centrage : Chemin du héros (le bouton retour poussait le bandeau de 22 px à droite), Jeux d'Olympie (bandeau collé à gauche, 14 px),
+   Amis (7 px à gauche : bouton retour plus étroit que le compteur de pièces) */
+css+=H+'.ch277h.ch277h h2{translate:-22px 0}'+M+'.jx213t{margin-left:auto!important;margin-right:auto!important}'+M+'.fr282h .fr282x,'+H+'.fr282h.fr282h .fr282x{margin-right:14px}';
+css+='html body #modal .lorev img.lv391p{aspect-ratio:840/1125;opacity:0;transition:opacity .18s ease}html body #modal .lorev img.lv391p.ld403{opacity:1}';
+var st=document.createElement('style');st.id='e403';st.textContent=css;
+function on(){try{if(C.on&&!st.parentNode)document.head.appendChild(st);else if(!C.on&&st.parentNode)st.remove()}catch(e){}}
+on();C.set=function(v){C.on=v?1:0;on()};
+/* Fond resté derrière les fenêtres : e233 pose data-u233 (Boss, Quêtes, Camp de Légion) sur #modal et ne l'enlève jamais ; le fond peint de ces pages
+   (tentes du Camp d'entraînement, salle de la carte…) restait derrière toutes les fenêtres ouvertes ensuite (Banquet, Classement, Tirelire…). */
+function clean(){try{var m=document.getElementById('modal');if(!m||!m.dataset.u233)return;var sh=m.querySelector(':scope>.sheet');if(m.hidden||!sh||!sh.dataset.u233){delete m.dataset.u233;if(m.dataset.p180==='u233'&&!(sh&&sh.dataset.p180)){delete m.dataset.p180;m.classList.remove('pgm180')}}}catch(e){}}
+try{if(typeof openModal==='function'){var _om=openModal;openModal=function(){try{var m=document.getElementById('modal');if(m&&m.dataset.u233)delete m.dataset.u233}catch(e){}return _om.apply(this,arguments)}}}catch(e){}
+try{if(typeof closeModal==='function'){var _cm=closeModal;closeModal=function(){var r=_cm.apply(this,arguments);clean();return r}}}catch(e){}
+setInterval(clean,400);
+/* Page « Histoire » d'un héros : la pose arrivait après l'ouverture (largeur 0 tant que l'image n'était pas lue) et « sautait » à sa place.
+   Sa place est réservée tout de suite (proportions 840 × 1125), elle apparaît en fondu une fois lue, et elle est préparée dès l'ouverture de la fiche. */
+function ld(i){try{if(i&&i.classList&&i.classList.contains('lv391p')&&!i.classList.contains('ld403'))i.classList.add('ld403')}catch(e){}}
+document.addEventListener('load',function(e){ld(e.target)},true);
+setInterval(function(){try{var L=document.querySelectorAll('#modal img.lv391p:not(.ld403)');for(var i=0;i<L.length;i++)if(L[i].complete&&L[i].naturalWidth)ld(L[i])}catch(e){}},200);
+/* Fluidité : hors combat, la minuterie « système » de Pixi (suivi du doigt sur le canvas du combat) tournait 60 fois par seconde pour rien.
+   Elle est arrêtée hors combat et relancée au combat (avec mk403 : l'application du combat ne dessine plus hors combat). */
+setInterval(function(){try{var P=window.PIXI;if(!P||!P.Ticker)return;var T=P.Ticker.system,N=window.__ng157,b=document.getElementById('battle'),inB=!!(N&&N.on)||!!(b&&!b.hidden);
+  if(inB){if(!T.started)T.start()}else if(T.started)T.stop()}catch(e){}},500);
+var PRE={};
+try{if(typeof showHero==='function'){var _sh=showHero;showHero=function(id){try{var u=window.__pp394?window.__pp394(id):'a/pose_'+id+'.webp';if(u&&!PRE[u]){var im=new Image();im.decoding='async';im.src=u;PRE[u]=im;if(im.decode)im.decode().catch(function(){})}}catch(e){}return _sh.apply(this,arguments)}}}catch(e){}
+}catch(e){try{console.error('e403',e)}catch(_){}}})();
 
 
 
