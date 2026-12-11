@@ -34733,6 +34733,22 @@ var C=window.__c394;if(C&&C.pp){C.pp.pantheon_r='a/pose_pantheon_r.webp';C.pp.pa
 (function(){try{
 var C=window.__c394;if(C&&C.pp)C.pp.pantheon_sp='a/pose_pantheon_sp.webp';
 }catch(e){try{console.error('e399',e)}catch(_){}}})();
+/* e400 (11 déc., 16 h 20, tour complet du jeu demandé par Jordan).
+   (1) Combat : avec Panthéon en forme S, S+ ou SS, le combat restait ~10 s sur « Préparation du combat ». Cause : l'ancien écran de combat
+       (e39, window.__SPRX34.pantheon) demandait les planches a/atl_pans.webp, atl_pansp.webp, atl_pansx.webp, qui n'existent pas
+       (ni ici ni sur le site). Le moteur actuel utilise les planches dessinées de e164 (sp_e_hpantheon_*), elles sont là.
+       → l'ancien écran garde le portrait pour toutes les formes (comme la forme R), et les entrées atl de ces planches sont retirées.
+   (2) a/undefined.webp (entrées e164 décrites par « url » dans l'ancien écran) : laissé tel quel. Renvoyer l'erreur sans requête retardait le combat de 8 s.
+   (3) POSE36.pantheon valait 0 en formes R et S : l'écran du meilleur héros montrait l'image de base. Les 4 formes ont une pose depuis e398/e399.
+   (4) Calypso (retirée du jeu en e170) : sa figure de scène et sa place dans les listes de préchargement sont retirées (fichiers inexistants).
+   Préfixe 400. */
+(function(){try{
+var X=window.__SPRX34;if(X){try{Object.defineProperty(X,'pantheon',{get:function(){return undefined},enumerable:false,configurable:true})}catch(e){}}
+var A=window.__ATL39;if(A)Object.keys(A).forEach(function(k){if(/^sp_pans(p|x)?_/.test(k))delete A[k]});
+try{if(window.__FIG39)delete window.__FIG39.calypso}catch(e){}
+try{if(window.__HD131)delete window.__HD131.calypso}catch(e){}
+if(window.POSE36){try{Object.defineProperty(window.POSE36,'pantheon',{get:function(){return 1},configurable:true,enumerable:true})}catch(e){}}
+}catch(e){try{console.error('e400',e)}catch(_){}}})();
 
 
 
