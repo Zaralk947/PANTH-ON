@@ -20859,7 +20859,7 @@ function backGift(){try{if(!S||!S.heroes||!Object.keys(S.heroes).length)return;i
   var ls=S.ls127,now=Date.now();if(!ls){stamp();return}var days=Math.floor((now-ls)/864e5);if(days<3){stamp();return}
   var g=Math.min(300,days*40),rw={gems:g},ex='';if(days>=7){rw.ecl=1}
   var h=pTitle('Bon retour !','Tu nous as manqué')+'<div class="jz7b"><p>Cela fait <b>'+days+' jours</b> que tu n’étais pas passé. Les dieux ont gardé un cadeau pour toi.</p><div class="jz7bw"><span>'+GEM+'<b>'+g+'</b></span>'+(days>=7?'<span>'+(typeof STNI!=='undefined'?STNI:'')+'<b>1</b></span><span>⚡<b>1</b></span>':'')+'</div></div><button class="btn gold" data-act="jz7back">Récupérer</button>';
-  window.__jz7rw=rw;modalSk(h)}catch(e){}}
+  window.__jz7rw=rw;try{if(window.__bk389)h=window.__bk389(h,days)}catch(e){}modalSk(h)}catch(e){}}
 document.addEventListener('click',function(ev){var b=ev.target.closest&&ev.target.closest('[data-act="jz7back"]');if(!b)return;ev.stopImmediatePropagation();ev.preventDefault();
   var rw=window.__jz7rw;if(rw){giveX(rw);window.__jz7rw=null}stamp();save();render();closeModal();try{sfx('reward');vib([30,40,60])}catch(e){}toast('Cadeau de retour récupéré')},true);
 setTimeout(backGift,3500);
@@ -26729,7 +26729,7 @@ var css=document.createElement('style');css.id='e238';css.textContent='.go238{po
 /* ---- cartes : d = {k: sur-titre, t: titre, x: texte, c: portraits « Sur ta route », b: texte du dernier bouton} ---- */
 function split(t){var s=String(t).match(/[^.!?]+[.!?]+\s*|[^.!?]+$/g)||[t],o=[],c='';s.forEach(function(x){x=x.trim();if(!x)return;if(c&&(c+' '+x).length>150){o.push(c);c=x}else c=c?c+' '+x:x});if(c)o.push(c);return o}
 function cards(d,done){if(cur&&!cur.isConnected)cur=null;if(cur){file.push([d,done]);return}
- var pg=split(d.x).map(function(x){return '<p>'+esc(x)+'</p>'}),i=0,r=document.createElement('div');if(d.c)pg.push('<p style="text-align:center;font-weight:700">Sur ta route</p><div class="ch203">'+d.c+'</div>');
+ var pg=split(d.x).map(function(x){return '<p>'+esc(x)+'</p>'}),i=0,r=document.createElement('div');if(d.c)pg.push('<p style="text-align:center;font-weight:700">Sur ta route</p><div class="ch203">'+d.c+'</div>');if(d.z)pg.push(d.z);
  r.className='pr238';r.setAttribute('role','dialog');r.setAttribute('aria-label',d.t);cur=r;
  function draw(){var z='',j,end=i>=pg.length-1;for(j=0;j<pg.length;j++)z+='<i'+(j===i?' class="on238"':'')+'></i>';
   r.innerHTML='<div class="pr238c"><small>'+esc(d.k)+'</small><h3>'+esc(d.t)+'</h3><div class="pr238b">'+pg[i]+'</div><div class="pr238d">'+z+'</div><div class="pr238r">'+(end?'':'<button type="button" class="pr238s" data-pr238="skip">Passer</button>')+'<button type="button" class="pr238n" data-pr238="next">'+(end?(d.b||'Continuer'):'Suivant ›')+'</button></div></div>'}
@@ -26742,7 +26742,7 @@ C.cards=cards;
 var _om238=openModal;openModal=function(h){try{if(C.on&&live()&&typeof h==='string'&&h.indexOf('<div class="ch203">')===0){var t=document.createElement('div');t.innerHTML=h;
   var q=function(s){var e=t.querySelector(s);return e?e.textContent:''},cc=t.querySelector('.ch203c'),d={k:q('small'),t:q('h2'),x:q('p'),c:cc?cc.outerHTML:''};
   if(/^Chapitre 1 sur/.test(d.k)&&(S.stage||1)<=10&&!st().go)return;
-  cards(d);return}}catch(e){}return _om238.apply(this,arguments)};
+  cards(window.__sus389?window.__sus389(d):d);return}}catch(e){}return _om238.apply(this,arguments)};
 /* ---- le bouton « Commencer l'histoire » sur la carte de l'Histoire ---- */
 var _vb238=vBattle;vBattle=function(){var h=_vb238.apply(this,arguments);try{if(isNew()&&h.indexOf('go238')<0){if(!S.story)S.story={seen:{}};S.story.pro=1;
  h=h.replace(/<div class="rdi[ "]/,function(m){return '<button type="button" class="go238" data-go238="1">Commencer l’histoire<small>Quelques cartes à lire · tu peux passer</small></button>'+m})}}catch(e){}return h};
@@ -26750,7 +26750,7 @@ function chap(c,end){var d=window.__ch203.CH[c-1],h='';if(!end)[d.a,d.m,d.v].for
  return {k:end?(c===20?'Fin de l’Histoire':'Fin du chapitre '+c):'Chapitre '+c+' sur 20 · '+chapName((c-1)*50+1),t:d.t,x:end?d.o:d.i,c:h?'<div class="ch203c">'+h+'</div>':''}}
 function begin(){var d=chap(1,0);d.c='';d.b='Continuer ▶';cards(d,function(skip){try{st().go=1;S.ci203=S.ci203||{};S.ci203[1]=1;if(!S.story)S.story={seen:{}};if(!S.story.seen)S.story.seen={};S.story.seen.a_pr1=1;S.story.seen.a_pr4=1;save()}catch(e){}try{render()}catch(e){}if(!skip){C.w=1;try{var b=document.createElement('button');b.setAttribute('data-act','hs39s');b.setAttribute('data-id','a_pr6');b.style.display='none';document.body.appendChild(b);b.click();b.remove()}catch(e){C.w=0}}})}
 document.addEventListener('click',function(e){try{var b=e.target.closest&&e.target.closest('[data-go238],[data-ch238]');if(!b)return;e.preventDefault();e.stopPropagation();
- if(b.hasAttribute('data-go238')){begin();return}var c=+b.getAttribute('data-ch238');if(!c)return;cards(chap(c,0));if(S.co203&&S.co203[c])cards(chap(c,1))}catch(x){}},true);
+ if(b.hasAttribute('data-go238')){begin();return}var c=+b.getAttribute('data-ch238');if(!c)return;cards(chap(c,0));if(S.co203&&S.co203[c])cards(window.__sus389?window.__sus389(chap(c,1)):chap(c,1))}catch(x){}},true);
 /* ---- Chroniques : les chapitres lus, en tête du menu « Histoire de Panthéon » ; et fermeture de ce menu après le prologue lancé par le bouton ---- */
 setInterval(function(){try{var hub=document.getElementById('jr16');if(!hub||!hub.classList.contains('hs39'))return;
  if(C.w&&!document.getElementById('story16')){C.w=0;clk('hs39x');return}
@@ -33185,7 +33185,7 @@ try{var M=window.__lm369;if(M&&!M.pool.some(function(o){return o.wp}))M.pool.pus
 /* cadeau unique : 1 épée + 1 arc (rareté selon l'ancien set élémentaire) */
 function gift(){try{if(typeof S==='undefined'||!S||!S.heroes||S.w371g)return;if(typeof B!=='undefined'&&B&&!B.over)return;var t=0;try{ELK.forEach(function(e){t=Math.max(t,relR(e))})}catch(e){}
   var has=0;try{ELK.forEach(function(e){if(S.rel&&(S.rel[e]|0)>0)has=1})}catch(e){}var r=(S.stage|0)<10&&!has?0:[1,2,3,4][t];
-  S.w371g=1;W.add(r,0);W.add(r,1);try{save()}catch(e){}try{if(!window.BOT)setTimeout(function(){toast('Nouveau : les armes. 1 épée et 1 arc t’attendent dans la fiche de tes héros')},1800)}catch(e){}}catch(e){}}
+  S.w371g=1;W.add(r,0);W.add(r,1);try{save()}catch(e){}try{if(!window.BOT&&(S.stage|0)>3)setTimeout(function w389(){var l=document.getElementById('launcher');if(l&&!l.hidden){setTimeout(w389,1500);return}toast('Nouveau : les armes. 1 épée et 1 arc t’attendent dans la fiche de tes héros')},1800)}catch(e){}}catch(e){}}
 setInterval(gift,3100);
 
 /* ================= (3) fiche d'amélioration ================= */
@@ -34300,6 +34300,228 @@ st.textContent=
 document.head.appendChild(st);
 C.off=function(){C.on=0;st.disabled=true};
 }catch(e){try{console.error('e388',e)}catch(_){}}})();
+/* e389 (11 déc, 10 h 24, Jordan) : donner envie de revenir.
+   (1) Pass des 7 jours dès la première seconde : en se connectant 7 jours, Héraclès (héros S+) rejoint l'équipe au jour 7. Un jour par jour de
+       connexion (un jour manqué ne fait rien perdre). Nouvel onglet « Connexion », ouvert en premier dans la page « 7 jours », avec le héros en grand ;
+       et une grande fenêtre à l'entrée dans le jeu, une fois par jour tant qu'un jour est à récupérer (la toute première fois juste après
+       « Entrer dans l'Olympe »). Les 28 missions, qui donnaient Héraclès, donnent maintenant un coffre SS et 3 éclairs.
+       Image : a/st_heracles.webp en attendant l'illustration du pass (prompt sur la page « Prompts à faire »), a/lg389.webp quand elle existera.
+   (2) Fin de chapitre en suspens : chaque fin de chapitre (1 à 19) se termine par une carte « À suivre » avec le titre du chapitre suivant et une
+       question. Barre d'Histoire (Cité et page Histoire) : « Scène dans N niveaux ».
+   (3) Retour après 3 jours (cadeau de e127 inchangé) : la fenêtre « Bon retour » dit où on en était (chapitre, niveau, enjeux du chapitre),
+       ce qui attend (prochaine scène, coffre AFK plein, jour du pass), et propose de revoir la dernière scène.
+   (5) Histoire : Poséidon se range du côté de Panthéon avant la dernière porte (« les océans ne survivront pas à des siècles de guerre de plus ») ;
+       Chiron (absent de l'histoire), Dédale, Méduse et Athéna (jamais entendus) ont maintenant leurs répliques. Demande de Jordan, 10 h 39.
+   (4) L'annonce « Nouveau : les armes » ne s'affiche plus sur l'écran-titre ni pour un tout nouveau joueur (mk389.py).
+   Réglages : window.__c389. État : S.lg389 = {n: jours récupérés, last: date du dernier, pop: date de la dernière grande fenêtre}. */
+(function(){try{
+var C=window.__c389={on:1,hero:'heracles',img:'a/st_heracles.webp',art:'',pop:1,
+ D:[{gems:150,gold:3000},{ecl:2,exp:800},{gems:150,tk:3},{gems:200,gold:5000},{stone:1,exp:1500},{gems:300,ecl:2},{hero:'heracles'}]};
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function dToday(){try{return today()}catch(e){return new Date().toISOString().slice(0,10)}}
+function lg(){if(!S.lg389)S.lg389={n:0,last:'',pop:''};return S.lg389}
+function can(){var g=lg();return g.n<7&&g.last!==dToday()}
+function hn(){return (H[C.hero]&&H[C.hero].n)||'Héraclès'}
+function live(){try{return !window.BOT&&(!navigator.webdriver||window.__lg389on)}catch(e){return true}}
+function msLeft(){var d=new Date(),t=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1);return t-Date.now()}
+function hm(ms){var m=Math.max(1,Math.ceil(ms/60000)),h=Math.floor(m/60);return h>0?h+' h '+('0'+(m%60)).slice(-2):m+' min'}
+
+/* ---------- icônes et cases ---------- */
+function ic(rw){try{if(rw.hero)return '';if(rw.stone)return [STNI,rw.stone];if(rw.ecl&&!rw.gems)return [ECLI,rw.ecl];if(rw.gems)return [GEM,rw.gems];if(rw.tk)return [TKI,rw.tk];if(rw.gold)return [COIN,rw.gold];if(rw.exp)return [EXPI,rw.exp]}catch(e){}return ['✦','']}
+function fmt(n){return n>=1000?(n/1000).toLocaleString('fr-FR')+' k':''+n}
+function tiles(){var g=lg(),h='',i;for(i=0;i<7;i++){var rw=C.D[i],st=i<g.n?'got':(i===g.n&&can()?'now':(i===g.n?'nxt':'lk')),x=ic(rw);
+  h+='<div class="lg389k '+st+(rw.hero?' hero':'')+'"><small>J'+(i+1)+'</small>'+(rw.hero?'<span class="lg389f"><img alt="" src="'+C.img+'"></span>':'<span class="lg389q">'+x[0]+'</span><em>'+fmt(x[1])+'</em>')+(st==='got'?'<i class="lg389ok">✓</i>':'')+'</div>'}
+ return '<div class="lg389d">'+h+'</div>'}
+function art(){var a=C.art||C.img;return '<div class="lg389a'+(C.art?' full':'')+'"><i class="lg389r"></i><img class="lg389i" alt="'+esc(hn())+'" src="'+a+'"><div class="lg389t"><small>Jour 7</small><b>'+esc(hn())+'</b><em>Héros S+</em></div></div>'}
+function btn(){var g=lg();if(g.n>=7)return '<button type="button" class="btn lg389c done" disabled>'+esc(hn())+' a rejoint ton équipe</button>';
+ if(can())return '<button type="button" class="btn gold lg389c" data-act="lg389c">Récupérer le jour '+(g.n+1)+'</button>';
+ return '<button type="button" class="btn lg389c" disabled>Jour '+(g.n+1)+' dans '+hm(msLeft())+'</button>'}
+function next(){var g=lg();if(g.n>=7)return '';var rw=C.D[g.n];return '<p class="lg389w"><span>Jour '+(g.n+1)+' :</span> '+(rw.hero?'<b>'+esc(hn())+'</b>, héros S+':rwX(rw))+'</p>'}
+function block(){return '<div class="qhead lg389h"><span>Connexion · '+Math.min(7,lg().n)+' / 7 jours</span></div><div class="lg389">'+art()+
+ '<p class="lg389s">Connecte-toi <b>7 jours</b> : <b>'+esc(hn())+'</b> rejoint ton équipe.</p>'+tiles()+next()+btn()+'<p class="lg389n">Un jour manqué ne fait rien perdre : ta progression t’attend.</p></div>'}
+
+/* ---------- page « 7 jours » : onglet Connexion en premier ---------- */
+try{if(typeof SVMS!=='undefined'&&SVMS[3])SVMS[3][1]={cSS:1,ecl:3}}catch(e){}
+var _sh=svHtml;svHtml=function(){var h=_sh.apply(this,arguments);try{if(!C.on)return h;
+  h=h.replace(/Les 28 missions offrent le héros S\+ [^.<]*\./,'Les 28 missions offrent un coffre SS. '+esc(hn())+' s’obtient en se connectant 7 jours.');
+  var i=h.indexOf('<div class="pdays">');if(i>0)h=h.slice(0,i)+block()+h.slice(i)}catch(e){}return h};
+var _sa=svActive;svActive=function(){var r=_sa.apply(this,arguments);try{if(C.on&&lg().n<7)return true}catch(e){}return r};
+var _sc=svCan;svCan=function(){var r=_sc.apply(this,arguments);try{if(C.on&&can())r++}catch(e){}return r};
+try{var T=window.__t237;if(T&&T.cf)T.cf.sev={t:[['Connexion','.qhead','Connexion'],['Missions','.qhead','Jour'],['Progression','.qhead','Récompenses']],x:[['.pdays',1]]}}catch(e){}
+
+/* ---------- récupérer un jour ---------- */
+function claim(){var g=lg();if(!can())return null;var rw=C.D[g.n];g.n++;g.last=dToday();try{giveX(rw)}catch(e){}try{save()}catch(e){}try{render()}catch(e){}
+ try{sfx('reward');vib([30,40,60])}catch(e){}return rw}
+function hero(){var o=document.createElement('div');o.className='lg389p lg389x';o.innerHTML='<div class="lg389m">'+art()+'<h3>'+esc(hn())+' rejoint ton équipe !</h3><p class="lg389s">Héros S+ · tu le trouves dans la page Héros.</p><button type="button" class="btn gold lg389z" data-lg389="x">Génial !</button></div>';document.body.appendChild(o)}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-act="lg389c"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ var rw=claim();if(!rw)return;
+ var p=document.getElementById('lg389p');if(p){fill(p)}
+ try{if(document.querySelector('#modal .lg389'))modalKeep(svOpen)}catch(x){}
+ if(rw.hero){if(p)p.remove();hero()}else{try{toast('Jour '+lg().n+' récupéré')}catch(x){}}},true);
+
+/* ---------- grande fenêtre à l'entrée ---------- */
+function fill(o){var g=lg();o.querySelector('.lg389m').innerHTML='<small class="lg389k0">Cadeau des dieux</small>'+art()+'<p class="lg389s">Connecte-toi <b>7 jours</b> : <b>'+esc(hn())+'</b> rejoint ton équipe.</p>'+tiles()+next()+btn()+
+ '<button type="button" class="lg389l" data-lg389="x">'+(can()?'Plus tard':'Fermer')+'</button>'}
+function pop(){var o=document.createElement('div');o.id='lg389p';o.className='lg389p';o.setAttribute('role','dialog');o.setAttribute('aria-label','Pass des 7 jours');o.innerHTML='<div class="lg389m"></div>';fill(o);document.body.appendChild(o);lg().pop=dToday();try{save()}catch(e){}}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lg389="x"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();var o=b.closest('.lg389p');if(o)o.remove();try{render()}catch(x){}},true);
+function busy(){var l=document.getElementById('launcher');return (l&&!l.hidden)||document.getElementById('story16')||document.querySelector('.pr238')||document.getElementById('jz8ov')||document.getElementById('lg389p')||document.querySelector('.lg389x')||(typeof B!=='undefined'&&B&&!B.over)}
+var since=0;setInterval(function(){try{if(!C.on||!C.pop||!live()||typeof S==='undefined'||!S||!S.heroes||!Object.keys(S.heroes).length)return;var g=lg();
+ if(!can()||g.pop===dToday()){since=0;return}if(busy()){since=0;return}if(!since){since=Date.now();return}if(Date.now()-since<700)return;since=0;pop()}catch(e){}},300);
+
+/* ---------- (2) fin de chapitre en suspens ---------- */
+var Q=['Les marchands n’ont pas renoncé. Qui sont-ils prêts à payer pour te reprendre ?',
+ 'Ulysse t’envoie en Crète. Que cache le roi Minos au fond de son labyrinthe ?',
+ 'Dédale est libre. Mais pourquoi le meilleur des mortels veut-il te défier ?',
+ 'Un certain Arion t’offre une bannière. Que veut-il vraiment de toi ?',
+ 'Charon t’a prévenu. Qu’est-ce qui dort au fond du Styx ?',
+ 'Tu tiens la lance d’un dieu mort. Qui, là-haut, t’a vu la ramasser ?',
+ 'Des villages brûlent au nom d’Arion. Qui se cache sous son masque ?',
+ 'Tu as tué un dieu. Combien de temps avant que l’Olympe ne réponde ?',
+ 'Zeus envoie son fils préféré. Héraclès frappera-t-il ?',
+ 'Tes alliés sont là. Mais pourquoi Thésée ne te regarde-t-il plus dans les yeux ?',
+ 'Pan est tombé. Qui sont les deux chasseurs qui sortent cette nuit ?',
+ 'Poséidon a rompu avec son frère. L’Olympe va-t-il se déchirer ?',
+ 'Persée t’a laissé passer. Qu’est-ce qui t’attend au sommet ?',
+ 'Zeus était ton père. Que devient un monde sans roi ?',
+ 'Léonidas t’a salué. Mais qui a vraiment brûlé ton village ?',
+ 'Héra a tout avoué. Pourquoi les morts murmurent-ils le nom de ton père ?',
+ 'Ton père est revenu des Enfers. Et où est passé Thésée ?',
+ 'Thésée a disparu. Dans quel camp vas-tu le retrouver ?',
+ 'Ton frère a levé l’épée contre toi. Reste-t-il une guerre à éteindre ?'];
+C.Q=Q;
+window.__sus389=function(d){try{if(!C.on||!d)return d;var m=/^Fin du chapitre (\d+)$/.exec(d.k||'');if(!m)return d;var c=+m[1];if(c<1||c>19)return d;var N=window.__ch203.CH[c];
+  d.z='<div class="sus389"><small>À suivre…</small><b>Chapitre '+(c+1)+' · '+esc(N.t)+'</b><p>'+esc(Q[c-1])+'</p></div>'}catch(e){}return d};
+
+/* ---------- prochaine scène ---------- */
+function stv(){try{return (S.pp===4?S.stage:(S.pt&&S.pt[4]&&S.pt[4].stage))||S.stage||1}catch(e){return 1}}
+function nextScene(){try{var n=stv(),seen=(S.story&&S.story.seen)||{},AT=(window.__c263&&window.__c263.at)||{},SC=window.__ST39&&window.__ST39.SC,b=null,k;
+ for(k in AT){var L=+k;if(L>=n&&!seen[AT[k]]&&(!b||L<b.L))b={L:L,t:SC&&SC[AT[k]]?SC[AT[k]].t:''}}
+ var c=Math.floor((n-1)/50)+1,co=S.co203||{};if(c<=20&&!co[c]){var E=50*c+1;if(!b||E<b.L)b={L:E,t:c===20?'Fin de l’Histoire':'Fin du chapitre '+c}}
+ if(b)b.x=b.L-n;return b}catch(e){return null}}
+C.nextScene=nextScene;
+function chipTxt(b){return b.x<=0?'Scène au prochain combat':'Scène dans '+b.x+' niveau'+(b.x>1?'x':'')}
+var CLAP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" fill="#2b1d0e" stroke="#ffe08a" stroke-width="1.6"/><path d="M3 9l1.2-4.2 16.4-1.6L21 7.5z" fill="#ffe08a" stroke="#ffe08a" stroke-width="1.2" stroke-linejoin="round"/><path d="M7 5l2 3.6M11.5 4.6l2 3.6M16 4.1l2 3.6" stroke="#2b1d0e" stroke-width="1.6"/></svg>';
+function chips(){try{if(!C.on)return;var L=document.querySelectorAll('#main .adv2'),i;if(!L.length)return;var b=S.pp===4?nextScene():null,t=b?chipTxt(b):'';
+ for(i=0;i<L.length;i++){var e=L[i],c=e.querySelector(':scope>.ns389');if(!t){if(c)c.remove();continue}
+  if(!c){c=document.createElement('div');c.className='ns389';c.innerHTML=CLAP+'<span></span>';e.appendChild(c)}var sp=c.lastChild;if(sp.textContent!==t)sp.textContent=t;var ti=b.t?b.t.split(' · ').slice(-1)[0]:'';if(c.title!==ti)c.title=ti}}catch(x){}}
+try{(window.__now257=window.__now257||[]).push(chips)}catch(e){}setInterval(chips,1000);
+
+/* ---------- (3) retour après 3 jours : où on en était ---------- */
+function lastScene(){try{var seen=(S.story&&S.story.seen)||{},SC=window.__ST39.SC,b=null,k;for(k in seen){if(!SC[k]||!/^ah\d/.test(k))continue;var L=SC[k].st||0;if(!b||L>b.L)b={L:L,k:k,t:SC[k].t}}
+ if(!b&&seen.a_pr6&&SC.a_pr6)b={L:0,k:'a_pr6',t:SC.a_pr6.t};return b}catch(e){return null}}
+window.__bk389=function(h,days){try{if(!C.on)return h;var n=stv(),c=Math.min(20,Math.floor((n-1)/50)+1),d=window.__ch203.CH[c-1],z='';
+ var zn='';try{zn=chapName(n)}catch(e){}
+ var tx=(String(d.i).match(/[^.!?]+[.!?]+/g)||[d.i]).slice(0,2).join(' ').trim();
+ var ns=nextScene(),ls=lastScene(),ul='';
+ if(ns)ul+='<li>'+CLAP+'<span>'+(ns.x<=0?'Une scène t’attend au prochain combat':'Prochaine scène dans <b>'+ns.x+' niveau'+(ns.x>1?'x':'')+'</b>')+(ns.t?' : « '+esc(ns.t.split(' · ').slice(-1)[0])+' »':'')+'</span></li>';
+ try{if(afkGain().h>=AFKCAP-.001)ul+='<li><i>📦</i><span>Ton coffre AFK est <b>plein</b></span></li>'}catch(e){}
+ if(can())ul+='<li><i>🎁</i><span>7 jours : le <b>jour '+(lg().n+1)+'</b> est à récupérer</span></li>';
+ z='<div class="bk389"><h4>Où tu en étais</h4><p class="bk389c"><b>Chapitre '+c+' · '+esc(d.t)+'</b><span>Niveau '+n+(zn?' · '+esc(zn):'')+'</span></p><p class="bk389r">'+esc(tx)+'</p>'+
+  (ul?'<h4>Ce qui t’attend</h4><ul>'+ul+'</ul>':'')+(ls?'<button type="button" class="bk389s" data-bk389="'+esc(ls.k)+'">▶ Revoir la dernière scène<small>'+esc(ls.t.split(' · ').slice(-1)[0])+'</small></button>':'')+'</div>';
+ var a='<button class="btn gold" data-act="jz7back">';return h.indexOf(a)>-1?h.replace(a,z+a):h+z}catch(e){return h}};
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-bk389]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ var k=b.getAttribute('data-bk389');try{window.__ST39.play(k)}catch(_){}},true);
+
+/* ---------- (5) histoire : Poséidon se range du côté de Panthéon ; Chiron, Dédale, Méduse et Athéna parlent enfin ---------- */
+try{var SC5=window.__ST39&&window.__ST39.SC,N5='N',S5='S';
+ function ins(k,after,lines,cast){var sc=SC5&&SC5[k];if(!sc||sc.e389)return;var i=-1;sc.l.forEach(function(x,j){if(i<0&&x[1].indexOf(after)===0)i=j});if(i<0&&after!=='$')return;
+  var at=after==='$'?sc.l.length:i+1;Array.prototype.splice.apply(sc.l,[at,0].concat(lines));(cast||[]).forEach(function(c){if(sc.c&&sc.c.indexOf(c)<0)sc.c.push(c)});sc.e389=1}
+ ins('ah140','$',[
+  ['dedale','Vous êtes venus pour le monstre de Minos ? Il n’y a pas de monstre. Il n’y a qu’un vieil homme et des murs qui bougent.'],
+  [S5,'Et un enfant qui vole sous le plafond.'],
+  ['dedale','Ne prononce pas son nom ici. Faites demi-tour, et je laisse les murs vous rendre la sortie. Sinon, ils vous rendront à Minos.']],['dedale']);
+ ins('ah290','$',[
+  [N5,'Derrière la dernière porte, une voix. Douce, presque triste.'],
+  ['meduse','Encore un qui garde les yeux baissés. Ils font tous ça. Ils me parlent comme on parle à un mur.'],
+  [S5,'Je ne viens pas te regarder. Je viens pour la lance.'],
+  ['meduse','Personne ne vient jamais pour moi. Approche, alors. On verra combien de temps tu tiens sans lever la tête.']],['meduse']);
+ ins('ah490','$',[
+  [N5,'Un troisième spectateur gravit la colline au pas : un centaure à la barbe blanche, une blessure au flanc qui ne se referme pas.'],
+  ['chiron','Achille. Tu distribues encore mes conseils comme s’ils étaient les tiens.'],
+  ['achille','Maître Chiron. Tu viens voir ton élève perdre son pari ?'],
+  ['chiron','Je viens voir Héraclès douter. Sa flèche m’a blessé il y a longtemps, par accident, et il ne se l’est jamais pardonné. Toi, frappe quand il lève la massue : son flanc gauche s’ouvre.']],['chiron']);
+ ins('ah640','$',[
+  [N5,'Plus haut, sur les remparts des jardins, une silhouette casquée observe le camp. Elle n’a pas bougé depuis trois jours.'],
+  ['athena','J’avais prévu chacune de tes batailles. Toutes, sauf celle-ci : tu n’aurais jamais dû arriver jusqu’ici.'],
+  [S5,'Tu l’avais prévu, ou tu l’espérais ?'],
+  ['athena','Demain, je défendrai mon père. C’est mon devoir. Ne me demande pas si c’est ma volonté.']],['athena']);
+ ins('ah990','C’est la dernière.',[
+  ['poseidon','Alors écoute un vieux dieu, mon neveu. Je ne suis pas ici par amitié pour toi, ni par haine de mes frères.'],
+  ['poseidon','Ces guerres n’ont que trop duré. Mes océans portent les morts de chaque colère des dieux. Ils ne survivront pas à des siècles de guerre de plus.'],
+  [S5,'Alors tu te ranges de mon côté.'],
+  ['poseidon','Du côté de la paix. Aujourd’hui, c’est le tien. Mon trident marche avec toi jusqu’à la dernière porte, et après, que plus personne ne le lève.']]);
+}catch(e){try{console.error('e389 sc',e)}catch(_){}}
+
+/* ---------- styles ---------- */
+var P='html body ';
+var st=document.createElement('style');st.id='st389';st.textContent=
+ /* bloc de la page 7 jours */
+ P+'.lg389{margin:0 0 10px;padding:10px 10px 8px;border-radius:18px;background:linear-gradient(180deg,rgba(255,248,230,.96),rgba(246,228,190,.96));border:2px solid #d9a441;box-shadow:0 4px 14px rgba(60,30,5,.35);text-align:center}'+
+ P+'.lg389a{position:relative;height:clamp(220px,34vh,300px);margin:0 0 8px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 62%,#fff1b8 0,#f2b84b 26%,#8a3f12 62%,#2a1206 100%);border:2px solid #f6d27a;box-shadow:inset 0 0 30px rgba(0,0,0,.45)}'+
+ P+'.lg389r{position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg,rgba(255,240,190,.22) 0 7deg,rgba(255,240,190,0) 7deg 18deg);animation:lg389r 40s linear infinite}'+
+ '@keyframes lg389r{to{transform:rotate(360deg)}}'+
+ P+'.lg389i{position:absolute;left:50%;bottom:-2%;height:112%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 0 14px rgba(255,214,120,.7)) drop-shadow(0 6px 10px rgba(0,0,0,.5))}'+
+ P+'.lg389a.full .lg389i{inset:0;height:100%;width:100%;transform:none;object-fit:cover;object-position:50% 20%;filter:none}'+
+ P+'.lg389a.full .lg389r{display:none}'+
+ P+'.lg389a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(180deg,rgba(20,8,2,0),rgba(20,8,2,.82));pointer-events:none}'+
+ P+'.lg389t{position:absolute;z-index:2;left:10px;bottom:10px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;text-shadow:0 2px 3px rgba(0,0,0,.85),0 0 8px rgba(0,0,0,.6)}'+
+ P+'.lg389t small{font:800 11px/1.2 var(--ui,system-ui);letter-spacing:.14em;text-transform:uppercase;color:#ffe9b0}'+
+ P+'.lg389 .lg389t b,'+P+'.lg389m .lg389t b{font:800 30px/1 "Cinzel163",Georgia,serif;color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important;background:none!important;text-shadow:0 2px 0 #5a2a06,0 0 10px rgba(0,0,0,.9),0 0 3px #000!important}'+
+ P+'.lg389t em{font:800 11px/1 var(--ui,system-ui);font-style:normal;padding:3px 8px;border-radius:9px;background:linear-gradient(180deg,#b04bff,#6a1fc4);color:#fff;border:1px solid #e7c6ff;text-shadow:none}'+
+ P+'.lg389s{margin:2px 4px 8px;font:600 14.5px/1.35 var(--ui,system-ui);color:#4a2c0c}.lg389s b{color:#7a3d06}'+
+ P+'.lg389d{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 8px}'+
+ P+'.lg389k{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;padding:4px 1px 5px;border-radius:10px;background:#fff8e8;border:1.5px solid #d8b878;color:#5a3a12}'+
+ P+'.lg389k small{font:800 10px/1.1 var(--ui,system-ui);color:#8a5a1a}'+
+ P+'.lg389k .lg389q{display:block;width:26px;height:26px;margin:2px 0 1px}.lg389k .lg389q svg{width:100%;height:100%}'+
+ P+'.lg389k em{font:800 10.5px/1.1 var(--ui,system-ui);font-style:normal;white-space:nowrap}'+
+ P+'.lg389k.now{background:linear-gradient(180deg,#fff3c4,#ffd76a);border-color:#e39a2a;box-shadow:0 0 0 2px rgba(255,200,80,.55),0 0 12px rgba(255,190,60,.7);animation:lg389p 1.6s ease-in-out infinite}'+
+ '@keyframes lg389p{50%{box-shadow:0 0 0 4px rgba(255,200,80,.25),0 0 16px rgba(255,190,60,.9)}}'+
+ P+'.lg389k.got{opacity:.62}'+P+'.lg389k.lk,.lg389k.nxt{opacity:.92}'+
+ P+'.lg389ok{position:absolute;right:-3px;top:-5px;width:16px;height:16px;border-radius:50%;background:#2fa24a;color:#fff;font:900 11px/16px var(--ui,system-ui);font-style:normal;border:1.5px solid #fff}'+
+ P+'.lg389k.hero{background:linear-gradient(180deg,#f3e2ff,#d6a8ff);border-color:#9a4ee6}'+
+ P+'.lg389f{display:block;width:32px;height:34px;margin:1px 0 0;border-radius:8px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fff1b8,#f2b84b 60%,#8a3f12)}'+
+ P+'.lg389f img{display:block;width:100%;height:auto;max-width:none;transform:scale(2.1) translateY(13%);transform-origin:50% 0}'+
+ P+'.lg389w{margin:0 0 8px;font:600 12.5px/1.4 var(--ui,system-ui);color:#5a3a12}.lg389w span{font-weight:800}.lg389w .cost{white-space:nowrap}.lg389w svg{width:16px;height:16px;vertical-align:-3px}'+
+ P+'.lg389c{display:block;width:100%;min-height:46px;margin:0 0 6px;font:800 16px/1.1 var(--ui,system-ui)}'+
+ P+'#modal#modal .lg389 .lg389c[disabled],'+P+'.lg389m .lg389c[disabled]{background:#e9dcc0!important;background-image:none!important;color:#7a6040!important;-webkit-text-fill-color:#7a6040!important;text-shadow:none!important;border:1.5px solid #cdb58a!important;box-shadow:none!important;opacity:1;filter:none!important}'+
+ P+'#modal#modal .lg389 .lg389c[disabled]::before,'+P+'#modal#modal .lg389 .lg389c[disabled]::after,'+P+'.lg389m .lg389c[disabled]::before,'+P+'.lg389m .lg389c[disabled]::after{display:none!important}'+
+ /* e387 : la bulle « Astuce » repasse en haut quand une fenêtre est ouverte (comme les autres messages, e252) */
+ 'html body:has(#modal:not([hidden])) #toast#toast#toast#toast.ast387{top:calc(var(--sat253,env(safe-area-inset-top,0px)) + 70px)!important;bottom:auto!important}'+
+ P+'.lg389c.done{background:linear-gradient(180deg,#e9f9e9,#bfe8bf)!important;color:#245a24!important;border-color:#7cc47c!important}'+
+ P+'.lg389n{margin:0;font:500 11.5px/1.3 var(--ui,system-ui);color:#7a5a30}'+
+ /* grande fenêtre */
+ P+'.lg389p{position:fixed;inset:0;z-index:1000001;display:flex;align-items:center;justify-content:center;padding:max(14px,var(--sat253,env(safe-area-inset-top,0px))) 14px max(14px,var(--sab253,env(safe-area-inset-bottom,0px)));background:rgba(10,6,20,.78);animation:lg389f .25s ease both}'+
+ '@keyframes lg389f{from{opacity:0}}'+
+ P+'.lg389m{position:relative;width:100%;max-width:360px;max-height:100%;overflow:auto;padding:12px 12px 10px;border-radius:20px;background:linear-gradient(180deg,#fff8e6,#f3dcab);border:2px solid #f6d27a;box-shadow:0 0 0 3px #b9802a,0 18px 50px rgba(0,0,0,.6);text-align:center;animation:lg389z .35s cubic-bezier(.2,1.3,.4,1) both}'+
+ '@keyframes lg389z{from{transform:scale(.86);opacity:0}}'+
+ P+'.lg389m .lg389a{height:clamp(240px,42vh,360px)}'+
+ P+'.lg389k0{display:block;margin:0 0 6px;font:800 12px/1.2 var(--ui,system-ui);letter-spacing:.16em;text-transform:uppercase;color:#9a6a12}'+
+ P+'.lg389m h3{margin:2px 0 4px;font:800 22px/1.15 "Cinzel163",Georgia,serif;color:#5a3a12}'+
+ P+'.lg389l{display:block;width:100%;min-height:38px;margin:0;border:0;background:none;color:#7a5a30;font:700 13.5px/1 var(--ui,system-ui);cursor:pointer}'+
+ P+'.lg389z{display:block;width:100%;min-height:46px;margin:4px 0 2px;font:800 16px/1 var(--ui,system-ui)}'+
+ P+'.lg389x .lg389a{animation:lg389h 1.2s ease both}@keyframes lg389h{0%{filter:brightness(3) saturate(0)}100%{filter:none}}'+
+ /* suite au prochain chapitre */
+ P+'.sus389{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;text-align:center}'+
+ P+'.sus389 small{font:800 12px/1.2 var(--ui,system-ui);letter-spacing:.18em;text-transform:uppercase;color:#a0651a}'+
+ P+'.sus389 b{font:800 18px/1.2 "Cinzel163",Georgia,serif;color:#5a3a12}'+
+ P+'.pr238 .pr238b .sus389 p{margin:4px 0 0;font:600 italic 16px/1.45 Georgia,serif;text-align:center;color:#3a2610}'+
+ /* puce « Scène dans N niveaux » */
+ P+'#main .adv2{position:relative}'+
+ P+'#main .adv2>.ns389{position:absolute;right:12px;top:-12px;z-index:3;display:flex;align-items:center;gap:5px;max-width:70%;padding:3px 9px 3px 6px;border-radius:11px;background:linear-gradient(180deg,#3a2410,#1e1208);border:1.5px solid #e7c06a;box-shadow:0 2px 6px rgba(0,0,0,.45);color:#ffe9b0;font:800 11px/1.2 var(--ui,system-ui);white-space:nowrap;pointer-events:none}'+
+ P+'#main .adv2>.ns389 svg{flex:none;width:15px;height:15px}'+P+'#main .adv2>.ns389 span{overflow:hidden;text-overflow:ellipsis}'+
+ /* bon retour */
+ P+'.bk389{margin:10px 0 12px;padding:10px 12px;border-radius:14px;background:rgba(255,250,236,.95);border:1.5px solid #d9b56a;text-align:left;color:#3a2610}'+
+ P+'.bk389 h4{margin:0 0 4px;font:800 11.5px/1.2 var(--ui,system-ui);letter-spacing:.12em;text-transform:uppercase;color:#9a6a12}'+P+'.bk389 h4+*{margin-top:0}'+P+'.bk389 ul+button,.bk389 p+h4,.bk389 ul+h4{margin-top:10px}'+
+ P+'.bk389c{margin:0 0 4px;display:flex;flex-direction:column;gap:1px}.bk389c b{font:800 15px/1.25 var(--ui,system-ui)}.bk389c span{font:600 12px/1.3 var(--ui,system-ui);color:#7a5a30}'+
+ P+'.bk389r{margin:0 0 8px;font:italic 500 13.5px/1.45 Georgia,serif;color:#4a3016}'+
+ P+'.bk389 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}'+P+'.bk389 li{display:flex;align-items:center;gap:7px;font:600 13px/1.35 var(--ui,system-ui)}'+
+ P+'.bk389 li svg{flex:none;width:18px;height:18px;padding:2px;border-radius:5px;background:#2b1d0e}'+P+'.bk389 li i{flex:none;width:22px;text-align:center;font-style:normal}'+
+ P+'.bk389s{display:flex;flex-direction:column;align-items:flex-start;width:100%;margin:10px 0 0;padding:8px 12px;border-radius:12px;border:1.5px solid #b98a3a;background:linear-gradient(180deg,#3a2410,#21140a);color:#ffe9b0;font:800 14px/1.2 var(--ui,system-ui);text-align:left;cursor:pointer}'+
+ P+'.bk389s small{margin-top:2px;font:600 11.5px/1.2 var(--ui,system-ui);color:#e7c88a}'+
+ '@media (prefers-reduced-motion:reduce){'+P+'.lg389r,'+P+'.lg389k.now,'+P+'.lg389m,'+P+'.lg389p{animation:none}}';
+document.head.appendChild(st);
+}catch(e){try{console.error('e389',e)}catch(_){}}})();
 
 
 
