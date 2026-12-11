@@ -19909,7 +19909,7 @@ setTimeout(warm,3500);
   if(window.__FIG39)window.__FIG39.calypso={u:'a/st_calypso.webp',s:1.0};
   if(window.POSE36)window.POSE36.calypso=1;
   try{var z=document.getElementById('a-zeus'),par=z&&z.parentNode;
-    if(par&&H.calypso&&!document.getElementById('a-calypso')){var im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('id','a-calypso');im.setAttribute('width','560');im.setAttribute('height','750');im.setAttribute('href','a/h_calypso.webp');par.appendChild(im)}
+    if(false&&par&&H.calypso&&!document.getElementById('a-calypso')){var im=document.createElementNS('http://www.w3.org/2000/svg','image');im.setAttribute('id','a-calypso');im.setAttribute('width','560');im.setAttribute('height','750');im.setAttribute('href','a/h_calypso.webp');par.appendChild(im)}
     FACE.calypso=[.53,.11];if(H.calypso)delete H.calypso.ph}catch(e){}
 }catch(e){try{console.error('e112',e)}catch(_){}}})();
 
@@ -25408,7 +25408,7 @@ if(typeof endBattle==='function'){var _eb=endBattle;endBattle=function(win){var 
    3) Règle des étoiles expliquée une fois, quand un premier héros arrive au niveau 40.
    Réglages : window.__ex210. Préfixe : ex210. */
 (function(){try{
-var C=window.__ex210={on:1,prem:.10,divin:.25,trial:1,wb:.5,kol:1/3,jx:[2,1,.5,0],tipLv:40};
+var C=window.__ex210={on:1,prem:.10,divin:.25,trial:1,wb:.5,kol:1/3,jx:[2,1,.5,0],tipLv:90};
 function passB(){try{var p=psGet();return p.pl?C.divin:(p.pr?C.prem:0)}catch(e){return 0}}
 C.pass=passB;
 if(typeof afkRate==='function'){var _ar=afkRate;afkRate=function(){var r=_ar.apply(this,arguments);try{var b=C.on?passB():0;if(b&&r&&r.xp)r.xp=Math.round(r.xp*(1+b))}catch(e){}return r}}
@@ -25427,8 +25427,8 @@ C.tick=tick;setInterval(tick,1500);
 function tip(){try{if(S.tip210||!C.on)return;if(typeof B!=='undefined'&&B)return;if(typeof prep!=='undefined'&&prep)return;var m=document.getElementById('modal');if(!m||!m.hidden)return;
   var g=document.getElementById('game');if(!g||g.hidden)return;var rv=document.getElementById('reveal');if(rv&&!rv.hidden)return;
   if(S.view!=='heroes'&&S.view!=='home')return;var ok=false;for(var id in S.heroes){if(S.heroes[id]&&S.heroes[id].lvl>=C.tipLv){ok=true;break}}if(!ok)return;
-  S.tip210=1;try{save()}catch(e){}
-  openModal('<h2 class="mt">La règle des étoiles</h2><p style="text-align:left;line-height:1.45">Un héros ne dépasse le <b>niveau 50</b> qu’avec <b>★2</b>, le niveau 100 avec ★3, le niveau 150 avec ★4 et le niveau 200 avec ★5.</p><p style="text-align:left;line-height:1.45">Monte d’abord les héros dont tu as beaucoup d’exemplaires. Les héros rares qui n’ont pas encore leurs étoiles, installe-les au <b>Campement</b> : ils prennent le niveau de tes 5 meilleurs héros.</p><button class="btn gold" data-act="closeModal">Compris</button>')}catch(e){}}
+  S.tip210=1;S.tip401=1;try{save()}catch(e){}
+  openModal('<h2 class="mt">La règle des étoiles</h2><p style="text-align:left;line-height:1.45">Un héros ne dépasse le <b>niveau 100</b> qu’avec <b>★2</b>, le niveau 140 avec ★3, le niveau 175 avec ★4 et le niveau 215 avec ★5.</p><p style="text-align:left;line-height:1.45">Monte d’abord les héros dont tu as beaucoup d’exemplaires. Les héros rares qui n’ont pas encore leurs étoiles, installe-les au <b>Campement</b> : ils prennent le niveau de tes 5 meilleurs héros.</p><button class="btn gold" data-act="closeModal">Compris</button>')}catch(e){}}
 C.tip=tip;setInterval(tip,2500);
 }catch(e){try{console.error('e210',e)}catch(_){}}})();
 /* ===== e211 : début de partie moins rapide + médailles des Jeux d'Olympie (27 nov 2026, nuit) =====
@@ -26600,7 +26600,7 @@ window.__i236d={
 "v_odys":["Odyssée","La carte des modes de jeu annexes.","Touche un lieu pour l’ouvrir : Donjons élémentaires, Agora, Kolizeum, Épreuve du jour, Boss mondial, Événement, Périple. Certains s’ouvrent seulement après un certain niveau d’Histoire.","Chaque mode a sa récompense propre : ouvre-le et touche son « i »."],
 "v_tower":["Donjons élémentaires","Grimper les étages de quatre donjons, un par élément.","Chaque donjon n’ouvre que certains jours de la semaine. Une mutation change la règle chaque semaine. Un gardien t’attend tous les 5 étages.","Des fragments de héros, que tu peux cibler, et un bonus à la première victoire de chaque étage."],
 "v_heroes":["Héros","Voir et faire progresser tous tes héros.","Touche un héros pour ouvrir sa fiche. Les filtres trient par rareté et par classe. D’ici tu ouvres aussi la Fusion, le Campement, l’Album et le Classement.","Des héros plus forts, donc une équipe plus forte dans tous les modes."],
-"hero":["Fiche du héros","Rendre ce héros plus fort.","Monte son niveau avec de l’EXP et des pièces : une étoile de plus est exigée tous les 50 niveaux. Touche une case d’équipement pour choisir une pièce. L’onglet Détails donne les chiffres de chaque attaque.","Plus de PV, d’attaque, de défense et de vitesse."],
+"hero":["Fiche du héros","Rendre ce héros plus fort.","Monte son niveau avec de l’EXP et des pièces : une étoile de plus est exigée pour dépasser les niveaux 100, 140, 175 et 215. Touche une case d’équipement pour choisir une pièce. L’onglet Détails donne les chiffres de chaque attaque.","Plus de PV, d’attaque, de défense et de vitesse."],
 "v_fusion":["Fusion","Faire monter tes héros en étoiles.","Deux exemplaires du même héros donnent une étoile. La première fois qu’un héros atteint ★2, ★3, ★4 puis ★5, il faut aussi 20, 30, 40 puis 50 poussières d’étoile. Après ★5 : jusqu’à 5 étoiles rouges.","+12 % de stats par étoile, +5 % par étoile rouge, et un niveau maximum plus haut."],
 "camp":["Campement","Mettre tes héros de réserve au niveau de tes meilleurs.","Tes 5 héros les plus hauts sont les porteurs. Les héros que tu installes prennent le niveau du Campement. Ce niveau ne redescend jamais.","Des remplaçants au niveau sans dépenser d’EXP."],
 "v_bag":["Sac","Voir tout ce que tu possèdes.","Quatre onglets : articles, coffres, fragments, équipement. Touche un objet pour savoir à quoi il sert et où en trouver.","Ouvre ici tes coffres de fragments."],
@@ -31625,7 +31625,7 @@ function fix(){try{if(!C.on)return;var home=document.querySelector('.home');if(!
     rows.forEach(function(r){if(r.dy)r.m.forEach(function(m){m.e.style.translate='0 '+Math.round(r.dy)+'px'})})})
   /* pastille « Semaine … » (position fixe à 270 px) : la glisser entre la 1re rangée de gauche et la carte Troie */
   try{var ev=document.getElementById('ev172'),tr=home.querySelector('.pcard.w0');if(ev&&!ev.hidden&&ev.offsetHeight&&tr){
-    var h=ev.offsetHeight,tt=tr.getBoundingClientRect().top,lo=0;
+    var h=ev.offsetHeight+(function(){try{var q=document.getElementById('bq401p');return q&&!q.hidden&&q.offsetHeight?q.offsetHeight+4:0}catch(e){return 0}})(),tt=tr.getBoundingClientRect().top,lo=0;
     [].forEach.call(home.querySelectorAll('.rail.jz9l>.sb'),function(e){var f=full(e);if(f.b<tt-2&&f.l<140)lo=Math.max(lo,f.b)});
     if(!lo)[].forEach.call(home.querySelectorAll('.rail.jz9t>.sb'),function(e){var f=full(e);if(f.l<140)lo=Math.max(lo,f.b)});
     var room=tt-lo;
@@ -34749,6 +34749,167 @@ try{if(window.__FIG39)delete window.__FIG39.calypso}catch(e){}
 try{if(window.__HD131)delete window.__HD131.calypso}catch(e){}
 if(window.POSE36){try{Object.defineProperty(window.POSE36,'pantheon',{get:function(){return 1},configurable:true,enumerable:true})}catch(e){}}
 }catch(e){try{console.error('e400',e)}catch(_){}}})();
+/* e401 (11 déc 2026, 16 h 56, Jordan) :
+   (1) RÈGLE DES ÉTOILES : « 50, c'est trop tôt » → un héros ★1 monte jusqu'au niveau 100 (avant 50). Niveaux maximum : ★1 100, ★2 140, ★3 175,
+       ★4 215, ★5 250 (avant 50 / 100 / 150 / 200 / 250). Aucun héros ne dépasse le nouveau plafond (chacun est plus haut qu'avant).
+       Textes revus dans mk401 (fenêtre « La règle des étoiles », aide de la fiche) ; la fenêtre s'ouvre maintenant vers le niveau 90.
+       Les joueurs qui l'avaient déjà vue reçoivent une fois « Les étoiles s'assouplissent ».
+   (2) BANQUET DE L'OLYMPE : deux repas offerts par jour, à l'heure de l'appareil : Festin de midi 12 h – 14 h, Banquet du soir 18 h – 21 h.
+       Repas = EXP et pièces (8 combats du meilleur niveau, comme la Roue) + 20 gemmes. Repas manqué : se rattrape le jour même pour 30 gemmes
+       (sans ses gemmes). Entrée : pastille « Banquet » dans la Cité, sous celle de la « Semaine … » (« Servi ! » et point rouge pendant le repas).
+       Fond provisoire : bg_olympe2 (l'Olympe) ; icône dessinée en attendant les images des prompts.
+   (3) ÉVEIL : les copies ★5 en trop (au-delà de la copie portée et de celles gardées pour les étoiles rouges restantes) éveillent le héros :
+       +2 % de PV, ATQ et DÉF par niveau d'Éveil, 10 niveaux. Bloc « Éveil » dans le menu Fusion, sous les étoiles rouges ; la carte du héros
+       brille et porte « Éveil N ». Pas pour Panthéon (il a ses Braises). État : S.heroes[id].aw.
+   Réglages : window.__c401. Préfixes : 401, bq401, aw401. */
+(function(){try{
+var C=window.__c401={on:1,caps:[100,140,175,215,250],
+  bq:{on:1,m:[[12,14,'Festin de midi'],[18,21,'Banquet du soir']],x:8,g:8,gems:20,late:30},
+  aw:{on:1,max:10,p:.02}};
+function nf(n){try{return Math.round(n).toLocaleString('fr-FR')}catch(e){return String(Math.round(n))}}
+function sv(){try{save()}catch(e){}}
+
+/* ---------- (1) règle des étoiles ---------- */
+var G=window.__cap198;
+function sc(o){var k=Math.max(0,Math.min(4,(o&&o.stars)||0));return C.on?C.caps[k]:50*(k+1)}
+if(G){G.starCap=sc;G.gated=function(o){return !!o&&!o.cp&&o.lvl>=sc(o)&&o.lvl<G.max};G.caps=C.caps}
+/* « Niveau conseillé … · ★N » avant un combat : l'étoile qu'il faut pour ce niveau conseillé */
+if(typeof recStar==='function'&&typeof recShow==='function')recStar=function(n){var L=recShow(n);for(var k=0;k<5;k++)if(L<=C.caps[k])return k;return 4};
+if(typeof capOf==='function'){capOf=function(o){if(o&&o.cp)return o.lvl;var b=Math.min(MAXLV,CAPSTEP*(1+((o&&o.brk)||0)));return Math.min(b,Math.max(sc(o),1))}}
+/* message unique pour ceux qui connaissaient l'ancienne règle */
+function tip(){try{if(!C.on||typeof S==='undefined'||!S||!S.tip210||S.tip401)return;if(typeof B!=='undefined'&&B)return;if(typeof prep!=='undefined'&&prep)return;
+  var m=document.getElementById('modal');if(!m||!m.hidden)return;var g=document.getElementById('game');if(!g||g.hidden)return;var rv=document.getElementById('reveal');if(rv&&!rv.hidden)return;
+  if(S.view!=='heroes'&&S.view!=='home')return;S.tip401=1;sv();
+  openModal('<h2 class="mt">Les étoiles s’assouplissent</h2><p style="text-align:left;line-height:1.45">Un héros ★1 monte maintenant jusqu’au <b>niveau 100</b> (avant 50).</p><p style="text-align:left;line-height:1.45">Il faut ensuite <b>★2</b> pour dépasser le niveau 100, ★3 pour le niveau 140, ★4 pour le niveau 175 et ★5 pour le niveau 215.</p><button class="btn gold" data-act="closeModal">Compris</button>')}catch(e){}}
+setInterval(tip,2600);
+
+/* ---------- (2) Banquet de l'Olympe ---------- */
+function dk(d){d=d||new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function Q(){var q=S.bq401;if(!q||q.d!==dk())q=S.bq401={d:dk(),k:{}};if(!q.k)q.k={};return q}
+function hr(){var d=new Date();return d.getHours()+d.getMinutes()/60}
+function st(i){var q=Q(),M=C.bq.m[i],h=hr();if(q.k[i])return 'done';if(h<M[0])return 'soon';if(h<M[1])return 'open';return 'miss'}
+function rw(i,late){var r={exp:Math.max(1,bdX(C.bq.x)),gold:Math.max(1,bdG(C.bq.g))};if(!late)r.gems=C.bq.gems;return r}
+function untl(hh){var d=new Date(),t=new Date(d);t.setHours(hh,0,0,0);var m=Math.max(1,Math.ceil((t-d)/60000)),h=Math.floor(m/60);return h?h+' h '+('0'+(m%60)).slice(-2):m+' min'}
+function ready(){try{if(!C.on||!C.bq.on||typeof S==='undefined'||!S)return -1;for(var i=0;i<C.bq.m.length;i++)if(st(i)==='open')return i}catch(e){}return -1}
+function pill(){try{var h=hr(),q=Q();if(ready()>=0)return 'Servi !';for(var i=0;i<C.bq.m.length;i++){if(!q.k[i]&&h<C.bq.m[i][0])return C.bq.m[i][0]+' h'}return 'Demain'}catch(e){return ''}}
+C.ready=ready;C.pill=pill;
+var ICO='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4c2"/><stop offset=".42" stop-color="#f5c443"/><stop offset="1" stop-color="#a25f08"/></linearGradient><linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a86a10"/><stop offset=".5" stop-color="#ffe58a"/><stop offset="1" stop-color="#a86a10"/></linearGradient><radialGradient id="r" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#e9c2ff"/><stop offset=".55" stop-color="#8a3fd0"/><stop offset="1" stop-color="#43106f"/></radialGradient><radialGradient id="w" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#c44be0"/><stop offset="1" stop-color="#5b1676"/></radialGradient></defs>'+
+ '<ellipse cx="32" cy="57" rx="19" ry="3.6" fill="#000" opacity=".35"/>'+
+ '<path d="M15 23c-9-1-10 15 3 15" fill="none" stroke="#6e3b02" stroke-width="5.5" stroke-linecap="round"/><path d="M15 23c-9-1-10 15 3 15" fill="none" stroke="url(#h)" stroke-width="3" stroke-linecap="round"/>'+
+ '<path d="M49 23c9-1 10 15-3 15" fill="none" stroke="#6e3b02" stroke-width="5.5" stroke-linecap="round"/><path d="M49 23c9-1 10 15-3 15" fill="none" stroke="url(#h)" stroke-width="3" stroke-linecap="round"/>'+
+ '<path d="M11 21h42c0 13-8.5 21-21 21S11 34 11 21z" fill="url(#g)" stroke="#6e3b02" stroke-width="2"/>'+
+ '<path d="M15 29h34" stroke="#8a4c05" stroke-width="1.6"/><path d="M17 33h30" stroke="#8a4c05" stroke-width="1.6"/><path d="M19 29v4M24 29v4M29 29v4M34 29v4M39 29v4M44 29v4" stroke="#8a4c05" stroke-width="1.2"/>'+
+ '<path d="M17 24c4 9 9 12 15 12" fill="none" stroke="#fff8d8" stroke-width="2" opacity=".7" stroke-linecap="round"/>'+
+ '<ellipse cx="32" cy="21" rx="21" ry="4.4" fill="url(#w)" stroke="#6e3b02" stroke-width="2"/>'+
+ '<path d="M28.5 42h7l2.5 8h-12z" fill="url(#g)" stroke="#6e3b02" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="51.5" rx="12.5" ry="3.8" fill="url(#g)" stroke="#6e3b02" stroke-width="2"/>'+
+ '<path d="M36 18c6-9 15-9 19-6-5 1-9 4-11 8z" fill="#4f9a2e" stroke="#244d12" stroke-width="1.4"/><path d="M40 17c4-3 8-4 12-4" stroke="#244d12" stroke-width="1"/>'+
+ '<g stroke="#2c0a4a" stroke-width="1.2"><circle cx="44" cy="20" r="4" fill="url(#r)"/><circle cx="50" cy="21" r="4" fill="url(#r)"/><circle cx="47" cy="26" r="4" fill="url(#r)"/><circle cx="53" cy="26.5" r="3.6" fill="url(#r)"/><circle cx="50" cy="31" r="3.6" fill="url(#r)"/><circle cx="55" cy="31.5" r="3" fill="url(#r)"/></g>'+
+ '<g fill="#fff" opacity=".75"><circle cx="42.6" cy="18.6" r="1"/><circle cx="48.6" cy="19.6" r="1"/><circle cx="45.6" cy="24.6" r="1"/></g>'+
+ '<path d="M8 12l1.4 3.4 3.4 1.4-3.4 1.4L8 21.6l-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#fff6c8"/><path d="M24 7l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#fff6c8"/></svg>');
+C.ico=ICO;
+/* pastille sous celle de la « Semaine … » (même famille), à gauche entre la 1re rangée et la carte Troie : la place des tuiles est prise.
+   Elle suit la pastille de la semaine (visible, cachée) ; e323 centre les deux ensemble (retouche mk401). */
+function pinfo(){var r=ready()>=0,p=pill();return {r:r,t:r?'Servi !':(p==='Demain'?'demain 12 h':'à '+p)}}
+function pl(){try{var c=document.getElementById('bq401p'),ev=document.getElementById('ev172'),on=C.on&&C.bq.on&&typeof S!=='undefined'&&S&&S.view==='home'&&ev&&!ev.hidden&&ev.offsetHeight>0;
+  if(!on){if(c&&!c.hidden)c.hidden=true;return}
+  if(!c){c=document.createElement('button');c.id='bq401p';c.type='button';c.innerHTML='<i><img alt="" src="'+(C.img||ICO)+'"></i><span><b>Banquet</b><small></small></span>';document.body.appendChild(c)}
+  var f=pinfo(),sm=c.querySelector('small');if(sm.textContent!==f.t)sm.textContent=f.t;c.classList.toggle('on',f.r);
+  var d=c.querySelector('em');if(f.r&&!d){d=document.createElement('em');c.appendChild(d)}else if(!f.r&&d)d.remove();
+  var R=ev.getBoundingClientRect(),t=Math.round(R.bottom+4)+'px',l=Math.round(R.left)+'px';if(c.style.top!==t)c.style.top=t;if(c.style.left!==l)c.style.left=l;if(c.hidden)c.hidden=false}catch(e){}}
+setInterval(pl,300);C.pl=pl;
+function upd(){pl()}
+function meal(i){var M=C.bq.m[i],s=st(i),q=Q(),r=rw(i,s==='miss'),b='';
+  if(s==='open')b='<button class="btn gold bq401b" data-bq401="'+i+'">Se servir</button>';
+  else if(s==='done')b='<span class="bq401ok">'+(q.k[i]===2?'Rattrapé':'Servi')+' ✓</span>';
+  else if(s==='soon')b='<span class="bq401w">Servi dans '+untl(M[0])+'</span>';
+  else b='<button class="btn small bq401l" data-bq401l="'+i+'">Rattraper<small class="nq">'+GEM+C.bq.late+'</small></button>';
+  return '<div class="bq401m '+s+'"><div class="bq401h"><b>'+M[2]+'</b><span>'+M[0]+' h – '+M[1]+' h</span></div>'+
+    '<div class="bq401r">'+rwTxt(r)+'</div>'+(s==='miss'?'<small class="bq401x">Repas manqué : il se rattrape aujourd’hui, sans ses gemmes.</small>':'')+'<div class="bq401k">'+b+'</div></div>'}
+function html(){var h='';for(var i=0;i<C.bq.m.length;i++)h+=meal(i);
+  return '<div class="bq401">'+pTitle('Banquet de l’Olympe','Les dieux t’invitent à leur table deux fois par jour')+h+
+    '<p class="bq401n">Reviens à l’heure des repas : chaque repas offre de l’EXP, des pièces et '+C.bq.gems+' gemmes. Les plats changent avec ta progression dans l’Histoire.</p>'+
+    '<button class="close" data-act="closeModal">Fermer</button></div>'}
+function isOpen(){var m=document.getElementById('modal');return !!(m&&!m.hidden&&m.querySelector('.bq401'))}
+function open(){try{openModal(html())}catch(e){try{console.error('bq401',e)}catch(_){}}}
+function paint(){try{if(!isOpen())return;var sh=document.querySelector('#modal .sheet'),y=sh?sh.scrollTop:0;open();sh=document.querySelector('#modal .sheet');if(sh)sh.scrollTop=y}catch(e){}}
+C.open=open;
+function eat(i,late){var s=st(i);if(late?s!=='miss':s!=='open'){paint();return}
+  if(late){if((S.gems||0)<C.bq.late){toast('Il te faut '+C.bq.late+' gemmes');return}S.gems-=C.bq.late}
+  var r=rw(i,late);give(r);Q().k[i]=late?2:1;sv();
+  try{sfx('reward');vib([20,30,50])}catch(e){}
+  try{toast(C.bq.m[i][2]+' : +'+nf(r.exp)+' EXP, +'+nf(r.gold)+' pièces'+(r.gems?', +'+r.gems+' gemmes':''))}catch(e){}
+  try{render()}catch(e){}paint();upd()}
+document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('#bq401p,[data-bq401],[data-bq401l]');if(!t||!C.on)return;
+  ev.preventDefault();ev.stopPropagation();if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+  if(t.id==='bq401p'){open();return}
+  if(t.hasAttribute('data-bq401')){eat(+t.getAttribute('data-bq401'),false);return}
+  eat(+t.getAttribute('data-bq401l'),true)}catch(e){}},true);
+setInterval(function(){if(isOpen())paint()},30000);
+try{var im=new Image();im.src='a/bg_olympe2.webp'}catch(e){}
+
+/* ---------- (3) Éveil ---------- */
+function RS(){return window.__st225||{max:5,on:1}}
+function awFree(id){var o=S.heroes[id];if(!o||id==='pantheon'||(o.stars||0)<4)return 0;var rmax=RS().on?(RS().max||5):0,res=Math.max(0,rmax-(o.rs||0));return Math.max(0,((o.st&&o.st[4])||0)-1-res)}
+function awOf(id){try{var o=S.heroes[id];return C.on&&C.aw.on&&o?Math.min(C.aw.max,o.aw||0):0}catch(e){return 0}}
+C.awFree=awFree;C.awOf=awOf;
+if(typeof stats==='function'){var _s=stats;stats=function(id){var r=_s.apply(this,arguments);try{var n=awOf(id);if(n&&r){var k=1+C.aw.p*n;r=Object.assign({},r);r.hp=Math.round(r.hp*k);r.atk=Math.round(r.atk*k);r.def=Math.round(r.def*k)}}catch(e){}return r}}
+function awUp(id){var o=S.heroes[id];if(!o||!C.aw.on)return;if((o.aw||0)>=C.aw.max){toast('Éveil au maximum');return}
+  if(awFree(id)<1){toast((o.stars||0)<4?'L’Éveil commence à ★5':'Il faut une copie ★5 en trop');return}
+  o.st[4]--;syncHero(o);o.aw=(o.aw||0)+1;sv();try{sfx('reward');vib([20,30,60])}catch(e){}
+  try{toast(H[id].n+' : Éveil '+o.aw+' / '+C.aw.max+' · +'+Math.round(C.aw.p*o.aw*100)+' % de PV, ATQ et DÉF')}catch(e){}
+  try{render()}catch(e){}}
+C.awUp=awUp;
+function inj(){try{if(!C.on||!C.aw.on||typeof S==='undefined'||!S||S.view!=='fusion')return;var body=document.querySelector('#main .fzp .fzbody');if(!body||body.querySelector('.aw401'))return;
+  if(RS().on&&!body.querySelector('.rs225'))return;
+  var id=(typeof fuHero!=='undefined'&&fuHero)||'',o=S.heroes[id];if(!o||id==='pantheon')return;
+  var n=o.aw||0,full=n>=C.aw.max,five=(o.stars||0)>=4,fr=awFree(id),ok=!full&&fr>0,s='';
+  for(var i=0;i<C.aw.max;i++)s+='<i class="'+(i<n?'on':'')+'"></i>';
+  body.insertAdjacentHTML('beforeend','<div class="fzh aw401h"><b>Éveil</b><span>+'+Math.round(C.aw.p*100)+' % de PV, ATQ et DÉF par niveau</span></div>'+
+    '<div class="fzl aw401'+(ok?' rdy':'')+'"><span class="aw401s">'+s+'</span><span class="fzc">'+n+' / '+C.aw.max+'</span>'+
+    (full?'<span class="rs225m">Maximum</span>':!five?'<span class="rs225m">À partir de ★5</span>':'<button class="btn tiny gold" data-aw401="'+id+'"'+(ok?'':' disabled')+'>Éveiller<small class="nq">'+(fr>0?fr+' copie'+(fr>1?'s':'')+' en trop':'aucune copie en trop')+'</small></button>')+'</div>'+
+    (five&&!full?'<div class="rs225c">Coût : 1 copie ★5 en trop. Les copies gardées pour les étoiles rouges qui manquent ne comptent pas.</div>':''))}catch(e){}}
+try{if(typeof render==='function'){var _r=render;render=function(){var x=_r.apply(this,arguments);inj();return x}}}catch(e){}
+setInterval(inj,500);
+try{if(typeof fusionHtml==='function'){var _f=fusionHtml;fusionHtml=function(id){var h=_f.apply(this,arguments);try{var n=awOf(id);if(n&&typeof h==='string')h=h.replace('<button class="btn small gold" style="margin-top:8px;width:100%" data-act="fusionopen"','<small style="display:block;color:#ffd77a">Éveil : '+n+' / '+C.aw.max+' · +'+Math.round(C.aw.p*n*100)+' % de stats</small><button class="btn small gold" style="margin-top:8px;width:100%" data-act="fusionopen"')}catch(e){}return h}}}catch(e){}
+document.addEventListener('click',function(ev){try{var t=ev.target&&ev.target.closest&&ev.target.closest('[data-aw401]');if(!t)return;ev.preventDefault();ev.stopPropagation();awUp(t.getAttribute('data-aw401'))}catch(e){}},true);
+/* cartes : lueur et « Éveil N » */
+function deco(){try{if(!C.on||!C.aw.on||typeof S==='undefined'||!S||!S.heroes)return;if(typeof B!=='undefined'&&B)return;
+  var L=document.querySelectorAll('.card[data-cbg],button.card[data-id]');for(var i=0;i<L.length;i++){var c=L[i],id=c.getAttribute('data-cbg')||c.getAttribute('data-id'),n=awOf(id),b=c.querySelector(':scope>.aw401b');
+    if(n>0){if(!c.classList.contains('aw401'))c.classList.add('aw401');c.style.setProperty('--aw401',String(n/C.aw.max));if(!b){b=document.createElement('i');b.className='aw401b';c.appendChild(b)}var tx='Éveil '+n;if(b.textContent!==tx)b.textContent=tx}
+    else if(c.classList.contains('aw401')){c.classList.remove('aw401');if(b)b.remove()}}
+  var fc=document.querySelector('#modal .sheet.fs .fhlv'),f=fc||document.querySelector('#modal .sheet.fs .lvrow .stx2');if(f){var n2=awOf(C.cur),q=(fc||f.parentNode).querySelector('.aw401f');if(n2>0){if(!q){q=document.createElement('i');q.className=fc?'aw401f aw401l':'aw401f';if(fc)fc.appendChild(q);else f.insertAdjacentElement('afterend',q)}var t2='Éveil '+n2;if(q.textContent!==t2)q.textContent=t2}else if(q)q.remove()}}catch(e){}}
+try{if(typeof showHero==='function'){var _sh=showHero;showHero=function(id){C.cur=id;var r=_sh.apply(this,arguments);try{deco()}catch(e){}return r}}}catch(e){}
+setInterval(deco,700);try{var _r2=render;render=function(){var x=_r2.apply(this,arguments);try{deco()}catch(e){}return x}}catch(e){}
+
+/* ---------- styles ---------- */
+var css=document.createElement('style');css.id='e401';css.textContent=
+'#bq401p{position:fixed;left:4px;top:310px;z-index:19;max-width:132px;display:flex;align-items:center;gap:4px;padding:3px 9px 3px 4px;border-radius:999px;border:1.5px solid #fff;background:linear-gradient(120deg,#7a3fc4,#d8962a);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.16),0 0 12px rgba(216,150,42,.55);font:700 11px/1.1 var(--ui,system-ui);text-align:left}'+
+'#bq401p i{flex:none;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center}#bq401p i img{width:17px;height:17px;display:block}'+
+'#bq401p b{display:block;font:400 11px var(--game,Georgia,serif);letter-spacing:0;white-space:nowrap}#bq401p small{font-size:9px;opacity:.95;white-space:nowrap}'+
+'#bq401p em{position:absolute;right:-3px;top:-4px;width:11px;height:11px;border-radius:50%;background:#ff3b30;border:1.5px solid #fff}'+
+'#bq401p.on{animation:bq401p 1.6s ease-in-out infinite}'+
+'@keyframes bq401p{0%,100%{box-shadow:0 3px 0 rgba(0,0,0,.16),0 0 8px rgba(255,214,90,.45)}50%{box-shadow:0 3px 0 rgba(0,0,0,.16),0 0 18px rgba(255,214,90,1)}}'+
+'#modal .sheet:has(.bq401){background:linear-gradient(180deg,rgba(14,10,40,.35),rgba(14,10,40,.78) 45%,rgba(10,8,30,.94)),url(a/bg_olympe2.webp) 50% 0/cover no-repeat,#1a1640!important;color:#fff}'+
+'.bq401{display:flex;flex-direction:column;gap:12px;padding-bottom:6px}'+
+'.bq401 .ptitle b{color:#ffe7a3!important;text-shadow:0 2px 0 #6b3a02,0 0 12px rgba(255,200,80,.55)}.bq401 .ptitle small{color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.9)}'+
+'.bq401m{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-areas:"h k" "r k" "x x";align-items:center;gap:6px 10px;padding:12px 12px 12px 14px;border-radius:16px;'+
+ 'background:linear-gradient(180deg,rgba(40,30,90,.92),rgba(22,16,58,.94));border:2px solid #c99a3a;box-shadow:inset 0 0 0 1px rgba(255,235,170,.25),0 4px 12px rgba(0,0,0,.45)}'+
+'.bq401m.open{border-color:#ffd65a;box-shadow:inset 0 0 0 1px rgba(255,240,190,.5),0 0 16px rgba(255,205,80,.55),0 4px 12px rgba(0,0,0,.45)}'+
+'.bq401m.done{opacity:.72}.bq401m.miss{border-color:#a8657a}'+
+'.bq401h{grid-area:h;display:flex;flex-direction:column;gap:1px;min-width:0}.bq401h b{font:800 16px/1.15 var(--ui);color:#ffe7a3;text-shadow:0 1px 0 #4a2a00}.bq401h span{font:700 12px/1.2 var(--ui);color:#c9cdf5}'+
+'.bq401r{grid-area:r;display:flex;flex-wrap:wrap;gap:4px 10px;font:700 13px/1.3 var(--ui);color:#fff}.bq401r .cost{white-space:nowrap}'+
+'.bq401x{grid-area:x;color:#ffc2cf;font:600 11.5px/1.3 var(--ui)}'+
+'.bq401k{grid-area:k;display:flex;justify-content:flex-end}.bq401k .btn{min-width:96px}.bq401k .btn small.nq{display:block;font-size:11px}'+
+'.bq401ok{font:800 13px/1.2 var(--ui);color:#9df2a8}.bq401w{font:700 12px/1.25 var(--ui);color:#ffe7a3;text-align:right;max-width:96px}'+
+'.bq401n{margin:2px 4px 0;color:#e6e8ff!important;font:600 12px/1.4 var(--ui);text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.8)}'+
+'.aw401s{display:flex;gap:3px;flex-wrap:wrap;max-width:118px}.aw401s i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}'+
+'.aw401s i.on{background:radial-gradient(circle at 35% 35%,#fff7cf,#ffc93c 55%,#b06d00);box-shadow:0 0 5px rgba(255,205,80,.9)}'+
+'.card.aw401{box-shadow:0 0 calc(5px + 8px*var(--aw401,0)) calc(1px + 2px*var(--aw401,0)) rgba(255,205,80,calc(.55 + .35*var(--aw401,0))),0 0 calc(12px + 14px*var(--aw401,0)) calc(2px + 5px*var(--aw401,0)) rgba(170,120,255,.5)!important}'+
+'html body #modal .sheet.fs .fhlv{position:relative}html body #modal .sheet.fs .fhlv .aw401l{position:absolute;right:calc(36% + 2px);top:50%;translate:0 -50%;margin:0;z-index:3}'+
+'.aw401f{display:inline-block;margin-left:5px;padding:1px 6px 2px;border-radius:8px;background:linear-gradient(180deg,#fff6cf,#e7ad2d);border:1px solid #8a5200;color:#4a2600;font:800 10px/1.2 var(--ui);font-style:normal;white-space:nowrap;vertical-align:middle;box-shadow:0 1px 2px rgba(0,0,0,.35)}'+
+'.card .aw401b{position:absolute;left:50%;top:2px;translate:-50% 0;z-index:9;padding:1px 6px 2px;border-radius:8px;background:linear-gradient(180deg,#fff6cf,#e7ad2d);border:1px solid #8a5200;color:#4a2600;font:800 8.5px/1.2 var(--ui);font-style:normal;letter-spacing:.03em;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.55);pointer-events:none}';
+document.head.appendChild(css);
+}catch(e){try{console.error('e401',e)}catch(_){}}})();
 
 
 
