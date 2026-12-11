@@ -35202,7 +35202,7 @@ function flow(e){if(!e||e.hidden||e.nodeType!==1)return false;var cs=getComputed
 function nextC(T,K){var rT=T.getBoundingClientRect(),x=T;while(x&&x!==K){var s=x.nextElementSibling;while(s){if(flow(s)&&s.getBoundingClientRect().top>=rT.top+rT.height*.6&&!s.matches('.close,[data-act=closeModal]'))return s;s=s.nextElementSibling}x=x.parentElement}return null}
 function kOf(T){try{if(T.matches('.fgb')&&!T.matches('.or'))return C.kz.forge;if(T.closest('main#main')&&S.view==='tower')return C.kz.tower}catch(e){}return C.k}
 function topBar(K){try{if(K.id!=='main')return 0;var t=document.getElementById('top');if(!t||!vis(t))return 0;return t.getBoundingClientRect().bottom}catch(e){return 0}}
-function roomUp(T,K,zt){var rT=T.getBoundingClientRect(),lim=zt+4,R=K.closest('#modal')||K.closest('#ag')||K,n=0,
+function roomUp(T,K,zt){var rT=T.getBoundingClientRect(),lim=zt+12,R=K.closest('#modal')||K.closest('#ag')||K,n=0,
   L=[].slice.call(R.querySelectorAll('button,a,[data-act],.close,.cl,i,img,svg,b,small,span,p,div')).concat([].slice.call(document.querySelectorAll('body>button,body>a,.bk180,.bk232,[class*="bk"][data-act]')));
   for(var i=0;i<L.length&&n<500;i++){var e=L[i];if(e===T||T.contains(e)||e.contains(T))continue;var r=e.getBoundingClientRect();if(r.width<6||r.height<6||r.top>rT.bottom-4||r.bottom<zt)continue;
     var m=rT.width*.14;if(r.right<=rT.left+m||r.left>=rT.right-m)continue;if(r.bottom>rT.top+2&&r.top>rT.top+rT.height*.5)continue;n++;if(!vis(e))continue;var cs=getComputedStyle(e);if(+cs.opacity===0)continue;
@@ -35210,13 +35210,13 @@ function roomUp(T,K,zt){var rT=T.getBoundingClientRect(),lim=zt+4,R=K.closest('#
     if(e.children.length&&cs.backgroundImage==='none'&&(/rgba\(.*,\s*0\)$/.test(cs.backgroundColor)||cs.backgroundColor==='transparent')&&parseFloat(cs.borderTopWidth||0)===0&&!/^(BUTTON|A|IMG|SVG)$/.test(e.tagName))continue;
     if(r.width>K.getBoundingClientRect().width*.9&&r.height>120)continue;lim=Math.max(lim,r.bottom+4)}
   return Math.max(0,Math.floor(rT.top-lim))}
-function compact(){try{if(!C.on||!C.hz)return;var L=document.querySelectorAll(HSEL);for(var i=0;i<L.length;i++){var T=L[i];if(T.matches('.bt191p,.bt191z,.bt191h')||!vis(T))continue;if(T.matches('.ptitle')&&T.parentElement&&T.parentElement.querySelector(':scope>.bt191i'))continue;
+function compact(){try{if(!C.on||!C.hz)return;var L=document.querySelectorAll(HSEL);for(var i=0;i<L.length;i++){var T=L[i];var sub8=T.matches('.bt191p,.bt191z,.bt191h');if(sub8&&T.matches('.ptitle')&&getComputedStyle(T).position==='sticky')sub8=false;if(!sub8&&T.matches('.ptitle')&&getComputedStyle(T).position!=='sticky'){var K8=T.closest('#modal')||T.closest('#ag')||document,t8=T.getBoundingClientRect().top;sub8=[].some.call(K8.querySelectorAll('.bt191i'),function(x){var q=x.getBoundingClientRect();return q.width>8&&q.top<=t8+4&&q.bottom>=t8-60})}if(sub8){if(T.__hz&&T.__hz.d){var z8=T.__hz;T.__hz={d:0};T.__up404=0;T.__h404='x';try{var c8=nextC(T,cont(T)||document.body);if(c8&&c8.__hzC===z8){c8.style.removeProperty('margin-top');c8.__hzC=null}}catch(x8){}}continue}if(!vis(T))continue;
    var K=cont(T);if(!K)continue;var rT=T.getBoundingClientRect(),rK=K.getBoundingClientRect();if(rT.top-rK.top>260)continue;
    var z=T.__hz;
    if(!z){var Cn=nextC(T,K);if(!Cn)continue;var zt=Math.max(rK.top,topBar(K)),rC=Cn.getBoundingClientRect(),H=rC.top-zt;if(H<40){T.__hzn=(T.__hzn||0)+1;if(T.__hzn>12)T.__hz={d:0};continue}
      var eb=rT.bottom;try{var Q=K.querySelectorAll('*');for(var qi=0;qi<Q.length&&qi<1500;qi++){var q=Q[qi];if(q===Cn||Cn.contains(q)||q.contains(Cn)||q.contains(T))continue;var rq=q.getBoundingClientRect();
        if(rq.height<4||rq.height>90||rq.width<20||rq.top<rT.top||rq.top>=rC.top||rq.bottom<=eb)continue;if(!vis(q))continue;eb=rq.bottom}}catch(x){}
-     var d=Math.round(H*kOf(T)),gB=rC.top-eb,dn=Math.max(0,Math.min(d,Math.floor(gB-6))),up=Math.min(roomUp(T,K,zt),d-dn);if(up<0)up=0;
+     var d=Math.max(Math.round(H*kOf(T)),Math.round(H-(window.__c408&&window.__c408.std?window.__c408.std(T,H):1e9))),gB=rC.top-eb,dn=Math.max(0,Math.min(d,Math.floor(gB-6))),up=Math.min(roomUp(T,K,zt),d-dn);if(up<0)up=0;
      z=T.__hz={d:d,dn:dn,up:up,H:Math.round(H)};T.__up404=up;
      if(up){if(T.__mt==null){var cs=getComputedStyle(T);T.__mt=parseFloat(cs.marginTop)||0;T.__mb=parseFloat(cs.marginBottom)||0}T.__h404='x'}
      try{if(getComputedStyle(T).position==='sticky'){var tp=parseFloat(getComputedStyle(T).top);if(!isNaN(tp)&&up)mset(T,'top',tp-up);
@@ -35393,6 +35393,125 @@ window.addEventListener('click',function(ev){try{if(!C.on||!C.rc)return;var t=ev
 function names(){try{var L=document.querySelectorAll('[data-act=gdis]');for(var i=0;i<L.length;i++){var b=L[i];if(b.__n407)continue;b.__n407=1;var w=document.createTreeWalker(b,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){if(/Démonter/.test(n.nodeValue))n.nodeValue=n.nodeValue.replace('Démonter','Recycler')}}}catch(e){}}
 setInterval(names,500);
 }catch(e){try{console.error('e407',e)}catch(_){}}})();
+/* e408 (11 déc 2026, 22 h 19, Jordan : « dans le Sac, quand on clique sur un item, affiche direct en bas les infos ; et tout le temps, si on obtient
+   un item dans un événement ou un mode de jeu, quand on clique sur le mode de jeu dans les infos, ça nous amène direct dedans ») :
+   (1) Sac : toucher un objet (Articles, Coffres, Fragments) ouvre sa fiche fixée en bas de l'écran, juste au-dessus de la barre du jeu
+       (nom, quantité, « Où en trouver », « Sert à », et ses boutons s'il en a). Croix pour la fermer ; elle se ferme aussi en quittant le Sac.
+   (2) Partout (fiche du Sac et bulle d'info qui s'ouvre en touchant une récompense, e380) : dans « Où en trouver », chaque mode de jeu
+       reconnu devient un bouton (Quêtes ›, Kolizeum ›, Forge des dieux ›, Événement ›…) qui ferme la fenêtre et ouvre ce mode.
+   (3) EN-TÊTES DE LA MÊME TAILLE (Jordan 22 h 27 : « que tous les fonds aient à peu près la même taille, sauf certains qui vont avec
+       l'univers ») : en plus des 10 % d'e406, le haut de chaque menu (du haut de l'écran jusqu'au contenu) est ramené vers une hauteur commune,
+       115 px sur un écran de 393 px de large (proportionnel ailleurs), autant que la place le permet (le bandeau garde sa taille ; en-têtes collants : 10 % seulement, sinon le contenu passait dessous en 360 px). Les menus
+       déjà plus bas ne grandissent pas. Gardent leur grand décor : Pass de l'Olympe, Défi des 7 jours, Boss mondial, Atelier d'Arachné,
+       Agora, Héros (window.__c408.big pour changer la liste).
+   Réglages : window.__c408. Préfixe 408. */
+(function(){try{
+var C=window.__c408={on:1};
+function norm(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[’`]/g,"'").replace(/\s+/g,' ').trim()}
+function ck(a,i){var b=document.createElement('button');b.setAttribute('data-act',a);b.setAttribute('data-id',i||'x');b.style.display='none';document.body.appendChild(b);b.click();b.remove()}
+function cl(sel){var e=[].filter.call(document.querySelectorAll(sel),function(x){var r=x.getBoundingClientRect();return r.width>4&&!x.closest('[hidden]')})[0];if(e)e.click();return !!e}
+function js(f){return function(){try{f()}catch(e){}}}
+/* [motif, nom court, vue, étapes] ; une étape = fonction ; ordre = du plus précis au plus général */
+var R=[
+ [/pass d'?evenement/,'Pass d’événement',null,[js(function(){window.__ep240.open()})]],
+ [/pass pantheon/,'Pass Panthéon',null,[js(function(){window.__c284.open()})]],
+ [/chemin du heros/,'Chemin du héros',null,[js(function(){window.__c277.open()})]],
+ [/boutique divine/,'Boutique divine',null,[js(function(){window.__bd227.open('m')})]],
+ [/boutique des jeux|jeux d'olympie/,'Jeux d’Olympie','home',[js(function(){cl('main [data-jx236]')})]],
+ [/comptoir/,'Comptoir du Kolizeum','odys',[js(function(){ck('kol')}),js(function(){cl('#modal [data-sh212="la212"]')})]],
+ [/kolizeum|arene|duels?/,'Kolizeum','odys',[js(function(){ck('kol')})]],
+ [/forge des dieux|offrandes? du jour|defis de la semaine de la forge/,'Forge des dieux','odys',[js(function(){ck('agora')}),js(function(){cl('#ag [data-act="menu"][data-id="forge"]')})]],
+ [/forge d'hephaistos|commandes? de la forge/,'Forge d’Héphaïstos','odys',[js(function(){ck('agora')}),js(function(){cl('#ag [data-ag="open"][data-v="fg"]')})]],
+ [/labyrinthe/,'Labyrinthe','odys',[js(function(){ck('agora')}),js(function(){cl('#ag [data-ag="open"][data-v="lb"]')})]],
+ [/oracle/,'Oracle','odys',[js(function(){ck('agora')}),js(function(){cl('#ag [data-act="orshow"]')})]],
+ [/agora/,'Agora','odys',[js(function(){ck('agora')})]],
+ [/autel|abime/,'L’Abîme',null,[js(function(){window.__tar.open()})]],
+ [/boss mondial/,'Boss mondial','odys',[js(function(){ck('wb')})]],
+ [/epreuve du jour/,'Épreuve du jour','odys',[js(function(){ck('menu','trial')})]],
+ [/evenements?|colere de poseidon|boutique de l'evenement/,'Événement','odys',[js(function(){ck('evt')})]],
+ [/periple|voyages?/,'Périple','odys',[js(function(){ck('vyg')})]],
+ [/donjons?/,'Donjons élémentaires','tower',[]],
+ [/defi des 7 jours|7 jours/,'Défi des 7 jours','home',[js(function(){ck('sev')})]],
+ [/defi du jour/,'Défi du jour','home',[js(function(){ck('jzdf')})]],
+ [/bapteme/,'Baptême du feu','home',[js(function(){ck('jzbf')})]],
+ [/bonus de connexion|connexion|calendrier/,'Bonus de connexion','home',[js(function(){ck('menu','cal')})]],
+ [/tirelire/,'Tirelire','home',[js(function(){ck('menu','piggy')})]],
+ [/courrier/,'Courrier','home',[js(function(){ck('menu','mail')})]],
+ [/marche|marchand(?! du labyrinthe)/,'Marché','home',[js(function(){ck('menu','shop')})]],
+ [/\broue\b/,'Roue des dieux','home',[js(function(){ck('rwshow')})]],
+ [/agenda/,'Agenda','home',[js(function(){ck('cal42')})]],
+ [/coffres? des quetes|quetes?/,'Quêtes','home',[js(function(){showMenu('quests')})]],
+ [/\bpass\b/,'Pass de l’Olympe','home',[js(function(){ck('pass')})]],
+ [/legion/,'Légion','home',[js(function(){ck('legion')})]],
+ [/campement/,'Campement',null,[js(function(){window.__camp.open()})]],
+ [/banquet/,'Banquet de l’Olympe',null,[js(function(){window.__c401.open()})]],
+ [/atelier/,'Atelier d’Arachné',null,[js(function(){window.__sk350.open()})]],
+ [/temple/,'Temple','temple',[]],
+ [/encyclopedie|liens/,'Encyclopédie',null,[js(function(){window.__en333.open('b')})]],
+ [/raid/,'Raid','battle',[js(function(){ck('raid')})]],
+ [/butin afk|hors ligne|recolte/,'Butin AFK','battle',[js(function(){ck('afk')})]],
+ [/invocation d'equipement|parchemins? d'equipement/,'Invocation d’équipement','bag',[js(function(){cl('[data-x26="shop"]')})]],
+ [/invocations?|invoquer/,'Invocation','summon',[]],
+ [/fusion/,'Fusion','fusion',[]],
+ [/portails?|troie|crete|enfers|olympe/,'Portails','home',[]],
+ [/combats?|histoire|balayage|chapitres?|niveaux de l'histoire|victoires?|gros boss/,'Histoire','battle',[]],
+ [/\bcoffres?\b/,'Coffres (Sac)','bag',[]]
+];
+function route(ph){var k=norm(ph);if(!k||k.length>70)return -1;for(var i=0;i<R.length;i++)if(R[i][0].test(k))return i;return -1}
+C.route=route;C.R=R;
+function chips(txt){var parts=String(txt||'').replace(/\.\s*$/,'').split(/\s*[,;·:]\s*|\.\s+|\s+et\s+(?=(?:les?|la|l'|l’|des|un|une|du)\s)/i),out=[],seen={};
+  parts.forEach(function(p){p=p.trim();if(!p)return;var i=route(p);if(i>-1&&!seen[i]){seen[i]=1;out.push('<button type="button" class="src408" data-x408="'+i+'">'+esc(p.length>26?R[i][1]:p.charAt(0).toUpperCase()+p.slice(1))+' <i>›</i></button>')}else out.push('<span class="src408t">'+esc(p)+'</span>')});
+  return out.join('')}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hideAll(){try{var p=document.getElementById('ip38');if(p)p.classList.remove('on')}catch(e){}OPEN=0;try{gmClose()}catch(e){}try{closeModal()}catch(e){}
+  try{var a=document.getElementById('ag');if(a&&!a.hidden){var x=a.querySelector('[data-ag="close"],[data-ag="x"],.ag-x[data-ag="hub"]');a.hidden=true}}catch(e){}
+  try{var v=document.getElementById('vy');if(v&&!v.hidden)v.hidden=true}catch(e){}}
+function go(i){var r=R[i];if(!r)return;hideAll();try{if(r[2]&&typeof setView==='function'){if(S.view!==r[2])setView(r[2]);else render()}}catch(e){}
+  var k=0;(function next(){if(k>=r[3].length)return;var f=r[3][k++];setTimeout(function(){f();next()},k===1?260:450)})()}
+C.go=go;
+var st=document.createElement('style');st.id='e408';st.textContent=
+ 'main .bdet.bd408{position:fixed!important;left:10px!important;right:10px!important;z-index:31!important;margin:0!important;max-height:46vh;overflow:auto;padding:12px 40px 12px 12px!important;border-radius:16px!important;box-shadow:0 -6px 24px rgba(0,0,0,.5),0 0 0 2px rgba(217,165,74,.9)!important;animation:bd408u .18s ease-out both}'+
+ '@keyframes bd408u{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}'+
+ 'main .bdet.bd408 .it17{display:block;margin-top:6px;font:600 12.5px/1.4 var(--ui,system-ui)!important}'+
+ 'main .bdet.bd408>.x408{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:1.5px solid #c9913f;background:rgba(90,52,16,.85);color:#ffe9b8;font:800 15px/1 system-ui;display:grid;place-items:center;cursor:pointer;padding:0}'+
+ 'main.bd408pad{padding-bottom:calc(46vh + 20px)!important}'+
+ '.src408{display:inline-flex;align-items:center;gap:3px;margin:3px 4px 1px 0;padding:4px 9px;border-radius:999px;border:1.5px solid #f2c96a;background:linear-gradient(#ffd96e,#e9a12c);color:#3e1c00!important;font:800 12px/1.15 var(--ui,system-ui);box-shadow:0 2px 0 #8a4f0e;cursor:pointer;vertical-align:middle}'+
+ '.src408 i{font-style:normal;font-weight:900}'+
+ '.src408:active{transform:translateY(1px)}'+
+ '.src408t{display:inline-block;margin:3px 6px 1px 0;font-weight:600;color:inherit}main .bdet.bd408 .src408t{color:#5a3410!important}'+
+ '.src408t+.src408t::before,.src408+.src408t::before{content:"· ";opacity:.6}'+
+ '#ip38 .src408{font-size:11.5px;padding:3px 8px}';
+document.head.appendChild(st);
+
+/* ---------- (3) en-têtes de la même taille ---------- */
+C.hstd=115;C.big=['pass','sev','boss','sk350s','agora','heroes'];
+C.std=function(T,H){try{if(!C.on)return 1e9;if(getComputedStyle(T).position==='sticky')return 1e9;var sh=T.closest('.sheet'),key=' ';
+  if(sh)key+=(sh.getAttribute('data-th')||'')+' '+sh.className+' ';
+  if(T.closest('#ag'))key+=' agora ';if(T.closest('main#main'))key+=' '+S.view+' ';
+  for(var i=0;i<C.big.length;i++)if(key.indexOf(' '+C.big[i]+' ')>-1)return 1e9;
+  return Math.round(C.hstd*Math.min(1,innerWidth/393))}catch(e){return 1e9}};
+/* (1) fiche du Sac en bas */
+var OPEN=0;
+function navTop(){try{var n=document.getElementById('nav');if(n&&!n.hidden){var r=n.getBoundingClientRect();if(r.height>10){var t=r.top,L=n.querySelectorAll('*');for(var i=0;i<L.length;i++){var q=L[i].getBoundingClientRect();if(q.width>20&&q.height>20&&q.top<t&&q.top>t-60)t=q.top}return t}}}catch(e){}return innerHeight}
+function deco(){try{if(!C.on)return;var m=document.getElementById('main');if(!m)return;if(S.view!=='bag')OPEN=0;var d=m.querySelector('.bdet');
+  if(!d||!OPEN){if(d)d.classList.remove('bd408');m.classList.remove('bd408pad');return}
+  if(!d.classList.contains('bd408'))d.classList.add('bd408');m.classList.add('bd408pad');d.style.setProperty('bottom',Math.round(innerHeight-navTop()+6)+'px','important');
+  if(!d.querySelector(':scope>.x408')){var x=document.createElement('button');x.type='button';x.className='x408';x.setAttribute('data-x408','x');x.textContent='✕';d.appendChild(x)}
+  srcs(d)}catch(e){}}
+function srcs(root){var L=root.querySelectorAll('.it17, .u144.s');for(var i=0;i<L.length;i++){var e=L[i];if(e.__s408)continue;var b=e.querySelector('b');if(!b)continue;var lab=norm(b.textContent);if(lab.indexOf('ou en trouver')!==0)continue;
+  var t=e.textContent.slice(b.textContent.length).replace(/^\s*:?\s*/,'');e.innerHTML='';e.appendChild(b);e.insertAdjacentHTML('beforeend',' '+chips(t));e.__s408=1}}
+setInterval(deco,250);
+try{var _rn8=render;render=function(){var r=_rn8.apply(this,arguments);try{deco()}catch(e){}return r}}catch(e){}
+/* (2) bulle d'info des récompenses (e380) */
+function tip(){try{var p=document.getElementById('ip38');if(p&&p.classList.contains('on'))srcs(p)}catch(e){}}
+setInterval(tip,200);
+try{new MutationObserver(function(){tip()}).observe(document.body,{childList:true})}catch(e){}
+window.addEventListener('click',function(ev){try{if(!C.on)return;var t=ev.target&&ev.target.closest&&ev.target.closest('[data-x408],main .bgt[data-act=bagsel]');if(!t)return;
+  if(t.matches('.bgt')){OPEN=1;setTimeout(deco,0);return}
+  ev.stopImmediatePropagation();ev.preventDefault();var a=t.getAttribute('data-x408');
+  if(a==='x'){OPEN=0;deco();return}
+  go(+a)}catch(e){}},true);
+}catch(e){try{console.error('e408',e)}catch(_){}}})();
 
 
 
