@@ -10516,7 +10516,7 @@ var ST16=(function(){
     return r}
   function place(id){
     var c=cur;if(c.slots.l===id||c.slots.r===id)return c.slots.l===id?'l':'r';
-    var side=c.last==='r'?'l':'r';if(c.sc.c.length===1)side='l';
+    var side=c.last==='r'?'l':'r';if(c.one===undefined){var u1={};c.sc.l.forEach(function(x){var w1=x[0];if((w1!==N0&&w1!==ME&&H[w1])||(w1!==N0&&window.__FIG39&&window.__FIG39[w1]))u1[w1]=1});c.one=Object.keys(u1).length<=1}if(c.one)side='l';
     var el=c.r.querySelector('.ssl.'+side);el.innerHTML=portHtml(id);c.slots[side]=id;c.last=side;
     var ch=el.querySelector('.stch');
     try{if(st16q()===1&&PUP16&&PUP16.init&&PUP16.init()){var h=H[id],p=PUP16.attach(ch,{el:h.el,role:h.role,enemy:false,id:id});if(p){PUP16.act(p,'enter',{delay:80,dur:800})}}}catch(e){}
@@ -34283,6 +34283,23 @@ var css=
  (window.__AGT?'':'html body #jr16 [data-act="hs39unl"]{display:none!important}');
 var st=document.createElement('style');st.id='e387';st.textContent=css;document.head.appendChild(st);
 }catch(e){try{console.error('e387',e)}catch(_){}}})();
+/* e388 (11 déc, 10 h 19, Jordan) : « dans l'histoire, les persos qui sont à droite, qu'ils soient un peu plus à droite, pas au milieu ;
+   un mec à gauche et un mec à droite ».
+   Cause : l'emplacement de droite (.ssl.r .stp) est retourné en miroir pour que le perso regarde vers la gauche ; l'image y était placée
+   à 70 % de l'emplacement, ce que le miroir ramenait à 30 %, donc presque au centre de l'écran (54 %). Elle est maintenant à 30 %, que le
+   miroir envoie à 70 % : le perso de droite est à 85 % de l'écran, en symétrique exact de celui de gauche (15 %).
+   Avec mk388.py : dans les souvenirs (une seule fiche de distribution), le héros et Panthéon se remplaçaient au même endroit, à gauche.
+   Désormais une scène n'utilise un seul côté que si un seul perso visible y parle ; sinon chacun a son côté.
+   Le perso de gauche, seul au début puis rejoint, glisse doucement à sa place au lieu de sauter. Réglages : window.__c388. */
+(function(){try{
+var C=window.__c388={on:1};
+var st=document.createElement('style');st.id='st388';
+st.textContent=
+ 'html body #story16#story16 .ssl.r .fg39[src*="a/st_"]{left:30%!important}'+
+ 'html body #story16 .ssl .fg39{transition:left .5s cubic-bezier(.2,.8,.2,1)}';
+document.head.appendChild(st);
+C.off=function(){C.on=0;st.disabled=true};
+}catch(e){try{console.error('e388',e)}catch(_){}}})();
 
 
 
