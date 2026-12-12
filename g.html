@@ -14228,7 +14228,7 @@ var psExtra;
 function psCan2(){var p=psGet(),l=psLv(),n=0;for(var i=1;i<=l;i++){if(p.cf.indexOf(i)<0)n++;if(p.pr&&p.cp.indexOf(i)<0)n++;if(p.pl&&p.ce.indexOf(i)<0)n++}return n}
 psCan=psCan2;
 /* valeur d'une piste en éclairs d'invocation (1 éclair = 150 gemmes) */
-var GE={gems:1,ecl:150,stone:300,cR:120,cS:300,cSP:800,tk:20,trn:5,gold:.0667,exp:.0667};
+var GE={gems:1,ecl:300,stone:300,cR:120,cS:300,cSP:800,tk:20,trn:5,gold:.0667,exp:.0667};
 function trackEcl(fn){var t=0;for(var i=1;i<=PSL;i++){var r=fn(i);for(var k in r)if(typeof r[k]==='number')t+=(GE[k]||0)*r[k]}return Math.round(t/150/5)*5}
 psHtml=function(){
   var p=psGet(),l=psLv(),xp=p.xp-l*PSX,t=new Date(),left=new Date(t.getFullYear(),t.getMonth()+1,1)-t,can=psCan(),i,h='',AGT=!!window.__AGT;
@@ -26598,7 +26598,7 @@ window.__i236d={
 "v_home":["La Cité","Ta place centrale : tout part d’ici.","Les boutons de gauche et de droite ouvrent les activités du jour. Un point rouge signale une récompense à prendre. Au centre : les quatre portails et le combat d’Histoire en cours.","Rien ici directement. Chaque menu a son propre « i » qui dit ce qu’il rapporte."],
 "v_battle":["Histoire","Avancer niveau après niveau, jusqu’au niveau 1000.","Bats chaque niveau avec ton équipe de 5 héros. Un gros boss garde la fin de chaque dizaine. Chaque niveau a 3 étoiles d’objectifs. Si tu restes bloqué plusieurs jours sur un niveau, la Faveur des dieux affaiblit ses ennemis un peu plus chaque jour. Le livre « Chroniques », en haut à droite, garde l’histoire déjà lue.","EXP, pièces, éclats de forge et équipement à chaque victoire ; de la poussière d’étoile tous les 10 niveaux ; des paliers de récompenses avec les étoiles. Le coffre AFK et le Raid sont sur cette page."],
 "v_portal":["Portails","Quatre chemins de 250 niveaux : Troie, Crète, Enfers, Olympe.","Chaque portail se joue comme l’Histoire, mais chacun donne autre chose. Le bouton Butin montre ce que rapporte chaque chemin.","Selon le portail : une pièce d’équipement précise, des essences d’un élément, un matériau et des fragments de certains héros."],
-"v_summon":["Invocation","Obtenir de nouveaux héros, et des exemplaires en double pour leurs étoiles.","Une invocation coûte 150 gemmes, sept d’un coup 1 000. Chances : R 88 %, S 8 %, S+ 4 %. Un S ou mieux est garanti en 20 invocations, un S+ en 40. Le bouton Taux montre tes compteurs.","Des héros. Chaque exemplaire en double sert à la Fusion."],
+"v_summon":["Invocation","Obtenir de nouveaux héros, et des exemplaires en double pour leurs étoiles.","Une invocation coûte 300 gemmes, sept d’un coup 2 000. Chances : R 88 %, S 8 %, S+ 4 %. Un S ou mieux est garanti en 20 invocations, un S+ en 40. Le bouton Taux montre tes compteurs.","Des héros. Chaque exemplaire en double sert à la Fusion."],
 "v_odys":["Odyssée","La carte des modes de jeu annexes.","Touche un lieu pour l’ouvrir : Donjons élémentaires, Agora, Kolizeum, Épreuve du jour, Boss mondial, Événement, Périple. Certains s’ouvrent seulement après un certain niveau d’Histoire.","Chaque mode a sa récompense propre : ouvre-le et touche son « i »."],
 "v_tower":["Donjons élémentaires","Grimper les étages de quatre donjons, un par élément.","Chaque donjon n’ouvre que certains jours de la semaine. Une mutation change la règle chaque semaine. Un gardien t’attend tous les 5 étages.","Des fragments de héros, que tu peux cibler, et un bonus à la première victoire de chaque étage."],
 "v_heroes":["Héros","Voir et faire progresser tous tes héros.","Touche un héros pour ouvrir sa fiche. Les filtres trient par rareté et par classe. D’ici tu ouvres aussi la Fusion, le Campement, l’Album et le Classement.","Des héros plus forts, donc une équipe plus forte dans tous les modes."],
@@ -35586,6 +35586,13 @@ setInterval(hub,300);
 function plur(){try{var L=document.querySelectorAll('.sh212top b,.sh212bar b');for(var i=0;i<L.length;i++){var b=L[i],n=b.nextSibling;if(n&&n.nodeType===3){var t=n.nodeValue;if((b.textContent||'').trim()==='1'&&/^\s*lauriers/.test(t))n.nodeValue=t.replace('lauriers','laurier');else if((b.textContent||'').trim()!=='1'&&/^\s*laurier\b/.test(t))n.nodeValue=t.replace('laurier','lauriers')}}}catch(e){}}
 setInterval(plur,400);
 }catch(e){try{console.error('e409',e)}catch(_){}}})();
+/* e410 (12 déc, 8 h — Jordan : « les invocations, 1000 la ×7 […] il faut la mettre plus cher non ? sinon c'est trop spammable ») :
+   invocation classique ×1 : 150 → 300 gemmes ; ×7 : 1 000 → 2 000 gemmes. Les éclairs d'invocation (tickets) ne changent pas.
+   Le texte d'aide et la valeur d'un éclair dans le Pass (mk410) suivent. Réglages : window.__c410 = {c1, c7}. */
+(function(){try{
+var C=window.__c410={c1:300,c7:2000};
+SUMC1=C.c1;SUMCOST=C.c7;
+}catch(e){try{console.error('e410',e)}catch(_){}}})();
 
 
 
