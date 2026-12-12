@@ -36046,6 +36046,65 @@ window.addEventListener('click',function(ev){try{var b=ev.target&&ev.target.clos
   var k=b.getAttribute('data-q418').split(':'),q=null;try{q=S.qs[k[0]].q[+k[1]]}catch(e){}if(!q)return;var d=dest(q);
   if(typeof d==='function')d(q);else if(typeof d==='string')rt(d)}catch(e){}},true);
 }catch(e){try{console.error('e418',e)}catch(_){}}})();
+/* e419 — images de Jordan (12 déc, 14 h 08), les 2 derniers prompts :
+   (1) bouton PASSER du combat : médaillon ailé peint avec son ruban « PASSER » (a/bt_skip.webp) ; l'ancienne pastille « PASSER » dessinée
+       par le code est retirée (le mot est dans l'image). Verrouillé : image grisée et petit cadenas dans le coin.
+   (2) boutons du haut du combat : 5 plaques peintes (a/cb2_vit, cb2_cine, cb2_man, cb2_auto, cb2_fuir), l'icône à gauche, le texte du jeu
+       à droite (×1 / ×2 / ×3, Ciné, Manuel ou Auto, Fuir). Les plaques s'étirent seulement dans leur partie unie (image en 9 parties :
+       l'icône et le bout arrondi gardent leurs proportions). Le titre du niveau passe sur une seule ligne au-dessus, les 4 plaques
+       prennent toute la largeur en dessous (elles ne tenaient pas à côté du titre).
+   Repères dans les images (moitié de la taille d'origine, 364 × 146) : corps de la plaque 128 px de haut, 16 px de débord en haut
+   (clap, aile), 10 px à gauche (vent), l'icône s'arrête à 181 px, le bout arrondi fait 26 px. */
+;(function(){try{
+var A='a/';
+var C=window.__c419={on:1};
+var B='html body #battle#battle .bhead ';
+var K=function(n){return 'calc(var(--h419) * '+n+' / 128)'};
+var btn=[B+'#spd#spd',B+'#cutb#cutb',B+'#bmd#bmd',B+'button.sm[data-act=flee][data-act=flee]'];
+var all=btn.join(','),bef=btn.map(function(s){return s+'::before'}).join(',');
+var css=''+
+/* titre sur une ligne, plaques en dessous sur toute la largeur */
+B.slice(0,-1)+'{flex-wrap:wrap!important;align-items:center!important;row-gap:2px!important;column-gap:0!important}'+
+B+'>h3{flex:1 1 100%!important;max-width:100%!important;min-width:0!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;margin:0!important;padding:0 2px!important;font-size:12.5px!important;line-height:18px!important;height:18px!important}'+
+B+'>h3 img.ed414{width:16px!important;height:16px!important;vertical-align:-3px!important}'+
+B+'>div{flex:1 1 100%!important;display:flex!important;justify-content:space-between!important;gap:5px!important;padding:5px 0 1px!important;margin:0!important;min-width:0!important}'+
+/* les 4 plaques */
+all+'{--h419:30px;position:relative!important;isolation:isolate;flex:1 1 auto!important;height:var(--h419)!important;min-height:0!important;min-width:0!important;box-sizing:border-box!important;margin:0!important;'+
+  'background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;outline:0!important;opacity:1!important;transform:none;'+
+  'padding:0 calc(var(--h419) * 25 / 128 + 4px) 0 calc(var(--h419) * 171 / 128 + 2px)!important;display:flex!important;align-items:center!important;justify-content:center!important;'+
+  'font-family:var(--game)!important;font-size:13px!important;letter-spacing:.2px;color:#fff!important;white-space:nowrap!important;overflow:visible!important;'+
+  'text-shadow:0 1.5px 0 rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.65),0 0 1px #000!important;text-decoration:none!important;-webkit-tap-highlight-color:transparent}'+
+bef+'{content:""!important;position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;width:auto!important;height:auto!important;margin:0!important;display:block!important;z-index:-1!important;'+
+  'background:none!important;border-style:solid!important;border-width:0!important;border-color:transparent!important;'+
+  'border-image-slice:16 26 2 181 fill!important;border-image-width:'+K(16)+' '+K(26)+' '+K(2)+' '+K(181)+'!important;'+
+  'border-image-outset:'+K(16)+' '+K(1.5)+' '+K(2)+' '+K(10)+'!important;border-image-repeat:stretch!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}'+
+btn[0]+'::before{border-image-source:url('+A+'cb2_vit.webp)!important}'+
+btn[1]+'::before{border-image-source:url('+A+'cb2_cine.webp)!important}'+
+btn[2]+'::before{border-image-source:url('+A+'cb2_man.webp)!important}'+
+btn[2]+'[data-v=auto]::before{border-image-source:url('+A+'cb2_auto.webp)!important}'+
+btn[3]+'::before{border-image-source:url('+A+'cb2_fuir.webp)!important}'+
+all.split(',').map(function(s){return s+':active'}).join(',')+'{transform:scale(.95)}'+
+/* vitesse ×2 / ×3 : le chiffre change de couleur */
+btn[0]+'[data-v="2"]{color:#ffe066!important}'+
+btn[0]+'[data-v="3"]{color:#ffa05a!important}'+
+btn[0]+'[data-v="2"]::before,'+btn[0]+'[data-v="3"]::before{filter:drop-shadow(0 0 5px rgba(255,190,60,.75)) drop-shadow(0 2px 2px rgba(0,0,0,.45))}'+
+/* Ciné coupé : plaque éteinte, croix rouge */
+btn[1]+'.off{color:#d8d2e6!important}'+
+btn[1]+'.off::before{filter:grayscale(.8) brightness(.72) drop-shadow(0 2px 2px rgba(0,0,0,.45))}'+
+btn[1]+'.off::after{content:"✕"!important;display:inline!important;position:static!important;margin-left:4px!important;color:#ff8f8f!important;font-size:12px!important;background:none!important;border:0!important}'+
+'@media (max-width:375px){'+all+'{--h419:28px;font-size:12px!important}'+B+'>div{gap:4px!important}}'+
+/* PASSER */
+'html body #battle#battle #bskip.bskipx{background:url('+A+'bt_skip.webp) center/contain no-repeat!important;width:68px!important;height:64px!important;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))!important;overflow:visible!important}'+
+'html body #battle#battle #bskip.bskipx::after{display:none!important;content:none!important}'+
+'html body #battle#battle #bskip.bskipx.lock{background-image:url('+A+'bt_skip.webp)!important;filter:grayscale(.9) brightness(.7) drop-shadow(0 3px 4px rgba(0,0,0,.5))!important}'+
+'html body #battle#battle #bskip.bskipx.lock::after{display:flex!important;content:"🔒"!important;position:absolute!important;right:0!important;top:0!important;left:auto!important;bottom:auto!important;transform:none!important;'+
+  'width:20px;height:20px;align-items:center;justify-content:center;padding:0!important;border-radius:50%!important;background:#3d4a7a!important;border:1.5px solid #d9b25a!important;font-size:11px!important;line-height:1!important}';
+var st=document.createElement('style');st.id='st419';st.textContent=css;document.head.appendChild(st);
+/* préchargement (hors combat) pour que les plaques soient prêtes au premier combat */
+C.K=[];
+setTimeout(function pre(){try{var bt=document.getElementById('battle');if(bt&&!bt.hidden){setTimeout(pre,3000);return}
+  ['cb2_vit','cb2_cine','cb2_man','cb2_auto','cb2_fuir','bt_skip'].forEach(function(n){var i=new Image();i.decoding='async';i.src=A+n+'.webp';C.K.push(i)})}catch(e){}},3500);
+}catch(e){console.error('e419',e)}})();
 
 
 
