@@ -31756,6 +31756,7 @@ var K={
    ['Marché','Des pièces contre des gemmes.','shop']]},
  stone:{t:'Il manque des pierres de dépassement',t2:'Pierres de dépassement',n:'pierres',rows:[
    ['Marché','5 par jour, contre des gemmes.','shop'],
+   ['Donjons élémentaires','1 pierre à chaque gardien (tous les 5 étages), au premier passage.','odys'],
    ['Boss de l’Histoire','1 pierre tous les 10 niveaux, 2 à chaque fin de chapitre.','battle'],
    ['Boutiques de la Cité','Boutiques des portails, Comptoir du Kolizeum, Autel de l’Abîme.','home']]},
  stl:{t:'Il manque des pierres Lumière',t2:'Pierres Lumière',n:'pierres Lumière',rows:[
@@ -31764,6 +31765,8 @@ var K={
  sd:{t:'Il manque de la poussière d’étoile',n:'poussières',rows:[
    ['Histoire','10 tous les 15 niveaux, 25 de plus à chaque fin de chapitre.','battle'],
    ['Abîme','5 tous les 10 étages, au premier passage.','home'],
+   ['Coffres','Coffres des quêtes et coffres de l’Histoire.','quests'],
+   ['Avantage','Chaque jour : 3 avec Hermès, 6 avec Zeus (Pass de l’Olympe).','home'],
    ['Boutique divine','Contre des gemmes, et des pièces.','fusion']]},
  star:{t:'Il manque une étoile',n:'',rows:[
    ['Fusion','2 exemplaires du même héros donnent 1 étoile de plus.','fusion'],
@@ -32838,7 +32841,7 @@ setInterval(function(){deco();chest()},300);
 try{var _eb=endBattle;endBattle=function(win){var tw=null,b0=0;try{if(C.on&&B&&!B.over&&B.tower){tw={el:B.tower.el,f:B.tower.floor};b0=(S.tower&&S.tower[tw.el]&&S.tower[tw.el].best)|0}}catch(e){}
   var r=_eb.apply(this,arguments);
   try{if(tw&&win&&tw.f>b0){var g=tw.f%5===0,tx=[];S.trn=(S.trn||0)+C.dg.trn;tx.push('+'+C.dg.trn+' éclats de forge');
-    if(g){S.stone=(S.stone||0)+C.dg.stone;S.ham=(S.ham||0)+C.dg.ham;tx.push('+'+C.dg.stone+' pierre de dépassement');tx.push('+'+C.dg.ham+' marteau d’Héphaïstos')}
+    if(g){var st416=(tw.f%25===0&&window.__c416&&window.__c416.on)?0:C.dg.stone;S.stone=(S.stone||0)+st416;S.ham=(S.ham||0)+C.dg.ham;if(st416)tx.push('+'+st416+' pierre de dépassement');tx.push('+'+C.dg.ham+' marteau d’Héphaïstos')}
     try{save()}catch(e){}var n=0;(function put(){try{var w=document.querySelector('#battle .result .rew');if(w&&!w.querySelector('.dg360s')){w.insertAdjacentHTML('beforeend','<span class="dg360s" style="font-weight:800;color:#ffe9a8"> '+tx.join(' · ')+'</span>');return}if(!w&&++n<30){setTimeout(put,100);return}if(!w)toast(tx.join(' · '))}catch(e){}})()}}catch(e){}
   return r}}catch(e){}
 var n0=0,iv=setInterval(function(){try{if(++n0>120){clearInterval(iv);return}if(typeof S!=='undefined'&&S&&S.heroes){clearInterval(iv);sync();try{render()}catch(e){}}}catch(e){}},700);
@@ -35609,7 +35612,7 @@ SUMC1=C.c1;SUMCOST=C.c7;
 var C=window.__c411={on:1,days:30,cap:90,pk:[
  {id:'h',n:'Avantage d’Hermès',p:'2,99',img:'a/st_hermes.webp',rw:{ecl:1,gems:200,stone:2,tk:3}},
  {id:'z',n:'Avantage de Zeus',p:'5,99',img:'a/st_zeus.webp',rw:{ecl:2,tss:1,gems:300,stone:3,tk:5},tag:'Le meilleur'}]};
-var NM={ecl:['éclair','éclairs'],tss:['ticket SS','tickets SS'],gems:['gemme','gemmes'],stone:['pierre de dépassement','pierres de dépassement'],tk:['ordre de balayage','ordres de balayage']};
+var NM={ecl:['éclair','éclairs'],tss:['ticket SS','tickets SS'],gems:['gemme','gemmes'],stone:['pierre de dépassement','pierres de dépassement'],sd:['poussière d’étoile','poussières d’étoile'],tk:['ordre de balayage','ordres de balayage']};
 function nf(n){try{return (+n).toLocaleString('fr-FR')}catch(e){return ''+n}}
 function dn(){var d=new Date();return Math.round(new Date(d.getFullYear(),d.getMonth(),d.getDate()).getTime()/864e5)}
 function st(){if(!S.av411)S.av411={};return S.av411}
@@ -35873,6 +35876,21 @@ var css='body:has(#coach:not([hidden])) #bn352,body:has(#gd322) #bn352{visibilit
 var st=document.createElement('style');st.id='st415';st.textContent=css;document.head.appendChild(st);
 window.__c415={on:1};
 }catch(e){try{console.error('e415',e)}catch(_){}}})();
+/* e416 — Jordan (12 déc, 11 h 03), après le bilan d'économie :
+   (1) Avantage : les pierres de dépassement (qui s'entassaient sans servir) sont remplacées par de la poussière d'étoile,
+       Hermès 3 par jour, Zeus 6 par jour (5 % et 11 % de ce qu'un joueur régulier dépense en poussière le premier mois) ;
+   (2) « baisse un tout petit peu les pierres, mais augmente le nombre de pierres qu'il faut pour monter de niveau » :
+       - Donjons élémentaires : le gardien de l'étage 25, 50, 75… ne donne plus qu'1 pierre au lieu de 2 (retouche mk416 dans e360) : −17 % sur la
+         première source de pierres (84 % des pierres gagnées) ;
+       - pierres demandées pour dépasser un palier : 25 → 0 et 50 → 1 (inchangés : monter vite jusqu'à 50-60), puis 75 → 5 (avant 3), 100 → 7 (4),
+         125 → 9 (5), 150 → 11 (6), et +2 à chaque palier (avant +1). Pour amener un héros au niveau 150 : 22 pierres au lieu de 13.
+   Réglages : window.__c416 = {on, brk:[…]}. */
+;(function(){try{
+var C=window.__c416={on:1,brk:[0,1,5,7,9,11,13,15,17,19,21,23]};
+var A=window.__c411;
+if(A&&A.pk){A.pk.forEach(function(p){if(p.id==='h')p.rw={ecl:1,gems:200,sd:3,tk:3};if(p.id==='z')p.rw={ecl:2,tss:1,gems:300,sd:6,tk:5}})}
+if(typeof brkStones==='function'){var _bs=brkStones;brkStones=function(o){try{if(C.on){var k=Math.max(0,(o&&o.brk)|0),T=C.brk;return k<T.length?T[k]:T[T.length-1]+2*(k-T.length+1)}}catch(e){}return _bs.apply(this,arguments)}}
+}catch(e){try{console.error('e416',e)}catch(_){}}})();
 
 
 
