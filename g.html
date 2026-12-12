@@ -35860,6 +35860,19 @@ document.addEventListener('click',function(ev){try{var b=ev.target&&ev.target.cl
   try{var s=document.querySelector('#modal .evgrid .evl[data-id="'+EVL+'"]');if(s)s.click()}catch(_){}
   toast('Balayage : +'+pe+' perles · +'+fmt(g)+' pièces · +'+fmt(x)+' EXP')}catch(e){}},true);
 }catch(e){try{console.error('e414',e)}catch(_){}}})();
+/* e415 — Jordan (12 déc, 9 h 54) : « vérifie pour tous les tutos qu'à chaque fois ça cible les bons boutons ».
+   Revue faite : tutoriel principal (19 étapes jusqu'à « À l'aventure ! »), mini-guides Héros (4), Fusion (2), Odyssée (7),
+   étiquettes « Nouveau » des menus débloqués (14 entrées). Toutes les cibles sont les bons boutons. Deux défauts corrigés :
+   (1) étape « Chroniques » du tutoriel : le bandeau « Défi du jour accompli » (e352) arrivait juste après la victoire et cachait
+       le bouton Chroniques montré par le guide. Pendant qu'un guide est ouvert (#coach, #gd322), les bandeaux du haut sont masqués ;
+   (2) Fusion : le bouton « Tout fusionner » (montré par l'étape 2 du mini-guide) était caché sous la plaque « 2 exemplaires = 1 étoile »
+       et le haut des cartes. Il descend de 16 px, sous la plaque, et les cartes de 28 px : il est entièrement visible et touchable. */
+;(function(){try{
+var css='body:has(#coach:not([hidden])) #bn352,body:has(#gd322) #bn352{visibility:hidden!important}'+
+'html body #app main#main[data-v=fusion]>.jz5fa{position:relative!important;z-index:42!important;padding-top:16px!important;padding-bottom:12px!important}';
+var st=document.createElement('style');st.id='st415';st.textContent=css;document.head.appendChild(st);
+window.__c415={on:1};
+}catch(e){try{console.error('e415',e)}catch(_){}}})();
 
 
 
