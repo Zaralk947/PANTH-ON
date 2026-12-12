@@ -35416,6 +35416,7 @@ function cl(sel){var e=[].filter.call(document.querySelectorAll(sel),function(x)
 function js(f){return function(){try{f()}catch(e){}}}
 /* [motif, nom court, vue, étapes] ; une étape = fonction ; ordre = du plus précis au plus général */
 var R=[
+ [/boutiques? de portails?/,'Boutiques de portail',null,[js(function(){var k=(S.pp>=0&&S.pp<4)?S.pp:0;var b=document.createElement('button');b.setAttribute('data-x17','shop:'+k);b.style.display='none';document.body.appendChild(b);b.click();b.remove()})]],
  [/pass d'?evenement/,'Pass d’événement',null,[js(function(){window.__ep240.open()})]],
  [/pass pantheon/,'Pass Panthéon',null,[js(function(){window.__c284.open()})]],
  [/chemin du heros/,'Chemin du héros',null,[js(function(){window.__c277.open()})]],
@@ -35462,7 +35463,10 @@ var R=[
 ];
 function route(ph){var k=norm(ph);if(!k||k.length>70)return -1;for(var i=0;i<R.length;i++)if(R[i][0].test(k))return i;return -1}
 C.route=route;C.R=R;
-function chips(txt){var parts=String(txt||'').replace(/\.\s*$/,'').split(/\s*[,;·:]\s*|\.\s+|\s+et\s+(?=(?:les?|la|l'|l’|des|un|une|du)\s)(?!du (?:mois|jour|soir)\b)/i),out=[],seen={};
+function chips(txt){/* e418 : les parenthèses restent entières (« Marché (cher, 1 par jour) » ne se coupe plus en morceaux) */var P=[],s0=String(txt||'').replace(/\.\s*$/,'').replace(/\s*\(([^()]*)\)/g,function(m,x){P.push(x);return '\u0001'+(P.length-1)+'\u0002'});var parts=s0.split(/\s*[,;·:]\s*|\.\s+|\s+et\s+(?=(?:les?|la|l'|l’|des|un|une|du)\s|[A-ZÀÂÉÈÊÎÔÛ])(?!du (?:mois|jour|soir)\b)/),out=[],seen={};
+  parts.forEach(function(p0){p0=String(p0);var j=p0.indexOf('\u0001'),p=(j<0?p0:p0.slice(0,j)).trim(),par=j<0?'':p0.slice(j).replace(/\u0001(\d+)\u0002/g,function(m,k){return ' ('+P[+k]+')'}).replace(/\s+/g,' ');if(!p&&!par.trim())return;if(!p){out.push('<span class="src408t">'+esc(par.trim())+'</span>');return}var i=route(p);if(i<0&&par)i=route(p+par);if(i>-1&&!seen[i]){seen[i]=1;out.push('<button type="button" class="src408" data-x408="'+i+'">'+esc(p.length>26?R[i][1]:p.charAt(0).toUpperCase()+p.slice(1))+' <i>›</i></button>'+(par.trim()?'<span class="src408t">'+esc(par.trim())+'</span>':''))}else out.push('<span class="src408t">'+esc((p+par).trim())+'</span>')});
+  return out.join('')}
+function chips_old418(txt){var parts=String(txt||'').replace(/\.\s*$/,'').split(/\s*[,;·:]\s*|\.\s+|\s+et\s+(?=(?:les?|la|l'|l’|des|un|une|du)\s)(?!du (?:mois|jour|soir)\b)/i),out=[],seen={};
   parts.forEach(function(p){p=p.trim();if(!p)return;var i=route(p);if(i>-1&&!seen[i]){seen[i]=1;out.push('<button type="button" class="src408" data-x408="'+i+'">'+esc(p.length>26?R[i][1]:p.charAt(0).toUpperCase()+p.slice(1))+' <i>›</i></button>')}else out.push('<span class="src408t">'+esc(p)+'</span>')});
   return out.join('')}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -35903,6 +35907,145 @@ var C=window.__c417={on:1,w:[1,1,2,3],m:[1,2,4,5,8]};
 function apply(){try{if(!C.on||typeof QCT==='undefined')return;C.w.forEach(function(n,i){if(QCT.w[i])QCT.w[i].ecl=n});C.m.forEach(function(n,i){if(QCT.m[i])QCT.m[i].ecl=n})}catch(e){}}
 apply();setTimeout(apply,0);setTimeout(apply,3000);
 }catch(e){try{console.error('e417',e)}catch(_){}}})();
+/* e418 — Jordan (12 déc, 12 h 04 à 12 h 12) :
+   (1) Sac : « le lien vers la boutique de portail ne fonctionne pas très bien » : il menait seulement à la Cité. Il ouvre maintenant la boutique
+       du portail joué en dernier (onglets pour les 3 autres) — nouvelle ligne en tête de la table de e408 (retouche mk418).
+   (2) Sac : « des bugs d'affichage quand on clique », « le menu en haut est buggé », « le bandeau du haut, le fond du bandeau et le fond de l'écran
+       doivent faire qu'un ». Cause : toucher un objet ajoute la fiche fixe de e408 et une marge en bas (bd408pad) ; la page dépassait alors l'écran,
+       e241 la passait en « haut collant » et repeignait le haut avec une copie décalée du décor : le titre SAC descendait de 33 px et le décor sautait.
+       Maintenant, dans le Sac : un seul décor (fd242s) peint derrière tout l'écran, barre du haut comprise (plus de bande orange) ; la page n'a
+       plus de fond à elle ni de cache e241 (window.__sc241.cf.v_bag = {off:1}) : rien ne saute, le décor ne bouge pas quand la liste défile.
+       Le titre SAC, la sangle et les onglets restent les mêmes et ne bougent plus : seul le panneau du dessous défile, dans son cadre.
+   (3) Préchargement : décors et titres des pages principales et du Sac, dès 4 s après l'ouverture (hors combat), pour que le Sac s'ouvre d'un coup.
+   (4) Fiche d'un héros : en bas de l'onglet Héros, le panneau « changer de tenue » (pn352) laisse la place à un panneau « Fusion » : les 4 lignes
+       de fusion du héros (mêmes boutons que la page Fusion : mêmes règles et mêmes coûts), et « Ouvrir la Fusion ». Les tenues restent sur le
+       bouton « Changer de tenue » de l'illustration.
+   (5) Quêtes : une quête en cours affiche « Y aller › » à la place de « En cours » et mène au bon endroit (ultimes et combats → Histoire,
+       Labyrinthe, Kolizeum, Épreuve du jour, portail de la quête, Invocation, Fusion, Héros, Sac (équipement, coffres), Temple, bonus de connexion).
+   Réglages : window.__c418. Préfixe 418. */
+;(function(){try{
+var C=window.__c418={on:1};
+var A='a/';
+var css=''+
+/* ---- (2) Sac ---- */
+'html.vb418,html.vb418 body{background:#2b1309!important}'+
+'html.vb418 #app{background:#2b1309 url('+A+'fd242s.webp) 50% 0/cover no-repeat!important}'+
+'html.vb418 body main#main#main,html.vb418 body #main.sk241{background:transparent!important}'+
+'html.vb418 body main#main::before,html.vb418 body main#main::after{background:none!important;box-shadow:none!important}'+
+/* le haut (titre, sangle, onglets) ne bouge pas : seul le panneau défile, à l'intérieur de son cadre */
+'html.vb418 body main#main#main{display:flex!important;flex-direction:column!important;overflow:hidden!important}'+
+'html.vb418 body main#main#main>*{flex:none}'+
+'html.vb418 body main#main#main>.bagpn{flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}'+
+'html.vb418 body main#main#main.bd408pad{padding-bottom:0!important}'+
+'html.vb418 body main#main#main.bd408pad>.bagpn{padding-bottom:calc(46vh + 20px)!important}'+
+/* ---- (4) Fusion dans la fiche ---- */
+'#modal .pn352{display:none!important}'+
+'#modal .fu418{position:relative;margin:12px 2px 6px;padding:12px 12px 10px;border-radius:18px;border:2px solid #d9a93f;background:linear-gradient(160deg,#3a2a78,#22195a 60%,#1a1446);box-shadow:0 4px 14px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,230,160,.25);color:#f3eaff}'+
+'#modal .fu418h{display:flex;align-items:center;gap:10px;margin:0 0 8px}'+
+'#modal .fu418h img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}'+
+'#modal .fu418h b{display:block;font:400 20px/1.1 var(--game,Georgia,serif);color:#ffe7a3;text-shadow:0 2px 0 rgba(0,0,0,.45)}'+
+'#modal .fu418h small{display:block;font:600 11.5px/1.3 var(--ui,system-ui);color:#d9d2ff}'+
+'#modal .fu418 .fzl{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:8px;margin:0 0 6px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,230,160,.22)}'+
+'#modal .fu418 .fzl.rdy{background:rgba(255,215,106,.16);border-color:rgba(255,215,106,.7)}'+
+'#modal .fu418 .fzs{display:flex;gap:1px}#modal .fu418 .fzs img{width:16px;height:16px}'+
+'#modal .fu418 .pips{display:flex;gap:3px}#modal .fu418 .pips i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.35)}#modal .fu418 .pips i.on{background:#ffd76a;border-color:#fff3c0}'+
+'#modal .fu418 .fzc{font:800 13px var(--ui,system-ui);color:#fff}'+
+'#modal .fu418 .fzl .btn{min-width:118px;padding:5px 8px!important;line-height:1.05}'+
+'#modal .fu418 .fzl .btn small{display:block;font:700 9.5px/1.15 var(--ui,system-ui);opacity:.9}'+
+'#modal .fu418 .fzl em{font:700 12px var(--ui,system-ui);color:#ffe7a3;font-style:normal}'+
+'#modal .fu418o{display:block;width:100%;margin:4px 0 0;padding:9px 10px;border-radius:12px;border:2px solid #fff0b8;background:linear-gradient(#ffd76a,#f0a628);color:#4a2400;font:800 14px var(--ui,system-ui);box-shadow:0 3px 0 #9a5a08;cursor:pointer}'+
+/* ---- (5) Quêtes ---- */
+/* fiche d'un équipement (#gm) : « Recycler » et son prix débordaient sur « Verrouiller », la ligne du Marteau était coupée : chacun sur 2 lignes */
+'html body #gm .gsheet.c378 .grow .btn[data-act="gdis"]{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;line-height:1.05!important;white-space:nowrap!important;overflow:hidden!important;gap:1px!important}'+
+'html body #gm .gsheet.c378 .grow .btn[data-act="gdis"] br{display:none!important}'+
+'html body #gm .gsheet.c378 .grow .btn[data-act="gdis"] .cost{font-size:10.5px!important;line-height:1!important;margin:0!important;display:flex!important;align-items:center;gap:2px}'+
+'html body #gm .gsheet.c378 .grow .btn[data-act="gdis"] .cost .cur{width:13px!important;height:13px!important;vertical-align:middle!important;margin:0 1px 0 3px!important}'+
+/* les valeurs de droite (ligne principale, ligne pleine largeur, prix d'« Améliorer ») passaient sous l'embout doré du cadre */
+'html body #gm .gsheet.c378 .gln li.mn,html body #gm .gsheet.c378 .gln li:last-child:nth-child(even){padding-right:9.5%!important}'+
+'html body #gm .gsheet.c378 .btn.gbt[data-act="gup"]{padding-right:9%!important}'+
+'@media (max-width:380px){html body #gm .gsheet.c378 .btn.gbt[data-act="gup"]{padding-left:25%!important;padding-right:8%!important;font-size:11px!important;letter-spacing:-.1px}}'+
+'html body #gm .gsheet.c378 .btn.gbt.ham17{display:block!important;white-space:normal!important;line-height:1.15!important;padding:4px 10px!important;height:auto!important;min-height:36px!important;text-align:center!important}'+
+'html body #gm .gsheet.c378 .btn.gbt.ham17 small{display:block!important;margin-top:1px!important;font-size:9.5px!important;line-height:1.1!important}'+
+'html body #gm .gsheet.c378 .btn.gbt.ham17 .cur{width:17px!important;height:17px!important;vertical-align:-4px!important;margin-right:3px!important}'+
+'#modal .qr .qbt.qgo418{background:linear-gradient(#5aa8ff,#2f6fd6)!important;border-color:#cfe6ff!important;color:#fff!important;opacity:1!important;cursor:pointer;text-shadow:0 1px 2px rgba(0,20,60,.6)}';
+var st=document.createElement('style');st.id='st418';st.textContent=css;document.head.appendChild(st);
+
+/* ---------- (2) Sac : une seule page, un seul décor ---------- */
+try{if(window.__sc241&&window.__sc241.cf)window.__sc241.cf.v_bag={off:1}}catch(e){}
+var lastV='';
+function vtick(){try{var m=document.getElementById('main');var v=m&&m.getAttribute('data-v')||'';if(v===lastV)return;lastV=v;document.documentElement.classList.toggle('vb418',v==='bag'&&!!C.on)}catch(e){}}
+setInterval(function(){vtick();obs();clamp()},150);vtick();
+/* la liste du Sac garde sa place quand le jeu redessine la page (objet utilisé, coffre ouvert, pièce recyclée…) ; un autre onglet repart en haut.
+   Le changement de vue est suivi tout de suite (avant l'affichage), pas seulement toutes les 150 ms, pour qu'il n'y ait aucune image intermédiaire. */
+C.bs={t:'',y:0};
+function bagTab(){try{var b=document.querySelector('main .btabs .on[data-id]');return b?b.getAttribute('data-id'):''}catch(e){return ''}}
+function keep(){try{if(lastV!=='bag'){C.bs.t='';C.bs.y=0;return}var p=document.querySelector('main>.bagpn');if(!p||p.__k418)return;p.__k418=1;var t=bagTab();
+  if(t&&t===C.bs.t&&C.bs.y>0)p.scrollTop=C.bs.y;else{C.bs.t=t;C.bs.y=0}}catch(e){}}
+document.addEventListener('scroll',function(ev){try{var p=ev.target;if(p&&p.classList&&p.classList.contains('bagpn')&&lastV==='bag'&&p.__k418){C.bs.t=bagTab();C.bs.y=p.scrollTop}}catch(e){}},true);
+function obs(){try{var m=document.getElementById('main');if(!m)return false;if(m.__o418)return true;m.__o418=1;
+  new MutationObserver(function(){vtick();keep();clamp()}).observe(m,{childList:true,subtree:true,attributes:true,attributeFilter:['data-v']});vtick();keep();return true}catch(e){return false}}
+/* fiche d'un objet (e408) sur petit écran : elle ne monte jamais sur les onglets ; si elle est plus haute que la place, elle défile à l'intérieur */
+function clamp(){try{if(lastV!=='bag')return;var d=document.querySelector('main .bdet.bd408'),tb=document.querySelector('main .btabs');if(!d||!tb)return;
+  var bot=parseFloat(d.style.bottom)||0,top=tb.getBoundingClientRect().bottom+6,h=Math.round(Math.min(innerHeight*0.46,innerHeight-bot-top));if(h<120)h=120;
+  if(d.__mh418!==h){d.__mh418=h;d.style.setProperty('max-height',h+'px','important')}}catch(e){}}
+C.clamp=clamp;
+obs();
+
+/* ---------- (3) préchargement ---------- */
+C.pre=['fd242s','bn_bag','bt_atlas1','bt_atlas2','ui_top','fd242f','bd_up','bd_brk','bd_fu','bd_top','rc_ico','rc_titre','rc_fond','ic_eclair','ic_jeton','ic_braise','ic_perle'];
+var K=[];C.K=K;
+function pre(){try{var b=document.getElementById('battle');if(b&&!b.hidden){setTimeout(pre,3000);return}
+  C.pre.forEach(function(n,i){setTimeout(function(){var im=new Image();im.decoding='async';im.src=A+n+'.webp';K.push(im);try{if(im.decode)im.decode().catch(function(){})}catch(_){}},i*80)})}catch(e){}}
+setTimeout(pre,4000);
+
+/* ---------- (4) Fusion dans la fiche d'un héros ---------- */
+function curHero(){try{var m=document.getElementById('modal');if(!m||m.hidden)return null;var e=m.querySelector('.fstage .tn381[data-id]')||m.querySelector('.fstage .rn270b[data-id]');
+  var id=e?e.getAttribute('data-id'):null;if(!id&&typeof S!=='undefined')id=S._gh;return id&&S.heroes&&S.heroes[id]?id:null}catch(e2){return null}}
+function panel(id){var f=fuHero,h='';try{fuHero=id;h=vFusion()}catch(e){h=''}finally{fuHero=f}
+  var i=h.indexOf('<div class="fzh">');if(i<0)return '';var rows='',seg=h.slice(i);
+  var L=seg.split('<div class="fzl');L.shift();L.forEach(function(x,k){var end=x.indexOf('</button></div>');var e2=x.indexOf('</em></div>');var cut=end>-1?end+15:(e2>-1?e2+11:-1);if(cut>0&&k<5)rows+='<div class="fzl'+x.slice(0,cut)});
+  var o=S.heroes[id];
+  return '<div class="fu418" data-fu418="'+id+'"><div class="fu418h"><img alt="" src="'+A+'bd_fu.webp"><span><b>Fusion</b><small>2 exemplaires de même étoile = l’étoile suivante · copies : '+((o&&o.copies)||0)+'</small></span></div>'+rows+
+    '<button type="button" class="fu418o" data-act="fusionopen" data-id="'+id+'">Ouvrir la Fusion ›</button></div>'}
+function costs(root){try{var F=window.__fu226;if(!F||!F.cost)return;root.querySelectorAll('.fzl button[data-act="fuse"]').forEach(function(b){if(b.querySelector('.fu226c'))return;var c=F.cost(+b.getAttribute('data-n'),b.getAttribute('data-id'));b.insertAdjacentHTML('beforeend','<small class="fu226c">'+(c.g?'✦ '+c.g.toLocaleString('fr-FR')+' · ':'')+c.o.toLocaleString('fr-FR')+' or</small>')})}catch(e){}}
+function deco(){try{if(!C.on)return;var m=document.getElementById('modal');if(!m||m.hidden)return;var pane=m.querySelector('.fpanel .fpane.on, .fpanel .fpane');if(!pane||!m.querySelector('.fstage'))return;
+  var first=m.querySelector('.fpanel .fpane');if(!first||!first.querySelector('.fhev,.fhlv'))return;
+  var id=curHero();if(!id)return;var ex=first.querySelector('.fu418');if(ex&&ex.getAttribute('data-fu418')===id&&!ex.__stale)return;
+  var h=panel(id);if(!h)return;if(ex)ex.outerHTML=h;else{var anchor=first.querySelector('.pn352')||first.querySelector('.fhev');if(anchor)anchor.insertAdjacentHTML('afterend',h);else first.insertAdjacentHTML('beforeend',h)}
+  costs(first)}catch(e){}}
+C.deco=deco;
+setInterval(deco,400);
+/* après une fusion faite depuis la fiche : la fiche se redessine (étoiles, copies), on garde la place */
+/* sur window (capture) : le gestionnaire de fusion de e19, sur document, arrête la propagation */
+window.addEventListener('click',function(ev){try{var b=ev.target&&ev.target.closest&&ev.target.closest('#modal .fu418 [data-act="fuse"]');if(!b)return;var id=b.getAttribute('data-id');
+  var m0=document.getElementById('modal'),sc0=m0&&m0.querySelector('.fpanel'),y=sc0?sc0.scrollTop:0;
+  setTimeout(function(){try{if(typeof showHero==='function')showHero(id);setTimeout(function(){var ex=document.querySelector('#modal .fu418');if(ex)ex.remove();deco();var s2=document.querySelector('#modal .fpanel');if(s2)s2.scrollTop=y},60)}catch(e){}},120)}catch(e){}},true);
+
+/* ---------- (5) Quêtes : « Y aller » ---------- */
+function rt(t){try{var R=window.__c408;var i=R.route(t);if(i>-1){R.go(i);return true}}catch(e){}return false}
+function close(){try{closeModal()}catch(e){}try{var p=document.getElementById('ip38');if(p)p.classList.remove('on')}catch(e){}}
+function view(v,after){close();setTimeout(function(){try{setView(v)}catch(e){}if(after)setTimeout(after,250)},60)}
+function bagTabGo(t){view('bag',function(){try{var b=document.querySelector('main [data-act=bagtab][data-id="'+t+'"]');if(b)b.click()}catch(e){}})}
+var Q={
+  win:'histoire',win3:'histoire',adv:'histoire',boss:'histoire',first:'histoire',ult:'histoire',elw:'histoire',
+  trial:'epreuve du jour',pull:'invocation',fuse:'fusion',kol:'kolizeum',seek:'labyrinthe',idle:'temple',cal:'bonus de connexion',
+  lvl:function(){view('heroes')},brk:function(){view('heroes')},
+  gup:function(){bagTabGo('gear')},gequip:function(){bagTabGo('gear')},gdis:function(){bagTabGo('gear')},chest:function(){bagTabGo('chest')},
+  port:function(q){var a=q&&q.a;if(a==null||isNaN(+a))return rt('portails');close();setTimeout(function(){try{var b=document.createElement('button');b.setAttribute('data-act','room');b.setAttribute('data-id',String(+a));b.style.display='none';document.body.appendChild(b);b.click();b.remove()}catch(e){}},60)},
+  dq:function(){try{var b=document.querySelector('#modal [data-act=qtab][data-id="d"]');if(b)b.click()}catch(e){}},
+  wq:function(){try{var b=document.querySelector('#modal [data-act=qtab][data-id="w"]');if(b)b.click()}catch(e){}}
+};
+C.Q=Q;
+function dest(q){var d=q&&Q[q.e];return d||null}
+function qdeco(){try{if(!C.on)return;var m=document.getElementById('modal');if(!m||m.hidden)return;
+  m.querySelectorAll('.qr button.qgrey[data-act="qclaim"]:not([data-q418d])').forEach(function(b){b.setAttribute('data-q418d','1');var p=b.getAttribute('data-id'),n=+b.getAttribute('data-n');
+    var q=null;try{q=S.qs[p].q[n]}catch(e){}if(!q||q.c||!dest(q))return;
+    b.setAttribute('data-q418',p+':'+n);b.removeAttribute('disabled');b.classList.add('qgo418');b.textContent='Y aller ›'})}catch(e){}}
+setInterval(qdeco,300);
+window.addEventListener('click',function(ev){try{var b=ev.target&&ev.target.closest&&ev.target.closest('[data-q418]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
+  var k=b.getAttribute('data-q418').split(':'),q=null;try{q=S.qs[k[0]].q[+k[1]]}catch(e){}if(!q)return;var d=dest(q);
+  if(typeof d==='function')d(q);else if(typeof d==='string')rt(d)}catch(e){}},true);
+}catch(e){try{console.error('e418',e)}catch(_){}}})();
 
 
 
