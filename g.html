@@ -8575,7 +8575,7 @@ function psHtml(){
      '<button class="pc prem'+(pg?' got':(un&&p.pr)?' rdy':' lk')+'" data-act="psclaim" data-id="p" data-n="'+i+'"'+((un&&p.pr&&!pg)?'':' disabled')+'><span class="pcr">'+rwX(pr)+'</span>'+(pg?'<i class="pck">✓</i>':(!p.pr?'<i class="pcl">'+LOCK+'</i>':''))+'</button></div>'}
   h+='</div><button class="close" data-act="closeModal">Fermer</button>';
   return h}
-function psOpen(){modalSk(psHtml());var e=document.getElementById('ps'+Math.max(1,Math.min(PSL,psLv()||1)));var sh=document.querySelector('#modal .sheet');if(e&&sh&&psLv()>3){setTimeout(function(){try{sh.scrollTop=Math.max(0,e.offsetTop-210)}catch(x){}},40)}}
+function psOpen(){modalSk(psHtml());var e=document.getElementById('ps'+Math.max(1,Math.min(PSL,psLv()||1)));var sh=document.querySelector('#modal .sheet');if(e&&sh&&psLv()>3&&!(window.__c420&&window.__c420.top)){setTimeout(function(){try{sh.scrollTop=Math.max(0,e.offsetTop-210)}catch(x){}},40)}}
 var _qClaim0=qClaim;qClaim=function(p,i){var r=_qClaim0(p,i);if(r)psAdd({d:12,w:30,m:60}[p]||10);return r};
 var _qChest0=qChest;qChest=function(p,i){var r=_qChest0(p,i);if(r)psAdd({d:15,w:40,m:80}[p]||15);return r};
 /* ---------- Boss mondial ---------- */
@@ -36105,6 +36105,59 @@ C.K=[];
 setTimeout(function pre(){try{var bt=document.getElementById('battle');if(bt&&!bt.hidden){setTimeout(pre,3000);return}
   ['cb2_vit','cb2_cine','cb2_man','cb2_auto','cb2_fuir','bt_skip'].forEach(function(n){var i=new Image();i.decoding='async';i.src=A+n+'.webp';C.K.push(i)})}catch(e){}},3500);
 }catch(e){console.error('e419',e)}})();
+/* e420 — Jordan (12 déc, 14 h 21 et 14 h 23) :
+   (1) Pass de l'Olympe : « réduis-moi le bandeau en haut de 10 %, il est trop grand, trop haut, avec le fond aussi » → la planche du titre
+       (le titre et son décor peint : fronton, ailes, nuages) passe à 90 % de sa taille, et l'en-tête est moins haut d'autant. Seul le Pass de l'Olympe change.
+   (2) « quand on ouvre le pass, on ouvre direct sur le level 10 […] que ça t'amène tout en haut du menu, comme partout » → le Pass s'ouvre
+       en haut (retouche mk420 de psOpen : plus de défilement jusqu'au niveau atteint).
+   (3) Avant-combat (Histoire et tous les autres) : « le truc d'étoiles, mets-les tous sur la même ligne » → les 3 objectifs à étoiles sur une
+       seule rangée de 3 colonnes (étoile + texte, sur 2 lignes au plus) au lieu de 3 lignes : ≈ 40 px de gagnés.
+   (4) « l'écran où on voit les persos, un peu plus grand, ils sont beaucoup trop petits » → la place gagnée va au terrain, et la taille des
+       personnages (une seule taille pour tous, e281) est recalculée : (hauteur d'écran − 500 px) / 3,04 au lieu de − 523 px, plafond 108 px
+       au lieu de 92. Exemples : 393 × 852 : 92 → 108 px ; 393 × 772 : 82 → 89 px ; 396 × 723 : 66 → 73 px ; 360 × 640 : 40 → 46 px.
+   La taille finale est calculée sur la hauteur réelle du terrain (C.fit) : (hauteur − 116 px) / 3,04, entre 40 et 108 px.
+   Réglages : window.__c420 = {on, top, cap, pad}. Préfixe 420. */
+;(function(){try{
+var C=window.__c420={on:1,top:1};
+var P='html body #modal .sheet[data-th=pass]>.bt191i'+Array(9).join('.bt191i');
+var css=''+
+/* (1) Pass de l'Olympe */
+/* titre à 90 % : on réduit sa largeur (sa hauteur suit, image au format 900/224). Ni « scale » ni le réglage du fond : e406 (qui rend
+   au menu la place laissée par scale) et e241 (blocs collants) se recalculent seuls sur un changement de taille, alors qu'un changement
+   de scale les faisait se contredire (titre caché sous la jauge en défilant). */
+P+'{width:90%!important;margin-left:auto!important;margin-right:auto!important}'+
+/* (3) objectifs à étoiles sur une rangée */
+'html body #prep .pl381.pl381{flex-direction:row!important;align-items:stretch!important;gap:6px!important;margin:4px 10px 3px!important;padding:5px 8px!important;font-size:11.5px!important;line-height:1.13!important}'+
+'html body #prep .pl381.pl381>span{flex:1 1 0!important;min-width:0!important;gap:4px!important;align-items:center!important}'+
+'html body #prep .pl381.pl381>span+span{border-left:1px solid rgba(255,214,120,.28);padding-left:6px}'+
+'html body #prep .pl381.pl381 i{font-size:15px!important;flex:none!important}'+
+/* (4) personnages plus grands */
+':root{--f281:clamp(44px,calc((100vh - 500px)/3.04),108px)!important}';
+var st=document.createElement('style');st.id='e420';st.textContent=css;
+function on(){try{if(C.on&&!st.parentNode)document.head.appendChild(st);else if(!C.on&&st.parentNode)st.remove()}catch(e){}}
+on();C.set=function(v){C.on=v?1:0;C.top=v?1:0;on()};
+/* (4) la taille vient de la hauteur réelle du terrain (la formule ci-dessus ne sert qu'à la première image) : sur les grands écrans le
+   plateau des héros est plus haut et le terrain plus petit (430 × 932 : 410 px), la formule seule faisait dépasser les personnages */
+/* (1) e406 resserre les en-têtes par des marges posées dans les premiers dixièmes de seconde, alors que e241 (blocs collants) a déjà
+   mesuré l'en-tête : en défilant, la jauge mordait sur le sous-titre. Quand ces marges changent, on refait les deux dans l'ordre :
+   e241 rend la page telle quelle (clear, qui efface aussi les marges de e406), e406 repose ses marges tout de suite (caches remis à zéro),
+   puis e241 remesure. Le résultat est le même à chaque fois, donc pas de boucle. Seul le Pass de l'Olympe est concerné. */
+function hsig(s){var o='';for(var i=0;i<s.children.length&&i<6;i++){var e=s.children[i];o+=(e.style.marginTop||'')+'/'+(e.style.marginBottom||'')+';'}return o}
+function fix(s){var Z=window.__sc241,E=window.__c406;if(!Z||!Z.clear||!Z.run)return;var y=s.scrollTop;Z.clear(s);
+  for(var i=0;i<s.children.length;i++){var k=s.children[i];k.__h404=null;k.__hzC=null}
+  try{if(E&&E.collapse){E.collapse();E.compact()}}catch(e){}
+  Z.run();if(s.scrollTop!==y)s.scrollTop=y}
+C.fix=fix;
+setInterval(function(){try{var s=document.querySelector('#modal:not([hidden]) .sheet[data-th=pass]');if(!s)return;var g=hsig(s);
+  if(g===s.__g420){s.__p420=null;return}if(s.__p420!==g){s.__p420=g;return}fix(s);s.__g420=hsig(s);s.__p420=null}catch(e){}},200);
+C.cap=108;C.pad=116;
+function fit(){try{if(!C.on)return;var p=document.getElementById('prep');if(!p||p.hidden||p.classList.contains('tm44'))return;var f=p.querySelector('.pfield');if(!f)return;
+  var h=f.clientHeight;if(h<60)return;var v=Math.max(40,Math.min(C.cap,Math.floor((h-C.pad)/3.04)));if(p.__f420===v)return;p.__f420=v;
+  p.style.setProperty('--f281',v+'px');p.style.setProperty('--r281',(Math.round(v*.68)+20)+'px');p.style.setProperty('--o281',(Math.round(v*.32)+4)+'px')}catch(e){}}
+C.fit=fit;
+try{var _rp420=renderPrep;renderPrep=function(){var r=_rp420.apply(this,arguments);fit();return r}}catch(e){}
+setInterval(fit,400);window.addEventListener('resize',function(){setTimeout(fit,60)});
+}catch(e){console.error('e420',e)}})();
 
 
 
