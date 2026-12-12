@@ -35459,7 +35459,7 @@ var R=[
 ];
 function route(ph){var k=norm(ph);if(!k||k.length>70)return -1;for(var i=0;i<R.length;i++)if(R[i][0].test(k))return i;return -1}
 C.route=route;C.R=R;
-function chips(txt){var parts=String(txt||'').replace(/\.\s*$/,'').split(/\s*[,;·:]\s*|\.\s+|\s+et\s+(?=(?:les?|la|l'|l’|des|un|une|du)\s)/i),out=[],seen={};
+function chips(txt){var parts=String(txt||'').replace(/\.\s*$/,'').split(/\s*[,;·:]\s*|\.\s+|\s+et\s+(?=(?:les?|la|l'|l’|des|un|une|du)\s)(?!du (?:mois|jour|soir)\b)/i),out=[],seen={};
   parts.forEach(function(p){p=p.trim();if(!p)return;var i=route(p);if(i>-1&&!seen[i]){seen[i]=1;out.push('<button type="button" class="src408" data-x408="'+i+'">'+esc(p.length>26?R[i][1]:p.charAt(0).toUpperCase()+p.slice(1))+' <i>›</i></button>')}else out.push('<span class="src408t">'+esc(p)+'</span>')});
   return out.join('')}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -35512,6 +35512,80 @@ window.addEventListener('click',function(ev){try{if(!C.on)return;var t=ev.target
   if(a==='x'){OPEN=0;deco();return}
   go(+a)}catch(e){}},true);
 }catch(e){try{console.error('e408',e)}catch(_){}}})();
+/* e409 (12 déc, nuit — Jordan 23 h 13 : « tu vas passer la nuit à cliquer sur tous les boutons de tous les menus […] je ne veux absolument aucun bug ») :
+   corrections trouvées par le robot qui clique sur tous les boutons (crawl/crawl.py) :
+   (1) Sac : la fiche d'un objet ne s'affiche plus d'elle-même en bas de la grille (coupée par la barre du bas) ; elle n'apparaît
+       que quand on touche un objet (fiche fixe de e408).
+   (2) Petit coffre du jour (#ck360) : dans les fenêtres qui ne couvrent pas le haut de l'écran (Classement…), il se plaçait
+       sur l'avatar du bandeau du haut ; il se met maintenant dans le coin de la fenêtre.
+   Préfixe : x409. Réglages : window.__c409. */
+(function(){try{
+var C=window.__c409={on:1};
+var st=document.createElement('style');st.id='e409';st.textContent=
+ 'html body main.x409h .bdet:not(.bd408){display:none!important}';
+document.head.appendChild(st);
+/* (1) */
+function bag(){try{var m=document.getElementById('main');if(!m)return;var on=C.on&&S.view==='bag';var d=on&&m.querySelector('.bdet');
+  m.classList.toggle('x409h',!!(on&&d&&!d.classList.contains('bd408')))}catch(e){}}
+setInterval(bag,200);
+try{var _rn9=render;render=function(){var r=_rn9.apply(this,arguments);try{bag()}catch(e){}return r}}catch(e){}
+/* (2) */
+function ck(){try{var b=document.getElementById('ck360');if(!b)return;var m=document.getElementById('modal'),sh=m&&!m.hidden&&m.querySelector('.sheet');
+  if(!C.on||!sh||b.parentElement!==m){if(b.__x409){b.style.removeProperty('top');b.style.removeProperty('left');b.__x409=0}return}
+  var r=sh.getBoundingClientRect(),mr=m.getBoundingClientRect();
+  if(r.top<40){if(b.__x409){b.style.removeProperty('top');b.style.removeProperty('left');b.__x409=0}return}
+  var cp=getComputedStyle(sh).clipPath||'',dy=/polygon/.test(cp)?62:10;
+  b.style.setProperty('top',Math.round(r.top-mr.top+dy+(m.scrollTop||0))+'px','important');b.style.setProperty('left',Math.round(r.left-mr.left+12)+'px','important');b.__x409=1}catch(e){}}
+setInterval(ck,300);
+try{new MutationObserver(function(){ck()}).observe(document.body,{childList:true,subtree:false})}catch(e){}
+/* (3) Chemin du héros : « Aller » emmène directement dans le mode (Labyrinthe, Épreuve du jour, Kolizeum, Périple, Donjons…),
+       avec la table de destinations d'e408, au lieu de s'arrêter sur la carte de l'Odyssée. */
+function chGo(){try{if(!C.on||!window.__c408||!window.__c408.route)return;var L=document.querySelectorAll('#modal .ch277 [data-ch277="go"]');
+  for(var i=0;i<L.length;i++){var b=L[i],row=b.closest('.ch277r');if(!row)continue;var tg=row.querySelector('.ch277t i'),tt=row.querySelector('.ch277t b');
+    var r=window.__c408.route(tg?tg.textContent:'');if(r<0)r=window.__c408.route(tt?tt.textContent:'');if(r<0)continue;
+    b.setAttribute('data-ch277','go409');b.setAttribute('data-x409r',r)}}catch(e){}}
+setInterval(chGo,300);
+window.addEventListener('click',function(ev){try{var b=ev.target&&ev.target.closest&&ev.target.closest('[data-ch277="go409"]');if(!b)return;
+  ev.stopImmediatePropagation();ev.preventDefault();window.__c408.go(+b.getAttribute('data-x409r'))}catch(e){}},true);
+/* (4) Boutons grisés (pas assez de ressources, stock épuisé) : les toucher ne faisait rien ; une bulle dit maintenant pourquoi
+       (Fusion, Comptoir du Kolizeum, Autel de l'Abîme, Boutique des Jeux). */
+function num(t){var m=String(t||'').replace(/[\s  ]/g,'').match(/\d+(?:[.,]\d+)?/);return m?+m[0].replace(',','.'):0}
+function why(b){try{var a=b.getAttribute('data-act'),row=b.parentElement;
+  if(a==='conv'){var sp=document.querySelector('#modal .fzh span,main .fzh span'),t=sp?sp.textContent:'',p=t.split('/');var h=num(p[0]),n=num(p[1]);return 'Créer une copie : il te faut '+n+' fragments (tu en as '+h+').'}
+  if(a==='fuse'){var sm=b.querySelector('small'),m=(sm?sm.textContent:'').match(/★\s*(\d)/);return 'Fusion : il te faut 2 exemplaires '+(m?'★'+m[1]:'')+' de ce héros. Tu en obtiens en invoquant, avec les fragments et dans les coffres.'}
+  var k=b.getAttribute('data-sh212buy');
+  if(k){var tx=(b.textContent||'').trim(),sm2=row&&row.querySelector('small'),nm=row&&row.querySelector('b');
+    if(/Épuisé/.test(tx))return (nm?nm.textContent+' : ':'')+'épuisé pour cette semaine, le stock revient chaque semaine.';
+    if(nm&&/nectar/i.test(nm.textContent))return 'Le Campement n’a pas besoin de nectar pour l’instant.';
+    var c=num(sm2?sm2.textContent.split('·')[0]:''),top=document.querySelector('#modal .sh212top b'),have=num(top?top.textContent:'');
+    return 'Il te faut '+c+' '+(k==='la212'?'lauriers':'obsidienne')+' (tu en as '+have+').'}
+  if(b.getAttribute('data-md211')==='buy'){var tx2=(b.textContent||'').trim(),sm3=row&&row.querySelector('small');
+    if(/Épuisé/.test(tx2))return 'Épuisé pour cette semaine, le stock revient chaque semaine.';
+    return 'Il te faut '+(sm3?sm3.textContent.split('·')[0].trim():'plus de médailles')+'.'}
+  var ti=b.getAttribute('title');if(ti)return ti}catch(e){}return ''}
+var LAST=0;
+function offTap(ev){try{if(!C.on)return;if(Date.now()-LAST<500)return;var x=ev.clientX,y=ev.clientY;if(x==null)return;
+  var t=ev.target,tb=t&&t.closest&&t.closest('button');if(tb&&!tb.disabled)return;
+  var L=document.querySelectorAll('#modal button[disabled],main button[disabled],#gm button[disabled]');
+  for(var i=0;i<L.length;i++){var b=L[i],r=b.getBoundingClientRect();if(r.width<4||x<r.left||x>r.right||y<r.top||y>r.bottom)continue;var w=why(b);if(w){LAST=Date.now();try{toast(w)}catch(e){}}return}}catch(e){}}
+window.addEventListener('pointerup',offTap,true);window.addEventListener('click',offTap,true);
+/* (5) Boutiques des portails : le compteur (en haut à droite) passait sous le bouton « i ». */
+st.textContent+='html body #modal .sh168h{padding-right:38px!important}';
+/* (6) Écran de fin de combat (Kolizeum, Boss mondial) : les points et les objets bonus passaient au-dessus du bandeau
+       « Victoire / Défaite » ; le bandeau revient en premier. */
+st.textContent+='html body #battle .result.v170>.vh170,html body #battle .result.v170>.wbres,html body #battle .result.v170>.bn89{order:1!important}';
+/* (8) Défi des 7 jours, « Récompenses de progression » : les paliers déjà reçus devenaient transparents et le décor (colonnes,
+       couronne) passait à travers ; la ligne reste pleine et seul son contenu est grisé. */
+st.textContent+='html body #modal#modal#modal .sheet[data-th][data-th] .svms .svm.got.got{opacity:1!important;filter:none!important}html body #modal#modal#modal .sheet[data-th][data-th] .svms .svm.got.got>*{opacity:.55!important;filter:saturate(.6)!important}';
+/* (9) Souvenirs de l'histoire : l'en-tête disait « 0 / 19 scènes vues » alors que 5 chapitres étaient lus (les chapitres
+       n'étaient pas comptés) ; il donne maintenant les deux. */
+function hub(){try{var e=document.querySelector('#jr16 .jh small');if(!e||e.__x409)return;var m=(e.textContent||'').match(/^(\d+) \/ (\d+) scènes vues/);if(!m)return;
+  var n=0;for(var c=1;c<=20;c++)if(S.ci203&&S.ci203[c])n++;e.textContent=n+' / 20 chapitres lus · '+m[1]+' / '+m[2]+' scènes vues';e.__x409=1}catch(x){}}
+setInterval(hub,300);
+/* (7) « 1 lauriers » → « 1 laurier » (Kolizeum). */
+function plur(){try{var L=document.querySelectorAll('.sh212top b,.sh212bar b');for(var i=0;i<L.length;i++){var b=L[i],n=b.nextSibling;if(n&&n.nodeType===3){var t=n.nodeValue;if((b.textContent||'').trim()==='1'&&/^\s*lauriers/.test(t))n.nodeValue=t.replace('lauriers','laurier');else if((b.textContent||'').trim()!=='1'&&/^\s*laurier\b/.test(t))n.nodeValue=t.replace('laurier','lauriers')}}}catch(e){}}
+setInterval(plur,400);
+}catch(e){try{console.error('e409',e)}catch(_){}}})();
 
 
 
