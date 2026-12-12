@@ -35891,6 +35891,18 @@ var A=window.__c411;
 if(A&&A.pk){A.pk.forEach(function(p){if(p.id==='h')p.rw={ecl:1,gems:200,sd:3,tk:3};if(p.id==='z')p.rw={ecl:2,tss:1,gems:300,sd:6,tk:5}})}
 if(typeof brkStones==='function'){var _bs=brkStones;brkStones=function(o){try{if(C.on){var k=Math.max(0,(o&&o.brk)|0),T=C.brk;return k<T.length?T[k]:T[T.length-1]+2*(k-T.length+1)}}catch(e){}return _bs.apply(this,arguments)}}
 }catch(e){try{console.error('e416',e)}catch(_){}}})();
+/* e417 — Jordan (12 déc, 11 h 43) : « on va donner 20 % d'éclairs gratuits en moins ».
+   Éclairs gratuits qui reviennent chaque semaine / chaque mois (mesure du 12 déc, joueur régulier : environ 145 par mois, dont 71 des coffres de quêtes) :
+   - coffres des quêtes de la semaine : 1, 2, 3, 4 → 1, 1, 2, 3 (10 → 7 par semaine) ;
+   - coffres des quêtes du mois : 2, 4, 6, 7, 9 → 1, 2, 4, 5, 8 (28 → 20 par mois).
+   Soit environ −30 éclairs par mois sur 145 (−21 %). Inchangés : le cadeau de la première semaine (7 éclairs par jour, jours 2 à 7),
+   le Périple (Retour à Ithaque : 1 éclair par voyage de 12 h), les paliers du Kolizeum, les objectifs et le Chemin du héros (une seule fois).
+   Les coffres affichent leur contenu à partir de QCT : l'affichage suit. Réglages : window.__c417 = {on, w:[…], m:[…]}. */
+;(function(){try{
+var C=window.__c417={on:1,w:[1,1,2,3],m:[1,2,4,5,8]};
+function apply(){try{if(!C.on||typeof QCT==='undefined')return;C.w.forEach(function(n,i){if(QCT.w[i])QCT.w[i].ecl=n});C.m.forEach(function(n,i){if(QCT.m[i])QCT.m[i].ecl=n})}catch(e){}}
+apply();setTimeout(apply,0);setTimeout(apply,3000);
+}catch(e){try{console.error('e417',e)}catch(_){}}})();
 
 
 
