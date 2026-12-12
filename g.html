@@ -9018,7 +9018,7 @@ function evHtml(msg){
   for(i=1;i<=EVL;i++){var cl=i<=e.best,lk=i>e.best+1,bo=i%5===0;h+='<button class="evl'+(cl?' ok':'')+(lk?' lk':'')+(bo?' bo':'')+(i===L?' sel':'')+'" data-act="evsel" data-id="'+i+'"'+(lk?' disabled':'')+'><b>'+i+'</b><i>'+(cl?'✓':bo?'★':'')+'</i></button>'}
   h+='</div>';
   var cl2=L<=e.best;
-  h+='<div class="evinfo"><b>Étape '+L+(L%5===0?' · Boss':'')+'</b><small>'+evFoes(L).length+' ennemis · puissance estimée '+fmt(Math.round(teamPower()*evF(L)))+'</small><div class="rew"><span>'+EVPI+evPearls(L)+'</span>'+(cl2?'':'<span class="evfc">1re victoire :</span>'+rwX(evFirst(L)))+'</div></div>';
+  h+='<div class="evinfo"><b>Étape '+L+(L%5===0?' · Boss':'')+'</b><small>'+evFoes(L).length+' ennemis · puissance estimée '+fmt(Math.round(teamPower()*evF(L)))+'</small><div class="rew"><span>'+EVPI+evPearls(L)+'</span>'+(cl2?'':'<span class="evfc">1re victoire :</span>'+rwX(evFirst(L)))+'</div>'+(L===EVL&&e.best>=EVL&&window.__ev414p?'<button type="button" class="ev414sw" data-act="evsweep" data-id="'+L+'"'+(tr?'':' disabled')+'><b>Balayer</b><small>'+EVPI+window.__ev414p()+' · 1 ordre</small></button>':'')+'</div>';
   h+='<button class="btn gold evgo" data-act="evfight" data-id="'+L+'"'+(tr&&L<=e.best+1?'':' disabled')+'>Combattre l’étape '+L+'<small>'+tr+' tentative'+(tr>1?'s':'')+'</small></button>';
   h+='<div class="qhead"><span>Boutique de l’événement</span></div><div class="evsh">';
   EVSH.forEach(function(it,k){var n=e.buy[k]||0,out=n>=it.lim,can=!out&&e.pr>=it.c,rw=it.rw.gold?{gold:bdG(1.5)}:it.rw;
@@ -17101,9 +17101,9 @@ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(fu
 var DPSR={'Mêlée':1,'Distance':1,'Assassin':1};
 var EDV=window.__ed59={tank:.6,supHi:.02,supLo:.01,em:.35};
 var ED={
- tank:{id:'tank',ic:'🛡️',n:'Fureur sans rempart',need:'au moins 1 Tank',d:'Tant qu’aucun Tank n’est en vie dans ton équipe, les ennemis infligent +60 % de dégâts.'},
- sup:{id:'sup',ic:'☠️',n:'Miasme du Styx',need:'au moins 1 Soutien',d:'Un miasme ronge tes héros : −2 % de PV max à chacun de leurs tours (−1 % seulement tant qu’un Soutien est en vie).'},
- dps:{id:'dps',ic:'⚔️',n:'Frénésie guerrière',need:'3 héros de Dégâts',d:'Les ennemis frappent +35 % plus fort pour chaque héros de Dégâts (Mêlée, Distance, Assassin) manquant sous les 3 encore en vie.'}};
+ tank:{id:'tank',ic:'<img class="ed414" alt="" src="a/cd_tank.webp">',n:'Fureur sans rempart',need:'au moins 1 Tank',d:'Tant qu’aucun Tank n’est en vie dans ton équipe, les ennemis infligent +60 % de dégâts.'},
+ sup:{id:'sup',ic:'<img class="ed414" alt="" src="a/cd_sup.webp">',n:'Miasme du Styx',need:'au moins 1 Soutien',d:'Un miasme ronge tes héros : −2 % de PV max à chacun de leurs tours (−1 % seulement tant qu’un Soutien est en vie).'},
+ dps:{id:'dps',ic:'<img class="ed414" alt="" src="a/cd_dps.webp">',n:'Frénésie guerrière',need:'3 héros de Dégâts',d:'Les ennemis frappent +35 % plus fort pour chaque héros de Dégâts (Mêlée, Distance, Assassin) manquant sous les 3 encore en vie.'}};
 function isHist(opt){return S.pp===4&&!(opt&&(opt.trial||opt.tower||opt.ev||opt.kol||opt.wb||opt.lab||opt.team))}
 function edictOf(n,opt){try{if(window.__c1000)n=window.__c1000(n,opt)}catch(e){}
   if(window.__edtest!==undefined&&window.__edtest!==null)return ED[window.__edtest]||null;
@@ -35674,7 +35674,7 @@ function card(p){var i=info(p.id),AGT=!!window.__AGT,h='<div class="av411c k-'+p
     (i.left+C.days<=C.cap?'<button type="button" class="av411btn p" data-av411="buy:'+p.id+'">+'+C.days+' j · '+p.p+' €</button>':'')}
   return h+'</div></div>'}
 function html(){return '<div class="av411s"><button type="button" class="av411x" data-av411="x" aria-label="Fermer">✕</button>'+
-  '<div class="av411h"><b>Avantage</b><small>Des récompenses tous les jours, à venir récupérer chaque jour.</small></div>'+C.pk.map(card).join('')+
+  '<div class="av411h"><img class="av414t" alt="Avantage" src="a/av_titre.webp"><small>Des récompenses tous les jours, à venir récupérer chaque jour.</small></div>'+C.pk.map(card).join('')+
   '<p class="av411n">Un jour non récupéré est perdu. Racheter un avantage le prolonge de '+C.days+' jours. '+(window.__AGT?'Version Test : l’achat est gratuit.':'Achat en argent réel : bientôt disponible.')+'</p></div>'}
 function el(){var d=document.getElementById('av411');if(!d){d=document.createElement('div');d.id='av411';d.hidden=true;document.body.appendChild(d)}return d}
 function paint(){var d=document.getElementById('av411');if(d&&!d.hidden){var s=d.querySelector('.av411s'),y=s?s.scrollTop:0;d.innerHTML=html();s=d.querySelector('.av411s');if(s)s.scrollTop=y}banners()}
@@ -35692,9 +35692,9 @@ window.addEventListener('click',function(ev){var b=ev.target&&ev.target.closest&
   if(k[0]==='x')close();else if(k[0]==='open')open();else if(k[0]==='buy')buy(k[1]);else if(k[0]==='claim')claim(k[1])},true);
 /* bandeaux d'entrée et pastille */
 function bHtml(){var r=can(),on=C.pk.some(function(p){return info(p.id).on});
-  return '<button type="button" class="av411b'+(r?' rdy':'')+'" data-av411="open"><img alt="" src="a/st_zeus.webp"><span><b>Avantage</b><small>'+
+  return '<button type="button" class="av411b'+(r?' rdy':'')+'" data-av411="open"><img class="av414i" alt="" src="a/av_ico.webp"><span><b>Avantage</b><small>'+
    (r?'Ta récompense du jour t’attend.':on?'Reçu aujourd’hui · reviens demain.':'Un éclair et des gemmes chaque jour, pendant 30 jours.')+'</small></span><em>'+(r?'Récupérer':'Voir')+'</em></button>'}
-function mHtml(){return '<button type="button" class="av411m'+(can()?' rdy':'')+'" data-av411="open"><img alt="" src="a/st_zeus.webp"><b>Avantage</b></button>'}
+function mHtml(){return '<button type="button" class="av411m'+(can()?' rdy':'')+'" data-av411="open"><img class="av414i" alt="" src="a/av_ico.webp"><b>Avantage</b></button>'}
 function banners(){try{if(!C.on)return;
   var m=document.getElementById('modal'),sh=m&&!m.hidden&&m.querySelector('.sheet');
   if(sh){var ex=sh.querySelector('.av411b'),anchor=null;
@@ -35797,6 +35797,69 @@ st.textContent='html body #modal .sheet.ev196>.bt191i{transform:scale(1.21)}';
 document.head.appendChild(st);
 window.__c413={on:1,k:1.21};
 }catch(e){try{console.error('e413',e)}catch(_){}}})();
+/* e414 — images de Jordan (12 déc, 9 h 48), les 5 derniers prompts :
+   (1) bouton doré du Pass (a/bt_pass.webp) sur « Ouvrir » (coffre du Pass) et les deux « Acheter » (Premium, Divin) ; le long bouton du Pass SS garde
+       son style (l'image, étirée sur 8 fois sa hauteur, déformerait les ailes) ;
+   (2) icônes des 3 Édits des dieux (Fureur sans rempart, Miasme du Styx, Frénésie guerrière) à la place des emoji (retouche mk414) ;
+   (3) pastilles des cartes de héros : amélioration, dépassement, fusion prête ; couronne de la 1re place du classement ;
+   (4) Avantage : titre peint dans la fenêtre, icône dans le Pass et sur la bannière du Trésor (retouche mk414).
+   Jordan, 9 h 53 : (5) Poséidon plus grand dans l'écran de l'événement (l'image seule grandit, vers le haut ; rien d'autre ne bouge) ;
+   (6) « une fois arrivé au 10, on peut balayer le 10 : moins de perles mais quand même » : bouton « Balayer » dans le panneau de l'étape 10
+       quand elle est réussie. Coût : 1 tentative du jour + 1 ordre de balayage (comme les autres balayages du jeu). Gain : 2/3 des perles,
+       des pièces et de l'EXP d'une victoire (20 perles au lieu de 30). Compte pour le Pass d'événement (perles, tentatives). */
+;(function(){try{
+var A='a/';
+var C414=window.__c414={on:1,hero:1.22,sw:2/3};
+var css=''+
+/* Édits */
+'img.ed414{display:inline-block;width:1.45em;height:1.45em;object-fit:contain;vertical-align:-.38em;margin:0 1px}'+
+'.ed59c img.ed414{width:19px;height:19px;vertical-align:-4px}'+
+/* pastilles des cartes */
+'html body .card .hup.hup{background:transparent url('+A+'bd_up.webp) center/contain no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;font-size:0!important}'+
+'html body .card .hup.hup.brk{background-image:url('+A+'bd_brk.webp)!important}'+
+'html body .card .hfu.hfu{display:block;width:calc(var(--rr,10)*1.7cqw);height:calc(var(--rr,10)*1.7cqw);min-width:12px;min-height:12px;background:url('+A+'bd_fu.webp) center/contain no-repeat;color:transparent!important;text-shadow:none!important;font-size:0!important}'+
+/* 1re place du classement */
+'.mp.p1 .mcr{font-size:0!important;color:transparent!important;text-shadow:none!important;width:38px;min-width:38px!important;height:38px!important;top:-22px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent url('+A+'bd_top.webp) center/contain no-repeat!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.45))}'+
+/* Avantage */
+'#av411 .av411h img.av414t{display:block;width:92%;max-width:330px;aspect-ratio:720/236;margin:0 auto 2px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5))}'+
+'.av411b img.av414i{width:50px!important;height:50px!important;object-position:50% 50%!important}'+
+'html body #modal .psmeter .av411m img.av414i{width:38px!important;height:38px!important;bottom:15px!important}'+
+/* pastilles un peu plus grandes (le dessin a un cadre de laurier) */
+'html body .card .hup.hup,html body .card.r-SS .hup.hup{width:calc(var(--rr)*2.1cqw)!important;height:calc(var(--rr)*2.1cqw)!important;min-width:15px;min-height:15px}'+
+'html body .card .hfu.hfu{width:calc(var(--rr,10)*2.1cqw);height:calc(var(--rr,10)*2.1cqw);min-width:15px;min-height:15px}'+
+/* podium : la couronne n'est plus mangée par le haut de la fenêtre */
+'html body .sheet .mpod{padding-top:34px!important}'+
+/* Poséidon plus grand */
+'html body #modal .sheet.ev196>.ev196h img{transform:scale('+C414.hero+');transform-origin:50% 100%}'+
+/* balayage de l'étape 10 */
+'html body #modal .sheet .evinfo.evinfo{padding-right:30px!important}'+
+'html body #modal .sheet .evinfo.evinfo .ev414sw{position:absolute;right:30px;top:50%;translate:0 -42%;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:76px;padding:5px 9px 4px;border-radius:12px;border:2px solid #fff0b8;background:linear-gradient(#ffd76a,#f0a628);color:#4a2400;box-shadow:0 2px 0 #9a5a08,0 0 10px rgba(255,210,90,.45);cursor:pointer;z-index:2}'+
+'html body #modal .sheet .evinfo.evinfo .ev414sw b{font:800 13px/1.05 var(--ui,system-ui);color:#4a2400!important;text-shadow:none!important}'+
+'html body #modal .sheet .evinfo.evinfo .ev414sw small{display:flex!important;align-items:center;gap:2px;font:800 10px/1 var(--ui,system-ui)!important;color:#6a3a00!important;margin:0!important;white-space:nowrap}'+
+'html body #modal .sheet .evinfo.evinfo .ev414sw small svg{width:13px!important;height:13px!important}'+
+'html body #modal .sheet .evinfo.evinfo .ev414sw[disabled]{filter:grayscale(.8) brightness(.8);cursor:default}'+
+/* bouton doré du Pass : texte blanc lisible sur l'or clair */
+(function(){var B='html body #modal#modal#modal .sheet[data-th=pass] button',K=[B+'[data-act=dcopen]',B+'[data-act=psbuy1]',B+'[data-act=psbuy2]'];
+ return K.join(',')+'{background:transparent url('+A+'bt_pass.webp) center/100% 100% no-repeat!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#3a1f04!important;text-shadow:0 1px 0 rgba(255,244,200,.85)!important;padding-left:18%!important;padding-right:18%!important;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}'+
+ K.map(function(k){return k+'::before,'+k+'::after'}).join(',')+'{display:none!important}'+
+ B+'[data-act=dcopen]{min-width:112px!important;min-height:38px!important}'+
+ B+'[data-act=psbuy1],'+B+'[data-act=psbuy2]{min-height:52px!important;padding-top:10px!important;padding-bottom:3px!important}'+
+ B+'[data-act=psbuy1] small,'+B+'[data-act=psbuy2] small{color:#6a3a00!important}'})();
+var st=document.createElement('style');st.id='st414';st.textContent=css;document.head.appendChild(st);
+try{['bt_pass','bd_up','bd_brk','bd_fu'].forEach(function(n){var i=new Image();i.src=A+n+'.webp'})}catch(_){}
+/* balayage de l'étape 10 de l'événement */
+function swPe(){try{return Math.round(evPearls(EVL)*C414.sw)}catch(e){return 20}}
+window.__ev414p=swPe;
+document.addEventListener('click',function(ev){try{var b=ev.target&&ev.target.closest&&ev.target.closest('[data-act=evsweep]');if(!b)return;ev.preventDefault();ev.stopPropagation();if(b.disabled)return;
+  if(!evOn()){toast('Événement terminé');return}var E=evGet();if(E.best<EVL)return;
+  if(!evTries()){toast('Plus de tentative aujourd’hui');return}
+  if((S.tk|0)<1){toast('Il faut 1 ordre de balayage');return}
+  var pe=swPe(),g=Math.round(bdG(.6+.1*EVL)*C414.sw),x=Math.round(bdX(.5+.1*EVL)*C414.sw);
+  S.tk=(S.tk|0)-1;E.n++;E.pr+=pe;E.tot=(E.tot||0)+pe;S.gold+=g;S.exp=(S.exp||0)+x;C414.n=(C414.n|0)+1;
+  try{save()}catch(_){}try{render()}catch(_){}try{sfx('reward');vib(30)}catch(_){}
+  try{var s=document.querySelector('#modal .evgrid .evl[data-id="'+EVL+'"]');if(s)s.click()}catch(_){}
+  toast('Balayage : +'+pe+' perles · +'+fmt(g)+' pièces · +'+fmt(x)+' EXP')}catch(e){}},true);
+}catch(e){try{console.error('e414',e)}catch(_){}}})();
 
 
 
