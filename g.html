@@ -19769,12 +19769,12 @@ function enemyHtml(en){
   function cell(u,k){var v=u[k]||0;return '<span class="bsv '+k+'"><i style="width:'+Math.round(v/m[k]*100)+'%"></i><b>'+cf(v)+'</b></span>'}
   function face(u){var im=document.querySelector('#u'+u.i+' img');var s=im&&(im.currentSrc||im.src);
     if(s)return '<span class="bsp"><img alt="" src="'+esc(s)+'"></span>';
-    return '<span class="bsp" style="display:flex;align-items:center;justify-content:center;font-size:14px">👹</span>'}
+    return '<span class="bsp" style="display:flex;align-items:center;justify-content:center;font-size:14px"><img class="i412" alt="" src="a/cbs_inc.webp"></span>'}
   var h='<div class="bst"><div class="bsh"><span></span><b>Infligés</b><b>Encaissés</b><b>PV restants</b></div>';
   en.forEach(function(u){
     var mxh=Math.max(1,u.max||u.hp||1),hp=Math.max(0,u.hp||0),pc=Math.round(Math.min(1,hp/mxh)*100);
     var sub='Niv '+(u.lv||'?')+(u.atk?' · ATQ '+cf(u.atk):'')+(u.def?'':'');
-    h+='<div class="bsr'+(hp<=0?' ko':'')+'"><span class="bsa">'+face(u)+'<span class="en2"><em>'+esc(u.name)+(u.boss?' 👑':'')+'</em><small>'+esc(sub)+'</small></span></span>'+cell(u,'dd')+cell(u,'dt')
+    h+='<div class="bsr'+(hp<=0?' ko':'')+'"><span class="bsa">'+face(u)+'<span class="en2"><em>'+(u.boss?'<img class="i412b" alt="Boss " src="a/cb_boss.webp">':'')+esc(u.name)+'</em><small>'+esc(sub)+'</small></span></span>'+cell(u,'dd')+cell(u,'dt')
       +'<span class="bsv hp"><i style="width:'+pc+'%"></i><b>'+(hp<=0?'KO':cf(hp))+'</b></span></div>'});
   return h+'</div>'}
 
@@ -19785,7 +19785,7 @@ statsHtml=function(){
     if(!B||!B.units)return base;
     var en=B.units.filter(function(u){return u.side!=='a'});
     if(!en.length||!B.units.some(function(u){return u.side==='a'}))return base;
-    return '<div class="bst2"><div class="bt2"><button type="button" class="on" data-t2="a">🛡 Mon équipe</button><button type="button" data-t2="e">👹 Ennemis</button></div>'
+    return '<div class="bst2"><div class="bt2"><button type="button" class="on" data-t2="a"><img class="i412" alt="" src="a/cbs_eq.webp">Mon équipe</button><button type="button" data-t2="e"><img class="i412" alt="" src="a/cbs_en.webp">Ennemis</button></div>'
       +'<div class="bp2 a">'+base+'</div><div class="bp2 e" hidden>'+enemyHtml(en)+'</div></div>'
   }catch(e){return base}};
 
@@ -34808,7 +34808,7 @@ var ICO='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/
  '<g stroke="#2c0a4a" stroke-width="1.2"><circle cx="44" cy="20" r="4" fill="url(#r)"/><circle cx="50" cy="21" r="4" fill="url(#r)"/><circle cx="47" cy="26" r="4" fill="url(#r)"/><circle cx="53" cy="26.5" r="3.6" fill="url(#r)"/><circle cx="50" cy="31" r="3.6" fill="url(#r)"/><circle cx="55" cy="31.5" r="3" fill="url(#r)"/></g>'+
  '<g fill="#fff" opacity=".75"><circle cx="42.6" cy="18.6" r="1"/><circle cx="48.6" cy="19.6" r="1"/><circle cx="45.6" cy="24.6" r="1"/></g>'+
  '<path d="M8 12l1.4 3.4 3.4 1.4-3.4 1.4L8 21.6l-1.4-3.4-3.4-1.4 3.4-1.4z" fill="#fff6c8"/><path d="M24 7l1 2.4 2.4 1-2.4 1-1 2.4-1-2.4-2.4-1 2.4-1z" fill="#fff6c8"/></svg>');
-C.ico=ICO;
+C.ico=ICO;C.img='a/bq_ico.webp';
 /* pastille sous celle de la « Semaine … » (même famille), à gauche entre la 1re rangée et la carte Troie : la place des tuiles est prise.
    Elle suit la pastille de la semaine (visible, cachée) ; e323 centre les deux ensemble (retouche mk401). */
 function pinfo(){var r=ready()>=0,p=pill();return {r:r,t:r?'Servi !':(p==='Demain'?'demain 12 h':'à '+p)}}
@@ -34828,7 +34828,7 @@ function meal(i){var M=C.bq.m[i],s=st(i),q=Q(),r=rw(i,s==='miss'),b='';
   return '<div class="bq401m '+s+'"><div class="bq401h"><b>'+M[2]+'</b><span>'+M[0]+' h – '+M[1]+' h</span></div>'+
     '<div class="bq401r">'+rwTxt(r)+'</div>'+(s==='miss'?'<small class="bq401x">Repas manqué : il se rattrape aujourd’hui, sans ses gemmes.</small>':'')+'<div class="bq401k">'+b+'</div></div>'}
 function html(){var h='';for(var i=0;i<C.bq.m.length;i++)h+=meal(i);
-  return '<div class="bq401">'+pTitle('Banquet de l’Olympe','Les dieux t’invitent à leur table deux fois par jour')+h+
+  return '<div class="bq401"><div class="bq412h"><img class="bq412f" alt="" src="a/bq_fond.webp"><img class="bq412t" alt="Banquet de l’Olympe" src="a/bq_titre.webp"></div>'+pTitle('Banquet de l’Olympe','Les dieux t’invitent à leur table deux fois par jour')+h+
     '<p class="bq401n">Reviens à l’heure des repas : chaque repas offre de l’EXP, des pièces et '+C.bq.gems+' gemmes. Les plats changent avec ta progression dans l’Histoire.</p>'+
     '<button class="close" data-act="closeModal">Fermer</button></div>'}
 function isOpen(){var m=document.getElementById('modal');return !!(m&&!m.hidden&&m.querySelector('.bq401'))}
@@ -35090,7 +35090,7 @@ function sheet(){var a=gearList(),N=a.length,K=counts(),L=pick(),G=gain(L),hi=L.
   var chips=[0,1,2,3].map(function(r){var n=K.c[r]+(UP?K.u[r]:0);return '<button class="'+(SEL[r]?'on':'')+'" style="--c:'+RC[r]+'" data-x405="r:'+r+'">'+RN[r]+'<small>'+n+' pièce'+(n>1?'s':'')+'</small></button>'}).join('');
   var nu=K.u[0]*SEL[0]+K.u[1]*SEL[1]+K.u[2]*SEL[2]+K.u[3]*SEL[3];
   var go=L.length?(ARM?'Confirmer : recycler '+L.length+' pièce'+(L.length>1?'s':''):'Recycler '+L.length+' pièce'+(L.length>1?'s':'')):'Aucune pièce à recycler';
-  return '<div class="rc405"><button class="gx" data-act="gclose" aria-label="Fermer">×</button><h3 class="gtt">Recycler l’équipement</h3>'+
+  return '<div class="rc405"><button class="gx" data-act="gclose" aria-label="Fermer">×</button><h3 class="gtt rc412t">Recycler l’équipement</h3><div class="rc412f"></div>'+
    '<p class="gnote">Sac : <b>'+N+' / '+capOf()+'</b> pièces. <i>Les pièces portées par un héros et les pièces verrouillées</i><b class="rc405k"> Pièces portées et verrouillées :</b> jamais recyclées.</p>'+
    '<div class="rc405r">'+chips+'</div>'+
    '<button class="rc405u'+(UP?' on':'')+'" data-x405="up"><i></i><span>Aussi les pièces améliorées (+1 et plus)<small>'+(nu?nu+' concernée'+(nu>1?'s':'')+' · ':'')+'moitié des éclats investis rendue</small></span></button>'+
@@ -35119,7 +35119,7 @@ window.addEventListener('click',function(ev){try{if(!C.on)return;var t=ev.target
 
 /* barre en haut de la grille du Sac */
 function bar(){var a=gearList(),N=a.length,cp=capOf(),full=N>=cp;
-  return '<div class="rc405b"><span class="'+(full?'full':'')+'">'+N+' / '+cp+' pièces'+(full?'<small>Sac plein : recycle des pièces pour faire de la place</small>':'<small>Les pièces en trop rendent des éclats de forge</small>')+'</span><button data-act="gdisg"><i>♻</i>Recycler</button></div>'}
+  return '<div class="rc405b"><span class="'+(full?'full':'')+'">'+N+' / '+cp+' pièces'+(full?'<small>Sac plein : recycle des pièces pour faire de la place</small>':'<small>Les pièces en trop rendent des éclats de forge</small>')+'</span><button data-act="gdisg"><i class="rc412i"></i>Recycler</button></div>'}
 try{var _gb=gBagHtml;gBagHtml=function(){var h=_gb.apply(this,arguments);try{if(C.on){var i=h.indexOf('<div class="ggrid">');if(i>-1)h=h.slice(0,i)+bar()+h.slice(i);
   h=h.replace(/>Démonter…<\/button>/g,'>Recycler…</button>').replace(/>Démonter les verts<\/button>/g,'>Recycler…</button>')}}catch(e){}return h}}catch(e){}
 /* ailleurs (invocation d'équipement, boutiques de portail) : même fenêtre, même nom */
@@ -35351,7 +35351,7 @@ var SEL=0,PICK={},ARM=0;
 function picked(){var a=gearList(),o=[];for(var i=0;i<a.length;i++)if(PICK[a[i].id])o.push(a[i]);return o}
 function barHtml(){var L=picked(),G=gain(L),hi=L.some(function(g){return g.r>=2});
   return '<div class="rc405b sel407"><span>'+(L.length?L.length+' choisie'+(L.length>1?'s':''):'Touche les pièces à recycler')+'<small>'+(L.length?'+'+nf(G.v)+' éclats'+(G.h?' · +'+G.h+' marteau'+(G.h>1?'x':''):'')+' · +'+nf(G.gd)+' or':'Pièces portées et verrouillées : impossible')+'</small></span>'+
-   '<button class="rc407x" data-x407="cancel">Annuler</button><button class="rc407g'+(ARM?' warn':'')+'" data-x407="go"'+(L.length?'':' disabled')+'><i>♻</i>'+(ARM?'Confirmer':'Recycler')+'</button></div>'}
+   '<button class="rc407x" data-x407="cancel">Annuler</button><button class="rc407g'+(ARM?' warn':'')+'" data-x407="go"'+(L.length?'':' disabled')+'><i class="rc412i"></i>'+(ARM?'Confirmer':'Recycler')+'</button></div>'}
 try{var _gb7=gBagHtml;gBagHtml=function(){var h=_gb7.apply(this,arguments);try{if(!C.on||!C.rc)return h;var i=h.indexOf('<div class="rc405b">'),j=i>-1?h.indexOf('</div>',h.indexOf('</button>',i))+6:-1;if(i<0||j<6)return h;
   var bar=SEL?barHtml():h.slice(i,j).replace('<button data-act="gdisg">','<button class="rc407c" data-x407="sel">Choisir</button><button data-act="gdisg">');
   h=h.slice(0,i)+bar+h.slice(j);if(SEL)h=h.replace('<div class="ggrid">','<div class="ggrid sel407m">')}catch(e){}return h}}catch(e){}
@@ -35706,6 +35706,88 @@ setInterval(banners,400);
 /* (2) Marché : prix de l'éclair aligné sur l'invocation */
 try{SHOP.forEach(function(s){if(!s||!s.rw)return;if(s.rw.ecl===1&&s.cost===150)s.cost=300;else if(s.rw.ecl===5&&s.cost===650)s.cost=1300})}catch(e){}
 }catch(e){try{console.error('e411',e)}catch(_){}}})();
+/* e412 — images de Jordan (prompts 1 à 16) : Banquet, boutons de combat, fiche de combat, bannière Panthéon,
+   Recyclage, écran de l'événement (médaillons, panneau, boutons) et icônes éclair, jeton, braise, perle.
+   Les gabarits HTML sont retouchés dans mk412.py ; ici : le style, et l'icône du Banquet. */
+;(function(){try{
+var A='a/';
+var css=''+
+/* ---- icônes de monnaie : l'ancien dessin reste dans la page mais n'est plus montré ---- */
+'svg[aria-label="Éclair"],svg.br284i,svg.dg287i,svg.evpi{background:center/contain no-repeat}'+
+'svg[aria-label="Éclair"]{background-image:url('+A+'ic_eclair.webp)}'+
+'svg.br284i{background-image:url('+A+'ic_braise.webp)}'+
+'svg.dg287i{background-image:url('+A+'ic_jeton.webp)}'+
+'svg.evpi{background-image:url('+A+'ic_perle.webp)}'+
+'svg[aria-label="Éclair"]>*,svg.br284i>*,svg.dg287i>*,svg.evpi>*{display:none!important}'+
+/* ---- en-tête de combat ---- */
+'html body #battle .bhead #spd::before,html body #battle .bhead #cutb::before,html body #battle .bhead #bmd::before,html body #battle .bhead button.sm[data-act=flee]::before{content:""!important;display:inline-block;width:17px;height:17px;vertical-align:-4px;margin-right:3px;background:center/contain no-repeat}'+
+'html body #battle .bhead #spd::before{background-image:url('+A+'cb_vit.webp);margin-right:1px}'+
+'html body #battle .bhead #cutb::before{background-image:url('+A+'cb_cine.webp)}'+
+'html body #battle .bhead #bmd::before{background-image:url('+A+'cb_man.webp)}'+
+'html body #battle .bhead #bmd[data-v=auto]::before{background-image:url('+A+'cb_auto.webp)}'+
+'html body #battle .bhead button.sm[data-act=flee]::before{background-image:url('+A+'cb_fuir.webp)}'+
+/* ---- fiche de combat (équipes) ---- */
+'.bst2 .bt2 img.i412{width:18px;height:18px;object-fit:contain;vertical-align:-4px;margin-right:4px}'+
+'.bsp img.i412{width:86%;height:86%;object-fit:contain}'+
+'.bsr em img.i412b{width:15px;height:15px;object-fit:contain;vertical-align:-3px;margin-right:3px}'+
+/* ---- Banquet ---- */
+'.bq401 .bq412h{position:relative;display:flex;flex-direction:column;align-items:center;margin:0 0 2px}'+
+'.bq401 .bq412f{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;border-radius:14px;border:2px solid #d9a93f;box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,240,190,.4)}'+
+'.bq401 .bq412t{display:block;width:84%;max-width:330px;aspect-ratio:720/228;margin-top:-17%;position:relative;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}'+
+'.bq401 .bq412h+.ptitle{margin-top:2px!important;min-height:0!important;padding-top:0!important}.bq401 .bq412h+.ptitle>b{display:none!important}'+
+/* ---- Panthéon : bannière à la place du mot ---- */
+'.pa284h{min-height:66px}.pa284h h2{font-size:0!important;line-height:0!important;color:transparent!important;text-shadow:none!important;align-self:stretch;min-height:58px;background:url('+A+'bn_pantheon.webp) center/contain no-repeat}'+
+/* ---- Recyclage ---- */
+'i.rc412i{display:inline-block;width:20px;height:20px;vertical-align:-5px;margin-right:4px;background:url('+A+'rc_ico.webp) center/contain no-repeat;font-style:normal}'+
+'.rc405 h3.gtt.rc412t{font-size:0!important;line-height:0!important;color:transparent!important;text-shadow:none!important;height:66px;margin:-4px 34px 2px!important;padding:0!important;background:url('+A+'rc_titre.webp) center/contain no-repeat}'+
+'.rc405 h3.gtt.rc412t::before,.rc405 h3.gtt.rc412t::after{display:none!important}'+
+'.rc405 .rc412f{aspect-ratio:900/269;margin:0 0 8px;border-radius:12px;border:2px solid #c9952f;background:#2a1406 url('+A+'rc_fond.webp) center/cover no-repeat;box-shadow:0 3px 8px rgba(80,40,0,.45),inset 0 0 0 1px rgba(255,230,160,.35)}'+
+/* ---- Événement : médaillons des étapes ---- */
+'html body #modal#modal#modal .sheet .evgrid .evl.evl{border:0!important;outline:0!important;border-radius:0!important;box-shadow:none!important;opacity:1!important;filter:none!important;background:transparent url('+A+'ev_md_cur.webp) center/contain no-repeat!important;overflow:visible}'+
+'html body #modal#modal#modal .sheet .evgrid .evl.evl.ok{background-image:url('+A+'ev_md_ok.webp)!important}'+
+'html body #modal#modal#modal .sheet .evgrid .evl.evl.bo:not(.ok){background-image:url('+A+'ev_md_boss.webp)!important}'+
+'html body #modal#modal#modal .sheet .evgrid .evl.evl.lk{background-image:url('+A+'ev_md_lock.webp)!important}'+
+'html body #modal#modal#modal .sheet .evgrid .evl.evl.lk.bo{background-image:url('+A+'ev_md_boss.webp)!important;filter:grayscale(.85) brightness(.62)!important}'+
+'html body #modal#modal#modal .sheet .evgrid .evl.evl.sel{filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 9px #6fd3ff)!important}'+
+'html body #modal#modal#modal .sheet .evgrid .evl.evl>b{font:400 19px/1 var(--game,Georgia,serif)!important;color:#5a2c00!important;text-shadow:0 1px 0 rgba(255,244,200,.85)!important;position:relative;top:-1px}'+
+'html body #modal#modal#modal .sheet .evgrid .evl.evl.bo>b{top:5px}'+
+'html body #modal#modal#modal .sheet .evgrid .evl.evl.lk>b{color:#f2f2f2!important;text-shadow:0 1px 2px #000,0 0 4px #000!important;top:-5px}'+
+'html body #modal#modal#modal .sheet .evgrid .evl.evl.lk.bo>b{top:4px}'+
+'html body #modal#modal#modal .sheet .evgrid .evl.evl>i{display:none!important}'+
+/* ---- Événement : panneau de l'étape ---- */
+'html body #modal#modal#modal .sheet .evinfo.evinfo{position:relative;isolation:isolate;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:27px 30px 17px!important;color:#eaf4ff!important}'+
+'html body #modal#modal#modal .sheet .evinfo.evinfo::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-style:solid;border-width:34px 44px 24px;border-image:url('+A+'ev_panneau.webp) 82 100 53 100 fill / 34px 44px 24px stretch}'+
+'html body #modal#modal#modal .sheet .evinfo.evinfo>b{color:#ffe7a3!important;text-shadow:0 1px 0 #3a2000,0 0 6px rgba(0,0,0,.6)!important}'+
+'html body #modal#modal#modal .sheet .evinfo.evinfo small{color:#bfe0ff!important}'+
+'html body #modal#modal#modal .sheet .evinfo.evinfo .evfc{color:#ffd36a!important}'+
+/* ---- Événement : les trois boutons du bas ---- */
+'html body #modal#modal#modal .sheet .btn.evgo.evgo{min-height:56px;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent url('+A+'ev_bt_go.webp) center/100% 100% no-repeat!important;color:#4a2400!important;text-shadow:0 1px 0 rgba(255,244,205,.8)!important;padding:6px 48px 8px!important}'+
+'html body #modal#modal#modal .sheet .btn.evgo.evgo::before,html body #modal#modal#modal .sheet .btn.evgo.evgo::after{display:none!important}'+
+'html body #modal#modal#modal .sheet .btn.evgo.evgo small{color:#6a3a00!important}'+
+'html body #modal#modal#modal .sheet .btn.evgo.evgo:disabled{filter:grayscale(.7) brightness(.8)}'+
+'html body #modal#modal#modal .sheet button.ev196b.ev196b{min-height:44px;border:0!important;border-radius:0!important;box-shadow:none!important;background:transparent url('+A+'ev_bt_shop.webp) center/100% 100% no-repeat!important;color:#fff!important;text-shadow:0 1px 3px #001a40,0 0 6px rgba(0,20,60,.8)!important;padding:8px 40px 9px 56px!important}'+
+'html body #modal#modal#modal .sheet button.ev196b.ev196b.ep240b{background-image:url('+A+'ev_bt_pass.webp)!important}';
+/* ---- petits écrans : tout l'écran de l'événement tient sans que les boutons ne cachent le panneau ---- */
+var P='html body #modal#modal#modal .sheet.ev196';
+css+='@media (max-height:700px){'+
+P+'>.ptitle.bt191p{height:auto!important;min-height:0!important;padding:1px 0!important;margin:0 0 3px!important}'+
+P+'>.ev196h{min-height:46px!important;margin:0 0 2px!important}'+
+P+'>.evper{margin:0 0 4px!important}'+
+P+'>.evgrid{margin:2px 0 4px!important;gap:4px 6px!important}'+
+P+' .evgrid .evl.evl{max-height:46px!important}'+
+P+' .evinfo.evinfo{padding:19px 26px 9px!important}'+
+P+' .evinfo.evinfo::before{border-width:24px 32px 16px;border-image-width:24px 32px 16px}'+
+P+' .btn.evgo.evgo{min-height:46px!important;padding:3px 44px 5px!important;margin:0 0 4px!important}'+
+P+' button.ev196b.ev196b{min-height:36px!important;padding:5px 36px 6px 50px!important}'+
+'}'+
+'@media (max-height:600px){'+P+'>.ev196h{display:none!important}}';
+var st=document.createElement('style');st.id='st412';st.textContent=css;document.head.appendChild(st);
+/* icône du Banquet (pastille et listes) */
+var C=window.__c401;if(C){C.img=A+'bq_ico.webp';C.ico=C.img}
+function pp(){try{var i=document.querySelector('#bq401p img');if(i&&i.getAttribute('src')!==A+'bq_ico.webp')i.setAttribute('src',A+'bq_ico.webp')}catch(_){}}
+pp();setTimeout(pp,1500);setTimeout(pp,5000);
+window.__c412={on:1};
+}catch(e){try{console.error('e412',e)}catch(_){}}})();
 
 
 
